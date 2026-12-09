@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>復盤人生</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.crumb{font-size:14px;color:var(--mute);padding-top:28px}
+.crumb a{color:var(--slate);text-decoration:none}
+.crumb a:hover{color:var(--ink);text-decoration:underline}
+.crumb span{margin:0 8px;color:var(--line)}
+.sp-hero{padding:20px 0 64px}
+.sp-hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start}
+@media (max-width:900px){.sp-hero .wrap{grid-template-columns:1fr;gap:32px}}
+.sp-hero h1{font-size:clamp(30px,4vw,44px);line-height:1.25;margin:14px 0 16px;letter-spacing:-.03em}
+.sp-hero .lead{margin:0 0 24px;max-width:34em;font-size:17.5px;color:var(--slate)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 28px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14.5px}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-weight:500;color:var(--ink);font-size:15.5px}
+.facts span{color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:-12px 0 28px}
+.chips span{font-size:13px;color:var(--navy);background:#e3ebf4;border-radius:4px;padding:2px 9px}
+.buy-note{font-size:13.5px;color:var(--mute);margin:4px 0 0}
+
+/* 右側績效摘要卡 */
+.perf-card{background:var(--navy);color:#c3d1e0;border-radius:10px;padding:28px}
+.perf-card h2{color:#fff;font-size:18px;margin:0 0 18px;letter-spacing:-.01em}
+.perf-card .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--navy-line)}
+.perf-card .kpis div{padding:18px 12px 4px 0;border-right:1px solid var(--navy-line);padding-left:12px}
+.perf-card .kpis div:first-child{padding-left:0}
+.perf-card .kpis div:last-child{border-right:0}
+.perf-card .kpis b{display:block;font-family:"Inter",var(--sans);font-weight:500;font-size:28px;line-height:1.15;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.perf-card .kpis span{font-size:13px;color:#a9bbd0}
+.perf-card .pending{border:1px dashed var(--navy-line);border-radius:8px;padding:22px;text-align:center;color:#c3d1e0;font-size:15px}
+.perf-card .meta{font-size:13px;color:#a9bbd0;margin:16px 0 0;line-height:1.6}
+.perf-card a{color:#e9d6b4}
+
+/* 績效完整表 */
+.perf-grid{display:grid;grid-template-columns:repeat(3,1fr);background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.perf-grid div{padding:20px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.perf-grid div:nth-child(3n){border-right:0}
+.perf-grid div:nth-last-child(-n+3){border-bottom:0}
+.perf-grid span{display:block;font-size:13.5px;color:var(--mute)}
+.perf-grid b{display:block;font-family:"Inter",var(--sans);font-weight:500;font-size:24px;color:var(--ink);letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.perf-grid b.empty{font-family:var(--sans);font-size:15px;color:var(--mute);font-weight:400;letter-spacing:0}
+@media (max-width:620px){.perf-grid{grid-template-columns:1fr 1fr}.perf-grid div:nth-child(3n){border-right:1px solid var(--line)}.perf-grid div:nth-child(2n){border-right:0}.perf-grid div:nth-last-child(-n+3){border-bottom:1px solid var(--line)}.perf-grid div:nth-last-child(-n+2){border-bottom:0}}
+.curve{margin:20px 0 0;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:16px}
+.curve img{display:block;width:100%;height:auto;border-radius:6px}
+.fine{font-size:13.5px;color:var(--mute);margin:16px 0 0;max-width:52em}
+
+/* 文字說明：左標題右內容 */
+.explain{display:grid;grid-template-columns:1fr 2fr;gap:12px 56px}
+.explain h3{font-size:18px;margin:0;padding:22px 0;border-top:1px solid var(--line)}
+.explain p{margin:0;padding:22px 0;border-top:1px solid var(--line);white-space:pre-line}
+@media (max-width:800px){.explain{grid-template-columns:1fr;gap:0}.explain h3{padding-bottom:4px}.explain p{border-top:0;padding-top:4px}}
+
+/* 建議設定 */
+.rec{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px}
+.rec div{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.rec span{display:block;font-size:13.5px;color:var(--mute)}
+.rec b{display:block;font-weight:500;color:var(--ink);font-size:16.5px;margin-top:4px}
+.rec b.empty{color:var(--mute);font-weight:400;font-size:15px}
+@media (max-width:900px){.rec{grid-template-columns:1fr 1fr}}
+
+/* 參數表 */
+.ptable{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14.5px}
+.ptable th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:12px 16px;background:#f7f9fb;border-bottom:1px solid var(--line)}
+.ptable td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.ptable tr:last-child td{border-bottom:0}
+.ptable td.g{background:var(--mist);color:var(--ink);font-weight:500;font-size:13.5px}
+.ptable code{font-family:"Inter",var(--sans);font-size:13px;color:var(--ink);background:var(--mist);padding:1px 6px;border-radius:4px;word-break:break-all}
+.ptable td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:620px){.ptable th:nth-child(1),.ptable td:nth-child(1){display:none}}
+details.core{margin-top:16px}
+details.core summary{cursor:pointer;color:var(--ink);font-weight:500;padding:10px 0}
+.ver{white-space:pre-line;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:0}
+
+.related{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.related a{display:block;height:100%;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px 20px;text-decoration:none}
+.related a:hover{border-color:var(--ink)}
+.related b{display:block;font-weight:500;color:var(--ink);margin:8px 0 4px}
+.related span.tf{font-size:13px;color:var(--mute)}
+@media (max-width:900px){.related{grid-template-columns:1fr}}
+.h2-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.h2-row a{font-size:14.5px;color:var(--navy)}
+.cta-band .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta-band h2{margin:0 0 6px}
+.cta-band p{margin:0;color:#b3c3d6}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html" id="homeLink"><i aria-hidden="true"></i>復盤人生</a>
+    <nav>
+      <a href="index.html#library" data-i18n="nav_library" class="keep" id="libLink"></a>
+      <a href="index.html#pricing" data-i18n="nav_pricing" id="priceLink"></a>
+      <select class="lang" id="lang" aria-label="Language">
+        <option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option>
+      </select>
+    </nav>
+  </div>
+</div>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><i aria-hidden="true"></i>復盤人生</div>
+    <span data-i18n="footer"></span> <a href="terms.html" data-i18n="footer_terms"></a>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="perf.js"></script>
+<script src="params.js"></script>
+<script src="markets.js" onerror="window.MARKETS=null"></script>
+<script>
+"use strict";
+const I18N = window.I18N || {}, PERF = window.PERF || {}, PARAMS = window.PARAMS || {};
+const LANGS = ["zh-Hant","zh-Hans","en","ko","ja"];
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LINKS = { single: "https://fupanren.gumroad.com/l/single", pack: "https://fupanren.gumroad.com/l/pack", all: "https://fupanren.gumroad.com/l/full" };
+
+function detectLang(){
+  const q = new URLSearchParams(location.search).get("lang");
+  if (LANGS.includes(q)) return q;
+  try { const s = localStorage.getItem("lang"); if (LANGS.includes(s)) return s; } catch(e){}
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+  const byTz = {"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"};
+  if (byTz[tz]) return byTz[tz];
+  for (const l of (navigator.languages || [navigator.language || ""])) {
+    const x = l.toLowerCase();
+    if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";
+    if (x.startsWith("zh")) return "zh-Hans";
+    if (x.startsWith("ko")) return "ko";
+    if (x.startsWith("ja")) return "ja";
+    if (x.startsWith("en")) return "en";
+  }
+  return "en";
+}
+function pack(lang){ return I18N[lang] || I18N["en"] || I18N["zh-Hant"] || {ui:{},strategies:[]}; }
+function t(k){ const p = pack(CUR).ui || {}; return p[k] != null ? p[k] : ((I18N["zh-Hant"]||{}).ui||{})[k] || ""; }
+let CUR = detectLang();
+if (!I18N[CUR]) CUR = ["en","zh-Hant"].find(l => I18N[l]) || Object.keys(I18N)[0] || "zh-Hant";
+const CODE = new URLSearchParams(location.search).get("c") || "";
+const qs = () => CUR === "zh-Hant" ? "" : "&lang=" + CUR;
+
+function marketChips(code){
+  const M = window.MARKETS; if (!M || !M.fit || !M.fit[code]) return "";
+  const names = {}; (M.markets || []).forEach(m => names[m.id] = m[CUR] || m.en || m.id);
+  return `<div class="chips" aria-label="${esc(t("sp_markets"))}">${M.fit[code].map(id => `<span>${esc(names[id] || id)}</span>`).join("")}</div>`;
+}
+function firstSentence(x){
+  const m = String(x || "").match(/^[\s\S]*?(?:[。！？]|[.!?](?=\s|$))/);
+  const f = m ? m[0].trim() : String(x || "");
+  return f.length > 12 ? f : String(x || "");
+}
+function kpi(v, label){ return `<div><b>${esc(v)}</b><span>${esc(label)}</span></div>`; }
+function cell(v, label){ return `<div><span>${esc(label)}</span>${v ? `<b>${esc(v)}</b>` : `<b class="empty">${esc(t("sp_perf_none"))}</b>`}</div>`; }
+function paramRows(list){
+  let g = null, h = "";
+  list.forEach(p => {
+    if (p.g && p.g !== g) { g = p.g; h += `<tr><td class="g" colspan="3">${esc(g)}</td></tr>`; }
+    h += `<tr><td><code>${esc(p.n)}</code></td><td>${esc(p.v)}</td><td>${esc(p.c)}</td></tr>`;
+  });
+  return h;
+}
+function table(list){
+  return `<table class="ptable"><thead><tr><th>${esc(t("sp_param_name"))}</th><th>${esc(t("sp_param_default"))}</th><th>${esc(t("sp_param_desc"))}</th></tr></thead><tbody>${paramRows(list)}</tbody></table>`;
+}
+
+function render(){
+  document.documentElement.lang = CUR;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.getElementById("lang").value = CUR;
+  const home = "index.html" + (CUR === "zh-Hant" ? "" : "?lang=" + CUR);
+  document.getElementById("homeLink").href = home;
+  document.getElementById("libLink").href = home + "#library";
+  document.getElementById("priceLink").href = home + "#pricing";
+  const S = pack(CUR).strategies || [];
+  const s = S.find(x => x.code === CODE);
+  const app = document.getElementById("app");
+  if (!s) {
+    document.title = t("brand");
+    app.innerHTML = `<section class="band"><div class="wrap"><h1>${esc(t("sp_notfound"))}</h1><p><a class="cta" href="${home}#library">${esc(t("sp_back"))}</a></p></div></section>`;
+    return;
+  }
+  document.title = s.name + "｜" + t("brand");
+  document.querySelector('meta[name="description"]').content = s.how;
+  const P = PERF[s.code] || {};
+  const hasPerf = ["tpwin","avg","ret","dd","trades","pf","streak"].some(k => P[k]);
+  const group = t("group_" + s.group);
+  const guide = CUR === "zh-Hant" ? "guide.html" : "guide-" + CUR + ".html";
+  const own = PARAMS[s.code] || [], core = PARAMS._core || [];
+  const zh = CUR === "zh-Hant" || CUR === "zh-Hans";
+  const related = S.filter(x => x.group === s.group && x.code !== s.code).slice(0, 3);
+
+  const kpis = hasPerf
+    ? `<div class="kpis">${kpi(P.tpwin || "—", t("sp_perf_tpwin"))}${kpi(P.avg || P.ret || "—", P.avg ? t("sp_perf_avg") : t("sp_perf_ret"))}${kpi(P.dd || "—", t("sp_perf_dd"))}</div>
+       <p class="meta">${P.period ? esc(t("sp_perf_period")) + "：" + esc(P.period) + "　" : ""}${P.market ? esc(t("sp_perf_market")) + "：" + esc(P.market) : ""}<br>${esc(t("sp_perf_source"))}：${esc(P.source || t("sp_perf_nosource"))}</p>`
+    : `<div class="pending">${esc(t("sp_perf_pending"))}</div>`;
+
+  app.innerHTML = `
+<div class="wrap crumb"><a href="${home}#library">${esc(t("nav_library"))}</a><span>/</span>${esc(group)}<span>/</span>${esc(s.name)}</div>
+<header class="sp-hero">
+  <div class="wrap">
+    <div>
+      <span class="tag ${esc(s.group)}">${esc(group)}</span>
+      <h1>${esc(s.name)}</h1>
+      <p class="lead">${esc(firstSentence(s.how))}</p>
+      <div class="facts">
+        <div><b>${esc(s.tf)}</b><span>${esc(t("sp_tf"))}</span></div>
+        <div><b>${esc(t("sp_stop"))}</b><span>${esc(t("sp_stop_sub"))}</span></div>
+        <div><b>${esc(t("sp_demo"))}</b><span>${esc(t("sp_demo_sub"))}</span></div>
+      </div>
+      ${marketChips(s.code)}
+      <a class="cta" href="${LINKS.single}">${esc(t("lib_subscribe"))}</a><a class="cta ghost" href="${home}#pricing">${esc(t("sp_try"))}</a>
+      <p class="buy-note">${esc(t("sp_buy_note"))}</p>
+    </div>
+    <aside class="perf-card" aria-labelledby="pcT">
+      <h2 id="pcT">${esc(t("sp_perf"))}</h2>
+      ${kpis}
+      <p class="meta"><a href="#perf">${esc(t("sp_perf_more"))}</a></p>
+    </aside>
+  </div>
+</header>
+
+<section class="band mist" id="perf">
+  <div class="wrap">
+    <h2>${esc(t("sp_perf"))}</h2>
+    <p class="lead">${esc(t("sp_tpwin_note"))}</p>
+    <div class="perf-grid">
+      ${cell(P.period, t("sp_perf_period"))}${cell(P.market, t("sp_perf_market"))}${cell(P.trades, t("sp_perf_trades"))}
+      ${cell(P.tpwin, t("sp_perf_tpwin"))}${cell(P.avg, t("sp_perf_avg"))}${cell(P.ret, t("sp_perf_ret"))}
+      ${cell(P.dd, t("sp_perf_dd"))}${cell(P.streak, t("sp_perf_streak"))}${cell(P.pf, t("sp_perf_pf"))}
+    </div>
+    ${P.curve ? `<figure class="curve"><img src="perf/${esc(P.curve)}" alt="${esc(t("sp_perf_curve"))}" loading="lazy"></figure>` : ""}
+    <p class="fine">${hasPerf ? esc(t("sp_perf_source")) + "：" + esc(P.source || t("sp_perf_nosource")) + "<br>" : ""}${esc(t("sp_perf_disclaimer"))}${P.note ? "<br>" + esc(P.note).replace(/\n/g, "<br>") : ""}</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>${esc(t("sp_what"))}</h2>
+    <div class="explain" style="margin-top:28px">
+      <h3>${esc(t("lib_how"))}</h3><p>${esc(s.how)}</p>
+      ${s.suits ? `<h3>${esc(t("lib_suits"))}</h3><p>${esc(s.suits)}</p>` : ""}
+      ${s.freq ? `<h3>${esc(t("lib_freq"))}</h3><p>${esc(s.freq)}</p>` : ""}
+      ${s.risk ? `<h3>${esc(t("lib_risk"))}</h3><p>${esc(s.risk)}</p>` : ""}
+      <h3>${esc(t("lib_file"))}</h3><p><code>${esc(s.file)}</code></p>
+    </div>
+  </div>
+</section>
+
+<section class="band mist">
+  <div class="wrap">
+    <h2>${esc(t("sp_rec"))}</h2>
+    <p class="lead">${esc(t("sp_rec_lead"))}</p>
+    <div class="rec">
+      <div><span>${esc(t("sp_rec_tf"))}</span><b>${esc(s.tf)}</b></div>
+      <div><span>${esc(t("sp_rec_deposit"))}</span>${P.deposit ? `<b>${esc(P.deposit)}</b>` : `<b class="empty">${esc(t("sp_rec_pending"))}</b>`}</div>
+      <div><span>${esc(t("sp_rec_leverage"))}</span>${P.leverage ? `<b>${esc(P.leverage)}</b>` : `<b class="empty">${esc(t("sp_rec_pending"))}</b>`}</div>
+      <div><span>${esc(t("sp_rec_account"))}</span>${P.account ? `<b>${esc(P.account)}</b>` : `<b class="empty">${esc(t("sp_rec_pending"))}</b>`}</div>
+    </div>
+    <div class="h2-row"><h2 style="font-size:24px">${esc(t("sp_params"))}</h2><a href="${guide}">${esc(t("btn_guide"))}</a></div>
+    <p class="lead" style="margin-bottom:20px">${esc(t("sp_params_lead"))}${zh ? "" : " " + esc(t("sp_params_lang_note"))}</p>
+    ${own.length ? table(own) : `<p>${esc(t("sp_params_none"))}</p>`}
+    ${core.length ? `<details class="core"><summary>${esc(t("sp_params_core"))}</summary>${table(core)}</details>` : ""}
+  </div>
+</section>
+
+${P.version ? `<section class="band"><div class="wrap"><h2>${esc(t("sp_version"))}</h2><p class="ver">${esc(P.version)}</p></div></section>` : ""}
+
+${related.length ? `<section class="band"><div class="wrap"><div class="h2-row"><h2>${esc(t("sp_related"))}</h2><a href="${home}#library">${esc(t("sp_back"))}</a></div>
+  <ul class="related" style="margin-top:24px">${related.map(r => `<li><a href="strategy.html?c=${encodeURIComponent(r.code)}${qs()}"><span class="tag ${esc(r.group)}">${esc(group)}</span><b>${esc(r.name)}</b><span class="tf">${esc(r.tf)}</span></a></li>`).join("")}</ul></div></section>` : ""}
+
+<section class="band navy cta-band">
+  <div class="wrap">
+    <div><h2>${esc(t("sp_cta_title"))}</h2><p>${esc(t("sp_cta_desc"))}</p></div>
+    <div><a class="cta gold" href="${home}#pricing">${esc(t("nav_pricing"))}</a></div>
+  </div>
+</section>`;
+}
+document.getElementById("lang").onchange = e => {
+  CUR = e.target.value; try { localStorage.setItem("lang", CUR); } catch(x){}
+  const u = new URL(location.href); if (CUR === "zh-Hant") u.searchParams.delete("lang"); else u.searchParams.set("lang", CUR);
+  history.replaceState(null, "", u); render();
+};
+render();
+</script>
+</body>
+</html>

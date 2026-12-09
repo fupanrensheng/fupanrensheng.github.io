@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>复盘人生（FuPan Life）安装教程手册</title>
+<meta name="color-scheme" content="light">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--white:#fff;--mist:#eef1f5;--line:#d8dee6;--ink:#0f2740;--slate:#4a5a6e;--mute:#5f6e80;--navy:#0b3256;--brass:#b48c50;--brass-ink:#8a6630}
+body{margin:0;background:var(--white);color:var(--slate);font-family:"Inter","Noto Sans TC","Noto Sans SC","Noto Sans KR","Noto Sans JP",system-ui,sans-serif;font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.top{border-bottom:1px solid var(--line);background:#fff}
+.wrap{max-width:780px;margin:0 auto;padding:0 24px}
+header{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header a{text-decoration:none;color:var(--ink)} .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:.08em}
+.brand i{display:block;width:22px;height:22px;border-radius:5px;background:var(--navy);position:relative}
+.brand i::after{content:"";position:absolute;left:10px;top:4px;width:2px;height:14px;background:var(--brass)}
+.brand i::before{content:"";position:absolute;left:7px;top:8px;width:8px;height:6px;background:var(--brass);border-radius:1px}
+.langs a{font-size:14px;margin-left:12px;color:var(--mute)} .langs a.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--brass)}
+main{padding:24px 0 72px}
+h1,h2,h3{color:var(--ink);line-height:1.35;font-weight:500;letter-spacing:-.02em} h1{font-size:32px} h2{font-size:24px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)} h3{font-size:19px;margin-top:28px}
+code{background:var(--mist);color:var(--ink);padding:1px 6px;border-radius:4px;font-size:.92em}
+blockquote{margin:18px 0;padding:14px 18px;background:var(--mist);border-left:3px solid var(--brass);border-radius:4px;color:var(--ink)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+a{color:var(--navy)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
+</style></head><body>
+<div class="top"><div class="wrap"><header><a class="brand" href="index.html?lang=zh-Hans"><i aria-hidden="true"></i>復盤人生</a><span class="langs"><a href="guide.html">繁中</a><a class="on" href="guide-zh-Hans.html">简中</a><a href="guide-en.html">EN</a><a href="guide-ko.html">한국어</a><a href="guide-ja.html">日本語</a></span></header></div></div>
+<div class="wrap"><main>
+<h1>复盘人生（FuPan Life）安装教程手册</h1>
+<p>这份手册教你把“复盘人生”的 MT5 交易机器人装进 MetaTrader 5，并说明模拟账户、购买与下载、授权码、风险设置和常见问题。 不需要懂编程，按步骤一步一步做就行。</p>
+<blockquote><b>重要提醒：</b> 本产品是把交易方法自动化的工具，不是投资建议，也不是代客操盘。不保证盈利，可能亏损全部本金。订阅后请先在模拟账户上熟悉。</blockquote>
+<h2>1. 开始前准备</h2>
+<h3>电脑与软件</h3>
+<ul>
+<li>需要一台 <b>Windows 电脑</b>。</li>
+<li>本产品是 MT5 机器人（.ex5 文件），<b>只支持 MetaTrader 5（MT5）Windows 电脑版</b>。</li>
+<li>手机版 MT5 只能“看”，<b>不能运行机器人</b>。</li>
+</ul>
+<h3>券商账户</h3>
+<ul>
+<li>你需要一个 MT5 券商账户（模拟或真实都可以）。</li>
+<li>黄金、美股指数、外汇、加密货币差价合约都可以挂，但<b>要看你的券商有没有提供对应的品种</b>。</li>
+<li>选哪家券商、开什么账户，由你自己决定。</li>
+</ul>
+<h3>电脑要一直开着</h3>
+<ul>
+<li>机器人在你的 MT5 里运行，所以 MT5 要一直开着，电脑要保持联网。</li>
+<li>想要 24 小时不间断，可以使用 VPS（远程服务器）：MT5 内置的 MQL5 VPS，或者普通的 Windows VPS 都可以。</li>
+</ul>
+<h2>2. 下载与安装（逐步）</h2>
+<ol>
+<li>订阅并付款后，从 Gumroad 的收据或购买页下载机器人压缩包（zip），解压后把 .ex5 文件保存在电脑上（订阅方法见第 4 章）。</li>
+<li>打开 MT5。</li>
+<li>点左上角的“<b>文件</b>”。</li>
+<li>点“<b>打开数据文件夹</b>”。</li>
+<li>在弹出的文件夹窗口里，双击“<b>MQL5</b>”。</li>
+<li>再双击“<b>Experts</b>”。</li>
+<li>把 .ex5 文件复制或拖进这个 Experts 文件夹。</li>
+<li>回到 MT5，看左边的“<b>导航</b>”窗口。</li>
+<li>在“<b>EA 交易</b>”上右键，选“<b>刷新</b>”。</li>
+<li>展开“EA 交易”，确认能看到机器人的名字。</li>
+<li>打开你要交易的品种的图表（例如黄金）。</li>
+<li>把机器人从“导航”窗口<b>拖到图表上</b>。</li>
+<li>在弹出的窗口里，先点“<b>常用</b>”页。</li>
+<li>勾选“<b>允许算法交易</b>”。</li>
+<li>点“<b>输入</b>”页。</li>
+<li>第一栏是“<b>授权码</b>”：粘贴收据上的授权码（见第 4 章）。模拟账户和真实账户都要填，第一次使用前还要先做第 4 章的 WebRequest 设置。</li>
+<li>点“<b>确定</b>”。</li>
+<li>看 MT5 顶部工具栏的“<b>算法交易</b>”按钮，<b>要是绿色</b>。如果不是，点一下让它变绿。</li>
+<li>图表右上角出现机器人名字和笑脸，就说明机器人已经挂上了。</li>
+</ol>
+<blockquote>机器人挂上后，不代表马上就会下单。它要等到满足条件才会进场，可能很久都没有单，这是正常的。</blockquote>
+<h2>3. 模拟账户</h2>
+<ul>
+<li><b>模拟账户也需要授权码。</b> 订阅后拿到的同一组授权码，可以用在任何模拟账户上。</li>
+<li>做法：用 MT5 开一个模拟账户，登录后按第 2 章安装，在“输入”页第一栏粘贴授权码，并完成第 4 章的 WebRequest 设置。</li>
+<li>建议订阅后先在模拟账户上跑一段时间，确认自己会装、会看、懂设置，再换到真实账户。</li>
+<li>模拟账户的成交情况可能和真实账户不同（比如报价、滑点），模拟的结果不代表真实账户的结果。</li>
+</ul>
+<h2>4. 购买与授权码</h2>
+<h3>购买</h3>
+<ol>
+<li>在 Gumroad 订阅。方案有三种：<b>单一策略</b>（每月 US$49）、<b>分类包</b>（每月 US$99）、<b>全部策略</b>（每月 US$199）。年付只需付 10 个月的价格。</li>
+<li>结账时，需要填写 <b>MT5 真实账户号码</b>。请填你要运行机器人的那个真实账号，并仔细核对。模拟账户不用填，任何模拟账户都能用。</li>
+<li>付款完成后，在 Gumroad 的收据或购买页下载机器人压缩包（zip），解压后按第 2 章安装。</li>
+</ol>
+<h3>获取授权码</h3>
+<ul>
+<li><b>付款完成后，Gumroad 的收据和购买内容页上会自动出现授权码</b>，不用等人发给你。</li>
+<li>授权码的格式像这样（示例，不能用）：</li>
+</ul>
+<p><code>`</code> XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX <code>`</code></p>
+<ul>
+<li>授权码可以用在<b>任何模拟账户</b>，以及<b>你结账时填写的那个 MT5 真实账号</b>上；其他真实账号不能用。</li>
+</ul>
+<h3>粘贴授权码</h3>
+<ol>
+<li>把机器人拖到图表上（或在图表上的机器人上右键 →“EA 交易”→“属性”）。</li>
+<li>点“<b>输入</b>”页。</li>
+<li>在第一栏“<b>授权码</b>”粘贴授权码。</li>
+<li>点“<b>确定</b>”。</li>
+</ol>
+<ul>
+<li><b>每一个机器人都要粘贴同一组授权码</b>，模拟账户和真实账户都一样。</li>
+</ul>
+<h3>需要做一次的设置：允许 WebRequest</h3>
+<p>机器人需要联网确认你的订阅状态，所以模拟账户和真实账户都要先放行这个网址：</p>
+<ol>
+<li>在 MT5 点“<b>工具</b>”→“<b>选项</b>”。</li>
+<li>点“<b>EA 交易</b>”页。</li>
+<li>勾选“<b>允许 WebRequest 访问以下网址</b>”（Allow WebRequest for listed URL）。</li>
+<li>在下方列表里添加这个网址：<code>https://api.gumroad.com</code></li>
+<li>点“<b>确定</b>”。</li>
+</ol>
+<p>这个设置只需要做一次，模拟账户和真实账户都需要。</p>
+<h3>订阅确认与到期</h3>
+<ul>
+<li>机器人<b>每 6 小时</b>联网确认一次订阅状态。</li>
+<li>网络暂时中断有 <b>72 小时宽限期</b>。</li>
+<li><b>取消订阅</b>：可以用到当期结束。</li>
+<li><b>订阅结束或退款后</b>：机器人<b>不再开新单</b>，但<b>已经开出的单会照常管理到出场</b>。</li>
+<li>想继续开新单，重新订阅即可。</li>
+</ul>
+<h3>更换 MT5 账号</h3>
+<p>授权码绑定的是结账时填写的真实账号（模拟账户不受这个限制）。需要更换真实账号，请发邮件到 <b>fupanrensheng@gmail.com</b>。</p>
+<h2>5. 风险设置说明</h2>
+<p>机器人“输入”页有以下设置，用真实资金之前请先看懂：</p>
+<div class="row"><span>设置</span><span>说明</span></div>
+<div class="row"><span>每笔手数</span><span>默认每笔 <b>0.01 手</b>。</span></div>
+<div class="row"><span>每笔风险 %</span><span>也可以改成按“每笔风险 %”来计算手数。</span></div>
+<div class="row"><span>每日亏损上限</span><span>可以设置当天亏损到一定程度后不再开新单。</span></div>
+<div class="row"><span>点差上限</span><span>点差过大时不开单。</span></div>
+<div class="row"><span>周五收盘前平仓</span><span>周末前把持仓平掉。加密货币品种可以关闭此项。</span></div>
+<div class="row"><span>夏令时间（InpAutoDST）</span><span>默认打开，机器人会自动处理美国和欧洲的夏令时间，<b>不用自己算时差</b>。只有在策略测试器里，或你把它关掉时，才会用“平台时间差（InpServerMinusNY）”这个数字（多数券商是 7）。</span></div>
+<blockquote>不确定自己的券商快几个小时？请向券商确认，或者对照 MT5 行情报价时间和纽约时间。</blockquote>
+<p>资金大小、手数和风险比例，请根据你自己的承受能力决定。我们不提供任何资金配置建议。</p>
+<h2>6. 同时运行多个</h2>
+<ul>
+<li>同一个账户可以同时运行多个机器人。</li>
+<li><b>每个机器人要挂在不同的图表上。</b></li>
+<li>每个机器人的<b>识别码（InpMagic）要不同</b>。默认值已经各不相同，没有特别需要就不要改。</li>
+<li>运行得越多，同时持有的单可能越多，整体风险也会随之变大。</li>
+<li>每个机器人都要粘贴<b>同一组</b>授权码。</li>
+</ul>
+<h2>7. 交易日志（附送）</h2>
+<ul>
+<li>每个方案都附送 <b>TradeMirror.ex5</b>（交易日志），付款后在 Gumroad 的收据或购买页下载。</li>
+<li>它<b>只读取交易记录，不会下单</b>。</li>
+<li>它会生成 CSV 文件，你可以把文件放到网站的“分析页”，查看你的交易报告。</li>
+<li>安装方法与第 2 章相同。</li>
+</ul>
+<h2>8. 常见问题</h2>
+<p><b>Q1：装好了，但一直没有下单，是坏了吗？</b> 不一定。请依次检查：</p>
+<ol>
+<li>“算法交易”按钮是不是绿色？</li>
+<li>图表右上角有没有机器人名字和笑脸？</li>
+<li>图表的品种是不是你要交易的品种？券商有没有开市（例如周末休市）？</li>
+<li>设置里的点差上限、每日亏损上限是不是拦住了？</li>
+<li>授权码有没有粘贴正确、WebRequest 有没有设置？（模拟账户和真实账户都要）</li>
+</ol>
+<p>都正常的话，可能只是还没出现满足条件的信号，可能很久都没有单。</p>
+<p><b>Q2：提示“授权码无效”怎么办？</b></p>
+<ol>
+<li>回到 Gumroad 的收据或购买内容页，重新复制授权码，注意不要多复制空格或漏掉一段。</li>
+<li>粘贴到“输入”页第一栏，点“确定”。</li>
+<li>确认你登录的是模拟账户，或结账时填写的那个 MT5 真实账号。</li>
+<li>确认订阅仍在有效期内。</li>
+</ol>
+<p>还是不行，请发邮件到 fupanrensheng@gmail.com。</p>
+<p><b>Q3：提示要允许 WebRequest 是什么意思？</b> 机器人需要联网确认订阅状态，但 MT5 默认不允许。请按第 4 章设置：“工具 → 选项 → EA 交易”，勾选“允许 WebRequest 访问以下网址”，添加 <code>https://api.gumroad.com</code>，点“确定”。设置完后，可能需要把机器人从图表上移除再重新挂一次。</p>
+<p><b>Q4：提示“账号不符”是什么意思？</b> 授权码绑定的是结账时填写的 MT5 真实账号，而你现在登录的是另一个真实账号（模拟账户不受这个限制）。请确认登录的账号是否正确。如果你确实要更换账号，请发邮件到 fupanrensheng@gmail.com。授权码不可转让，也不要分享给别人。</p>
+<p><b>Q5：订阅结束后会怎样？</b> 机器人不再开新单，但已经开出的单会照常管理到出场。想继续开新单，请重新订阅。取消订阅的话，可以用到当期结束。退款后也一样：不再开新单，已开的单照常管理。</p>
+<p><b>Q6：可以用手机吗？</b> 不可以。机器人只能在 <b>Windows 电脑的 MT5 电脑版</b>上运行。手机版 MT5 只能用来查看账户和订单。</p>
+<p><b>Q7：开户要多少钱？</b> 我们不提供金额建议，这需要你自己决定。默认每笔是 0.01 手。请只用你亏得起的钱，订阅后先用模拟账户熟悉。</p>
+<p><b>Q8：电脑可以关机吗？</b> 不可以。机器人在你的 MT5 里运行，关机、睡眠、关闭 MT5 或断网，机器人就停了。想要 24 小时运行，可以使用 VPS（MT5 内置的 MQL5 VPS 或普通 Windows VPS）。</p>
+<p><b>Q9：时区怎么设置？</b> 机器人默认会自动处理时差和夏令时间（InpAutoDST 打开），一般不用改。如果你的券商时间比较特别，可以在“输入”页把 InpBrokerDST 设成券商切换夏令的规则（1 跟美国、2 跟欧洲、3 不切换）。在策略测试器里回测时，才需要把 InpServerMinusNY 填成券商平台时间比纽约快几个小时（多数是 7）。自动模式是拿你电脑的时钟来比对，请在 Windows 打开“自动设置时间”。</p>
+<p><b>Q10：怎么取消订阅？</b> 订阅是通过 Gumroad 进行的，到 Gumroad 取消即可。取消后可以用到当期结束。</p>
+<p><b>Q11：每个机器人都要粘贴授权码吗？</b> 要。每个都粘贴同一组授权码，模拟账户和真实账户都一样。</p>
+<p><b>Q12：可以把授权码借给朋友用吗？</b> 不可以。授权码绑定你结账时填写的 MT5 账号，不可转让、不可分享。</p>
+<p><b>Q13：断网了机器人会停吗？</b> 机器人每 6 小时联网确认一次订阅状态，网络暂时中断有 72 小时宽限期。不过电脑本身仍要保持运行和联网，才能正常看盘和管理订单。</p>
+<h2>9. 风险声明与联系方式</h2>
+<h3>风险声明</h3>
+<ul>
+<li>本产品是把交易方法自动化的软件工具，<b>不是投资建议，也不是代客操盘</b>。</li>
+<li><b>不保证盈利</b>，交易<b>可能亏损全部本金</b>。</li>
+<li>差价合约和杠杆交易风险很高，并不适合所有人。请只用你亏得起的钱。</li>
+<li>请<b>订阅后先在模拟账户上熟悉</b>，确认自己理解机器人的运行方式和设置后，再决定是否使用真实账户。</li>
+<li>使用本产品产生的所有交易决定和结果，由你自己负责。</li>
+</ul>
+<h3>联系方式</h3>
+<ul>
+<li>电子邮箱：<b>fupanrensheng@gmail.com</b></li>
+<li>来信请附上：你的 MT5 账号、使用的机器人名称、截图。</li>
+<li><b>请不要把完整的授权码发布在公开的地方。</b></li>
+</ul>
+
+</main></div></body></html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>復盤人生｜MT5 交易機器人策略庫</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="#" data-brand><i aria-hidden="true"></i>復盤人生</a>
+    <nav>
+      <a href="#library" data-i18n="nav_library"></a>
+      <a href="#pricing" class="keep" data-i18n="nav_pricing"></a>
+      <a href="#start" data-i18n="nav_start"></a>
+      <a href="#faq" data-i18n="nav_faq"></a>
+
+      <select class="lang" id="lang" aria-label="Language">
+        <option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option>
+      </select>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span id="heroT1"></span><br><span data-i18n="hero_title_2"></span></h1>
+      <p data-i18n="hero_desc"></p>
+      <a class="cta" href="#library" data-i18n="hero_cta_library"></a>
+      <a class="cta ghost" href="#pricing" data-i18n="hero_cta_trial"></a>
+    </div>
+    <figure class="chart">
+      <svg id="heroChart" viewBox="0 0 520 330" role="img" aria-labelledby="chartCap"></svg>
+      <figcaption id="chartCap" data-i18n="chart_caption"></figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+<div class="figures">
+  <div class="wrap">
+    <div class="stats">
+      <div><b id="statN">0</b><span data-i18n="stat_strategies"></span></div>
+      <div><b id="statG">0</b><span data-i18n="stat_groups"></span></div>
+      <div><b>5</b><span data-i18n="stat_langs"></span></div>
+      <div><b>US$49</b><span data-i18n="stat_demo"></span></div>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="markets">
+    <span><strong data-i18n="market_gold"></strong>XAUUSD</span>
+    <span><strong data-i18n="market_nas"></strong>NAS100</span>
+    <span><strong data-i18n="market_spx"></strong>US500</span>
+    <span><strong data-i18n="market_btc"></strong>BTCUSD</span>
+    <span><strong data-i18n="market_fx"></strong>EURUSD…</span>
+    <span data-i18n="markets_note"></span>
+  </div>
+</div>
+
+<section id="library" class="band mist">
+  <div class="wrap">
+    <h2 data-i18n="lib_title"></h2>
+    <p class="lead" data-i18n="lib_lead"></p>
+    <div class="filters" id="filters" role="group"></div>
+    <div class="mkt-row" id="mktRow" hidden><label for="mkt"></label><select class="lang" id="mkt"></select><span class="small" id="mktNote"></span></div>
+    <ul class="lib" id="lib"></ul>
+    <p class="note" data-i18n="lib_note"></p>
+  </div>
+</section>
+
+<section id="pricing" class="band">
+  <div class="wrap">
+    <h2 data-i18n="pricing_title"></h2>
+    <p class="lead" data-i18n="pricing_lead" style="margin-bottom:18px"></p>
+    <div class="launch" data-i18n="launch"></div>
+    <div class="plans">
+      <div class="plan">
+        <h3 data-i18n="plan_single"></h3>
+        <div class="price">US$49<small data-i18n="per_month"></small></div>
+        <p data-i18n="plan_single_desc"></p>
+        <ul><li data-i18n="plan_feat_auto"></li><li data-i18n="plan_feat_multi"></li><li data-i18n="plan_feat_journal"></li></ul>
+        <a class="cta" href="https://fupanren.gumroad.com/l/single" data-i18n="btn_single"></a>
+      </div>
+      <div class="plan hot">
+        <span class="badge" data-i18n="popular"></span>
+        <h3 data-i18n="plan_pack"></h3>
+        <div class="price">US$99<small data-i18n="per_month"></small></div>
+        <p data-i18n="plan_pack_desc"></p>
+        <ul id="packList"></ul>
+        <a class="cta" href="https://fupanren.gumroad.com/l/pack" data-i18n="btn_pack"></a>
+      </div>
+      <div class="plan">
+        <h3 data-i18n="plan_all"></h3>
+        <div class="price">US$199<small data-i18n="per_month"></small></div>
+        <p data-i18n="plan_all_desc"></p>
+        <ul><li data-i18n="plan_feat_new"></li><li data-i18n="plan_feat_auto"></li><li data-i18n="plan_feat_journal"></li></ul>
+        <a class="cta" href="https://fupanren.gumroad.com/l/full" data-i18n="btn_all"></a>
+      </div>
+    </div>
+    <p class="small" data-i18n="per_year_note" style="margin-top:16px"></p>
+  </div>
+</section>
+
+<section class="band navy">
+  <div class="wrap">
+    <h2 data-i18n="auto_title"></h2>
+    <div class="auto">
+      <div><h3 data-i18n="auto_1_t"></h3><p data-i18n="auto_1_d"></p></div>
+      <div><h3 data-i18n="auto_2_t"></h3><p data-i18n="auto_2_d"></p></div>
+      <div><h3 data-i18n="auto_3_t"></h3><p data-i18n="auto_3_d"></p></div>
+      <div><h3 data-i18n="auto_4_t"></h3><p data-i18n="auto_4_d"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="start" class="band mist">
+  <div class="wrap">
+    <h2 data-i18n="start_title"></h2>
+    <p class="lead" data-i18n="start_lead"></p>
+    <ol class="steps"><li data-i18n="step_1"></li><li data-i18n="step_2"></li><li data-i18n="step_3"></li><li data-i18n="step_4"></li></ol>
+    <p style="margin:32px 0 0"><a class="cta" href="#pricing" data-i18n="btn_download"></a><a class="cta ghost" id="guideLink" href="guide.html" data-i18n="btn_guide"></a></p>
+  </div>
+</section>
+
+<section class="band navy">
+  <div class="wrap journal">
+    <div>
+      <h2 data-i18n="journal_title"></h2>
+      <p data-i18n="journal_desc"></p>
+      <a class="cta gold" href="#pricing" data-i18n="journal_btn"></a>
+    </div>
+    <div class="big"><span data-i18n="journal_big" style="display:inline;font-size:inherit;color:inherit;margin:0;letter-spacing:inherit"></span><span data-i18n="journal_big_sub"></span></div>
+  </div>
+</section>
+
+<section id="faq" class="band faq">
+  <div class="wrap faq-wrap">
+    <h2 data-i18n="faq_title"></h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><i aria-hidden="true"></i>復盤人生</div>
+    <span data-i18n="footer"></span> <a href="terms.html" data-i18n="footer_terms"></a>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="markets.js"></script>
+<script>
+"use strict";
+const I18N = window.I18N || {};
+const LANGS = ["zh-Hant","zh-Hans","en","ko","ja"];
+const GROUPS = ["GOLD","BRK","TRD","SMC","CPA","REV","SCP"];
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// 語言：網址 ?lang= → 上次選的 → 時區 → 瀏覽器語言 → 英文
+function detectLang(){
+  const q = new URLSearchParams(location.search).get("lang");
+  if (LANGS.includes(q)) return q;
+  try { const s = localStorage.getItem("lang"); if (LANGS.includes(s)) return s; } catch(e){}
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "");
+  const byTz = {"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"};
+  if (byTz[tz]) return byTz[tz];
+  for (const l of (navigator.languages || [navigator.language || ""])) {
+    const x = l.toLowerCase();
+    if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";
+    if (x.startsWith("zh")) return "zh-Hans";
+    if (x.startsWith("ko")) return "ko";
+    if (x.startsWith("ja")) return "ja";
+    if (x.startsWith("en")) return "en";
+  }
+  return "en";
+}
+function pack(lang){ return I18N[lang] || I18N["en"] || I18N["zh-Hant"] || {ui:{},strategies:[]}; }
+function t(lang, k){ const p = pack(lang).ui || {}; return p[k] != null ? p[k] : ((I18N["zh-Hant"]||{}).ui||{})[k] || ""; }
+
+let CUR = detectLang(), FILTER = "all", MKT = "all";
+const MK = window.MARKETS || null;
+if (!I18N[CUR]) CUR = ["en","zh-Hant"].find(l => I18N[l]) || Object.keys(I18N)[0] || "zh-Hant";
+function render(){
+  const P = pack(CUR), S = P.strategies || [];
+  document.documentElement.lang = CUR;
+  document.title = t(CUR, "meta_title");
+  document.querySelector('meta[name="description"]').content = t(CUR, "meta_desc");
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(CUR, el.dataset.i18n); });
+  document.getElementById("heroT1").textContent = t(CUR, "hero_title_1").replace("{n}", S.length);
+  document.getElementById("statN").textContent = S.length;
+  const groups = GROUPS.filter(g => S.some(s => s.group === g));
+  document.getElementById("statG").textContent = groups.length;
+  document.getElementById("lang").value = CUR;
+  const gl = document.getElementById("guideLink"); gl.href = CUR === "zh-Hant" ? "guide.html" : "guide-" + CUR + ".html";
+  const counts = {all:S.length}; S.forEach(s => counts[s.group] = (counts[s.group]||0)+1);
+  document.getElementById("packList").innerHTML = groups.map(g => `<li>${esc(t(CUR,"group_"+g))} (${counts[g]})</li>`).join("");
+  renderLib();
+  // 常見問題
+  let f = ""; for (let i = 1; i <= 7; i++) f += `<details><summary>${esc(t(CUR,"faq_"+i+"_q"))}</summary><p>${esc(t(CUR,"faq_"+i+"_a"))}</p></details>`;
+  document.getElementById("faqList").innerHTML = f;
+  drawChart();
+}
+// 篩選＋策略列表（按篩選鈕只重畫這一塊，焦點留在按下的鈕上）
+function renderLib(focusG){
+  const S = pack(CUR).strategies || [];
+  const groups = GROUPS.filter(g => S.some(s => s.group === g));
+  const counts = {all:S.length}; S.forEach(s => counts[s.group] = (counts[s.group]||0)+1);
+  const fl = document.getElementById("filters");
+  fl.setAttribute("aria-label", t(CUR, "lib_title"));
+  fl.innerHTML = ["all"].concat(groups).map(g =>
+    `<button type="button" data-g="${g}" aria-pressed="${FILTER===g}">${esc(g==="all"?t(CUR,"filter_all"):t(CUR,"group_"+g))} ${counts[g]||0}</button>`).join("");
+  fl.querySelectorAll("button").forEach(b => b.onclick = () => { FILTER = b.dataset.g; renderLib(FILTER); });
+  if (focusG) { const b = fl.querySelector(`button[data-g="${focusG}"]`); if (b) b.focus(); }
+  const order = {}; GROUPS.forEach((g,i) => order[g] = i);
+  // 依商品（照設計判斷適合哪些商品）
+  if (MK && MK.markets && MK.fit) {
+    const row = document.getElementById("mktRow"), sel = document.getElementById("mkt");
+    row.hidden = false;
+    row.querySelector("label").textContent = t(CUR, "filter_market");
+    document.getElementById("mktNote").textContent = t(CUR, "filter_market_note");
+    sel.innerHTML = `<option value="all">${esc(t(CUR,"filter_market_all"))}</option>` + MK.markets.map(m => `<option value="${esc(m.id)}">${esc(m[CUR] || m.en || m.id)}</option>`).join("");
+    sel.value = MKT;
+    sel.onchange = () => { MKT = sel.value; renderLib(); };
+  }
+  const fits = s => MKT === "all" || ((MK && MK.fit && MK.fit[s.code]) || []).includes(MKT);
+  const list = S.filter(s => (FILTER==="all" || s.group===FILTER) && fits(s)).slice().sort((a,b) => order[a.group]-order[b.group]);
+  const q = CUR === "zh-Hant" ? "" : "&lang=" + CUR;
+  document.getElementById("lib").innerHTML = list.map(s => `<li><a class="row" href="strategy.html?c=${encodeURIComponent(s.code)}${q}"><span class="tag ${esc(s.group)}">${esc(t(CUR,"group_"+s.group))}</span><span class="nm">${esc(s.name)}<small>${esc(s.how)}</small></span><span class="tf">${esc(s.tf)}</span><span class="go" aria-hidden="true"></span></a></li>`).join("");
+}
+document.getElementById("lang").onchange = e => { CUR = e.target.value; try { localStorage.setItem("lang", CUR); } catch(x){} render(); };
+
+function drawChart(){
+  const svg = document.getElementById("heroChart"); if(!svg) return;
+  const W=520, H=330, n=34, cw=(W-24)/(n+3);
+  let s=11; const rnd=()=>{s=(s*16807)%2147483647; return (s-1)/2147483646;};
+  const bars=[]; let px=100;
+  for(let i=0;i<n;i++){ const drift = i<22 ? (100-px)*0.35 : (i<24 ? 3.4 : 1.7); const o=px, c=o+drift+(rnd()-0.5)*(i<22?6:4.5); bars.push({o,h:Math.max(o,c)+rnd()*3,l:Math.min(o,c)-rnd()*3,c}); px=c; }
+  const rangeHi=Math.max(...bars.slice(4,22).map(b=>b.h)), rangeLo=Math.min(...bars.slice(4,22).map(b=>b.l));
+  const entry=rangeHi+0.6, stop=rangeLo-0.6, target=entry+(entry-stop)*1.6;
+  const hi=Math.max(target,...bars.map(b=>b.h))+4, lo=Math.min(stop,...bars.map(b=>b.l))-6;
+  const Y=v=>16+(hi-v)/(hi-lo)*(H-40), X=i=>12+i*cw+cw/2;
+  let g=""; for(let k=0;k<5;k++){const y=16+k*(H-40)/4; g+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" class="gl" stroke-width="1"/>`;}
+  g+=`<rect class="lvl box" style="animation-delay:.2s" x="${X(4)-cw/2}" y="${Y(rangeHi)}" width="${X(21)-X(4)+cw}" height="${Y(rangeLo)-Y(rangeHi)}" rx="4"/>`;
+  bars.forEach((b,i)=>{ const col=b.c>=b.o?"u":"d", x=X(i), y1=Y(Math.max(b.o,b.c)), y2=Y(Math.min(b.o,b.c));
+    g+=`<g class="cdl" style="animation-delay:${(i*0.045).toFixed(2)}s"><line x1="${x}" x2="${x}" y1="${Y(b.h)}" y2="${Y(b.l)}" class="${col}" stroke-width="1.5"/><rect class="${col}" x="${x-cw*0.32}" y="${y1}" width="${cw*0.64}" height="${Math.max(1.5,y2-y1)}" rx="1"/></g>`; });
+  const t0=n*0.045+0.15;
+  const line=(val,cls,dash,txt,delay)=>`<g class="lvl" style="animation-delay:${delay.toFixed(2)}s"><line x1="${X(4)-cw/2}" x2="${W-4}" y1="${Y(val)}" y2="${Y(val)}" class="${cls}" stroke-width="1.5" ${dash?'stroke-dasharray="5 4"':''}/><text x="${W-6}" y="${Y(val)-7}" text-anchor="end" font-size="13" class="t-${cls}" font-weight="600">${esc(txt)}</text></g>`;
+  g+=line(entry,"ent",true,t(CUR,"chart_entry"),t0)+line(stop,"stp",false,t(CUR,"chart_stop"),t0+0.25)+line(target,"tgt",true,t(CUR,"chart_target"),t0+0.5);
+  g+=`<text class="lvl t-rng" style="animation-delay:.3s" x="${X(12)}" y="${Y(rangeLo)+20}" text-anchor="middle" font-size="12">${esc(t(CUR,"chart_range"))}</text>`;
+  svg.innerHTML=g;
+}
+render();
+</script>
+</body>
+</html>

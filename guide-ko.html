@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>복반인생(復盤人生, FuPan Life) 설치 안내서</title>
+<meta name="color-scheme" content="light">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--white:#fff;--mist:#eef1f5;--line:#d8dee6;--ink:#0f2740;--slate:#4a5a6e;--mute:#5f6e80;--navy:#0b3256;--brass:#b48c50;--brass-ink:#8a6630}
+body{margin:0;background:var(--white);color:var(--slate);font-family:"Inter","Noto Sans TC","Noto Sans SC","Noto Sans KR","Noto Sans JP",system-ui,sans-serif;font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.top{border-bottom:1px solid var(--line);background:#fff}
+.wrap{max-width:780px;margin:0 auto;padding:0 24px}
+header{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header a{text-decoration:none;color:var(--ink)} .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:.08em}
+.brand i{display:block;width:22px;height:22px;border-radius:5px;background:var(--navy);position:relative}
+.brand i::after{content:"";position:absolute;left:10px;top:4px;width:2px;height:14px;background:var(--brass)}
+.brand i::before{content:"";position:absolute;left:7px;top:8px;width:8px;height:6px;background:var(--brass);border-radius:1px}
+.langs a{font-size:14px;margin-left:12px;color:var(--mute)} .langs a.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--brass)}
+main{padding:24px 0 72px}
+h1,h2,h3{color:var(--ink);line-height:1.35;font-weight:500;letter-spacing:-.02em} h1{font-size:32px} h2{font-size:24px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)} h3{font-size:19px;margin-top:28px}
+code{background:var(--mist);color:var(--ink);padding:1px 6px;border-radius:4px;font-size:.92em}
+blockquote{margin:18px 0;padding:14px 18px;background:var(--mist);border-left:3px solid var(--brass);border-radius:4px;color:var(--ink)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+a{color:var(--navy)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
+</style></head><body>
+<div class="top"><div class="wrap"><header><a class="brand" href="index.html?lang=ko"><i aria-hidden="true"></i>復盤人生</a><span class="langs"><a href="guide.html">繁中</a><a href="guide-zh-Hans.html">简中</a><a href="guide-en.html">EN</a><a class="on" href="guide-ko.html">한국어</a><a href="guide-ja.html">日本語</a></span></header></div></div>
+<div class="wrap"><main>
+<h1>복반인생(復盤人生, FuPan Life) 설치 안내서</h1>
+<p>이 안내서는 '복반인생' MT5 트레이딩 로봇을 MetaTrader 5에 설치하는 방법과 데모 계좌, 구매와 다운로드, 라이선스 키, 위험 설정, 자주 묻는 질문을 설명합니다. 프로그래밍 지식은 필요 없습니다. 순서대로 하나씩 따라 하시면 됩니다.</p>
+<blockquote><b>중요:</b> 이 제품은 매매 방식을 자동화하는 도구이며, 투자 권유나 자산 운용 대행이 아닙니다. 수익을 보장하지 않으며, 투자 원금 전액을 잃을 수 있습니다. 구독 후 먼저 데모 계좌에서 익숙해지세요.</blockquote>
+<h2>1. 시작하기 전에</h2>
+<h3>컴퓨터와 소프트웨어</h3>
+<ul>
+<li><b>Windows 컴퓨터</b>가 필요합니다.</li>
+<li>이 제품은 MT5 로봇(.ex5 파일)이며, <b>MetaTrader 5(MT5) Windows 데스크톱 버전만 지원</b>합니다.</li>
+<li>모바일 MT5 앱은 계좌 <b>확인만</b> 가능하며 <b>로봇을 실행할 수 없습니다</b>.</li>
+</ul>
+<h3>브로커 계좌</h3>
+<ul>
+<li>MT5 브로커 계좌(데모 또는 실계좌)가 필요합니다.</li>
+<li>금, 미국 주가지수, 외환, 가상자산 CFD에 적용할 수 있습니다. 단, <b>이용 중인 브로커가 해당 상품을 제공해야</b> 합니다.</li>
+<li>어느 브로커를 쓸지는 본인이 결정합니다.</li>
+</ul>
+<h3>컴퓨터는 계속 켜 두세요</h3>
+<ul>
+<li>로봇은 사용자의 MT5 안에서 실행되므로 MT5를 계속 켜 두고 컴퓨터가 인터넷에 연결되어 있어야 합니다.</li>
+<li>24시간 운영하려면 VPS(원격 컴퓨터)를 사용하세요. MT5 내장 MQL5 VPS 또는 일반 Windows VPS 모두 가능합니다.</li>
+</ul>
+<h2>2. 다운로드 및 설치 (단계별)</h2>
+<ol>
+<li>구독하고 결제한 뒤, Gumroad 영수증이나 구매 페이지에서 로봇 압축 파일(zip)을 내려받아 압축을 풀고 .ex5 파일을 컴퓨터에 저장합니다(구독 방법은 4장 참고).</li>
+<li>MT5를 엽니다.</li>
+<li>왼쪽 위의 <b>파일</b>을 클릭합니다.</li>
+<li><b>데이터 폴더 열기</b>를 클릭합니다.</li>
+<li>열린 폴더 창에서 <b>MQL5</b>를 더블클릭합니다.</li>
+<li>이어서 <b>Experts</b>를 더블클릭합니다.</li>
+<li>.ex5 파일을 이 Experts 폴더에 복사하거나 끌어다 놓습니다.</li>
+<li>MT5로 돌아와 왼쪽 <b>내비게이터</b> 창을 봅니다.</li>
+<li><b>전문가 어드바이저(Expert Advisors)</b>를 마우스 오른쪽 버튼으로 클릭하고 <b>새로고침</b>을 선택합니다.</li>
+<li>'전문가 어드바이저'를 펼쳐 로봇 이름이 보이는지 확인합니다.</li>
+<li>거래하려는 상품(예: 금)의 차트를 엽니다.</li>
+<li>내비게이터에서 로봇을 <b>차트 위로 끌어다 놓습니다</b>.</li>
+<li>나타난 창에서 먼저 <b>일반</b> 탭을 엽니다.</li>
+<li><b>알고리즘 거래 허용</b>을 체크합니다.</li>
+<li><b>입력(Inputs)</b> 탭을 엽니다.</li>
+<li>첫 번째 칸은 <b>라이선스 키</b>입니다. 영수증에 있는 라이선스 키를 붙여넣습니다(4장 참고). 데모 계좌와 실계좌 모두 입력해야 하며, 처음 사용하기 전에 4장의 WebRequest 설정도 해야 합니다.</li>
+<li><b>확인</b>을 클릭합니다.</li>
+<li>상단 도구 모음의 <b>알고리즘 거래</b> 버튼을 확인합니다. <b>초록색이어야 합니다.</b> 아니라면 한 번 눌러 초록색으로 바꿉니다.</li>
+<li>차트 오른쪽 위에 로봇 이름과 웃는 얼굴이 나타나면 로봇이 적용된 것입니다.</li>
+</ol>
+<blockquote>로봇이 적용되었다고 바로 주문이 나가는 것은 아닙니다. 조건이 맞을 때만 진입하므로 오랫동안 주문이 없을 수도 있으며, 정상입니다.</blockquote>
+<h2>3. 데모 계좌</h2>
+<ul>
+<li><b>데모 계좌에도 라이선스 키가 필요합니다.</b> 구독 후 받은 같은 키를 어떤 데모 계좌에서도 사용할 수 있습니다.</li>
+<li>방법: MT5에서 데모 계좌를 만들어 로그인하고, 2장대로 설치한 뒤 입력 탭의 첫 번째 칸에 라이선스 키를 붙여넣고, 4장의 WebRequest 설정을 마칩니다.</li>
+<li>구독 후 먼저 데모 계좌에서 일정 기간 실행해 보시길 권합니다. 설치하고, 화면을 읽고, 설정을 이해한 뒤 실계좌로 옮기세요.</li>
+<li>데모 계좌의 체결은 실계좌와 다를 수 있습니다(예: 호가, 슬리피지). 데모 결과가 실계좌의 결과를 의미하지는 않습니다.</li>
+</ul>
+<h2>4. 구매 및 라이선스 키</h2>
+<h3>구매</h3>
+<ol>
+<li>Gumroad에서 구독합니다. 플랜은 <b>단일 전략</b>(월 US$49), <b>카테고리 패키지</b>(월 US$99), <b>전체 전략</b>(월 US$199) 세 가지입니다. 연 결제는 10개월 요금입니다.</li>
+<li>결제 시 <b>MT5 실계좌 번호</b>를 입력해야 합니다. 로봇을 실행할 실계좌 번호를 정확히 확인해서 입력하세요. 데모 계좌는 입력하지 않아도 되며, 어떤 데모 계좌에서도 사용할 수 있습니다.</li>
+<li>결제가 끝나면 Gumroad 영수증이나 구매 페이지에서 로봇 압축 파일(zip)을 내려받아 압축을 풀고, 2장대로 설치합니다.</li>
+</ol>
+<h3>라이선스 키 받기</h3>
+<ul>
+<li><b>결제가 끝나면 Gumroad 영수증과 구매 콘텐츠 페이지에 라이선스 키가 자동으로 표시됩니다.</b> 누군가 보내 주기를 기다릴 필요가 없습니다.</li>
+<li>형식은 다음과 같습니다(예시이며 사용할 수 없음).</li>
+</ul>
+<p><code>`</code> XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX <code>`</code></p>
+<ul>
+<li>키는 <b>모든 데모 계좌</b>와 <b>결제 시 입력한 MT5 실계좌 번호</b>에서 사용할 수 있습니다. 다른 실계좌에서는 사용할 수 없습니다.</li>
+</ul>
+<h3>라이선스 키 붙여넣기</h3>
+<ol>
+<li>로봇을 차트에 끌어다 놓습니다(또는 차트의 로봇을 오른쪽 클릭 → 전문가 어드바이저 → 속성).</li>
+<li><b>입력</b> 탭을 엽니다.</li>
+<li>첫 번째 칸 <b>라이선스 키</b>에 붙여넣습니다.</li>
+<li><b>확인</b>을 클릭합니다.</li>
+</ol>
+<ul>
+<li><b>로봇마다 같은 라이선스 키를 붙여넣어야 합니다.</b> 데모 계좌와 실계좌 모두 같습니다.</li>
+</ul>
+<h3>한 번만 하는 설정: WebRequest 허용</h3>
+<p>로봇이 구독 상태를 확인하려고 인터넷에 접속하므로, 데모 계좌와 실계좌 모두 아래 주소를 먼저 허용해야 합니다.</p>
+<ol>
+<li>MT5에서 <b>도구</b> → <b>옵션</b>을 클릭합니다.</li>
+<li><b>전문가 어드바이저</b> 탭을 엽니다.</li>
+<li><b>다음 URL에 대해 WebRequest 허용</b>을 체크합니다.</li>
+<li>아래 목록에 이 주소를 추가합니다: <code>https://api.gumroad.com</code></li>
+<li><b>확인</b>을 클릭합니다.</li>
+</ol>
+<p>한 번만 설정하면 됩니다. 데모 계좌와 실계좌 모두 필요합니다.</p>
+<h3>구독 확인과 만료</h3>
+<ul>
+<li>로봇은 <b>6시간마다</b> 구독 상태를 확인합니다.</li>
+<li>인터넷이 일시적으로 끊겨도 <b>72시간의 유예 기간</b>이 있습니다.</li>
+<li><b>구독 취소:</b> 현재 결제 기간이 끝날 때까지 계속 사용할 수 있습니다.</li>
+<li><b>구독이 종료되거나 환불된 후:</b> 로봇은 <b>새 주문을 내지 않지만</b>, <b>이미 열려 있는 포지션은 청산될 때까지 그대로 관리</b>합니다.</li>
+<li>다시 새 주문을 내려면 재구독하세요.</li>
+</ul>
+<h3>MT5 계좌 변경</h3>
+<p>키는 결제 시 입력한 실계좌에 연결되어 있습니다(데모 계좌는 이 제한을 받지 않습니다). 실계좌를 바꾸려면 <b>fupanrensheng@gmail.com</b>으로 메일을 보내 주세요.</p>
+<h2>5. 위험 설정 안내</h2>
+<p>로봇의 입력 탭에는 다음 설정이 있습니다. 실제 자금을 쓰기 전에 꼭 이해해 두세요.</p>
+<div class="row"><span>설정</span><span>설명</span></div>
+<div class="row"><span>랏 크기</span><span>기본값은 거래당 <b>0.01랏</b>입니다.</span></div>
+<div class="row"><span>거래당 위험 %</span><span>'거래당 위험 %' 기준으로 랏을 계산하도록 바꿀 수 있습니다.</span></div>
+<div class="row"><span>일일 손실 한도</span><span>하루 손실이 설정한 한도에 이르면 새 주문을 내지 않습니다.</span></div>
+<div class="row"><span>스프레드 한도</span><span>스프레드가 너무 넓으면 주문하지 않습니다.</span></div>
+<div class="row"><span>금요일 장 마감 전 청산</span><span>주말 전에 포지션을 정리합니다. 가상자산은 끌 수 있습니다.</span></div>
+<div class="row"><span>서머타임（InpAutoDST）</span><span>기본으로 켜져 있으며, 로봇이 미국과 유럽의 서머타임을 자동으로 처리하므로 <b>시간 차이를 직접 계산할 필요가 없습니다</b>. 전략 테스터에서나 이 기능을 끈 경우에만 "서버 시간 차이"(InpServerMinusNY, 대부분의 브로커는 7)를 사용합니다.</span></div>
+<blockquote>브로커가 몇 시간 빠른지 모르겠다면 브로커에 문의하거나, MT5의 시세 시간과 뉴욕 시간을 비교해 보세요.</blockquote>
+<p>계좌 규모, 랏 크기, 위험 비율은 잃어도 감당할 수 있는 범위에서 본인이 정하세요. 투입 금액에 대한 조언은 드리지 않습니다.</p>
+<h2>6. 여러 로봇 동시 실행</h2>
+<ul>
+<li>한 계좌에서 여러 로봇을 동시에 실행할 수 있습니다.</li>
+<li><b>로봇마다 서로 다른 차트에 적용하세요.</b></li>
+<li>로봇마다 <b>식별 번호(InpMagic)가 달라야</b> 합니다. 기본값이 이미 서로 다르니 특별한 이유가 없다면 바꾸지 마세요.</li>
+<li>많이 실행할수록 동시에 열리는 포지션이 늘어날 수 있고, 전체 위험도 함께 커집니다.</li>
+<li>모든 로봇에 <b>같은</b> 라이선스 키를 붙여넣으세요.</li>
+</ul>
+<h2>7. 매매 일지 (함께 제공)</h2>
+<ul>
+<li>모든 플랜에 <b>TradeMirror.ex5</b>(매매 일지)가 함께 제공됩니다. 결제 후 Gumroad 영수증이나 구매 페이지에서 내려받으세요.</li>
+<li><b>거래 기록을 읽기만 하며 주문은 내지 않습니다.</b></li>
+<li>CSV 파일을 생성하며, 이 파일을 웹사이트의 분석 페이지에 올리면 거래 리포트를 볼 수 있습니다.</li>
+<li>설치 방법은 2장과 같습니다.</li>
+</ul>
+<h2>8. 자주 묻는 질문</h2>
+<p><b>Q1: 설치했는데 주문이 전혀 안 나갑니다. 고장인가요?</b> 꼭 그렇지는 않습니다. 순서대로 확인하세요.</p>
+<ol>
+<li>알고리즘 거래 버튼이 초록색인가요?</li>
+<li>차트 오른쪽 위에 로봇 이름과 웃는 얼굴이 보이나요?</li>
+<li>차트의 상품이 거래하려는 상품이 맞나요? 시장이 열려 있나요(예: 주말은 휴장)?</li>
+<li>스프레드 한도나 일일 손실 한도가 주문을 막고 있지 않나요?</li>
+<li>라이선스 키를 제대로 붙여넣었나요? WebRequest를 설정했나요? (데모 계좌와 실계좌 모두 필요)</li>
+</ol>
+<p>모두 정상이라면 조건에 맞는 신호가 아직 없는 것일 수 있습니다. 주문이 나오기까지 오래 걸릴 수 있습니다.</p>
+<p><b>Q2: '라이선스 키가 유효하지 않음'이라고 나옵니다.</b></p>
+<ol>
+<li>Gumroad 영수증이나 구매 콘텐츠 페이지로 돌아가 키를 다시 복사하세요. 공백이 더 들어가거나 일부가 빠지지 않았는지 확인하세요.</li>
+<li>입력 탭의 첫 번째 칸에 붙여넣고 확인을 누르세요.</li>
+<li>데모 계좌, 또는 결제 시 입력한 MT5 실계좌로 로그인했는지 확인하세요.</li>
+<li>구독이 유효한 기간인지 확인하세요.</li>
+</ol>
+<p>그래도 안 되면 fupanrensheng@gmail.com으로 문의해 주세요.</p>
+<p><b>Q3: WebRequest를 허용하라는 메시지가 나옵니다.</b> 로봇이 구독 상태를 확인하려면 인터넷에 접속해야 하는데, MT5는 기본적으로 이를 막아 둡니다. 4장대로 설정하세요: 도구 → 옵션 → 전문가 어드바이저에서 'WebRequest 허용'을 체크하고 <code>https://api.gumroad.com</code>을 추가한 뒤 확인을 누릅니다. 설정 후에는 로봇을 차트에서 제거했다가 다시 적용해야 할 수 있습니다.</p>
+<p><b>Q4: '계좌 불일치'라고 나옵니다.</b> 키는 결제 시 입력한 MT5 실계좌에 연결되어 있는데, 지금 다른 실계좌로 로그인한 상태입니다(데모 계좌는 이 제한을 받지 않습니다). 올바른 계좌로 로그인했는지 확인하세요. 계좌를 바꿔야 한다면 fupanrensheng@gmail.com으로 메일을 보내 주세요. 키는 양도하거나 공유할 수 없습니다.</p>
+<p><b>Q5: 구독이 끝나면 어떻게 되나요?</b> 로봇은 새 주문을 내지 않지만, 이미 열린 포지션은 청산될 때까지 계속 관리합니다. 새 주문을 다시 내려면 재구독하세요. 구독을 취소하면 현재 결제 기간이 끝날 때까지 사용할 수 있습니다. 환불 후에도 같습니다. 새 주문은 없고 열린 포지션은 계속 관리됩니다.</p>
+<p><b>Q6: 휴대폰에서 쓸 수 있나요?</b> 아니요. 로봇은 <b>Windows 데스크톱용 MT5</b>에서만 실행됩니다. 모바일 앱은 계좌와 주문을 확인하는 용도로만 쓸 수 있습니다.</p>
+<p><b>Q7: 계좌에 얼마를 넣어야 하나요?</b> 금액에 대한 권장은 드리지 않습니다. 본인이 결정할 일입니다. 기본값은 거래당 0.01랏입니다. 잃어도 감당할 수 있는 돈만 사용하고, 구독 후 먼저 데모 계좌에서 익숙해지세요.</p>
+<p><b>Q8: 컴퓨터를 꺼도 되나요?</b> 안 됩니다. 로봇은 사용자의 MT5 안에서 실행되므로 종료, 절전, MT5 닫기, 인터넷 끊김이 있으면 멈춥니다. 24시간 운영하려면 VPS(MT5 내장 MQL5 VPS 또는 일반 Windows VPS)를 사용하세요.</p>
+<p><b>Q9: 시간대는 어떻게 설정하나요?</b> 로봇은 기본적으로 시간 차이와 서머타임을 자동으로 처리하므로（InpAutoDST 켜짐） 보통은 바꿀 필요가 없습니다. 브로커 서버 시간이 특이한 경우, 입력 탭에서 InpBrokerDST를 브로커의 서머타임 규칙（1 미국, 2 유럽, 3 없음）으로 설정하세요. 전략 테스터에서 백테스트할 때만 InpServerMinusNY에 브로커 서버 시간이 뉴욕보다 몇 시간 빠른지 입력하면 됩니다（대부분 7）. 자동 모드는 컴퓨터 시계와 비교하므로 Windows에서 "자동으로 시간 설정"을 켜 두세요.</p>
+<p><b>Q10: 구독은 어떻게 취소하나요?</b> 구독은 Gumroad를 통해 처리되므로 Gumroad에서 취소하시면 됩니다. 취소 후에도 현재 결제 기간이 끝날 때까지 사용할 수 있습니다.</p>
+<p><b>Q11: 로봇마다 라이선스 키를 붙여넣어야 하나요?</b> 네. 모든 로봇에 같은 키를 붙여넣으세요. 데모 계좌와 실계좌 모두 같습니다.</p>
+<p><b>Q12: 라이선스 키를 친구에게 빌려줘도 되나요?</b> 안 됩니다. 키는 결제 시 입력한 MT5 계좌에 연결되어 있어 양도하거나 공유할 수 없습니다.</p>
+<p><b>Q13: 인터넷이 끊기면 로봇이 멈추나요?</b> 로봇은 6시간마다 구독 상태를 확인하며, 일시적인 끊김에는 72시간의 유예 기간이 있습니다. 다만 로봇이 시장을 보고 주문을 관리하려면 컴퓨터가 계속 켜져 있고 연결되어 있어야 합니다.</p>
+<h2>9. 위험 고지 및 문의</h2>
+<h3>위험 고지</h3>
+<ul>
+<li>이 제품은 매매 방식을 자동화하는 소프트웨어 도구이며, <b>투자 권유나 자산 운용 대행이 아닙니다</b>.</li>
+<li><b>수익을 보장하지 않으며</b>, <b>투자 원금 전액을 잃을 수 있습니다</b>.</li>
+<li>CFD와 레버리지 거래는 위험이 크며 모든 사람에게 적합하지 않습니다. 잃어도 감당할 수 있는 돈만 사용하세요.</li>
+<li><b>구독 후 먼저 데모 계좌에서 익숙해지고</b>, 로봇의 작동 방식과 설정을 이해한 뒤에 실계좌 사용을 결정하세요.</li>
+<li>이 제품을 사용한 모든 거래 결정과 결과에 대한 책임은 사용자 본인에게 있습니다.</li>
+</ul>
+<h3>문의</h3>
+<ul>
+<li>이메일: <b>fupanrensheng@gmail.com</b></li>
+<li>문의 시 MT5 계좌 번호, 사용 중인 로봇 이름, 화면 캡처를 함께 보내 주세요.</li>
+<li><b>전체 라이선스 키를 공개된 곳에 올리지 마세요.</b></li>
+</ul>
+
+</main></div></body></html>

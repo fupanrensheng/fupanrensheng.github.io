@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FuPan Life (復盤人生) Installation Manual</title>
+<meta name="color-scheme" content="light">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--white:#fff;--mist:#eef1f5;--line:#d8dee6;--ink:#0f2740;--slate:#4a5a6e;--mute:#5f6e80;--navy:#0b3256;--brass:#b48c50;--brass-ink:#8a6630}
+body{margin:0;background:var(--white);color:var(--slate);font-family:"Inter","Noto Sans TC","Noto Sans SC","Noto Sans KR","Noto Sans JP",system-ui,sans-serif;font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.top{border-bottom:1px solid var(--line);background:#fff}
+.wrap{max-width:780px;margin:0 auto;padding:0 24px}
+header{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header a{text-decoration:none;color:var(--ink)} .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:.08em}
+.brand i{display:block;width:22px;height:22px;border-radius:5px;background:var(--navy);position:relative}
+.brand i::after{content:"";position:absolute;left:10px;top:4px;width:2px;height:14px;background:var(--brass)}
+.brand i::before{content:"";position:absolute;left:7px;top:8px;width:8px;height:6px;background:var(--brass);border-radius:1px}
+.langs a{font-size:14px;margin-left:12px;color:var(--mute)} .langs a.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--brass)}
+main{padding:24px 0 72px}
+h1,h2,h3{color:var(--ink);line-height:1.35;font-weight:500;letter-spacing:-.02em} h1{font-size:32px} h2{font-size:24px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)} h3{font-size:19px;margin-top:28px}
+code{background:var(--mist);color:var(--ink);padding:1px 6px;border-radius:4px;font-size:.92em}
+blockquote{margin:18px 0;padding:14px 18px;background:var(--mist);border-left:3px solid var(--brass);border-radius:4px;color:var(--ink)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+a{color:var(--navy)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
+</style></head><body>
+<div class="top"><div class="wrap"><header><a class="brand" href="index.html?lang=en"><i aria-hidden="true"></i>復盤人生</a><span class="langs"><a href="guide.html">繁中</a><a href="guide-zh-Hans.html">简中</a><a class="on" href="guide-en.html">EN</a><a href="guide-ko.html">한국어</a><a href="guide-ja.html">日本語</a></span></header></div></div>
+<div class="wrap"><main>
+<h1>FuPan Life (復盤人生) Installation Manual</h1>
+<p>This manual shows you how to install the FuPan Life MT5 trading robot in MetaTrader 5. It also covers demo accounts, purchasing and downloading, license keys, risk settings and FAQ. No programming knowledge needed. Just follow the steps one at a time.</p>
+<blockquote><b>Important:</b> This product is a tool that automates a trading method. It is not investment advice and not a managed-account service. Profit is not guaranteed, and you may lose all of your capital. After subscribing, please get familiar with it on a demo account first.</blockquote>
+<h2>1. Before You Start</h2>
+<h3>Computer and software</h3>
+<ul>
+<li>You need a <b>Windows computer</b>.</li>
+<li>The product is an MT5 robot (an .ex5 file). It <b>supports MetaTrader 5 (MT5) for Windows desktop only</b>.</li>
+<li>The MT5 mobile app can only be used to <b>view</b> your account. It <b>cannot run the robot</b>.</li>
+</ul>
+<h3>Broker account</h3>
+<ul>
+<li>You need an MT5 broker account (demo or live).</li>
+<li>The robot can be attached to gold, US stock indices, forex and crypto CFDs, <b>as long as your broker offers that instrument</b>.</li>
+<li>Which broker you use is your own decision.</li>
+</ul>
+<h3>Keep your computer on</h3>
+<ul>
+<li>The robot runs inside your MT5, so MT5 must stay open and your computer must stay online.</li>
+<li>To run around the clock, use a VPS (remote computer): either the built-in MQL5 VPS in MT5 or a regular Windows VPS.</li>
+</ul>
+<h2>2. Download and Install (Step by Step)</h2>
+<ol>
+<li>After subscribing and paying, download the robots zip file from your Gumroad receipt or purchase page, unzip it, and save the .ex5 files on your computer (see Section 4 for how to subscribe).</li>
+<li>Open MT5.</li>
+<li>Click <b>File</b> at the top left.</li>
+<li>Click <b>Open Data Folder</b>.</li>
+<li>In the folder window, double-click <b>MQL5</b>.</li>
+<li>Then double-click <b>Experts</b>.</li>
+<li>Copy or drag the .ex5 file into this Experts folder.</li>
+<li>Back in MT5, look at the <b>Navigator</b> panel on the left.</li>
+<li>Right-click <b>Expert Advisors</b> and choose <b>Refresh</b>.</li>
+<li>Expand "Expert Advisors" and check that the robot's name is listed.</li>
+<li>Open a chart of the instrument you want to trade (for example, gold).</li>
+<li><b>Drag the robot</b> from the Navigator onto the chart.</li>
+<li>In the window that appears, open the <b>Common</b> tab first.</li>
+<li>Tick <b>Allow Algo Trading</b>.</li>
+<li>Open the <b>Inputs</b> tab.</li>
+<li>The first field is <b>License Key</b>. Paste the license key from your receipt (see Section 4). It is needed on both demo and live accounts, and before first use you also need the WebRequest setting in Section 4.</li>
+<li>Click <b>OK</b>.</li>
+<li>Check the <b>Algo Trading</b> button on the top toolbar. <b>It must be green.</b> If not, click it once to turn it green.</li>
+<li>When the robot's name and a smiley face appear in the top-right corner of the chart, the robot is attached.</li>
+</ol>
+<blockquote>Being attached does not mean it will trade right away. The robot only enters when its conditions are met, and it may go a long time without opening a trade. This is normal.</blockquote>
+<h2>3. Demo Account</h2>
+<ul>
+<li><b>Demo accounts also need a license key.</b> The same key you get after subscribing works on any demo account.</li>
+<li>How: open a demo account in MT5, log in, install the robot as in Section 2, paste your license key into the first field on the Inputs tab, and complete the WebRequest setting in Section 4.</li>
+<li>After subscribing, we suggest running it on a demo account for a while first. Make sure you can install it, read it and understand the settings before moving to a live account.</li>
+<li>Demo execution can differ from live execution (for example, quotes and slippage). Demo results do not represent live results.</li>
+</ul>
+<h2>4. Purchase and License Key</h2>
+<h3>Purchase</h3>
+<ol>
+<li>Subscribe on Gumroad. There are three plans: <b>single strategy</b> (US$49 per month), <b>category bundle</b> (US$99 per month) and <b>all strategies</b> (US$199 per month). Paying yearly costs the price of 10 months.</li>
+<li>At checkout you will be asked for your <b>live MT5 account number</b>. Enter the live account you will run the robot on, and double-check it. You do not enter demo accounts; any demo account works.</li>
+<li>After payment, download the robots zip file from your Gumroad receipt or purchase page, unzip it, and install as in Section 2.</li>
+</ol>
+<h3>Getting your license key</h3>
+<ul>
+<li><b>Right after payment, your license key appears automatically on your Gumroad receipt and on the purchase content page.</b> There is no need to wait for anyone to send it.</li>
+<li>The format looks like this (example only, not valid):</li>
+</ul>
+<p><code>`</code> XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX <code>`</code></p>
+<ul>
+<li>The key works on <b>any demo account</b> and on <b>the live MT5 account number you entered at checkout</b>. It does not work on other live accounts.</li>
+</ul>
+<h3>Pasting the license key</h3>
+<ol>
+<li>Drag the robot onto a chart (or right-click the robot on the chart, then Expert Advisors, then Properties).</li>
+<li>Open the <b>Inputs</b> tab.</li>
+<li>Paste the key into the first field, <b>License Key</b>.</li>
+<li>Click <b>OK</b>.</li>
+</ol>
+<ul>
+<li><b>Every robot needs the same license key pasted in</b>, on both demo and live accounts.</li>
+</ul>
+<h3>One-time setup: allow WebRequest</h3>
+<p>The robot connects to check your subscription status, so on both demo and live accounts you must allow this address once:</p>
+<ol>
+<li>In MT5, click <b>Tools</b>, then <b>Options</b>.</li>
+<li>Open the <b>Expert Advisors</b> tab.</li>
+<li>Tick <b>Allow WebRequest for listed URL</b>.</li>
+<li>Add this address to the list: <code>https://api.gumroad.com</code></li>
+<li>Click <b>OK</b>.</li>
+</ol>
+<p>You only need to do this once. Both demo and live accounts need it.</p>
+<h3>Subscription checks and expiry</h3>
+<ul>
+<li>The robot checks your subscription <b>every 6 hours</b>.</li>
+<li>If your internet drops temporarily, there is a <b>72-hour grace period</b>.</li>
+<li><b>Cancelling:</b> you can keep using the robot until the end of the current period.</li>
+<li><b>After a subscription ends or is refunded:</b> the robot <b>stops opening new trades</b>, but <b>trades that are already open continue to be managed until they exit</b>.</li>
+<li>To open new trades again, subscribe again.</li>
+</ul>
+<h3>Changing your MT5 account</h3>
+<p>The key is bound to the live account you entered at checkout (demo accounts are not limited by this). To change your live account, email <b>fupanrensheng@gmail.com</b>.</p>
+<h2>5. Risk Settings</h2>
+<p>The robot's Inputs tab includes these settings. Please understand them before using real money:</p>
+<div class="row"><span>Setting</span><span>What it does</span></div>
+<div class="row"><span>Lot size</span><span>Default is <b>0.01 lot</b> per trade.</span></div>
+<div class="row"><span>Risk % per trade</span><span>You can switch to sizing each trade by a "risk % per trade".</span></div>
+<div class="row"><span>Daily loss limit</span><span>Stops opening new trades once the day's loss reaches the limit you set.</span></div>
+<div class="row"><span>Spread limit</span><span>Skips trading when the spread is too wide.</span></div>
+<div class="row"><span>Close before Friday close</span><span>Closes positions before the weekend. You can turn this off for crypto.</span></div>
+<div class="row"><span>Daylight saving (InpAutoDST)</span><span>On by default. The robot handles US and European daylight saving time automatically, so <b>you do not need to work out the time offset</b>. The "server time offset" (InpServerMinusNY, most brokers use 7) is only used in the Strategy Tester or if you turn this off.</span></div>
+<blockquote>Not sure how many hours ahead your broker is? Ask your broker, or compare the quote time in MT5 with New York time.</blockquote>
+<p>Choose your account size, lot size and risk percentage based on what you can afford to lose. We do not give any advice on how much money to use.</p>
+<h2>6. Running Several Robots at Once</h2>
+<ul>
+<li>You can run several robots on the same account.</li>
+<li><b>Attach each one to a different chart.</b></li>
+<li>Each robot's <b>magic number (InpMagic) must be different</b>. The defaults are already different, so don't change them unless you need to.</li>
+<li>The more robots you run, the more trades may be open at once, and the overall risk grows with them.</li>
+<li>Paste the <b>same</b> license key into every robot.</li>
+</ul>
+<h2>7. Trade Journal (Included)</h2>
+<ul>
+<li><b>TradeMirror.ex5</b> (trade journal) is included with every plan. Download it from your Gumroad receipt or purchase page after payment.</li>
+<li>It <b>only reads your trade history and never places orders</b>.</li>
+<li>It produces a CSV file. Upload that file on the website's analysis page to see your trade report.</li>
+<li>Install it the same way as in Section 2.</li>
+</ul>
+<h2>8. FAQ</h2>
+<p><b>Q1: It's installed but not placing any trades. Is it broken?</b> Not necessarily. Check these in order:</p>
+<ol>
+<li>Is the Algo Trading button green?</li>
+<li>Do you see the robot's name and a smiley face in the top-right corner of the chart?</li>
+<li>Is the chart the instrument you want to trade? Is the market open (for example, closed on weekends)?</li>
+<li>Could your spread limit or daily loss limit be blocking trades?</li>
+<li>Is the license key pasted correctly, and is WebRequest set up? (Both are needed on demo and live accounts.)</li>
+</ol>
+<p>If all of that is fine, there may simply be no qualifying setup yet. It can take a long time before a trade appears.</p>
+<p><b>Q2: It says my license key is invalid. What should I do?</b></p>
+<ol>
+<li>Go back to your Gumroad receipt or purchase content page and copy the key again. Make sure you didn't copy extra spaces or miss a segment.</li>
+<li>Paste it into the first field on the Inputs tab and click OK.</li>
+<li>Make sure you're logged in to a demo account, or to the live MT5 account you entered at checkout.</li>
+<li>Make sure your subscription is still active.</li>
+</ol>
+<p>If it still fails, email fupanrensheng@gmail.com.</p>
+<p><b>Q3: It asks me to allow WebRequest. What does that mean?</b> The robot needs to connect to check your subscription, but MT5 blocks this by default. Follow Section 4: Tools, Options, Expert Advisors, tick "Allow WebRequest for listed URL", add <code>https://api.gumroad.com</code>, click OK. After that you may need to remove the robot from the chart and attach it again.</p>
+<p><b>Q4: It says the account doesn't match. Why?</b> Your key is bound to the live MT5 account you entered at checkout, and you are now logged in to a different live account (demo accounts are not limited by this). Check that you're logged in to the right one. If you really need to change accounts, email fupanrensheng@gmail.com. Keys can't be transferred or shared.</p>
+<p><b>Q5: What happens when my subscription ends?</b> The robot stops opening new trades, but trades already open continue to be managed until they exit. To open new trades again, subscribe again. If you cancel, you can keep using it until the end of the current period. The same applies after a refund: no new trades, and open trades are still managed.</p>
+<p><b>Q6: Can I use it on my phone?</b> No. The robot runs only on <b>MT5 for Windows desktop</b>. The mobile app can only be used to view your account and orders.</p>
+<p><b>Q7: How much money do I need to open an account?</b> We don't give any amount recommendations. That is your decision. The default is 0.01 lot per trade. Use only money you can afford to lose, and after subscribing, get familiar with it on a demo account first.</p>
+<p><b>Q8: Can I turn my computer off?</b> No. The robot runs inside your MT5, so shutting down, sleeping, closing MT5 or losing the internet stops it. To run 24 hours, use a VPS (the built-in MQL5 VPS or a regular Windows VPS).</p>
+<p><b>Q9: How do I set the time zone?</b> By default the robot handles the time offset and daylight saving time automatically (InpAutoDST is on), so you usually do not need to change anything. If your broker uses unusual server time, set InpBrokerDST on the Inputs tab to your broker's daylight-saving rule (1 = US, 2 = Europe, 3 = none). Only when backtesting in the Strategy Tester do you need to set InpServerMinusNY to how many hours your broker's server time is ahead of New York (most use 7). Auto mode compares against your computer's clock, so keep "Set time automatically" turned on in Windows.</p>
+<p><b>Q10: How do I cancel my subscription?</b> Subscriptions are handled through Gumroad, so cancel on Gumroad. After cancelling you can keep using the robot until the end of the current period.</p>
+<p><b>Q11: Do I paste the license key into every robot?</b> Yes. Paste the same key into each one, on both demo and live accounts.</p>
+<p><b>Q12: Can I lend my license key to a friend?</b> No. The key is bound to the MT5 account you entered at checkout and cannot be transferred or shared.</p>
+<p><b>Q13: If my internet drops, will the robot stop?</b> The robot checks your subscription every 6 hours and allows a 72-hour grace period for temporary outages. Your computer still needs to stay on and connected so the robot can watch the market and manage trades.</p>
+<h2>9. Risk Disclaimer and Contact</h2>
+<h3>Risk disclaimer</h3>
+<ul>
+<li>This product is a software tool that automates a trading method. It is <b>not investment advice and not a managed-account service</b>.</li>
+<li><b>Profit is not guaranteed</b>, and you <b>may lose all of your capital</b>.</li>
+<li>CFDs and leveraged trading are high-risk and not suitable for everyone. Use only money you can afford to lose.</li>
+<li><b>After subscribing, please get familiar with it on a demo account first</b>, and only consider a live account once you understand how the robot works and what its settings do.</li>
+<li>You are solely responsible for all trading decisions and results from using this product.</li>
+</ul>
+<h3>Contact</h3>
+<ul>
+<li>Email: <b>fupanrensheng@gmail.com</b></li>
+<li>Please include: your MT5 account number, the robot you are using, and a screenshot.</li>
+<li><b>Please do not post your full license key in public.</b></li>
+</ul>
+
+</main></div></body></html>

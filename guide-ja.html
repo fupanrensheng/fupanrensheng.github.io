@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>復盤人生（FuPan Life）インストールガイド</title>
+<meta name="color-scheme" content="light">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--white:#fff;--mist:#eef1f5;--line:#d8dee6;--ink:#0f2740;--slate:#4a5a6e;--mute:#5f6e80;--navy:#0b3256;--brass:#b48c50;--brass-ink:#8a6630}
+body{margin:0;background:var(--white);color:var(--slate);font-family:"Inter","Noto Sans TC","Noto Sans SC","Noto Sans KR","Noto Sans JP",system-ui,sans-serif;font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.top{border-bottom:1px solid var(--line);background:#fff}
+.wrap{max-width:780px;margin:0 auto;padding:0 24px}
+header{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header a{text-decoration:none;color:var(--ink)} .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:.08em}
+.brand i{display:block;width:22px;height:22px;border-radius:5px;background:var(--navy);position:relative}
+.brand i::after{content:"";position:absolute;left:10px;top:4px;width:2px;height:14px;background:var(--brass)}
+.brand i::before{content:"";position:absolute;left:7px;top:8px;width:8px;height:6px;background:var(--brass);border-radius:1px}
+.langs a{font-size:14px;margin-left:12px;color:var(--mute)} .langs a.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--brass)}
+main{padding:24px 0 72px}
+h1,h2,h3{color:var(--ink);line-height:1.35;font-weight:500;letter-spacing:-.02em} h1{font-size:32px} h2{font-size:24px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)} h3{font-size:19px;margin-top:28px}
+code{background:var(--mist);color:var(--ink);padding:1px 6px;border-radius:4px;font-size:.92em}
+blockquote{margin:18px 0;padding:14px 18px;background:var(--mist);border-left:3px solid var(--brass);border-radius:4px;color:var(--ink)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+a{color:var(--navy)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
+</style></head><body>
+<div class="top"><div class="wrap"><header><a class="brand" href="index.html?lang=ja"><i aria-hidden="true"></i>復盤人生</a><span class="langs"><a href="guide.html">繁中</a><a href="guide-zh-Hans.html">简中</a><a href="guide-en.html">EN</a><a href="guide-ko.html">한국어</a><a class="on" href="guide-ja.html">日本語</a></span></header></div></div>
+<div class="wrap"><main>
+<h1>復盤人生（FuPan Life）インストールガイド</h1>
+<p>このガイドでは、「復盤人生」のMT5自動売買ロボットをMetaTrader 5にインストールする方法と、デモ口座、購入とダウンロード、ライセンスキー、リスク設定、よくある質問を説明します。 プログラミングの知識は不要です。順番に一つずつ進めてください。</p>
+<blockquote><b>重要：</b> 本製品は売買手法を自動化するツールであり、投資助言でも運用代行でもありません。利益を保証するものではなく、投資元本の全額を失う可能性があります。購読後は、まずデモ口座で慣れてください。</blockquote>
+<h2>1. 始める前の準備</h2>
+<h3>パソコンとソフト</h3>
+<ul>
+<li><b>Windowsパソコン</b>が必要です。</li>
+<li>本製品はMT5用ロボット（.ex5ファイル）で、<b>MetaTrader 5（MT5）のWindowsデスクトップ版のみ対応</b>です。</li>
+<li>スマートフォン版のMT5は口座の<b>確認だけ</b>で、<b>ロボットは動かせません</b>。</li>
+</ul>
+<h3>証券会社（ブローカー）の口座</h3>
+<ul>
+<li>MT5のブローカー口座（デモまたはリアル）が必要です。</li>
+<li>金、米国株価指数、FX、暗号資産CFDに設定できます。ただし、<b>ご利用のブローカーがその銘柄を取り扱っている場合に限ります</b>。</li>
+<li>どのブローカーを使うかはご自身でお決めください。</li>
+</ul>
+<h3>パソコンは常時起動</h3>
+<ul>
+<li>ロボットはお使いのMT5の中で動くため、MT5を起動したままにし、パソコンをネットに接続しておく必要があります。</li>
+<li>24時間動かすには、VPS（リモートPC）をご利用ください。MT5内蔵のMQL5 VPSでも、一般的なWindows VPSでも使えます。</li>
+</ul>
+<h2>2. ダウンロードとインストール（手順）</h2>
+<ol>
+<li>購読してお支払いが済んだら、Gumroadの領収書または購入ページからロボットのzipファイルをダウンロードし、解凍して.ex5ファイルをパソコンに保存します（購読方法は第4章参照）。</li>
+<li>MT5を開きます。</li>
+<li>左上の<b>ファイル</b>をクリックします。</li>
+<li><b>データフォルダを開く</b>をクリックします。</li>
+<li>開いたフォルダで<b>MQL5</b>をダブルクリックします。</li>
+<li>続けて<b>Experts</b>をダブルクリックします。</li>
+<li>.ex5ファイルをこのExpertsフォルダにコピーまたはドラッグします。</li>
+<li>MT5に戻り、左側の<b>ナビゲーター</b>を見ます。</li>
+<li><b>エキスパートアドバイザ</b>を右クリックし、<b>更新</b>を選びます。</li>
+<li>「エキスパートアドバイザ」を展開し、ロボットの名前が表示されているか確認します。</li>
+<li>取引したい銘柄（例：金）のチャートを開きます。</li>
+<li>ナビゲーターからロボットを<b>チャートにドラッグ</b>します。</li>
+<li>表示されたウィンドウで、まず<b>全般</b>タブを開きます。</li>
+<li><b>アルゴリズム取引を許可</b>にチェックを入れます。</li>
+<li><b>入力</b>タブを開きます。</li>
+<li>最初の欄が<b>ライセンスキー</b>です。領収書のライセンスキーを貼り付けます（第4章参照）。デモ口座でもリアル口座でも入力が必要で、初めて使う前に第4章のWebRequest設定も行ってください。</li>
+<li><b>OK</b>をクリックします。</li>
+<li>上部ツールバーの<b>アルゴリズム取引</b>ボタンを確認します。<b>緑色になっている必要があります。</b>違う場合は一度クリックして緑色にします。</li>
+<li>チャート右上にロボット名と笑顔のマークが表示されれば、ロボットが適用されています。</li>
+</ol>
+<blockquote>適用されたからといって、すぐに注文が出るわけではありません。条件がそろったときだけエントリーするため、長い間注文が出ないこともあります。これは正常です。</blockquote>
+<h2>3. デモ口座</h2>
+<ul>
+<li><b>デモ口座でもライセンスキーが必要です。</b> 購読後に受け取った同じキーを、どのデモ口座でも使えます。</li>
+<li>方法：MT5でデモ口座を開設してログインし、第2章のとおりインストールして、「入力」タブの最初の欄にライセンスキーを貼り付け、第4章のWebRequest設定を済ませます。</li>
+<li>購読後は、まずデモ口座でしばらく動かすことをおすすめします。インストールでき、画面を読め、設定を理解できてから、リアル口座に移ってください。</li>
+<li>デモ口座の約定はリアル口座と異なる場合があります（例：価格、スリッページ）。デモの結果がリアル口座の結果を示すものではありません。</li>
+</ul>
+<h2>4. 購入とライセンスキー</h2>
+<h3>購入</h3>
+<ol>
+<li>Gumroadで購読します。プランは<b>単一戦略</b>（月額US$49）、<b>カテゴリーパック</b>（月額US$99）、<b>全戦略</b>（月額US$199）の3種類です。年払いは10か月分の料金です。</li>
+<li>決済時に<b>MT5リアル口座番号</b>の入力が必要です。ロボットを動かすリアル口座番号を、よく確認して入力してください。デモ口座は入力不要で、どのデモ口座でも使えます。</li>
+<li>お支払い完了後、Gumroadの領収書または購入ページからロボットのzipファイルをダウンロードし、解凍して第2章のとおりインストールします。</li>
+</ol>
+<h3>ライセンスキーの受け取り</h3>
+<ul>
+<li><b>お支払い完了後、Gumroadの領収書と購入コンテンツページにライセンスキーが自動的に表示されます。</b>送られてくるのを待つ必要はありません。</li>
+<li>形式は次のようになります（例です。使用できません）。</li>
+</ul>
+<p><code>`</code> XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX <code>`</code></p>
+<ul>
+<li>キーは<b>すべてのデモ口座</b>と、<b>決済時に入力したMT5リアル口座番号</b>で使えます。ほかのリアル口座では使えません。</li>
+</ul>
+<h3>ライセンスキーの貼り付け</h3>
+<ol>
+<li>ロボットをチャートにドラッグします（またはチャート上のロボットを右クリック →「エキスパートアドバイザ」→「プロパティ」）。</li>
+<li><b>入力</b>タブを開きます。</li>
+<li>最初の欄<b>ライセンスキー</b>に貼り付けます。</li>
+<li><b>OK</b>をクリックします。</li>
+</ol>
+<ul>
+<li><b>ロボットごとに、同じライセンスキーを貼り付けてください。</b>デモ口座でもリアル口座でも同じです。</li>
+</ul>
+<h3>一度だけ行う設定：WebRequestの許可</h3>
+<p>ロボットは購読状況を確認するためにネットに接続します。そのため、デモ口座でもリアル口座でも、次のアドレスを先に許可する必要があります。</p>
+<ol>
+<li>MT5で<b>ツール</b>→<b>オプション</b>をクリックします。</li>
+<li><b>エキスパートアドバイザ</b>タブを開きます。</li>
+<li><b>WebRequestを許可するURLのリスト</b>にチェックを入れます。</li>
+<li>下のリストに次のアドレスを追加します：<code>https://api.gumroad.com</code></li>
+<li><b>OK</b>をクリックします。</li>
+</ol>
+<p>設定は一度だけで済みます。デモ口座でもリアル口座でも必要です。</p>
+<h3>購読の確認と終了</h3>
+<ul>
+<li>ロボットは<b>6時間ごと</b>に購読状況を確認します。</li>
+<li>ネットが一時的に切れても、<b>72時間の猶予</b>があります。</li>
+<li><b>解約：</b>現在の期間の終わりまでは使い続けられます。</li>
+<li><b>購読の終了または返金のあと：</b>ロボットは<b>新規注文を出さなくなります</b>が、<b>すでに保有しているポジションは決済されるまで通常どおり管理されます</b>。</li>
+<li>再び新規注文を出したい場合は、もう一度購読してください。</li>
+</ul>
+<h3>MT5口座の変更</h3>
+<p>キーは決済時に入力したリアル口座に紐づいています（デモ口座はこの制限を受けません）。リアル口座を変更したい場合は、<b>fupanrensheng@gmail.com</b>までメールをお送りください。</p>
+<h2>5. リスク設定について</h2>
+<p>ロボットの入力タブには次の設定があります。実際の資金を使う前に、内容を理解しておいてください。</p>
+<div class="row"><span>設定</span><span>説明</span></div>
+<div class="row"><span>ロット数</span><span>既定値は1回あたり<b>0.01ロット</b>です。</span></div>
+<div class="row"><span>1回あたりのリスク %</span><span>「1回あたりのリスク %」でロットを計算する方式に変更できます。</span></div>
+<div class="row"><span>1日の損失上限</span><span>その日の損失が設定した上限に達したら、新規注文を出しません。</span></div>
+<div class="row"><span>スプレッド上限</span><span>スプレッドが広すぎるときは注文しません。</span></div>
+<div class="row"><span>金曜クローズ前の決済</span><span>週末の前にポジションを決済します。暗号資産ではオフにできます。</span></div>
+<div class="row"><span>サマータイム（InpAutoDST）</span><span>初期設定でオンです。ロボットが米国と欧州のサマータイムを自動で処理するため、<b>時差を自分で計算する必要はありません</b>。ストラテジーテスターで使うときや、この機能をオフにしたときだけ「サーバー時間の差」（InpServerMinusNY、多くのブローカーは7）を使います。</span></div>
+<blockquote>ブローカーが何時間進んでいるかわからない場合は、ブローカーに確認するか、MT5の気配値の時刻とニューヨーク時間を見比べてください。</blockquote>
+<p>口座の規模、ロット数、リスク割合は、失っても耐えられる範囲でご自身で決めてください。いくら入金すべきかといったアドバイスは行っておりません。</p>
+<h2>6. 複数のロボットを同時に動かす</h2>
+<ul>
+<li>1つの口座で複数のロボットを同時に動かせます。</li>
+<li><b>ロボットごとに、別々のチャートに適用してください。</b></li>
+<li>ロボットごとの<b>識別番号（InpMagic）は異なる値</b>にする必要があります。既定値がすでに別々なので、特別な理由がなければ変更しないでください。</li>
+<li>動かす数が増えるほど、同時に保有するポジションが増える可能性があり、全体のリスクも大きくなります。</li>
+<li>すべてのロボットに<b>同じ</b>ライセンスキーを貼り付けてください。</li>
+</ul>
+<h2>7. トレード日誌（付属）</h2>
+<ul>
+<li>どのプランにも<b>TradeMirror.ex5</b>（トレード日誌）が付属します。お支払い後、Gumroadの領収書または購入ページからダウンロードしてください。</li>
+<li><b>取引履歴を読み取るだけで、注文は出しません。</b></li>
+<li>CSVファイルを出力します。そのファイルをウェブサイトの分析ページに読み込むと、取引レポートが見られます。</li>
+<li>インストール方法は第2章と同じです。</li>
+</ul>
+<h2>8. よくある質問</h2>
+<p><b>Q1：インストールしたのに、まったく注文が出ません。故障ですか？</b> 必ずしもそうとは限りません。順番に確認してください。</p>
+<ol>
+<li>アルゴリズム取引ボタンは緑色ですか？</li>
+<li>チャート右上にロボット名と笑顔のマークが出ていますか？</li>
+<li>チャートの銘柄は取引したい銘柄ですか？ 市場は開いていますか（例：週末は休場）？</li>
+<li>スプレッド上限や1日の損失上限が注文を止めていませんか？</li>
+<li>ライセンスキーは正しく貼り付けましたか？ WebRequestは設定しましたか？（デモ口座でもリアル口座でも必要です）</li>
+</ol>
+<p>どれも問題なければ、条件に合うシグナルがまだ出ていないだけかもしれません。注文が出るまで長くかかることもあります。</p>
+<p><b>Q2：「ライセンスキーが無効」と表示されます。</b></p>
+<ol>
+<li>Gumroadの領収書か購入コンテンツページに戻り、キーをもう一度コピーしてください。余分なスペースが入っていないか、一部が欠けていないか確認してください。</li>
+<li>入力タブの最初の欄に貼り付け、OKを押します。</li>
+<li>デモ口座、または決済時に入力したMT5リアル口座でログインしているか確認してください。</li>
+<li>購読が有効な期間内か確認してください。</li>
+</ol>
+<p>それでも解決しない場合は、fupanrensheng@gmail.comまでご連絡ください。</p>
+<p><b>Q3：WebRequestを許可するようメッセージが出ます。</b> ロボットは購読状況の確認のためにネットに接続する必要がありますが、MT5は初期設定でこれをブロックしています。第4章のとおり設定してください。ツール → オプション → エキスパートアドバイザで「WebRequestを許可するURLのリスト」にチェックを入れ、<code>https://api.gumroad.com</code>を追加してOKを押します。設定後は、ロボットをチャートから外して付け直す必要がある場合があります。</p>
+<p><b>Q4：「口座が一致しません」と表示されます。</b> キーは決済時に入力したMT5リアル口座に紐づいていますが、現在は別のリアル口座にログインしています（デモ口座はこの制限を受けません）。正しい口座にログインしているか確認してください。口座を変更する必要がある場合は、fupanrensheng@gmail.comまでメールをお送りください。キーは譲渡も共有もできません。</p>
+<p><b>Q5：購読が終了するとどうなりますか？</b> ロボットは新規注文を出さなくなりますが、すでに保有しているポジションは決済されるまで引き続き管理されます。再び新規注文を出したい場合は、もう一度購読してください。解約した場合は、現在の期間の終わりまで使えます。返金後も同様で、新規注文は出ず、保有中のポジションは管理されます。</p>
+<p><b>Q6：スマートフォンで使えますか？</b> いいえ。ロボットは<b>Windowsデスクトップ版のMT5</b>でのみ動作します。スマートフォンアプリは、口座や注文の確認にのみ使えます。</p>
+<p><b>Q7：口座にはいくら入れればいいですか？</b> 金額のおすすめはしておりません。ご自身でお決めください。既定値は1回あたり0.01ロットです。失っても耐えられるお金だけを使い、購読後はまずデモ口座で慣れてください。</p>
+<p><b>Q8：パソコンの電源を切ってもいいですか？</b> いいえ。ロボットはお使いのMT5の中で動くため、シャットダウン、スリープ、MT5の終了、ネット切断のいずれでも止まります。24時間動かすには、VPS（MT5内蔵のMQL5 VPSまたは一般的なWindows VPS）をご利用ください。</p>
+<p><b>Q9：時間帯（タイムゾーン）はどう設定しますか？</b> ロボットは初期設定で時差とサマータイムを自動で処理します（InpAutoDST オン）。通常は変更不要です。ブローカーのサーバー時間が特殊な場合は、入力タブの InpBrokerDST をブローカーのサマータイム規則（1 米国、2 欧州、3 なし）に設定してください。ストラテジーテスターでバックテストするときだけ、InpServerMinusNY にブローカーのサーバー時間がニューヨークより何時間進んでいるか（多くは7）を入力します。自動モードはパソコンの時計と比べるので、Windows の「時刻を自動的に設定する」をオンにしておいてください。</p>
+<p><b>Q10：購読はどうやって解約しますか？</b> 購読はGumroadを通じて管理されているため、Gumroadで解約してください。解約後も、現在の期間の終わりまでは使えます。</p>
+<p><b>Q11：ロボットごとにライセンスキーを貼り付ける必要がありますか？</b> はい。すべてのロボットに同じキーを貼り付けてください。デモ口座でもリアル口座でも同じです。</p>
+<p><b>Q12：ライセンスキーを友人に貸してもいいですか？</b> いいえ。キーは決済時に入力したMT5口座に紐づいており、譲渡も共有もできません。</p>
+<p><b>Q13：ネットが切れるとロボットは止まりますか？</b> ロボットは6時間ごとに購読状況を確認し、一時的な切断には72時間の猶予があります。ただし、ロボットが相場を見て注文を管理するには、パソコンを起動したままネットに接続しておく必要があります。</p>
+<h2>9. リスクに関する注意事項とお問い合わせ</h2>
+<h3>リスクに関する注意事項</h3>
+<ul>
+<li>本製品は売買手法を自動化するソフトウェアツールであり、<b>投資助言でも運用代行でもありません</b>。</li>
+<li><b>利益を保証するものではなく</b>、<b>投資元本の全額を失う可能性があります</b>。</li>
+<li>CFDやレバレッジ取引はリスクが高く、すべての方に適しているわけではありません。失っても耐えられるお金だけをご利用ください。</li>
+<li><b>購読後は、まずデモ口座で慣れてください。</b>ロボットの動作と設定を理解したうえで、リアル口座を使うかどうかをご判断ください。</li>
+<li>本製品の利用によるすべての取引判断と結果は、ご自身の責任となります。</li>
+</ul>
+<h3>お問い合わせ</h3>
+<ul>
+<li>メール：<b>fupanrensheng@gmail.com</b></li>
+<li>ご連絡の際は、MT5口座番号、使用中のロボット名、スクリーンショットを添えてください。</li>
+<li><b>ライセンスキーの全文を公開の場に投稿しないでください。</b></li>
+</ul>
+
+</main></div></body></html>

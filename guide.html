@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>復盤人生（FuPan Life）安裝教學手冊</title>
+<meta name="color-scheme" content="light">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--white:#fff;--mist:#eef1f5;--line:#d8dee6;--ink:#0f2740;--slate:#4a5a6e;--mute:#5f6e80;--navy:#0b3256;--brass:#b48c50;--brass-ink:#8a6630}
+body{margin:0;background:var(--white);color:var(--slate);font-family:"Inter","Noto Sans TC","Noto Sans SC","Noto Sans KR","Noto Sans JP",system-ui,sans-serif;font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+.top{border-bottom:1px solid var(--line);background:#fff}
+.wrap{max-width:780px;margin:0 auto;padding:0 24px}
+header{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header a{text-decoration:none;color:var(--ink)} .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:.08em}
+.brand i{display:block;width:22px;height:22px;border-radius:5px;background:var(--navy);position:relative}
+.brand i::after{content:"";position:absolute;left:10px;top:4px;width:2px;height:14px;background:var(--brass)}
+.brand i::before{content:"";position:absolute;left:7px;top:8px;width:8px;height:6px;background:var(--brass);border-radius:1px}
+.langs a{font-size:14px;margin-left:12px;color:var(--mute)} .langs a.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--brass)}
+main{padding:24px 0 72px}
+h1,h2,h3{color:var(--ink);line-height:1.35;font-weight:500;letter-spacing:-.02em} h1{font-size:32px} h2{font-size:24px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)} h3{font-size:19px;margin-top:28px}
+code{background:var(--mist);color:var(--ink);padding:1px 6px;border-radius:4px;font-size:.92em}
+blockquote{margin:18px 0;padding:14px 18px;background:var(--mist);border-left:3px solid var(--brass);border-radius:4px;color:var(--ink)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+a{color:var(--navy)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
+</style></head><body>
+<div class="top"><div class="wrap"><header><a class="brand" href="index.html?lang=zh-Hant"><i aria-hidden="true"></i>復盤人生</a><span class="langs"><a class="on" href="guide.html">繁中</a><a href="guide-zh-Hans.html">简中</a><a href="guide-en.html">EN</a><a href="guide-ko.html">한국어</a><a href="guide-ja.html">日本語</a></span></header></div></div>
+<div class="wrap"><main>
+<h1>復盤人生（FuPan Life）安裝教學手冊</h1>
+<p>這份手冊教你把「復盤人生」的 MT5 交易機器人裝進 MetaTrader 5，並說明模擬帳戶、購買與下載、授權碼、風險設定與常見問題。 不用懂程式，照著一步一步做就好。</p>
+<blockquote><b>重要提醒：</b> 本產品是把交易方法自動化的工具，不是投資建議，也不是代操。不保證獲利，可能虧損全部本金。訂閱後請先在模擬帳戶熟悉。</blockquote>
+<h2>1. 開始前準備</h2>
+<h3>電腦與軟體</h3>
+<ul>
+<li>需要一台 <b>Windows 電腦</b>。</li>
+<li>本產品是 MT5 機器人（.ex5 檔），<b>只支援 MetaTrader 5（MT5）Windows 電腦版</b>。</li>
+<li>手機版 MT5 只能「看」，<b>不能跑機器人</b>。</li>
+</ul>
+<h3>券商帳戶</h3>
+<ul>
+<li>你需要一個 MT5 券商帳戶（模擬或真實都可以）。</li>
+<li>黃金、美股指數、外匯、加密貨幣差價合約都能掛，但<b>要看你的券商有沒有提供那個商品</b>。</li>
+<li>用哪一家券商、開什麼帳戶，由你自己決定。</li>
+</ul>
+<h3>電腦要一直開著</h3>
+<ul>
+<li>機器人在你的 MT5 裡執行，所以 MT5 要一直開著、電腦要有網路。</li>
+<li>想 24 小時不間斷，可以用 VPS（遠端電腦）：MT5 內建的 MQL5 VPS，或一般的 Windows VPS 都可以。</li>
+</ul>
+<h2>2. 下載與安裝（逐步）</h2>
+<ol>
+<li>訂閱並付款後，從 Gumroad 的收據或購買頁下載機器人壓縮檔（zip），解壓縮後把 .ex5 檔案存在電腦裡（訂閱方式見第 4 章）。</li>
+<li>打開 MT5。</li>
+<li>點左上角「<b>檔案</b>」。</li>
+<li>點「<b>開啟資料夾</b>」。</li>
+<li>在跳出的資料夾視窗裡，點兩下「<b>MQL5</b>」。</li>
+<li>再點兩下「<b>Experts</b>」。</li>
+<li>把 .ex5 檔案複製或拖進這個 Experts 資料夾。</li>
+<li>回到 MT5，看左邊的「<b>導航</b>」視窗。</li>
+<li>在「<b>專家顧問</b>」上按右鍵，選「<b>重新整理</b>」。</li>
+<li>展開「專家顧問」，確認看得到機器人的名字。</li>
+<li>開一張你要交易的商品的圖表（例如黃金）。</li>
+<li>把機器人從「導航」視窗<b>拖到圖表上</b>。</li>
+<li>在跳出的視窗，先點「<b>一般</b>」頁。</li>
+<li>勾選「<b>允許演算法交易</b>」。</li>
+<li>點「<b>輸入</b>」頁。</li>
+<li>第一欄是「<b>授權碼</b>」：貼上收據上的授權碼（見第 4 章）。模擬帳戶和真實帳戶都要填，第一次使用前也要先做第 4 章的 WebRequest 設定。</li>
+<li>按「<b>確定</b>」。</li>
+<li>看 MT5 上方工具列的「<b>演算法交易</b>」按鈕，<b>要是綠色</b>。如果不是，按一下讓它變綠色。</li>
+<li>圖表右上角出現機器人名字與笑臉，就代表機器人已經掛上。</li>
+</ol>
+<blockquote>機器人掛上後，不代表馬上會下單。它要等到符合條件才會進場，可能很久都沒有單，這是正常的。</blockquote>
+<h2>3. 模擬帳戶</h2>
+<ul>
+<li><b>模擬帳戶也需要授權碼。</b> 訂閱後拿到的同一組授權碼，可以用在任何模擬帳戶。</li>
+<li>做法：用 MT5 開一個模擬帳戶，登入後照第 2 章安裝，在「輸入」頁第一欄貼上授權碼，並完成第 4 章的 WebRequest 設定。</li>
+<li>建議訂閱後先在模擬帳戶跑一段時間，確認：會裝、會看、懂設定，再換到真實帳戶。</li>
+<li>模擬帳戶的成交與真實帳戶可能不同（例如報價、滑價），模擬的結果不代表真實帳戶的結果。</li>
+</ul>
+<h2>4. 購買與授權碼</h2>
+<h3>購買</h3>
+<ol>
+<li>在 Gumroad 訂閱。方案有三種：<b>單一策略</b>（每月 US$49）、<b>分類包</b>（每月 US$99）、<b>全部策略</b>（每月 US$199）。年繳只要付 10 個月的價錢。</li>
+<li>結帳時，會要你填 <b>MT5 真實帳戶號碼</b>。請填你要跑機器人的那個真實帳號，並仔細確認。模擬帳戶不用填，任何模擬帳戶都能用。</li>
+<li>付款完成後，在 Gumroad 的收據或購買頁下載機器人壓縮檔（zip），解壓縮後照第 2 章安裝。</li>
+</ol>
+<h3>取得授權碼</h3>
+<ul>
+<li><b>付款完成後，Gumroad 的收據和購買內容頁上會自動出現授權碼</b>，不用等人寄給你。</li>
+<li>授權碼的格式像這樣（範例，不能用）：</li>
+</ul>
+<p><code>`</code> XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX <code>`</code></p>
+<ul>
+<li>授權碼可以用在<b>任何模擬帳戶</b>，以及<b>你結帳時填的那個 MT5 真實帳號</b>；其他真實帳號不能用。</li>
+</ul>
+<h3>貼上授權碼</h3>
+<ol>
+<li>把機器人拖到圖表上（或在圖上的機器人按右鍵 →「專家顧問」→「內容」）。</li>
+<li>點「<b>輸入</b>」頁。</li>
+<li>在第一欄「<b>授權碼</b>」貼上授權碼。</li>
+<li>按「<b>確定</b>」。</li>
+</ol>
+<ul>
+<li><b>每一支機器人都要貼同一組授權碼</b>，模擬帳戶和真實帳戶都一樣。</li>
+</ul>
+<h3>要做一次的設定：允許 WebRequest</h3>
+<p>機器人需要連線確認你的訂閱狀態，所以模擬帳戶和真實帳戶都要先開放這個網址：</p>
+<ol>
+<li>在 MT5 點「<b>工具</b>」→「<b>選項</b>」。</li>
+<li>點「<b>EA 交易</b>」頁。</li>
+<li>勾選「<b>允許 WebRequest 訪問以下網址</b>」。</li>
+<li>在下方清單新增這個網址：<code>https://api.gumroad.com</code></li>
+<li>按「<b>確定</b>」。</li>
+</ol>
+<p>這個設定做一次就好，模擬帳戶和真實帳戶都需要。</p>
+<h3>訂閱確認與到期</h3>
+<ul>
+<li>機器人<b>每 6 小時</b>連線確認一次訂閱狀態。</li>
+<li>網路暫時斷線有 <b>72 小時寬限</b>。</li>
+<li><b>取消訂閱</b>：可以用到當期結束。</li>
+<li><b>訂閱結束或退款後</b>：機器人<b>不再開新單</b>，但<b>已經開出的單會照常管理到出場</b>。</li>
+<li>想繼續開新單，重新訂閱即可。</li>
+</ul>
+<h3>換 MT5 帳號</h3>
+<p>授權碼綁定結帳時填的真實帳號（模擬帳戶不受這個限制）。要換真實帳號，請寫信到 <b>fupanrensheng@gmail.com</b>。</p>
+<h2>5. 風險設定說明</h2>
+<p>機器人「輸入」頁有這些設定，請在用真實資金前先看懂：</p>
+<div class="row"><span>設定</span><span>說明</span></div>
+<div class="row"><span>每筆手數</span><span>預設每筆 <b>0.01 手</b>。</span></div>
+<div class="row"><span>每筆風險 %</span><span>也可以改成依「每筆風險 %」計算手數。</span></div>
+<div class="row"><span>每日虧損上限</span><span>可設定當天虧損到某個程度就不再開新單。</span></div>
+<div class="row"><span>點差上限</span><span>點差太大時不開單。</span></div>
+<div class="row"><span>週五收盤前平倉</span><span>週末前把部位平掉。加密貨幣商品可以關閉此項。</span></div>
+<div class="row"><span>夏令時間（InpAutoDST）</span><span>預設開著，機器人會自動處理美國和歐洲的夏令時間，<b>不用自己算時差</b>。只有在策略測試器裡，或你把它關掉時，才會用「平台時間差（InpServerMinusNY）」這個數字（多數券商是 7）。</span></div>
+<blockquote>不確定自己的券商是快幾小時？請向券商確認，或對照 MT5 的市場報價時間與紐約時間。</blockquote>
+<p>資金大小、手數與風險比例，請依你自己能承受的程度決定。我們不提供任何資金配置建議。</p>
+<h2>6. 同時跑多支</h2>
+<ul>
+<li>同一個帳戶可以同時跑多支機器人。</li>
+<li><b>每一支要掛在不同的圖表上。</b></li>
+<li>每支的<b>識別碼（InpMagic）要不同</b>。預設值已經各不相同，沒有特別需要就不要改。</li>
+<li>跑越多支，同時持有的單可能越多，整體風險也會跟著變大。</li>
+<li>每支機器人都要貼<b>同一組</b>授權碼。</li>
+</ul>
+<h2>7. 交易日誌（附送）</h2>
+<ul>
+<li>每個方案都附送 <b>TradeMirror.ex5</b>（交易日誌），付款後在 Gumroad 的收據或購買頁下載。</li>
+<li>它<b>只讀取交易紀錄，不會下單</b>。</li>
+<li>它會產生 CSV 檔，你可以把檔案放到網站的「分析頁」，看到你的交易報告。</li>
+<li>安裝方式與第 2 章相同。</li>
+</ul>
+<h2>8. 常見問題</h2>
+<p><b>Q1：裝好了，但都沒有下單，是壞了嗎？</b> 不一定。請依序檢查：</p>
+<ol>
+<li>「演算法交易」按鈕是不是綠色？</li>
+<li>圖表右上角有沒有機器人名字和笑臉？</li>
+<li>圖表的商品是不是你要交易的商品？券商有沒有開市（例如週末休市）？</li>
+<li>在設定裡，點差上限、每日虧損上限是不是擋住了？</li>
+<li>授權碼有沒有貼對、WebRequest 有沒有設定？（模擬帳戶和真實帳戶都要）</li>
+</ol>
+<p>都正常的話，可能只是還沒出現符合條件的訊號，可能很久都沒有單。</p>
+<p><b>Q2：提示「授權碼無效」怎麼辦？</b></p>
+<ol>
+<li>回到 Gumroad 的收據或購買內容頁，重新複製授權碼，不要多複製到空白或漏掉一段。</li>
+<li>貼在「輸入」頁第一欄，按「確定」。</li>
+<li>確認你登入的是模擬帳戶，或結帳時填的那個 MT5 真實帳號。</li>
+<li>確認訂閱仍在有效期內。</li>
+</ol>
+<p>還是不行，請寫信到 fupanrensheng@gmail.com。</p>
+<p><b>Q3：提示要允許 WebRequest 是什麼意思？</b> 機器人要連線確認訂閱狀態，但 MT5 預設不允許。請照第 4 章設定：「工具 → 選項 → EA 交易」，勾選「允許 WebRequest 訪問以下網址」，加入 <code>https://api.gumroad.com</code>，按「確定」。設定完後，可能需要把機器人從圖上移除再重新掛一次。</p>
+<p><b>Q4：提示「帳號不符」是什麼意思？</b> 授權碼綁定的是結帳時填的 MT5 真實帳號，而你現在登入的是另一個真實帳號（模擬帳戶不受這個限制）。請確認登入的帳號是否正確。如果你真的要換帳號，請寫信到 fupanrensheng@gmail.com。授權碼不可轉讓，也不要分享給別人。</p>
+<p><b>Q5：訂閱結束後會怎樣？</b> 機器人不再開新單，但已經開出的單會照常管理到出場。想繼續開新單，請重新訂閱。取消訂閱的話，可以用到當期結束。退款後也是一樣：不再開新單，已開的單照常管理。</p>
+<p><b>Q6：可以用手機嗎？</b> 不行。機器人只能在 <b>Windows 電腦的 MT5 電腦版</b>執行。手機版 MT5 只能用來查看帳戶和訂單。</p>
+<p><b>Q7：要用多少錢開戶？</b> 我們不提供金額建議，這要由你自己決定。預設每筆是 0.01 手。請只用你輸得起的錢，訂閱後先用模擬帳戶熟悉。</p>
+<p><b>Q8：電腦可以關機嗎？</b> 不行。機器人在你的 MT5 裡執行，關機、睡眠、MT5 關閉或斷網，機器人就停了。想要 24 小時運作，可以用 VPS（MT5 內建的 MQL5 VPS 或一般 Windows VPS）。</p>
+<p><b>Q9：時區要怎麼設？</b> 機器人預設會自動處理時差和夏令時間（InpAutoDST 開著），一般不用改。如果你的券商時間很特別，可以在「輸入」頁把 InpBrokerDST 設成券商換夏令的規則（1 跟美國、2 跟歐洲、3 不換）。在策略測試器裡回測時，才需要把 InpServerMinusNY 填成券商平台時間比紐約快幾小時（多數是 7）。自動模式是拿你電腦的時鐘來比對，請在 Windows 開著「自動設定時間」。</p>
+<p><b>Q10：怎麼取消訂閱？</b> 訂閱是透過 Gumroad，到 Gumroad 即可取消。取消後可以用到當期結束。</p>
+<p><b>Q11：每支機器人都要貼授權碼嗎？</b> 要。每一支都貼同一組授權碼，模擬帳戶和真實帳戶都一樣。</p>
+<p><b>Q12：可以把授權碼借朋友用嗎？</b> 不行。授權碼綁定你結帳時填的 MT5 帳號，不可轉讓、不可分享。</p>
+<p><b>Q13：網路斷線機器人會停嗎？</b> 機器人每 6 小時連線確認一次訂閱狀態，網路暫時斷線有 72 小時寬限。不過電腦本身仍要保持運作與連線，才能正常看盤和管理單。</p>
+<h2>9. 風險聲明與聯絡方式</h2>
+<h3>風險聲明</h3>
+<ul>
+<li>本產品是把交易方法自動化的軟體工具，<b>不是投資建議，也不是代操</b>。</li>
+<li><b>不保證獲利</b>，交易<b>可能虧損全部本金</b>。</li>
+<li>差價合約與槓桿交易風險高，不適合所有人。請只用你輸得起的錢。</li>
+<li>請<b>訂閱後先在模擬帳戶熟悉</b>，確認你理解機器人的運作與設定後，再決定是否使用真實帳戶。</li>
+<li>使用本產品的所有交易決定與結果，由你自己負責。</li>
+</ul>
+<h3>聯絡方式</h3>
+<ul>
+<li>電子郵件：<b>fupanrensheng@gmail.com</b></li>
+<li>來信時請附上：你的 MT5 帳號號碼、使用的機器人名稱、畫面截圖。</li>
+<li><b>請不要把完整的授權碼貼在公開的地方。</b></li>
+</ul>
+
+</main></div></body></html>
