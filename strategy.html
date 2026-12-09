@@ -55,8 +55,11 @@
 .fine{font-size:13.5px;color:var(--mute);margin:16px 0 0;max-width:52em}
 .perf-card .meta.warn{color:#e9d6b4;margin-top:10px}
 .sp-hero .wrap > *{min-width:0}
-.perf-card .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:620px){.perf-card{padding:22px 18px}.perf-card .kpis b{font-size:21px}.perf-card .kpis div{padding-left:8px;padding-right:6px}}
+.perf-card .kpis{grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr) minmax(0,.85fr)}
+.perf-card .kpis b{white-space:nowrap;overflow:hidden}
+@media (max-width:1040px){.sp-hero .wrap{grid-template-columns:1fr;gap:32px}}
+@media (max-width:620px){.perf-card{padding:22px 18px}.perf-card .kpis div{padding-left:8px;padding-right:6px}}
+@media (max-width:400px){.perf-card{padding:20px 14px}.perf-card .kpis div{padding-left:6px;padding-right:4px}}
 .perf-table th:first-child,.perf-table td:first-child{position:sticky;left:0;background:inherit;z-index:1}
 .perf-table td:first-child{background:var(--white);font-weight:500}
 .perf-table th:first-child{background:#f7f9fb}
@@ -331,9 +334,22 @@ ${related.length ? `<section class="band"><div class="wrap"><div class="h2-row">
 document.getElementById("lang").onchange = e => {
   CUR = e.target.value; try { localStorage.setItem("lang", CUR); } catch(x){}
   const u = new URL(location.href); if (CUR === "zh-Hant") u.searchParams.delete("lang"); else u.searchParams.set("lang", CUR);
-  history.replaceState(null, "", u); render();
+  history.replaceState(null, "", u); render(); fitKpis();
 };
-render();
+// 績效卡片的三個數字一起縮小到放得進自己的格子（最大 28px）
+function fitKpis(){
+  document.querySelectorAll(".perf-card .kpis").forEach(box => {
+    const vals = [...box.querySelectorAll("b")];
+    vals.forEach(b => b.style.fontSize = "");
+    let ratio = 1;
+    vals.forEach(b => { if (b.scrollWidth > b.clientWidth) ratio = Math.min(ratio, b.clientWidth / b.scrollWidth); });
+    if (ratio < 1) { const size = Math.max(12, Math.floor(28 * ratio * 0.97)); vals.forEach(b => b.style.fontSize = size + "px"); }
+  });
+}
+let fitQueued = false;
+addEventListener("resize", () => { if (!fitQueued) { fitQueued = true; requestAnimationFrame(() => { fitQueued = false; fitKpis(); }); } });
+render(); fitKpis();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitKpis);
 </script>
 </body>
 </html>
