@@ -53,6 +53,22 @@
 .curve{margin:20px 0 0;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:16px}
 .curve img{display:block;width:100%;height:auto;border-radius:6px}
 .fine{font-size:13.5px;color:var(--mute);margin:16px 0 0;max-width:52em}
+.perf-card .meta.warn{color:#e9d6b4;margin-top:10px}
+.sp-hero .wrap > *{min-width:0}
+.perf-card .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:620px){.perf-card{padding:22px 18px}.perf-card .kpis b{font-size:21px}.perf-card .kpis div{padding-left:8px;padding-right:6px}}
+.perf-table th:first-child,.perf-table td:first-child{position:sticky;left:0;background:inherit;z-index:1}
+.perf-table td:first-child{background:var(--white);font-weight:500}
+.perf-table th:first-child{background:#f7f9fb}
+.perf-period{margin:22px 0 10px;font-size:14.5px;color:var(--mute)}
+.ptable-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.perf-table{min-width:720px}
+.perf-table td,.perf-table th{white-space:nowrap}
+.perf-table td:not(:first-child){font-family:"Inter",var(--sans);font-variant-numeric:tabular-nums}
+.risk-box{margin:24px 0 0;padding:20px 22px;background:var(--white);border:1px solid var(--line);border-left:4px solid #b8893c;border-radius:8px;font-size:14px;color:var(--ink);max-width:60em}
+.risk-box h3{margin:0 0 10px;font-size:15.5px}
+.risk-box p{margin:0 0 8px;line-height:1.7}
+.risk-box p:last-child{margin:0}
 
 /* 文字說明：左標題右內容 */
 .explain{display:grid;grid-template-columns:1fr 2fr;gap:12px 56px}
@@ -162,6 +178,21 @@ function firstSentence(x){
   const f = m ? m[0].trim() : String(x || "");
   return f.length > 12 ? f : String(x || "");
 }
+function pt(k){ const T = window.PERF_TEXT || {}; const p = T[CUR] || T["en"] || {}; return p[k] != null ? p[k] : ((T["zh-Hant"] || {})[k] || ""); }
+function marketName(id){
+  const M = window.MARKETS, m = M && (M.markets || []).find(x => x.id === id);
+  return m ? (m[CUR] || m.en || id) : ((pt("mk") || {})[id] || id);
+}
+function perfTable(rows){
+  const cols = ["trades","tpwin","avg","ret","dd","streak","pf"];
+  return `<div class="ptable-wrap"><table class="ptable perf-table"><thead><tr><th>${esc(t("sp_perf_market"))}</th>${cols.map(k => `<th>${esc(t("sp_perf_" + k))}</th>`).join("")}</tr></thead><tbody>${
+    rows.map(r => `<tr><td>${esc(marketName(r.m))}</td>${cols.map(k => `<td>${esc(r[k])}</td>`).join("")}</tr>`).join("")
+  }</tbody></table></div>`;
+}
+function riskBox(){
+  const terms = "terms.html" + (CUR === "zh-Hant" ? "" : "?lang=" + CUR);
+  return `<div class="risk-box" role="note"><h3>${esc(pt("risk_title"))}</h3>${(pt("risk") || []).map(x => `<p>${esc(x)}</p>`).join("")}<p><a href="${terms}">${esc(pt("terms"))}</a></p></div>`;
+}
 function kpi(v, label){ return `<div><b>${esc(v)}</b><span>${esc(label)}</span></div>`; }
 function cell(v, label){ return `<div><span>${esc(label)}</span>${v ? `<b>${esc(v)}</b>` : `<b class="empty">${esc(t("sp_perf_none"))}</b>`}</div>`; }
 function paramRows(list){
@@ -195,14 +226,20 @@ function render(){
   document.title = s.name + "｜" + t("brand");
   document.querySelector('meta[name="description"]').content = s.how;
   const P = PERF[s.code] || {};
-  const hasPerf = ["tpwin","avg","ret","dd","trades","pf","streak"].some(k => P[k]);
+  const rows = Array.isArray(P.rows) ? P.rows : [];
+  const hasPerf = rows.length > 0 || ["tpwin","avg","ret","dd","trades","pf","streak"].some(k => P[k]);
   const group = t("group_" + s.group);
   const guide = CUR === "zh-Hant" ? "guide.html" : "guide-" + CUR + ".html";
   const own = PARAMS[s.code] || [], core = PARAMS._core || [];
   const zh = CUR === "zh-Hant" || CUR === "zh-Hans";
   const related = S.filter(x => x.group === s.group && x.code !== s.code).slice(0, 3);
 
-  const kpis = hasPerf
+  const R0 = rows[0];
+  const kpis = R0
+    ? `<div class="kpis">${kpi(R0.tpwin, t("sp_perf_tpwin"))}${kpi(R0.avg, t("sp_perf_avg"))}${kpi(R0.dd, t("sp_perf_dd"))}</div>
+       <p class="meta">${esc(t("sp_perf_period"))}：${esc(P.period)}　${esc(t("sp_perf_market"))}：${esc(marketName(R0.m))}${rows.length > 1 ? "<br>" + esc(pt("more").replace("{n}", rows.length - 1)) : ""}<br>${esc(t("sp_perf_source"))}：${esc(pt("source"))}</p>
+       <p class="meta warn">${esc(pt("card"))}</p>`
+    : hasPerf
     ? `<div class="kpis">${kpi(P.tpwin || "—", t("sp_perf_tpwin"))}${kpi(P.avg || P.ret || "—", P.avg ? t("sp_perf_avg") : t("sp_perf_ret"))}${kpi(P.dd || "—", t("sp_perf_dd"))}</div>
        <p class="meta">${P.period ? esc(t("sp_perf_period")) + "：" + esc(P.period) + "　" : ""}${P.market ? esc(t("sp_perf_market")) + "：" + esc(P.market) : ""}<br>${esc(t("sp_perf_source"))}：${esc(P.source || t("sp_perf_nosource"))}</p>`
     : `<div class="pending">${esc(t("sp_perf_pending"))}</div>`;
@@ -236,13 +273,16 @@ function render(){
   <div class="wrap">
     <h2>${esc(t("sp_perf"))}</h2>
     <p class="lead">${esc(t("sp_tpwin_note"))}</p>
-    <div class="perf-grid">
+    ${rows.length ? `<p class="perf-period">${esc(t("sp_perf_period"))}：${esc(P.period)}</p>
+    ${perfTable(rows)}
+    <p class="fine">${esc(t("sp_perf_source"))}：${esc(pt("source"))}<br>${esc(pt("picked"))}</p>
+    ${riskBox()}` : `<div class="perf-grid">
       ${cell(P.period, t("sp_perf_period"))}${cell(P.market, t("sp_perf_market"))}${cell(P.trades, t("sp_perf_trades"))}
       ${cell(P.tpwin, t("sp_perf_tpwin"))}${cell(P.avg, t("sp_perf_avg"))}${cell(P.ret, t("sp_perf_ret"))}
       ${cell(P.dd, t("sp_perf_dd"))}${cell(P.streak, t("sp_perf_streak"))}${cell(P.pf, t("sp_perf_pf"))}
     </div>
     ${P.curve ? `<figure class="curve"><img src="perf/${esc(P.curve)}" alt="${esc(t("sp_perf_curve"))}" loading="lazy"></figure>` : ""}
-    <p class="fine">${hasPerf ? esc(t("sp_perf_source")) + "：" + esc(P.source || t("sp_perf_nosource")) + "<br>" : ""}${esc(t("sp_perf_disclaimer"))}${P.note ? "<br>" + esc(P.note).replace(/\n/g, "<br>") : ""}</p>
+    <p class="fine">${hasPerf ? esc(t("sp_perf_source")) + "：" + esc(P.source || t("sp_perf_nosource")) + "<br>" : ""}${esc(t("sp_perf_disclaimer"))}${P.note ? "<br>" + esc(P.note).replace(/\n/g, "<br>") : ""}</p>`}
   </div>
 </section>
 
