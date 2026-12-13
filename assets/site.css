@@ -190,3 +190,134 @@ footer .brand i{background:var(--navy-2);box-shadow:inset 0 0 0 1px #3a6a99}
 .mkt-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:-6px 0 20px}
 .mkt-row label{font-size:14.5px;color:var(--ink);font-weight:500}
 .mkt-row .small{flex-basis:100%}
+
+/* 篩選時，被隱藏的列不算：最後一列看得到的列不要底線 */
+.lib li:nth-last-child(1 of :not([hidden])){border-bottom:0}
+
+/* =====================================================================================
+   策略說明頁（s/<代碼>.html）：原本寫在 strategy.html 裡面的樣式
+   ===================================================================================== */
+.crumb{font-size:14px;color:var(--mute);padding-top:28px}
+.crumb a{color:var(--slate);text-decoration:none}
+.crumb a:hover{color:var(--ink);text-decoration:underline}
+.crumb span{margin:0 8px;color:var(--line)}
+.sp-hero{padding:20px 0 64px}
+.sp-hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start}
+@media (max-width:900px){.sp-hero .wrap{grid-template-columns:1fr;gap:32px}}
+.sp-hero h1{font-size:clamp(30px,4vw,44px);line-height:1.25;margin:14px 0 16px;letter-spacing:-.03em}
+.sp-hero .lead{margin:0 0 24px;max-width:34em;font-size:17.5px;color:var(--slate)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 28px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14.5px}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-weight:500;color:var(--ink);font-size:15.5px}
+.facts span{color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:-12px 0 28px}
+.chips span{font-size:13px;color:var(--navy);background:#e3ebf4;border-radius:4px;padding:2px 9px}
+.buy-note{font-size:13.5px;color:var(--mute);margin:4px 0 0}
+
+/* 右側績效摘要卡 */
+.perf-card{background:var(--navy);color:#c3d1e0;border-radius:10px;padding:28px}
+.perf-card h2{color:#fff;font-size:18px;margin:0 0 18px;letter-spacing:-.01em}
+.perf-card .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--navy-line)}
+.perf-card .kpis div{padding:18px 12px 4px 0;border-right:1px solid var(--navy-line);padding-left:12px}
+.perf-card .kpis div:first-child{padding-left:0}
+.perf-card .kpis div:last-child{border-right:0}
+.perf-card .kpis b{display:block;font-family:"Inter",var(--sans);font-weight:500;font-size:28px;line-height:1.15;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.perf-card .kpis span{font-size:13px;color:#a9bbd0}
+.perf-card .pending{border:1px dashed var(--navy-line);border-radius:8px;padding:22px;text-align:center;color:#c3d1e0;font-size:15px}
+.perf-card .meta{font-size:13px;color:#a9bbd0;margin:16px 0 0;line-height:1.6}
+.perf-card a{color:#e9d6b4}
+
+/* 績效完整表 */
+.perf-grid{display:grid;grid-template-columns:repeat(3,1fr);background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.perf-grid div{padding:20px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.perf-grid div:nth-child(3n){border-right:0}
+.perf-grid div:nth-last-child(-n+3){border-bottom:0}
+.perf-grid span{display:block;font-size:13.5px;color:var(--mute)}
+.perf-grid b{display:block;font-family:"Inter",var(--sans);font-weight:500;font-size:24px;color:var(--ink);letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.perf-grid b.empty{font-family:var(--sans);font-size:15px;color:var(--mute);font-weight:400;letter-spacing:0}
+@media (max-width:620px){.perf-grid{grid-template-columns:1fr 1fr}.perf-grid div:nth-child(3n){border-right:1px solid var(--line)}.perf-grid div:nth-child(2n){border-right:0}.perf-grid div:nth-last-child(-n+3){border-bottom:1px solid var(--line)}.perf-grid div:nth-last-child(-n+2){border-bottom:0}}
+.curve{margin:20px 0 0;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:16px}
+.curve img{display:block;width:100%;height:auto;border-radius:6px}
+.fine{font-size:13.5px;color:var(--mute);margin:16px 0 0;max-width:52em}
+.perf-card .meta.warn{color:#e9d6b4;margin-top:10px}
+.sp-hero .wrap > *{min-width:0}
+.perf-card .kpis{grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr) minmax(0,.85fr)}
+.perf-card .kpis b{white-space:nowrap;overflow:hidden}
+@media (max-width:1040px){.sp-hero .wrap{grid-template-columns:1fr;gap:32px}}
+@media (max-width:620px){.perf-card{padding:22px 18px}.perf-card .kpis div{padding-left:8px;padding-right:6px}}
+@media (max-width:400px){.perf-card{padding:20px 14px}.perf-card .kpis div{padding-left:6px;padding-right:4px}}
+.perf-table th:first-child,.perf-table td:first-child{position:sticky;left:0;background:inherit;z-index:1}
+.perf-table td:first-child{background:var(--white);font-weight:500}
+.perf-table th:first-child{background:#f7f9fb}
+.perf-period{margin:22px 0 10px;font-size:14.5px;color:var(--mute)}
+.ptable-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.perf-table{min-width:720px}
+.perf-table td,.perf-table th{white-space:nowrap}
+.perf-table td:not(:first-child){font-family:"Inter",var(--sans);font-variant-numeric:tabular-nums}
+.risk-box{margin:24px 0 0;padding:20px 22px;background:var(--white);border:1px solid var(--line);border-left:4px solid #b8893c;border-radius:8px;font-size:14px;color:var(--ink);max-width:60em}
+.risk-box h3{margin:0 0 10px;font-size:15.5px}
+.risk-box p{margin:0 0 8px;line-height:1.7}
+.risk-box p:last-child{margin:0}
+
+/* 文字說明：左標題右內容 */
+.explain{display:grid;grid-template-columns:1fr 2fr;gap:12px 56px}
+.explain h3{font-size:18px;margin:0;padding:22px 0;border-top:1px solid var(--line)}
+.explain p{margin:0;padding:22px 0;border-top:1px solid var(--line);white-space:pre-line}
+@media (max-width:800px){.explain{grid-template-columns:1fr;gap:0}.explain h3{padding-bottom:4px}.explain p{border-top:0;padding-top:4px}}
+
+/* 建議設定 */
+.rec{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px}
+.rec div{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.rec span{display:block;font-size:13.5px;color:var(--mute)}
+.rec b{display:block;font-weight:500;color:var(--ink);font-size:16.5px;margin-top:4px}
+.rec b.empty{color:var(--mute);font-weight:400;font-size:15px}
+@media (max-width:900px){.rec{grid-template-columns:1fr 1fr}}
+
+/* 參數表 */
+.ptable{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14.5px}
+.ptable th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:12px 16px;background:#f7f9fb;border-bottom:1px solid var(--line)}
+.ptable td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.ptable tr:last-child td{border-bottom:0}
+.ptable td.g{background:var(--mist);color:var(--ink);font-weight:500;font-size:13.5px}
+.ptable code{font-family:"Inter",var(--sans);font-size:13px;color:var(--ink);background:var(--mist);padding:1px 6px;border-radius:4px;word-break:break-all}
+.ptable td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:620px){.ptable th:nth-child(1),.ptable td:nth-child(1){display:none}}
+details.core{margin-top:16px}
+details.core summary{cursor:pointer;color:var(--ink);font-weight:500;padding:10px 0}
+.ver{white-space:pre-line;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:0}
+
+.related{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.related a{display:block;height:100%;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px 20px;text-decoration:none}
+.related a:hover{border-color:var(--ink)}
+.related b{display:block;font-weight:500;color:var(--ink);margin:8px 0 4px}
+.related span.tf{font-size:13px;color:var(--mute)}
+@media (max-width:900px){.related{grid-template-columns:1fr}}
+.h2-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.h2-row a{font-size:14.5px;color:var(--navy)}
+.cta-band .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta-band h2{margin:0 0 6px}
+.cta-band p{margin:0;color:#b3c3d6}
+
+/* =====================================================================================
+   安裝手冊、使用條款（guide.html、terms.html）
+   這兩種頁面有自己的簡單版面（跟改版前一樣）。這一塊的每一條規則都限定在 <html class="doc"> 底下，
+   不會影響其他頁面；開頭幾條是把上面全站的設定還原成這兩種頁面原本的樣子。
+   ===================================================================================== */
+html.doc{scroll-behavior:auto;scroll-padding-top:auto;--white:#fff;--mist:#eef1f5;--line:#d8dee6;--ink:#0f2740;--slate:#4a5a6e;--mute:#5f6e80;--navy:#0b3256;--brass:#b48c50;--brass-ink:#8a6630}
+.doc *{box-sizing:content-box}
+.doc body{margin:0;background:var(--white);color:var(--slate);font-family:"Inter","Noto Sans TC","Noto Sans SC","Noto Sans KR","Noto Sans JP",system-ui,sans-serif;font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased;text-rendering:auto}
+.doc .top{border-bottom:1px solid var(--line);background:#fff}
+.doc .wrap{max-width:780px;margin:0 auto;padding:0 24px}
+.doc header{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.doc header a{text-decoration:none;color:var(--ink)} .doc .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:.08em;white-space:normal}
+.doc .brand i{display:block;width:22px;height:22px;border-radius:5px;background:var(--navy);position:relative}
+.doc .brand i::after{content:"";position:absolute;left:10px;top:4px;width:2px;height:14px;background:var(--brass)}
+.doc .brand i::before{content:"";position:absolute;left:7px;top:8px;width:8px;height:6px;background:var(--brass);border-radius:1px}
+.doc .langs a{font-size:14px;margin-left:12px;color:var(--mute)} .doc .langs a.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--brass)}
+.doc main{padding:24px 0 72px}
+.doc h1,.doc h2,.doc h3{color:var(--ink);line-height:1.35;font-weight:500;letter-spacing:-.02em} .doc h1{font-size:32px} .doc h2{font-size:24px;margin:44px 0 .83em;padding-top:28px;border-top:1px solid var(--line)} .doc h3{font-size:19px;margin-top:28px}
+.doc code{background:var(--mist);color:var(--ink);padding:1px 6px;border-radius:4px;font-size:.92em}
+.doc blockquote{margin:18px 0;padding:14px 18px;background:var(--mist);border-left:3px solid var(--brass);border-radius:4px;color:var(--ink)}
+.doc .row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.doc a{color:var(--navy)}
+.doc :focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
