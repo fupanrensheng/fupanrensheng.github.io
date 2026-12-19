@@ -1,0 +1,5 @@
+# Keep text files with LF line endings everywhere, so the generated pages are byte-identical on every computer.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.xlsx binary
