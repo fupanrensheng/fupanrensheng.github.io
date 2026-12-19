@@ -5,202 +5,221 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Session High/Low Sweep + Structure Confirmation｜FuPan Life</title>
-<meta name="description" content="- First it marks the highs and lows to watch today: the Asian session, the London session, the previous trading day&#39;s high and low, plus the recent 1-hour and 4-hour swing highs and lows. Only levels price has not touched yet are counted.
-- After 09:30 New York time, when price touches a high above it prepares to sell, and when it touches a low below it prepares to buy (a wick touch counts). You can set a reference index (default S&amp;P US500); a sweep on either of the two instruments counts.
-- 5-minute confirmation: after the sweep, a 5-minute candle must close through the nearest swing point (structure break), or close through a gap in the same direction (gap reversal). With a reference index, both must confirm the same direction, and it must be done before 10:30, otherwise it does not trade that day.
-- Wait for a pullback: price returns to the halfway point of the move (equilibrium), or to a 5-minute gap.
-- 1-minute entry: first a structure break in the pullback direction, then a structure break back in the original direction, and it enters at market on the next bar&#39;s open. If price goes beyond the sweep&#39;s extreme before entry, this setup is cancelled.
-- The stop-loss goes beyond the highest point between the two structure breaks (the lowest point for buys). If the stop would be too close, it does not trade.
-- The take-profit is the nearest untouched high or low on the opposite side, at least 1 times the stop distance away; if none is found, it does not trade. You can turn on partial exits: close half at the first target, move the stop on the rest to the entry price, then aim for the second target.
-- You can turn on a 1-hour trend filter so it only trades in the same direction as the 1-hour structure.
-- At most 1 trade a day, and anything still open at 16:00 New York time is closed, with no overnight holding. The chart draws the highs and lows, sweep points, confirmation lines, equilibrium, entry, stop-loss and take-profit.">
-<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../../s/y1.html","zh-Hans":"../../zh-hans/s/y1.html","en":"y1.html","ko":"../../ko/s/y1.html","ja":"../../ja/s/y1.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0b3256">
+<title>Session High/Low Sweep + Structure Confirmation – MT5 EA | FuPan Life</title>
+<meta name="description" content="First it marks the highs and lows to watch today: the Asian session, the London session, the previous trading day&#39;s high and low… MT5 EA. No profit guarantee.">
+<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../../s/y1.html","zh-Hans":"../../zh-hans/s/y1.html","en":"y1.html","ko":"../../ko/s/y1.html","ja":"../../ja/s/y1.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
+<link rel="canonical" href="https://fupanrensheng.github.io/en/s/y1.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/y1.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://fupanrensheng.github.io/zh-hans/s/y1.html">
+<link rel="alternate" hreflang="en" href="https://fupanrensheng.github.io/en/s/y1.html">
+<link rel="alternate" hreflang="ko" href="https://fupanrensheng.github.io/ko/s/y1.html">
+<link rel="alternate" hreflang="ja" href="https://fupanrensheng.github.io/ja/s/y1.html">
+<link rel="alternate" hreflang="x-default" href="https://fupanrensheng.github.io/s/y1.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FuPan Life 復盤人生">
+<meta property="og:title" content="Session High/Low Sweep + Structure Confirmation – MT5 EA | FuPan Life">
+<meta property="og:description" content="First it marks the highs and lows to watch today: the Asian session, the London session, the previous trading day&#39;s high and low… MT5 EA. No profit guarantee.">
+<meta property="og:url" content="https://fupanrensheng.github.io/en/s/y1.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css">
-<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="../../assets/site.css?v=ed71d4dc">
+<script src="../../assets/site.js?v=c20e1b0c" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strategy Library","item":"https://fupanrensheng.github.io/en/"},{"@type":"ListItem","position":2,"name":"Session High/Low Sweep + Structure Confirmation","item":"https://fupanrensheng.github.io/en/s/y1.html"}]}</script>
 </head>
-<body>
-<div class="bar">
-  <div class="wrap">
-    <a class="brand" href="../" id="homeLink"><i aria-hidden="true"></i>復盤人生</a>
-    <nav>
-      <a href="../#library" class="keep" id="libLink">Strategy Library</a>
-      <a href="../#pricing" id="priceLink">Plans</a>
-      <select class="lang" id="lang" aria-label="Language">
-        <option value="zh-Hant" data-href="../../s/y1.html">繁體中文</option>
-        <option value="zh-Hans" data-href="../../zh-hans/s/y1.html">简体中文</option>
-        <option value="en" data-href="y1.html" selected>English</option>
-        <option value="ko" data-href="../../ko/s/y1.html">한국어</option>
-        <option value="ja" data-href="../../ja/s/y1.html">日本語</option>
-      </select>
+<body class="has-buybar">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="bar" id="top">
+  <div class="wrap bar-in">
+    <a class="brand" href="../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b><small lang="en">FuPan Life</small></a>
+    <nav class="nav" aria-label="Menu">
+      <a href="../#library">Strategy Library</a>
+      <a href="../#pricing">Plans</a>
+      <a href="../#start">How to Start</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../guide.html">Install guide</a>
     </nav>
+    <div class="bar-end">
+      <select class="lang" id="lang" aria-label="Language"><option value="zh-Hant" data-href="../../s/y1.html" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="../../zh-hans/s/y1.html" lang="zh-Hans">简体中文</option><option value="en" data-href="y1.html" lang="en" selected>English</option><option value="ko" data-href="../../ko/s/y1.html" lang="ko">한국어</option><option value="ja" data-href="../../ja/s/y1.html" lang="ja">日本語</option></select>
+      <a class="cta sm" href="../#pricing">Plans</a>
+      <details class="menu">
+        <summary aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></summary>
+        <div class="menu-panel">
+          <nav aria-label="Menu"><a href="../#library">Strategy Library</a><a href="../#pricing">Plans</a><a href="../#start">How to Start</a><a href="../#faq">FAQ</a><a href="../guide.html">Install guide</a></nav>
+          <div class="langs" aria-label="Language" role="group"><a href="../../s/y1.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../zh-hans/s/y1.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="y1.html" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="../../ko/s/y1.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="../../ja/s/y1.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="main">
+<nav class="wrap crumb" aria-label="Breadcrumb"><ol>
+  <li><a href="../#library">Strategy Library</a></li>
+  <li>SMC Liquidity</li>
+  <li><span aria-current="page">Session High/Low Sweep + Structure Confirmation</span></li>
+</ol></nav>
+<section class="sp-hero" aria-labelledby="h-name">
+  <div class="wrap sp-hero-in">
+    <div>
+      <div class="sp-tags"><span class="code" title="Code">Y1</span><a class="tag" href="../#library">SMC Liquidity</a><span class="st weak">Did poorly in our own tests</span></div>
+      <h1 id="h-name">Session High/Low Sweep + Structure Confirmation</h1>
+      <p class="intro">First it marks the highs and lows to watch today: the Asian session, the London session, the previous trading day&#39;s high and low…</p>
+      <dl class="facts"><div><dt>Timeframe</dt><dd>M1 (also looks at M5, H1, H4)</dd></div><div><dt>Gaps and slippage can make the actual loss larger</dt><dd>Every order is sent with a stop-loss price</dd></div><div><dt>Both need a license key</dt><dd>Works on demo and live accounts</dd></div></dl>
+      <p class="fits"><b>Suitable markets</b><span>Nasdaq 100</span><span>S&amp;P 500</span></p>
+      <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=fYpVGzPKj0WURAlqYBlGEA%3D%3D">Subscribe to this one</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D">Subscribe to the whole SMC Liquidity category</a></div>
+      <ul class="buy-notes">
+        <li>Opens the Gumroad checkout with &quot;時段高低點掃單＋結構確認 [Y1]&quot; already selected. Single strategy: US$49/month.</li>
+        <li class="launch-note">Launch offer: 50% off the first month of a monthly plan, applied automatically.</li>
+        <li>There is no free trial; demo accounts need a subscription too. <a href="../#pricing">See all plans</a></li>
+      </ul>
+    </div>
+    <aside class="status-card" aria-labelledby="pcT">
+      <h2 id="pcT">Performance</h2>
+      <p><span class="st weak">Did poorly in our own tests</span></p>
+      <p>It did poorly in our own tests (a loss, or below our own bar), so no figures are shown here. The details are under &quot;When it loses&quot; below.</p>
+      <a href="#risk-text">When it loses</a>
+    </aside>
+  </div>
+</section>
+<div class="subnav" aria-label="Session High/Low Sweep + Structure Confirmation">
+  <div class="wrap subnav-in">
+    <a class="jump" href="#perf">Performance</a>
+    <a class="jump" href="#how">What it is</a>
+    <a class="jump" href="#settings">Adjustable parameters</a>
+    <span class="price-note">US$49/month</span>
+    <a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=fYpVGzPKj0WURAlqYBlGEA%3D%3D">Subscribe to this one</a>
   </div>
 </div>
 
-<main id="app">
-<div class="wrap crumb"><a href="../#library">Strategy Library</a><span>/</span>SMC Liquidity<span>/</span>Session High/Low Sweep + Structure Confirmation</div>
-<header class="sp-hero">
+<section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
-    <div>
-      <span class="tag SMC">SMC Liquidity</span>
-      <h1>Session High/Low Sweep + Structure Confirmation</h1>
-      <p class="lead">- First it marks the highs and lows to watch today: the Asian session, the London session, the previous trading day&#39;s high and low, plus the recent 1-hour and 4-hour swing highs and lows.</p>
-      <div class="facts">
-        <div><b>M1 (also looks at M5, H1, H4)</b><span>Timeframe</span></div>
-        <div><b>Every trade has a stop loss</b><span>Set when the order is placed</span></div>
-        <div><b>Works on demo and live accounts</b><span>Same license key</span></div>
-      </div>
-      <div class="chips" aria-label="Suitable markets"><span>Nasdaq 100</span><span>S&amp;P 500</span></div>
-      <a class="cta" href="https://fupanren.gumroad.com/l/single">Subscribe to this one</a><a class="cta ghost" href="../#pricing">See all plans</a>
-      <p class="buy-note">US$49 per month for a single strategy. This one is also included in the category bundles and the all-strategies plan.</p>
-    </div>
-    <aside class="perf-card" aria-labelledby="pcT">
-      <h2 id="pcT">Performance</h2>
-      <div class="kpis"><div><b>51.7%</b><span>Take-profit hit rate</span></div><div><b>US$28.97</b><span>Average per trade</span></div><div><b>6.6%</b><span>Max drawdown</span></div></div>
-       <p class="meta">Backtest period：2021.01–2026.11　Market tested：Apple (AAPL)<br>3 more test markets below<br>Data source：Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)</p>
-       <p class="meta warn">Selected backtest results. Past performance does not indicate future results, and profit is not guaranteed.</p>
-      <p class="meta"><a href="#perf">See the full numbers</a></p>
-    </aside>
-  </div>
-</header>
-
-<section class="band mist" id="perf">
-  <div class="wrap">
-    <h2>Performance</h2>
-    <p class="lead">The take-profit hit rate counts only trades that actually hit the take-profit. Break-even exits and small gains do not count as wins.</p>
-    <p class="perf-period">Backtest period：2021.01–2026.11</p>
-    <div class="ptable-wrap"><table class="ptable perf-table"><thead><tr><th>Market tested</th><th>Number of trades</th><th>Take-profit hit rate</th><th>Average per trade</th><th>Return</th><th>Max drawdown</th><th>Longest losing streak</th><th>Profit factor</th></tr></thead><tbody>
-      <tr><td>Apple (AAPL)</td><td>845</td><td>51.7%</td><td>US$28.97</td><td>+244.8%</td><td>6.6%</td><td>7</td><td>3.49</td></tr>
-      <tr><td>Nasdaq 100</td><td>1,030</td><td>48.2%</td><td>US$46.11</td><td>+474.9%</td><td>8.8%</td><td>4</td><td>2.77</td></tr>
-      <tr><td>Silver</td><td>1,044</td><td>55.5%</td><td>US$49.55</td><td>+517.3%</td><td>9.7%</td><td>6</td><td>2.69</td></tr>
-      <tr><td>Bitcoin</td><td>1,133</td><td>54.7%</td><td>US$43.27</td><td>+490.3%</td><td>8.7%</td><td>5</td><td>3.15</td></tr>
-    </tbody></table></div>
-    <p class="fine">Data source：Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)<br>For each method, only the test markets the operator selected as the better performers are listed. Markets not listed may have performed noticeably worse. Returns are based on a starting balance of US$10,000.</p>
+    <h2 id="h-perf">Performance</h2>
+    <div class="status-card"><p><span class="st weak">Did poorly in our own tests</span></p><p>It did poorly in our own tests (a loss, or below our own bar), so no figures are shown here. The details are under &quot;When it loses&quot; below.</p></div>
     <div class="risk-box" role="note">
-      <h3>Risk disclosure</h3>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>Risk disclosure</h3>
       <p>The figures above come from backtests on historical data, not from a live trading account, and they are the better results the operator selected from several test markets. They may overstate real performance.</p>
       <p>Past performance does not indicate future results. Neither this website nor any of the trading robots guarantees a profit or protects you from losses. Leveraged products such as forex, CFDs and cryptocurrencies carry a high level of risk, and you can lose all of your capital.</p>
       <p>Live trading is affected by slippage, spreads, commissions, swap fees, broker pricing and execution speed, so real results can differ greatly from a backtest.</p>
       <p>Content on this website explains trading methods only. It is not investment advice or a personal recommendation to buy or sell anything. Trade only with money you can afford to lose, and consult a qualified professional if you need advice.</p>
-      <p><a href="../../terms.html">Read the full Terms of Use and Risk Disclosure</a></p>
+      <p><a href="../terms.html">Read the full Terms of Use and Risk Disclosure</a></p>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="how" aria-labelledby="h-how">
   <div class="wrap">
-    <h2>What it is</h2>
-    <div class="explain" style="margin-top:28px">
-      <h3>How it works</h3><p>- First it marks the highs and lows to watch today: the Asian session, the London session, the previous trading day&#39;s high and low, plus the recent 1-hour and 4-hour swing highs and lows. Only levels price has not touched yet are counted.
-- After 09:30 New York time, when price touches a high above it prepares to sell, and when it touches a low below it prepares to buy (a wick touch counts). You can set a reference index (default S&amp;P US500); a sweep on either of the two instruments counts.
-- 5-minute confirmation: after the sweep, a 5-minute candle must close through the nearest swing point (structure break), or close through a gap in the same direction (gap reversal). With a reference index, both must confirm the same direction, and it must be done before 10:30, otherwise it does not trade that day.
-- Wait for a pullback: price returns to the halfway point of the move (equilibrium), or to a 5-minute gap.
-- 1-minute entry: first a structure break in the pullback direction, then a structure break back in the original direction, and it enters at market on the next bar&#39;s open. If price goes beyond the sweep&#39;s extreme before entry, this setup is cancelled.
-- The stop-loss goes beyond the highest point between the two structure breaks (the lowest point for buys). If the stop would be too close, it does not trade.
-- The take-profit is the nearest untouched high or low on the opposite side, at least 1 times the stop distance away; if none is found, it does not trade. You can turn on partial exits: close half at the first target, move the stop on the rest to the entry price, then aim for the second target.
-- You can turn on a 1-hour trend filter so it only trades in the same direction as the 1-hour structure.
-- At most 1 trade a day, and anything still open at 16:00 New York time is closed, with no overnight holding. The chart draws the highs and lows, sweep points, confirmation lines, equilibrium, entry, stop-loss and take-profit.</p>
-      <h3>Suits</h3><p>US index day trading. The default is trading the Nasdaq (NAS100) with the S&amp;P (US500) as the reference index, and it can be reversed. It can be used on gold, but leave the reference index blank and make the minimum stop smaller. Suits people who only watch the market around the New York open and can accept many days with no trade.</p>
-      <h3>Trade frequency</h3><p>Very low: at most 1 trade a day. On many days a sweep happens but no confirmation or pullback follows, so most days there is no order.</p>
-      <h3>When it loses</h3><p>- We tested four versions on historical data of the Nasdaq, the S&amp;P and gold (main version, partial exits, no reference index, with a 1-hour trend), and the long-term average of all of them lost money. Only the most recent period looked better, but the earlier years did not, so it looks unstable.
-- The share of trades that reach take-profit is low. Most trades exit at the stop-loss or are closed when time runs out, and losing streaks can last a long time.
-- It is not clearly better than picking long or short at random, which means its direction call may have no edge.
-- There are very few trades, so over a year the number of trades is small and good or bad results can easily be just luck.
-- Turning on partial exits or the 1-hour trend did not make the long-term backtest result profitable.
-- A sweep counts when a wick touches the level. The highs, lows, swing points and equilibrium are calculated by fixed rules, so they may not match the levels a person picks by hand on a chart.
-- The reference index symbol must match your broker&#39;s (for example US500, SPX500, US500.cash). If it cannot be found, the EA refuses to start.
-- The default minimum stop is the distance used for the Nasdaq. You must change it for other instruments, otherwise it may almost never trade, or the stop may be so small that the spread eats it.
-- New York time is calculated from how many hours the platform time is ahead of New York (default 7), and it can also be set to automatic. In the few weeks when US and European daylight saving differ, or when the broker uses a different time zone, the sessions can be off by 1 hour.
-- The state is kept inside the EA, so restarting the EA in the middle of the day recalculates it, and it may miss a signal or wait for a sweep again.
-- At opening gaps or on major news, the fill price can be much worse than the stop. The backtest used CFD quotes, not futures.
-- It is only a tool and does not guarantee profit. Please try it on a demo account first.</p>
-      <h3>File</h3><p><code>TM_S_Y1_SessionSweepConfirm.ex5</code></p>
+    <h2 id="h-how">What it is</h2>
+    <div class="explain">
+      <h3>How it works</h3><div class="body"><ul><li>First it marks the highs and lows to watch today: the Asian session, the London session, the previous trading day&#39;s high and low, plus the recent 1-hour and 4-hour swing highs and lows. Only levels price has not touched yet are counted.</li><li>After 09:30 New York time, when price touches a high above it prepares to sell, and when it touches a low below it prepares to buy (a wick touch counts). You can set a reference index (default S&amp;P US500); a sweep on either of the two instruments counts.</li><li>5-minute confirmation: after the sweep, a 5-minute candle must close through the nearest swing point (structure break), or close through a gap in the same direction (gap reversal). With a reference index, both must confirm the same direction, and it must be done before 10:30, otherwise it does not trade that day.</li><li>Wait for a pullback: price returns to the halfway point of the move (equilibrium), or to a 5-minute gap.</li><li>1-minute entry: first a structure break in the pullback direction, then a structure break back in the original direction, and it enters at market on the next bar&#39;s open. If price goes beyond the sweep&#39;s extreme before entry, this setup is cancelled.</li><li>The stop-loss goes beyond the highest point between the two structure breaks (the lowest point for buys). If the stop would be too close, it does not trade.</li><li>The take-profit is the nearest untouched high or low on the opposite side, at least 1 times the stop distance away; if none is found, it does not trade. You can turn on partial exits: close half at the first target, move the stop on the rest to the entry price, then aim for the second target.</li><li>You can turn on a 1-hour trend filter so it only trades in the same direction as the 1-hour structure.</li><li>At most 1 trade a day, and anything still open at 16:00 New York time is closed, with no overnight holding. The chart draws the highs and lows, sweep points, confirmation lines, equilibrium, entry, stop-loss and take-profit.</li></ul></div>
+      <h3>Suits</h3><div class="body"><p>US index day trading. The default is trading the Nasdaq (NAS100) with the S&amp;P (US500) as the reference index, and it can be reversed. It can be used on gold, but leave the reference index blank and make the minimum stop smaller. Suits people who only watch the market around the New York open and can accept many days with no trade.</p></div>
+      <h3>Trade frequency</h3><div class="body"><p>Very low: at most 1 trade a day. On many days a sweep happens but no confirmation or pullback follows, so most days there is no order.</p></div>
+      <h3 id="risk-text">When it loses</h3><div class="body"><ul><li>We tested four versions on historical data of the Nasdaq, the S&amp;P and gold (main version, partial exits, no reference index, with a 1-hour trend), and the long-term average of all of them lost money. Only the most recent period looked better, but the earlier years did not, so it looks unstable.</li><li>The share of trades that reach take-profit is low. Most trades exit at the stop-loss or are closed when time runs out, and losing streaks can last a long time.</li><li>It is not clearly better than picking long or short at random, which means its direction call may have no edge.</li><li>There are very few trades, so over a year the number of trades is small and good or bad results can easily be just luck.</li><li>Turning on partial exits or the 1-hour trend did not make the long-term backtest result profitable.</li><li>A sweep counts when a wick touches the level. The highs, lows, swing points and equilibrium are calculated by fixed rules, so they may not match the levels a person picks by hand on a chart.</li><li>The reference index symbol must match your broker&#39;s (for example US500, SPX500, US500.cash). If it cannot be found, the EA refuses to start.</li><li>The default minimum stop is the distance used for the Nasdaq. You must change it for other instruments, otherwise it may almost never trade, or the stop may be so small that the spread eats it.</li><li>New York time is calculated from how many hours the platform time is ahead of New York (default 7), and it can also be set to automatic. In the few weeks when US and European daylight saving differ, or when the broker uses a different time zone, the sessions can be off by 1 hour.</li><li>The state is kept inside the EA, so restarting the EA in the middle of the day recalculates it, and it may miss a signal or wait for a sweep again.</li><li>At opening gaps or on major news, the fill price can be much worse than the stop. The backtest used CFD quotes, not futures.</li><li>It is only a tool and does not guarantee profit. Please try it on a demo account first.</li></ul></div>
+      <h3>File</h3><div class="body"><p><code>TM_S_Y1_SessionSweepConfirm.ex5</code></p></div>
     </div>
   </div>
 </section>
 
-<section class="band mist">
+<section class="band mist" id="settings" aria-labelledby="h-rec">
   <div class="wrap">
-    <h2>Recommended settings</h2>
-    <p class="lead">Check these items before you start. After subscribing, run it on a demo account for a while first.</p>
-    <div class="rec">
-      <div><span>Chart timeframe to attach it to</span><b>M1 (also looks at M5, H1, H4)</b></div>
-      <div><span>Recommended starting capital</span><b class="empty">Not provided yet</b></div>
-      <div><span>Recommended leverage</span><b class="empty">Not provided yet</b></div>
-      <div><span>Account type</span><b class="empty">Not provided yet</b></div>
-    </div>
-    <div class="h2-row"><h2 style="font-size:24px">Adjustable parameters</h2><a href="../guide.html">Setup guide</a></div>
-    <p class="lead" style="margin-bottom:20px">After attaching it to a chart, you can change these on the Inputs tab. If you change nothing, the defaults apply. Parameter descriptions are only available in Chinese for now.</p>
-    <table class="ptable"><thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">④ 策略：基本</td></tr>
-      <tr><td><code>InpMaxTradesPerDay</code></td><td>1</td><td>每天最多幾筆</td></tr>
-      <tr><td><code>InpPartner</code></td><td>US500</td><td>對照指數代號（找不到會自動試常見代號；空白＝不檢查兩個指數同方向）</td></tr>
-      <tr><td><code>InpUsePartials</code></td><td>false</td><td>分批：一半打第一目標，剩下移到保本、打第二目標</td></tr>
-      <tr><td><code>InpUseBias</code></td><td>false</td><td>只做跟 1 小時結構趨勢同方向的單</td></tr>
-      <tr><td class="g" colspan="3">⑤ 時段（紐約時間，HHMM）</td></tr>
-      <tr><td><code>InpAsiaStart</code></td><td>1800</td><td>亞洲盤開始（前一天）</td></tr>
-      <tr><td><code>InpAsiaEnd</code></td><td>300</td><td>亞洲盤結束</td></tr>
-      <tr><td><code>InpLondonStart</code></td><td>300</td><td>倫敦盤開始</td></tr>
-      <tr><td><code>InpLondonEnd</code></td><td>830</td><td>倫敦盤結束</td></tr>
-      <tr><td><code>InpSweepStart</code></td><td>930</td><td>開始找掃單</td></tr>
-      <tr><td><code>InpConfirmEnd</code></td><td>1030</td><td>5 分確認最晚時間（也是掃單最晚時間）</td></tr>
-      <tr><td><code>InpEntryEnd</code></td><td>1100</td><td>1 分進場訊號最晚時間</td></tr>
-      <tr><td><code>InpFlatTime</code></td><td>1600</td><td>強制平倉時間</td></tr>
-      <tr><td class="g" colspan="3">⑥ 結構參數</td></tr>
-      <tr><td><code>InpPreSweepMin</code></td><td>30</td><td>找極值時往掃單前多看幾分鐘</td></tr>
-      <tr><td><code>InpSwingSearch5m</code></td><td>48</td><td>5 分擺動點往回找幾根</td></tr>
-      <tr><td><code>InpFvgSearch5m</code></td><td>12</td><td>5 分缺口往回找幾根</td></tr>
-      <tr><td><code>InpH1SwingHours</code></td><td>24</td><td>1 小時擺動點只看最近幾小時</td></tr>
-      <tr><td><code>InpH4SwingDays</code></td><td>7</td><td>4 小時擺動點只看最近幾天（日曆天）</td></tr>
-      <tr><td><code>InpMinRR</code></td><td>1.0</td><td>目標至少要停損的幾倍遠</td></tr>
-      <tr><td><code>InpMinStop</code></td><td>0</td><td>最小停損距離（價格單位；0＝自動：NAS100 類 4.5、US500 類 1.5、黃金 0.75、其他 3 倍點差）</td></tr>
-      <tr><td class="g" colspan="3">⑦ 畫圖</td></tr>
-      <tr><td><code>InpDraw</code></td><td>true</td><td>在圖上畫出位置與步驟</td></tr>
-      <tr><td><code>InpCleanOnExit</code></td><td>false</td><td>移除 EA 時刪掉畫的物件</td></tr>
-    </tbody></table>
-    <details class="core"><summary>Common settings every robot has (lot size, risk, time)</summary><table class="ptable"><thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手數（下面的風險 % 是 0 時用）</td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每筆最多賠淨值幾 %（0 = 用固定手數）</td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手數上限</td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>當天虧損達淨值幾 % 就停止開新單（0 = 不限）</td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>點差超過幾點就不進場（0 = 不限）</td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>週五收盤前平倉（加密貨幣週末有開盤可關掉）</td></tr>
-      <tr><td class="g" colspan="3">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自動處理夏令時間（建議開著；關掉就用下面的固定時差）</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</td></tr>
-      <tr><td><code>InpMagic</code></td><td>TM_MAGIC_DEFAULT</td><td>識別碼（同一帳戶多支策略要不同）</td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允許滑價（點）</td></tr>
-    </tbody></table></details>
+    <h2 id="h-rec">Before you start</h2>
+    <p class="lead">After subscribing, run it on a demo account for a while, then decide on your position size.</p>
+    <dl class="rec">
+      <div><dt>Chart timeframe to attach it to</dt><dd>M1 (also looks at M5, H1, H4)</dd></div>
+      <div><dt>Default position size</dt><dd>0.01 lot per trade</dd></div>
+      <div><dt>Suitable instruments</dt><dd>Nasdaq 100, S&amp;P 500</dd></div>
+    </dl>
+    <div class="h2-row"><h2 id="h-params">Adjustable parameters</h2><a href="../guide.html">Setup guide</a></div>
+    <p class="lead">After attaching it to a chart, you can change these on the Inputs tab. If you change nothing, the defaults apply. In MT5&#39;s Inputs tab these settings are described in Traditional Chinese; the table below translates them.</p>
+    <div class="table-scroll"><table class="data params" aria-label="Adjustable parameters"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略：基本</td></tr>
+      <tr><td><code>InpMaxTradesPerDay</code></td><td>1</td><td><span lang="zh-Hant">每天最多幾筆</span></td></tr>
+      <tr><td><code>InpPartner</code></td><td>US500</td><td><span lang="zh-Hant">對照指數代號（找不到會自動試常見代號；空白＝不檢查兩個指數同方向）</span></td></tr>
+      <tr><td><code>InpUsePartials</code></td><td>false</td><td><span lang="zh-Hant">分批：一半打第一目標，剩下移到保本、打第二目標</span></td></tr>
+      <tr><td><code>InpUseBias</code></td><td>false</td><td><span lang="zh-Hant">只做跟 1 小時結構趨勢同方向的單</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑤ 時段（紐約時間，HHMM）</td></tr>
+      <tr><td><code>InpAsiaStart</code></td><td>1800</td><td><span lang="zh-Hant">亞洲盤開始（前一天）</span></td></tr>
+      <tr><td><code>InpAsiaEnd</code></td><td>300</td><td><span lang="zh-Hant">亞洲盤結束</span></td></tr>
+      <tr><td><code>InpLondonStart</code></td><td>300</td><td><span lang="zh-Hant">倫敦盤開始</span></td></tr>
+      <tr><td><code>InpLondonEnd</code></td><td>830</td><td><span lang="zh-Hant">倫敦盤結束</span></td></tr>
+      <tr><td><code>InpSweepStart</code></td><td>930</td><td><span lang="zh-Hant">開始找掃單</span></td></tr>
+      <tr><td><code>InpConfirmEnd</code></td><td>1030</td><td><span lang="zh-Hant">5 分確認最晚時間（也是掃單最晚時間）</span></td></tr>
+      <tr><td><code>InpEntryEnd</code></td><td>1100</td><td><span lang="zh-Hant">1 分進場訊號最晚時間</span></td></tr>
+      <tr><td><code>InpFlatTime</code></td><td>1600</td><td><span lang="zh-Hant">強制平倉時間</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑥ 結構參數</td></tr>
+      <tr><td><code>InpPreSweepMin</code></td><td>30</td><td><span lang="zh-Hant">找極值時往掃單前多看幾分鐘</span></td></tr>
+      <tr><td><code>InpSwingSearch5m</code></td><td>48</td><td><span lang="zh-Hant">5 分擺動點往回找幾根</span></td></tr>
+      <tr><td><code>InpFvgSearch5m</code></td><td>12</td><td><span lang="zh-Hant">5 分缺口往回找幾根</span></td></tr>
+      <tr><td><code>InpH1SwingHours</code></td><td>24</td><td><span lang="zh-Hant">1 小時擺動點只看最近幾小時</span></td></tr>
+      <tr><td><code>InpH4SwingDays</code></td><td>7</td><td><span lang="zh-Hant">4 小時擺動點只看最近幾天（日曆天）</span></td></tr>
+      <tr><td><code>InpMinRR</code></td><td>1.0</td><td><span lang="zh-Hant">目標至少要停損的幾倍遠</span></td></tr>
+      <tr><td><code>InpMinStop</code></td><td>0</td><td><span lang="zh-Hant">最小停損距離（價格單位；0＝自動：NAS100 類 4.5、US500 類 1.5、黃金 0.75、其他 3 倍點差）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑦ 畫圖</td></tr>
+      <tr><td><code>InpDraw</code></td><td>true</td><td><span lang="zh-Hant">在圖上畫出位置與步驟</span></td></tr>
+      <tr><td><code>InpCleanOnExit</code></td><td>false</td><td><span lang="zh-Hant">移除 EA 時刪掉畫的物件</span></td></tr>
+    </tbody></table></div>
+    <details class="core"><summary>Common settings every robot has (lot size, risk, time)</summary><div class="table-scroll"><table class="data params" aria-label="Common settings every robot has (lot size, risk, time)"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
+      <tr><td><code>InpMagic</code></td><td>Automatic (different for each robot)</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+    </tbody></table></div></details>
   </div>
 </section>
 
-
-
-<section class="band"><div class="wrap"><div class="h2-row"><h2>Other strategies in this category</h2><a href="../#library">Back to the strategy library</a></div>
-  <ul class="related" style="margin-top:24px">
-    <li><a href="a1.html"><span class="tag SMC">SMC Liquidity</span><b>New York Morning Gap Retest</b><span class="tf">M5</span></a></li>
-    <li><a href="a2.html"><span class="tag SMC">SMC Liquidity</span><b>Sweep of Previous High/Low → Structure Shift → Gap Retest</b><span class="tf">M5</span></a></li>
-    <li><a href="a3.html"><span class="tag SMC">SMC Liquidity</span><b>Asian Range Sweep with Trend</b><span class="tf">M15</span></a></li>
+<section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">Other strategies in this category</h2><a href="../#library">Back to the strategy library</a></div>
+  <ul class="neighbors">
+    <li><a href="y2.html"><span class="code">Y2</span><b>New York 10:00 Window Gap + Sweep Displacement Gap</b><span class="tf">M5</span></a></li>
+    <li><a href="x1.html"><span class="code">X1</span><b>Key Level Sweep + Inverse Fair Value Gap Confirmation</b><span class="tf">M1</span></a></li>
+    <li><a href="y3.html"><span class="code">Y3</span><b>Index Liquidity Sweep Reversal</b><span class="tf">M1</span></a></li>
   </ul></div></section>
 
-<section class="band navy cta-band">
+<section class="band mist" aria-labelledby="h-close">
   <div class="wrap">
-    <div><h2>After subscribing, get familiar on a demo account first</h2><p>One license key works on both demo and live accounts. Move to a live account once it runs smoothly.</p></div>
-    <div><a class="cta gold" href="../#pricing">Plans</a></div>
+    <div class="closing on-dark">
+      <div><h2 id="h-close">Try it on a demo account first</h2><p>Your license key also works on demo accounts. Run the robot there for a while, then decide whether to go live and with what position size.</p></div>
+      <div class="btns"><a class="cta gold" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=fYpVGzPKj0WURAlqYBlGEA%3D%3D">Subscribe to this one</a><a class="cta ghost" href="../#pricing">See all plans</a></div>
+    </div>
   </div>
 </section>
 </main>
-
-<footer>
+<div class="buybar" id="buybar"><div><b>Session High/Low Sweep + Structure Confirmation</b><span>US$49/month</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=fYpVGzPKj0WURAlqYBlGEA%3D%3D">Subscribe to this one</a></div>
+<footer class="site">
   <div class="wrap">
-    <div class="brand"><i aria-hidden="true"></i>復盤人生</div>
-    <span>FuPan Life | A software tool, not investment advice and not managed trading. Trading carries the risk of losing all of your capital, and you are responsible for your own gains and losses.</span> <a href="../../terms.html">Terms of Use and Risk Disclosure</a>
+    <div class="cols">
+      <div class="about">
+        <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b><small lang="en">FuPan Life</small></div>
+        <p>FuPan Life | A software tool, not investment advice and not managed trading. Trading carries the risk of losing all of your capital, and you are responsible for your own gains and losses.</p>
+      </div>
+      <nav aria-labelledby="ft-site">
+        <h2 id="ft-site">Site</h2>
+        <ul><li><a href="../#library">Strategy Library</a></li><li><a href="../#pricing">Plans</a></li><li><a href="../#start">How to Start</a></li><li><a href="../#faq">FAQ</a></li><li><a href="../guide.html">Install guide</a></li><li><a href="../terms.html">Terms of Use and Risk Disclosure</a></li></ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <p><a href="mailto:fupanrensheng@gmail.com">fupanrensheng@gmail.com</a></p>
+        <h2 class="mt">Language</h2><div class="langs"><a href="../../s/y1.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../zh-hans/s/y1.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="y1.html" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="../../ko/s/y1.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="../../ja/s/y1.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
+      </div>
+    </div>
+    <p class="copy">© 2026 復盤人生 FuPan Life</p>
   </div>
 </footer>
 </body>

@@ -5,167 +5,208 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>15分メインシグナル（ゴールド）｜FuPan Life</title>
-<meta name="description" content="15分足で大きな方向に沿ったブレイクアウトのシグナルです。アジア時間は避け、すべてのトレードにストップロスとテイクプロフィットが付きます。">
-<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("ja","zh-Hant","en",{"zh-Hant":"../../s/g2.html","zh-Hans":"../../zh-hans/s/g2.html","en":"../../en/s/g2.html","ko":"../../ko/s/g2.html","ja":"g2.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0b3256">
+<title>15分メインシグナル（ゴールド）｜MT5 EA 戦略解説｜FuPan Life</title>
+<meta name="description" content="15分足で大きな方向に沿ったブレイクアウトのシグナルです。（MT5 EA、利益保証なし）">
+<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("ja","zh-Hant","en",{"zh-Hant":"../../s/g2.html","zh-Hans":"../../zh-hans/s/g2.html","en":"../../en/s/g2.html","ko":"../../ko/s/g2.html","ja":"g2.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
+<link rel="canonical" href="https://fupanrensheng.github.io/ja/s/g2.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/g2.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://fupanrensheng.github.io/zh-hans/s/g2.html">
+<link rel="alternate" hreflang="en" href="https://fupanrensheng.github.io/en/s/g2.html">
+<link rel="alternate" hreflang="ko" href="https://fupanrensheng.github.io/ko/s/g2.html">
+<link rel="alternate" hreflang="ja" href="https://fupanrensheng.github.io/ja/s/g2.html">
+<link rel="alternate" hreflang="x-default" href="https://fupanrensheng.github.io/s/g2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FuPan Life 復盤人生">
+<meta property="og:title" content="15分メインシグナル（ゴールド）｜MT5 EA 戦略解説｜FuPan Life">
+<meta property="og:description" content="15分足で大きな方向に沿ったブレイクアウトのシグナルです。（MT5 EA、利益保証なし）">
+<meta property="og:url" content="https://fupanrensheng.github.io/ja/s/g2.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css">
-<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap"></noscript>
+<link rel="stylesheet" href="../../assets/site.css?v=ed71d4dc">
+<script src="../../assets/site.js?v=c20e1b0c" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"戦略ライブラリ","item":"https://fupanrensheng.github.io/ja/"},{"@type":"ListItem","position":2,"name":"15分メインシグナル（ゴールド）","item":"https://fupanrensheng.github.io/ja/s/g2.html"}]}</script>
 </head>
-<body>
-<div class="bar">
-  <div class="wrap">
-    <a class="brand" href="../" id="homeLink"><i aria-hidden="true"></i>復盤人生</a>
-    <nav>
-      <a href="../#library" class="keep" id="libLink">戦略ライブラリ</a>
-      <a href="../#pricing" id="priceLink">プラン</a>
-      <select class="lang" id="lang" aria-label="Language">
-        <option value="zh-Hant" data-href="../../s/g2.html">繁體中文</option>
-        <option value="zh-Hans" data-href="../../zh-hans/s/g2.html">简体中文</option>
-        <option value="en" data-href="../../en/s/g2.html">English</option>
-        <option value="ko" data-href="../../ko/s/g2.html">한국어</option>
-        <option value="ja" data-href="g2.html" selected>日本語</option>
-      </select>
+<body class="has-buybar">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="bar" id="top">
+  <div class="wrap bar-in">
+    <a class="brand" href="../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b><small lang="en">FuPan Life</small></a>
+    <nav class="nav" aria-label="メニュー">
+      <a href="../#library">戦略ライブラリ</a>
+      <a href="../#pricing">プラン</a>
+      <a href="../#start">はじめ方</a>
+      <a href="../#faq">よくある質問</a>
+      <a href="../guide.html">インストールガイド</a>
     </nav>
-  </div>
-</div>
-
-<main id="app">
-<div class="wrap crumb"><a href="../#library">戦略ライブラリ</a><span>/</span>ゴールド厳選<span>/</span>15分メインシグナル（ゴールド）</div>
-<header class="sp-hero">
-  <div class="wrap">
-    <div>
-      <span class="tag GOLD">ゴールド厳選</span>
-      <h1>15分メインシグナル（ゴールド）</h1>
-      <p class="lead">15分足で大きな方向に沿ったブレイクアウトのシグナルです。</p>
-      <div class="facts">
-        <div><b>M15</b><span>時間足</span></div>
-        <div><b>すべての取引に損切りを設定</b><span>注文時にあらかじめ設定されます</span></div>
-        <div><b>デモ・リアル口座どちらでも使える</b><span>同じライセンスキー</span></div>
-      </div>
-      <div class="chips" aria-label="向いている銘柄"><span>ゴールド</span></div>
-      <a class="cta" href="https://fupanren.gumroad.com/l/single">この戦略を購読</a><a class="cta ghost" href="../#pricing">すべてのプランを見る</a>
-      <p class="buy-note">単独の戦略は月額 US$49。この戦略はカテゴリーパックと全戦略プランにも含まれます。</p>
+    <div class="bar-end">
+      <select class="lang" id="lang" aria-label="言語"><option value="zh-Hant" data-href="../../s/g2.html" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="../../zh-hans/s/g2.html" lang="zh-Hans">简体中文</option><option value="en" data-href="../../en/s/g2.html" lang="en">English</option><option value="ko" data-href="../../ko/s/g2.html" lang="ko">한국어</option><option value="ja" data-href="g2.html" lang="ja" selected>日本語</option></select>
+      <a class="cta sm" href="../#pricing">プラン</a>
+      <details class="menu">
+        <summary aria-label="メニュー"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></summary>
+        <div class="menu-panel">
+          <nav aria-label="メニュー"><a href="../#library">戦略ライブラリ</a><a href="../#pricing">プラン</a><a href="../#start">はじめ方</a><a href="../#faq">よくある質問</a><a href="../guide.html">インストールガイド</a></nav>
+          <div class="langs" aria-label="言語" role="group"><a href="../../s/g2.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../zh-hans/s/g2.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../en/s/g2.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../../ko/s/g2.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="g2.html" lang="ja" hreflang="ja" data-lang="ja" aria-current="true">日本語</a></div>
+        </div>
+      </details>
     </div>
-    <aside class="perf-card" aria-labelledby="pcT">
+  </div>
+</header>
+<main id="main">
+<nav class="wrap crumb" aria-label="Breadcrumb"><ol>
+  <li><a href="../#library">戦略ライブラリ</a></li>
+  <li>ゴールド厳選</li>
+  <li><span aria-current="page">15分メインシグナル（ゴールド）</span></li>
+</ol></nav>
+<section class="sp-hero" aria-labelledby="h-name">
+  <div class="wrap sp-hero-in">
+    <div>
+      <div class="sp-tags"><span class="code" title="コード">G2</span><a class="tag" href="../#library">ゴールド厳選</a></div>
+      <h1 id="h-name">15分メインシグナル（ゴールド）</h1>
+      <p class="intro">15分足で大きな方向に沿ったブレイクアウトのシグナルです。</p>
+      <dl class="facts"><div><dt>時間足</dt><dd>M15</dd></div><div><dt>窓開けやスリッページで、実際の損失が大きくなることがあります</dt><dd>すべての注文に損切り価格を付けます</dd></div><div><dt>どちらもライセンスキーが必要</dt><dd>デモ・リアル口座どちらでも使える</dd></div></dl>
+      <p class="fits"><b>向いている銘柄</b><span>ゴールド</span></p>
+      <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=pbC6QUczmOBtHHQiQb-I8A%3D%3D">この戦略を購読</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=T9cFir4HZT8jfZikiOkgaA%3D%3D">「ゴールド厳選」カテゴリをまるごと購読</a></div>
+      <ul class="buy-notes">
+        <li>Gumroad の決済ページに進み、「15 分主訊號（黃金） [G2]」があらかじめ選択されています。単一戦略は月額 US$49。</li>
+        <li class="launch-note">オープン記念：月払いの最初の 1 か月が 50% オフ（自動で適用）。</li>
+        <li>無料体験はありません。デモ口座でも購読が必要です。 <a href="../#pricing">すべてのプランを見る</a></li>
+      </ul>
+    </div>
+    <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">成績</h2>
       <div class="kpis"><div><b>64.5%</b><span>利確到達率</span></div><div><b>US$30.21</b><span>1 回あたりの平均</span></div><div><b>8.6%</b><span>最大ドローダウン</span></div></div>
-       <p class="meta">テスト期間：2022.01–2026.11　テスト銘柄：ゴールド<br>ほかに 3 銘柄のテスト結果あり（下記）<br>データの出典：運営者による独自バックテスト（過去データによるシミュレーションで、実口座の取引記録ではありません）</p>
-       <p class="meta warn">選別したバックテスト結果です。過去の成績は将来を示すものではなく、利益を保証するものでもありません。</p>
+      <p class="meta">テスト銘柄：ゴールド<br>テスト期間：2022.01–2026.11<br>データの出典：運営者による独自バックテスト（過去データによるシミュレーションで、実口座の取引記録ではありません）</p>
+      <p class="meta warn">選別したバックテスト結果です。過去の成績は将来を示すものではなく、利益を保証するものでもありません。</p>
       <p class="meta"><a href="#perf">すべての数字を見る</a></p>
     </aside>
   </div>
-</header>
+</section>
+<div class="subnav" aria-label="15分メインシグナル（ゴールド）">
+  <div class="wrap subnav-in">
+    <a class="jump" href="#perf">成績</a>
+    <a class="jump" href="#how">この戦略について</a>
+    <a class="jump" href="#settings">調整できる設定</a>
+    <span class="price-note">US$49／月</span>
+    <a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=pbC6QUczmOBtHHQiQb-I8A%3D%3D">この戦略を購読</a>
+  </div>
+</div>
 
-<section class="band mist" id="perf">
+<section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
-    <h2>成績</h2>
+    <h2 id="h-perf">成績</h2>
     <p class="lead">利確到達率は、実際に利確に到達した取引だけを数えます。建値決済や小さな利益は勝ちに含めません。</p>
-    <p class="perf-period">テスト期間：2022.01–2026.11</p>
-    <div class="ptable-wrap"><table class="ptable perf-table"><thead><tr><th>テスト銘柄</th><th>取引回数</th><th>利確到達率</th><th>1 回あたりの平均</th><th>リターン</th><th>最大ドローダウン</th><th>最長連敗</th><th>プロフィットファクター</th></tr></thead><tbody>
-      <tr><td>ゴールド</td><td>1,648</td><td>64.5%</td><td>US$30.21</td><td>+497.9%</td><td>8.6%</td><td>5</td><td>2.77</td></tr>
-      <tr><td>ナスダック100</td><td>1,473</td><td>58.1%</td><td>US$28.59</td><td>+421.2%</td><td>6.8%</td><td>5</td><td>2.95</td></tr>
-      <tr><td>S&amp;P500</td><td>1,591</td><td>62.5%</td><td>US$25.16</td><td>+400.4%</td><td>5.8%</td><td>6</td><td>2.73</td></tr>
-      <tr><td>アップル（AAPL）</td><td>1,183</td><td>63.0%</td><td>US$36.94</td><td>+437.0%</td><td>6.3%</td><td>4</td><td>2.95</td></tr>
-    </tbody></table></div>
+    <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
+      <caption id="perfCap">テスト期間：2022.01–2026.11</caption>
+      <thead><tr><th scope="col">テスト銘柄</th><th scope="col">取引回数</th><th scope="col">利確到達率</th><th scope="col">1 回あたりの平均</th><th scope="col">リターン</th><th scope="col">最大ドローダウン</th><th scope="col">最長連敗</th><th scope="col">プロフィットファクター</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ゴールド</th><td data-label="取引回数">1,648</td><td data-label="利確到達率">64.5%</td><td data-label="1 回あたりの平均">US$30.21</td><td data-label="リターン">+497.9%</td><td data-label="最大ドローダウン">8.6%</td><td data-label="最長連敗">5</td><td data-label="プロフィットファクター">2.77</td></tr>
+      </tbody>
+    </table></div>
     <p class="fine">データの出典：運営者による独自バックテスト（過去データによるシミュレーションで、実口座の取引記録ではありません）<br>各手法とも、運営者が選んだ成績の良いテスト銘柄だけを掲載しています。掲載していない銘柄は、結果が大きく劣る場合があります。リターンは初期資金 10,000 米ドルで計算しています。</p>
     <div class="risk-box" role="note">
-      <h3>リスクに関する注意事項</h3>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>リスクに関する注意事項</h3>
       <p>上記の数値は過去データによるバックテストのシミュレーションで、実口座の取引記録ではありません。また、運営者が複数のテスト銘柄から良い結果を選んで掲載しているため、実際の成績より良く見える可能性があります。</p>
       <p>過去の成績は将来の結果を示すものではありません。本サイトおよびすべての自動売買ロボットは、利益を保証するものでも、損失が出ないことを保証するものでもありません。FX、CFD、暗号資産などのレバレッジ商品はリスクが非常に高く、元本のすべてを失う可能性があります。</p>
       <p>実際の取引はスリッページ、スプレッド、手数料、スワップ、ブローカーの価格提示や約定速度の影響を受けるため、結果がバックテストと大きく異なることがあります。</p>
       <p>本サイトの内容は取引手法の説明を目的としたもので、投資助言や特定の方への売買推奨ではありません。失っても問題のない資金だけで取引し、必要に応じて資格のある専門家にご相談ください。</p>
-      <p><a href="../../terms.html">詳しくは「利用規約・リスク開示」をご覧ください</a></p>
+      <p><a href="../terms.html">詳しくは「利用規約・リスク開示」をご覧ください</a></p>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="how" aria-labelledby="h-how">
   <div class="wrap">
-    <h2>この戦略について</h2>
-    <div class="explain" style="margin-top:28px">
-      <h3>仕組み</h3><p>15分足で大きな方向に沿ったブレイクアウトのシグナルです。アジア時間は避け、すべてのトレードにストップロスとテイクプロフィットが付きます。</p>
-      <h3>向いている対象</h3><p>ゴールド XAUUSD。</p>
-      <h3>取引頻度</h3><p>月に 10 回前後です。</p>
-      <h3>負けやすい場面</h3><p>ストップロスが比較的広く、資金が小さすぎると連続のストップロスに耐えられません。</p>
-      <h3>ファイル</h3><p><code>TM_Main15.ex5</code></p>
+    <h2 id="h-how">この戦略について</h2>
+    <div class="explain">
+      <h3>仕組み</h3><div class="body"><p>15分足で大きな方向に沿ったブレイクアウトのシグナルです。アジア時間は避け、すべてのトレードにストップロスとテイクプロフィットが付きます。</p></div>
+      <h3>向いている対象</h3><div class="body"><p>ゴールド XAUUSD。</p></div>
+      <h3>取引頻度</h3><div class="body"><p>月に 10 回前後です。</p></div>
+      <h3 id="risk-text">負けやすい場面</h3><div class="body"><p>ストップロスが比較的広く、資金が小さすぎると連続のストップロスに耐えられません。</p></div>
+      <h3>ファイル</h3><div class="body"><p><code>TM_Main15.ex5</code></p></div>
     </div>
   </div>
 </section>
 
-<section class="band mist">
+<section class="band mist" id="settings" aria-labelledby="h-rec">
   <div class="wrap">
-    <h2>推奨設定</h2>
-    <p class="lead">始める前にこれらの項目を確認し、購読後はしばらくデモ口座で動かしてください。</p>
-    <div class="rec">
-      <div><span>適用するチャートの時間足</span><b>M15</b></div>
-      <div><span>推奨の開始資金</span><b class="empty">未提供</b></div>
-      <div><span>推奨レバレッジ</span><b class="empty">未提供</b></div>
-      <div><span>口座タイプ</span><b class="empty">未提供</b></div>
-    </div>
-    <div class="h2-row"><h2 style="font-size:24px">調整できる設定</h2><a href="../guide.html">インストールガイド</a></div>
-    <p class="lead" style="margin-bottom:20px">チャートに適用したあと、「入力」タブでこれらの設定を変更できます。変更しない場合は初期値が使われます。 設定の説明は現在、中国語のみです。</p>
-    <table class="ptable"><thead><tr><th>設定名</th><th>初期値</th><th>説明</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">① 口數</td></tr>
-      <tr><td><code>InpFixedLots</code></td><td>0.01</td><td>固定口數（下面的風險 % 設 0 時用這個）</td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每筆最多賠帳戶淨值幾 %（0 = 用固定口數）</td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>0.50</td><td>口數上限（手）</td></tr>
-      <tr><td><code>InpRiskUSD</code></td><td>0.0</td><td>每筆停損最多賠幾美元（&gt; 0 就用這個算口數，優先於上面兩項；最小口數也超過就跳過）</td></tr>
-      <tr><td class="g" colspan="3">② 規則（和回測相同，一般不用改）</td></tr>
-      <tr><td><code>InpStopAtr</code></td><td>4.0</td><td>停損 = 幾倍 15 分 ATR14</td></tr>
-      <tr><td><code>InpMinRR</code></td><td>1.5</td><td>停利至少是停損的幾倍</td></tr>
-      <tr><td><code>InpMaxRR</code></td><td>3.5</td><td>關鍵位超過停損的幾倍就不採用</td></tr>
-      <tr><td><code>InpBlockAsia</code></td><td>true</td><td>紐約 18:00～02:59 不進場（擋亞洲盤）</td></tr>
-      <tr><td class="g" colspan="3">③ 保護</td></tr>
-      <tr><td><code>InpMaxSpread</code></td><td>0.35</td><td>點差超過幾美元就不進場</td></tr>
-      <tr><td><code>InpStopEquity</code></td><td>0.0</td><td>淨值低於多少美元就停止進場（0 = 不用）</td></tr>
-      <tr><td class="g" colspan="3">④ 其他</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>伺服器時間 − 紐約時間（Pepperstone = 7）</td></tr>
-      <tr><td><code>InpMagic</code></td><td>20261222</td><td>EA 識別碼</td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允許滑價（點）</td></tr>
-    </tbody></table>
-    <details class="core"><summary>すべてのロボットに共通の設定（ロット数、リスク、時間）</summary><table class="ptable"><thead><tr><th>設定名</th><th>初期値</th><th>説明</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手數（下面的風險 % 是 0 時用）</td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每筆最多賠淨值幾 %（0 = 用固定手數）</td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手數上限</td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>當天虧損達淨值幾 % 就停止開新單（0 = 不限）</td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>點差超過幾點就不進場（0 = 不限）</td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>週五收盤前平倉（加密貨幣週末有開盤可關掉）</td></tr>
-      <tr><td class="g" colspan="3">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自動處理夏令時間（建議開著；關掉就用下面的固定時差）</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</td></tr>
-      <tr><td><code>InpMagic</code></td><td>TM_MAGIC_DEFAULT</td><td>識別碼（同一帳戶多支策略要不同）</td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允許滑價（點）</td></tr>
-    </tbody></table></details>
+    <h2 id="h-rec">始める前に</h2>
+    <p class="lead">購読後、まずデモ口座でしばらく動かし、慣れてからロット数を決めてください。</p>
+    <dl class="rec">
+      <div><dt>適用するチャートの時間足</dt><dd>M15</dd></div>
+      <div><dt>初期設定の注文量</dt><dd>1 回あたり 0.01 ロット</dd></div>
+      <div><dt>向いている銘柄</dt><dd>ゴールド</dd></div>
+    </dl>
+    <div class="h2-row"><h2 id="h-params">調整できる設定</h2><a href="../guide.html">インストールガイド</a></div>
+    <p class="lead">チャートに適用したあと、「入力」タブでこれらの設定を変更できます。変更しない場合は初期値が使われます。 MT5 の「パラメータ（Inputs）」タブでは設定の説明が中国語（繁体字）で表示されます。下の表はその翻訳です。</p>
+    <div class="table-scroll"><table class="data params" aria-label="調整できる設定"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">設定名</th><th scope="col">初期値</th><th scope="col">説明</th></tr></thead><tbody>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">① 口數</td></tr>
+      <tr><td><code>InpFixedLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定口數（下面的風險 % 設 0 時用這個）</span></td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠帳戶淨值幾 %（0 = 用固定口數）</span></td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>0.50</td><td><span lang="zh-Hant">口數上限（手）</span></td></tr>
+      <tr><td><code>InpRiskUSD</code></td><td>0.0</td><td><span lang="zh-Hant">每筆停損最多賠幾美元（&gt; 0 就用這個算口數，優先於上面兩項；最小口數也超過就跳過）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 規則（和回測相同，一般不用改）</td></tr>
+      <tr><td><code>InpStopAtr</code></td><td>4.0</td><td><span lang="zh-Hant">停損 = 幾倍 15 分 ATR14</span></td></tr>
+      <tr><td><code>InpMinRR</code></td><td>1.5</td><td><span lang="zh-Hant">停利至少是停損的幾倍</span></td></tr>
+      <tr><td><code>InpMaxRR</code></td><td>3.5</td><td><span lang="zh-Hant">關鍵位超過停損的幾倍就不採用</span></td></tr>
+      <tr><td><code>InpBlockAsia</code></td><td>true</td><td><span lang="zh-Hant">紐約 18:00～02:59 不進場（擋亞洲盤）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 保護</td></tr>
+      <tr><td><code>InpMaxSpread</code></td><td>0.35</td><td><span lang="zh-Hant">點差超過幾美元就不進場</span></td></tr>
+      <tr><td><code>InpStopEquity</code></td><td>0.0</td><td><span lang="zh-Hant">淨值低於多少美元就停止進場（0 = 不用）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 其他</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">伺服器時間 − 紐約時間（Pepperstone = 7）</span></td></tr>
+      <tr><td><code>InpMagic</code></td><td>20261222</td><td><span lang="zh-Hant">EA 識別碼</span></td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+    </tbody></table></div>
+    
   </div>
 </section>
 
-
-
-<section class="band"><div class="wrap"><div class="h2-row"><h2>同じカテゴリーの他の戦略</h2><a href="../#library">戦略ライブラリに戻る</a></div>
-  <ul class="related" style="margin-top:24px">
-    <li><a href="g1.html"><span class="tag GOLD">ゴールド厳選</span><b>前日・前週・前月の高値安値ブレイクアウト（ゴールド）</b><span class="tf">M15</span></a></li>
-    <li><a href="g3.html"><span class="tag GOLD">ゴールド厳選</span><b>5 つのモジュール（ゴールド）</b><span class="tf">M1～M15</span></a></li>
-    <li><a href="g4.html"><span class="tag GOLD">ゴールド厳選</span><b>15 のモジュール（ゴールド）</b><span class="tf">M1～M15</span></a></li>
+<section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同じカテゴリのほかの戦略</h2><a href="../#library">戦略ライブラリに戻る</a></div>
+  <ul class="neighbors">
+    <li><a href="g3.html"><span class="code">G3</span><b>5 つのモジュール（ゴールド）</b><span class="tf">M1～M15</span></a></li>
+    <li><a href="g1.html"><span class="code">G1</span><b>前日・前週・前月の高値安値ブレイクアウト（ゴールド）</b><span class="tf">M15</span></a></li>
+    <li><a href="g4.html"><span class="code">G4</span><b>15 のモジュール（ゴールド）</b><span class="tf">M1～M15</span></a></li>
   </ul></div></section>
 
-<section class="band navy cta-band">
+<section class="band mist" aria-labelledby="h-close">
   <div class="wrap">
-    <div><h2>購読後は、まずデモ口座で慣れましょう</h2><p>1 つのライセンスキーで、デモ口座とリアル口座の両方で使えます。順調に動くようになったらリアル口座へ移ってください。</p></div>
-    <div><a class="cta gold" href="../#pricing">プラン</a></div>
+    <div class="closing on-dark">
+      <div><h2 id="h-close">まずデモ口座でお試しください</h2><p>ライセンスキーはデモ口座でも使えます。しばらくデモで動かしてから、リアル口座に移るかどうかとロット数を決めてください。</p></div>
+      <div class="btns"><a class="cta gold" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=pbC6QUczmOBtHHQiQb-I8A%3D%3D">この戦略を購読</a><a class="cta ghost" href="../#pricing">すべてのプランを見る</a></div>
+    </div>
   </div>
 </section>
 </main>
-
-<footer>
+<div class="buybar" id="buybar"><div><b>15分メインシグナル（ゴールド）</b><span>US$49／月</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=pbC6QUczmOBtHHQiQb-I8A%3D%3D">この戦略を購読</a></div>
+<footer class="site">
   <div class="wrap">
-    <div class="brand"><i aria-hidden="true"></i>復盤人生</div>
-    <span>FuPan Life｜ソフトウェアツールであり、投資助言でも運用代行でもありません。取引には元本をすべて失うリスクがあり、損益はご自身の責任となります。</span> <a href="../../terms.html">利用規約とリスク開示</a>
+    <div class="cols">
+      <div class="about">
+        <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b><small lang="en">FuPan Life</small></div>
+        <p>FuPan Life｜ソフトウェアツールであり、投資助言でも運用代行でもありません。取引には元本をすべて失うリスクがあり、損益はご自身の責任となります。</p>
+      </div>
+      <nav aria-labelledby="ft-site">
+        <h2 id="ft-site">サイト</h2>
+        <ul><li><a href="../#library">戦略ライブラリ</a></li><li><a href="../#pricing">プラン</a></li><li><a href="../#start">はじめ方</a></li><li><a href="../#faq">よくある質問</a></li><li><a href="../guide.html">インストールガイド</a></li><li><a href="../terms.html">利用規約とリスク開示</a></li></ul>
+      </nav>
+      <div>
+        <h2>お問い合わせ</h2>
+        <p><a href="mailto:fupanrensheng@gmail.com">fupanrensheng@gmail.com</a></p>
+        <h2 class="mt">言語</h2><div class="langs"><a href="../../s/g2.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../zh-hans/s/g2.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../en/s/g2.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../../ko/s/g2.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="g2.html" lang="ja" hreflang="ja" data-lang="ja" aria-current="true">日本語</a></div>
+      </div>
+    </div>
+    <p class="copy">© 2026 復盤人生 FuPan Life</p>
   </div>
 </footer>
 </body>

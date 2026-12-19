@@ -17,10 +17,13 @@ const { GENERATED } = require('./templates/layout');
 const { home } = require('./templates/home');
 const { strategy } = require('./templates/strategy');
 const { guide, terms, titleOf } = require('./templates/doc');
+const { notFoundPage } = require('./templates/notfound');
+const crypto = require('crypto');
 const { strategyRedirect, guideRedirect } = require('./templates/legacy');
 
 const ROOT = path.resolve(__dirname, '..');
-const DATA_FILES = ['i18n.js', 'perf.js', 'params.js', 'markets.js'];
+const DATA_FILES = ['i18n.js', 'perf.js', 'params.js', 'markets.js', 'ui-site.js'];
+const OPTIONAL_DATA = ['params-i18n.js'];               // translations of the settings tables (may be missing)
 const ASSETS = ['site.css', 'site.js'];                              // hand-written, referenced by the pages
 const oldGuidePath = lang => `guide-${lang}.html`;                   // where the translated manuals used to live
 
@@ -36,11 +39,22 @@ function loadData() {
     try { new Function('window', fs.readFileSync(file, 'utf8'))(window); }
     catch (e) { throw new Error(`cannot load src/data/${name}: ${e.message}`); }
   }
+  for (const name of OPTIONAL_DATA) {
+    const file = path.join(__dirname, 'data', name);
+    if (!fs.existsSync(file)) continue;
+    try { new Function('window', fs.readFileSync(file, 'utf8'))(window); }
+    catch (e) { throw new Error(`cannot load src/data/${name}: ${e.message}`); }
+  }
+  // The interface texts of the new design (ui-site.js) replace / extend the ones in i18n.js.
+  for (const lang of Object.keys(window.UI_SITE || {})) {
+    if (window.I18N && window.I18N[lang]) Object.assign(window.I18N[lang].ui, window.UI_SITE[lang]);
+  }
   return {
     I18N: window.I18N || {},
     PERF: window.PERF || {},
     PERF_TEXT: window.PERF_TEXT || {},
     PARAMS: window.PARAMS || {},
+    PARAMS_I18N: window.PARAMS_I18N || {},
     MARKETS: window.MARKETS || {},
   };
 }
@@ -143,8 +157,11 @@ function checkData(data, problems, warnings) {
 
 // Returns a Map: output file (relative to the site root) -> content.
 function renderSite(data, problems) {
-  const site = { config, data, routes: createRoutes(config), problem: message => problems.add(message) };
-  const { routes } = site;
+  // Languages that have their own translation of the terms (src/content/terms.<lang>.html); the others link to the original.
+  const termsLangs = new Set(config.LANGS.map(l => l.key).filter(lang => fs.existsSync(path.join(__dirname, 'content', `terms.${lang}.html`))));
+  const baseRoutes = createRoutes(config);
+  const routes = Object.assign({}, baseRoutes, { terms: lang => (termsLangs.has(lang) ? baseRoutes.terms(lang) : baseRoutes.terms(config.DEFAULT_LANG)) });
+  const site = { config, data, routes, assetVersion: assetVersions(), problem: message => problems.add(message) };
   const pages = new Map();
   const add = (file, content) => {
     if (pages.has(file)) problems.add(`two pages want to be written to ${file}`);
@@ -152,11 +169,13 @@ function renderSite(data, problems) {
   };
   // A page that exists in every language: `route` gives its site path for a language.
   const localized = (lang, route) => createPage(site, { path: fileOf(route(lang)), lang, route });
+  const sitemap = [];
 
   const guideTitles = {};
   for (const { key: lang } of config.LANGS) {
     const homePage = localized(lang, l => routes.home(l));
-    add(homePage.path, home(homePage));
+    add(homePage.path, home(homePage, data.I18N[lang]));
+    sitemap.push({ route: l => routes.home(l), priority: '1.0' });
 
     for (const s of homePage.strategies) {
       const page = localized(lang, l => routes.strategy(l, s.code));
@@ -166,18 +185,50 @@ function renderSite(data, problems) {
     const guidePage = localized(lang, l => routes.guide(l));
     const content = loadContent('guide', lang, problems);
     guideTitles[lang] = titleOf(content);
-    add(guidePage.path, guide(guidePage, content));
+    add(guidePage.path, guide(guidePage, content, problems));
+
+    if (termsLangs.has(lang)) {
+      const termsPage = createPage(site, { path: routes.terms(lang), lang, route: termsLangs.size === config.LANGS.length ? l => routes.terms(l) : undefined });
+      add(termsPage.path, terms(termsPage, loadContent('terms', lang, problems), problems));
+    }
   }
+  if (!termsLangs.has(config.DEFAULT_LANG)) problems.add(`src/content/terms.${config.DEFAULT_LANG}.html is missing`);
 
   // One-language pages and old addresses, all at the site root.
   const def = config.DEFAULT_LANG;
   const single = (file, lang) => createPage(site, { path: file, lang });
-  add('terms.html', terms(single('terms.html', def), loadContent('terms', def, problems)));
   add('strategy.html', strategyRedirect(single('strategy.html', def), single('strategy.html', config.FALLBACK_LANG)));
   for (const { key: lang } of config.LANGS) {
     if (lang !== def) add(oldGuidePath(lang), guideRedirect(single(oldGuidePath(lang), lang), guideTitles[lang]));
   }
+  add('404.html', notFoundPage(single('404.html', def), single('404.html', config.FALLBACK_LANG)));
+
+  // sitemap.xml and robots.txt
+  const urls = [];
+  const codes = data.I18N[def].strategies.map(s => s.code);
+  const groupsOfPages = [l => routes.home(l), l => routes.guide(l)].concat(codes.map(code => l => routes.strategy(l, code)));
+  if (termsLangs.size === config.LANGS.length) groupsOfPages.push(l => routes.terms(l));
+  for (const route of groupsOfPages) {
+    for (const { key: lang } of config.LANGS) {
+      const alts = config.LANGS.map(x => `    <xhtml:link rel="alternate" hreflang="${x.hreflang}" href="${config.SITE_URL}/${route(x.key)}"/>`).join('\n');
+      urls.push(`  <url>\n    <loc>${config.SITE_URL}/${route(lang)}</loc>\n${alts}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${config.SITE_URL}/${route(def)}"/>\n  </url>`);
+    }
+  }
+  if (termsLangs.size !== config.LANGS.length) urls.push(`  <url>\n    <loc>${config.SITE_URL}/${routes.terms(def)}</loc>\n  </url>`);
+  add('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
+  add('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: ${config.SITE_URL}/sitemap.xml\n`);
+  void sitemap;
   return pages;
+}
+
+// A short fingerprint of each asset, added to its address (site.css?v=…) so browsers fetch a changed file at once.
+function assetVersions() {
+  const out = {};
+  for (const name of ASSETS) {
+    const file = path.join(ROOT, 'assets', name);
+    if (fs.existsSync(file)) out[name] = crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex').slice(0, 8);
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------- write
@@ -255,7 +306,7 @@ function main() {
 
   const { changed, stale } = writeSite(pages, checkOnly);
   const strategies = data.I18N[config.DEFAULT_LANG].strategies.length, langs = config.LANGS.length;
-  console.log(`復盤人生 website: ${pages.size} pages = ${langs} languages x (home + ${strategies} strategies + manual) + terms + ${langs} old addresses`);
+  console.log(`復盤人生 website: ${pages.size} files = ${langs} languages x (home + ${strategies} strategies + manual) + terms + old addresses + 404 + sitemap + robots`);
   for (const warning of warnings) console.log('  warning: ' + warning);
   if (checkOnly) {
     if (changed.length || stale.length) {

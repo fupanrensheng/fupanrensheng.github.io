@@ -5,198 +5,233 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>纽约 10 点时段缺口＋扫单位移缺口｜复盘人生</title>
-<meta name="description" content="先画出几条流动性线：前一个交易日的高低点、亚洲盘高低点、伦敦盘高低点。K 线超过还没被碰过的高点（或跌破低点）就算“扫单”。有两种模式，在设置里二选一。
-模式 1“纽约 10 点时段缺口”（默认）：从纽约 08:30 起，看最近一次被扫的是哪一边。下方被扫就只找做多，上方被扫就只找做空。在 10:00–11:00 之间，找扫单后第一个顺向的三根 K 线缺口（三根都要在时段内、都已收盘），在缺口近端（可改成缺口一半）挂限价单。止损放在这三根 K 线的最低点或最高点。每天只看第一个缺口，11:00 前没成交就撤单。
-模式 2“扫单＋结构转换＋位移缺口”：在纽约 08:30–11:00（可加伦敦 02:00–05:00）先等扫单，扫完继续往同方向走就更新极点，止损放在这个极点。之后几根 K 线内要有收盘突破扫单前最近的短线转折点（结构转换），再从这段急走里找最新、还没被碰过的顺向缺口挂限价单。每个时段最多一笔，时段结束没成交就撤单。
-止盈两种模式相同：方向上最近、还没被碰过、至少一倍止损距离远的流动性线（也算今天纽约 00:00 起的最高或最低），找不到够远的目标就不做。也可以改成固定倍数止盈。如果还没成交价格就先跑到止盈，会撤单。纽约 16:00 或换交易日还没出场就平仓，不留过夜。只用已收盘的 K 线，一次只有一笔单，每笔都有止损。EA 重开时会接回自己的挂单，按原本的规则撤单。图上会画出流动性线、扫单箭头、结构转换线、缺口方框和进场、止损、止盈线。">
-<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/y2.html","zh-Hans":"y2.html","en":"../../en/s/y2.html","ko":"../../ko/s/y2.html","ja":"../../ja/s/y2.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0b3256">
+<title>纽约 10 点时段缺口＋扫单位移缺口｜MT5 EA 策略说明｜复盘人生</title>
+<meta name="description" content="先画出几条流动性线：前一个交易日的高低点、亚洲盘高低点、伦敦盘高低点。（MT5 EA，不保证盈利）">
+<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/y2.html","zh-Hans":"y2.html","en":"../../en/s/y2.html","ko":"../../ko/s/y2.html","ja":"../../ja/s/y2.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
+<link rel="canonical" href="https://fupanrensheng.github.io/zh-hans/s/y2.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/y2.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://fupanrensheng.github.io/zh-hans/s/y2.html">
+<link rel="alternate" hreflang="en" href="https://fupanrensheng.github.io/en/s/y2.html">
+<link rel="alternate" hreflang="ko" href="https://fupanrensheng.github.io/ko/s/y2.html">
+<link rel="alternate" hreflang="ja" href="https://fupanrensheng.github.io/ja/s/y2.html">
+<link rel="alternate" hreflang="x-default" href="https://fupanrensheng.github.io/s/y2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="复盘人生">
+<meta property="og:title" content="纽约 10 点时段缺口＋扫单位移缺口｜MT5 EA 策略说明｜复盘人生">
+<meta property="og:description" content="先画出几条流动性线：前一个交易日的高低点、亚洲盘高低点、伦敦盘高低点。（MT5 EA，不保证盈利）">
+<meta property="og:url" content="https://fupanrensheng.github.io/zh-hans/s/y2.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hans.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css">
-<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap"></noscript>
+<link rel="stylesheet" href="../../assets/site.css?v=ed71d4dc">
+<script src="../../assets/site.js?v=c20e1b0c" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"策略库","item":"https://fupanrensheng.github.io/zh-hans/"},{"@type":"ListItem","position":2,"name":"纽约 10 点时段缺口＋扫单位移缺口","item":"https://fupanrensheng.github.io/zh-hans/s/y2.html"}]}</script>
 </head>
-<body>
-<div class="bar">
-  <div class="wrap">
-    <a class="brand" href="../" id="homeLink"><i aria-hidden="true"></i>復盤人生</a>
-    <nav>
-      <a href="../#library" class="keep" id="libLink">策略库</a>
-      <a href="../#pricing" id="priceLink">方案</a>
-      <select class="lang" id="lang" aria-label="Language">
-        <option value="zh-Hant" data-href="../../s/y2.html">繁體中文</option>
-        <option value="zh-Hans" data-href="y2.html" selected>简体中文</option>
-        <option value="en" data-href="../../en/s/y2.html">English</option>
-        <option value="ko" data-href="../../ko/s/y2.html">한국어</option>
-        <option value="ja" data-href="../../ja/s/y2.html">日本語</option>
-      </select>
+<body class="has-buybar">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="bar" id="top">
+  <div class="wrap bar-in">
+    <a class="brand" href="../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>复盘人生</b></a>
+    <nav class="nav" aria-label="菜单">
+      <a href="../#library">策略库</a>
+      <a href="../#pricing">方案</a>
+      <a href="../#start">怎么开始</a>
+      <a href="../#faq">常见问题</a>
+      <a href="../guide.html">安装手册</a>
     </nav>
+    <div class="bar-end">
+      <select class="lang" id="lang" aria-label="语言"><option value="zh-Hant" data-href="../../s/y2.html" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="y2.html" lang="zh-Hans" selected>简体中文</option><option value="en" data-href="../../en/s/y2.html" lang="en">English</option><option value="ko" data-href="../../ko/s/y2.html" lang="ko">한국어</option><option value="ja" data-href="../../ja/s/y2.html" lang="ja">日本語</option></select>
+      <a class="cta sm" href="../#pricing">方案</a>
+      <details class="menu">
+        <summary aria-label="菜单"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>菜单</span></summary>
+        <div class="menu-panel">
+          <nav aria-label="菜单"><a href="../#library">策略库</a><a href="../#pricing">方案</a><a href="../#start">怎么开始</a><a href="../#faq">常见问题</a><a href="../guide.html">安装手册</a></nav>
+          <div class="langs" aria-label="语言" role="group"><a href="../../s/y2.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="y2.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans" aria-current="true">简体中文</a><a href="../../en/s/y2.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../../ko/s/y2.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="../../ja/s/y2.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="main">
+<nav class="wrap crumb" aria-label="Breadcrumb"><ol>
+  <li><a href="../#library">策略库</a></li>
+  <li>SMC 流动性</li>
+  <li><span aria-current="page">纽约 10 点时段缺口＋扫单位移缺口</span></li>
+</ol></nav>
+<section class="sp-hero" aria-labelledby="h-name">
+  <div class="wrap sp-hero-in">
+    <div>
+      <div class="sp-tags"><span class="code" title="代号">Y2</span><a class="tag" href="../#library">SMC 流动性</a><span class="st weak">自己的测试结果不好</span></div>
+      <h1 id="h-name">纽约 10 点时段缺口＋扫单位移缺口</h1>
+      <p class="intro">先画出几条流动性线：前一个交易日的高低点、亚洲盘高低点、伦敦盘高低点。</p>
+      <dl class="facts"><div><dt>周期</dt><dd>M5</dd></div><div><dt>跳空或滑点时，实际亏损可能超过止损</dt><dd>每笔下单都附止损价</dd></div><div><dt>都需要授权码</dt><dd>模拟、真实账户都能用</dd></div></dl>
+      <p class="fits"><b>适合的品种</b><span>纳斯达克</span><span>标普</span><span>黄金</span><span>欧元</span><span>英镑</span></p>
+      <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=RljuQBTrm4l7M1t2AUEISQ%3D%3D">订阅这一种</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D">订阅整个“SMC 流动性”分类</a></div>
+      <ul class="buy-notes">
+        <li>会到 Gumroad 结账，已经帮你选好「紐約 10 點時段缺口＋掃單位移缺口 [Y2]」。单一策略 US$49／月。</li>
+        <li class="launch-note">开业优惠：月付第一个月 5 折，优惠码会自动套用。</li>
+        <li>没有免费试用；模拟账户也要先订阅。 <a href="../#pricing">看全部方案</a></li>
+      </ul>
+    </div>
+    <aside class="status-card" aria-labelledby="pcT">
+      <h2 id="pcT">绩效</h2>
+      <p><span class="st weak">自己的测试结果不好</span></p>
+      <p>我们自己测试的结果不好（亏损或没有达到自己的标准），所以这里不放数字。说明写在下面“会吃亏的时候”。</p>
+      <a href="#risk-text">会吃亏的时候</a>
+    </aside>
+  </div>
+</section>
+<div class="subnav" aria-label="纽约 10 点时段缺口＋扫单位移缺口">
+  <div class="wrap subnav-in">
+    <a class="jump" href="#perf">绩效</a>
+    <a class="jump" href="#how">这是什么</a>
+    <a class="jump" href="#settings">可以调整的设置</a>
+    <span class="price-note">US$49／月</span>
+    <a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=RljuQBTrm4l7M1t2AUEISQ%3D%3D">订阅这一种</a>
   </div>
 </div>
 
-<main id="app">
-<div class="wrap crumb"><a href="../#library">策略库</a><span>/</span>SMC 流动性<span>/</span>纽约 10 点时段缺口＋扫单位移缺口</div>
-<header class="sp-hero">
+<section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
-    <div>
-      <span class="tag SMC">SMC 流动性</span>
-      <h1>纽约 10 点时段缺口＋扫单位移缺口</h1>
-      <p class="lead">先画出几条流动性线：前一个交易日的高低点、亚洲盘高低点、伦敦盘高低点。</p>
-      <div class="facts">
-        <div><b>M5</b><span>周期</span></div>
-        <div><b>每笔都带止损</b><span>下单时就设好</span></div>
-        <div><b>模拟、真实账户都能用</b><span>同一组授权码</span></div>
-      </div>
-      <div class="chips" aria-label="适合的品种"><span>纳斯达克</span><span>标普</span><span>黄金</span><span>欧元</span><span>英镑</span></div>
-      <a class="cta" href="https://fupanren.gumroad.com/l/single">订阅这一种</a><a class="cta ghost" href="../#pricing">看全部方案</a>
-      <p class="buy-note">单一策略 US$49／月。这支也包含在分类包和全部策略方案里。</p>
-    </div>
-    <aside class="perf-card" aria-labelledby="pcT">
-      <h2 id="pcT">绩效</h2>
-      <div class="kpis"><div><b>58.2%</b><span>止盈胜率</span></div><div><b>US$37.70</b><span>平均每笔</span></div><div><b>6.3%</b><span>最大回撤</span></div></div>
-       <p class="meta">回测期间：2023.01–2026.11　测试品种：苹果（AAPL）<br>另有 4 个测试品种，见下方<br>数据来源：运营者自行回测（用历史数据模拟，不是真实账户的交易记录）</p>
-       <p class="meta warn">挑选后的回测结果。过去业绩不代表未来，也不保证盈利。</p>
-      <p class="meta"><a href="#perf">查看完整数字</a></p>
-    </aside>
-  </div>
-</header>
-
-<section class="band mist" id="perf">
-  <div class="wrap">
-    <h2>绩效</h2>
-    <p class="lead">止盈胜率只算真正打到止盈的单，保本、小赚都不算赢。</p>
-    <p class="perf-period">回测期间：2023.01–2026.11</p>
-    <div class="ptable-wrap"><table class="ptable perf-table"><thead><tr><th>测试品种</th><th>交易笔数</th><th>止盈胜率</th><th>平均每笔</th><th>收益率</th><th>最大回撤</th><th>最长连亏</th><th>盈利因子</th></tr></thead><tbody>
-      <tr><td>苹果（AAPL）</td><td>869</td><td>58.2%</td><td>US$37.70</td><td>+327.6%</td><td>6.3%</td><td>5</td><td>3.25</td></tr>
-      <tr><td>白银</td><td>1,254</td><td>57.4%</td><td>US$30.53</td><td>+382.8%</td><td>7.1%</td><td>7</td><td>3.11</td></tr>
-      <tr><td>标普</td><td>1,169</td><td>60.3%</td><td>US$33.83</td><td>+395.5%</td><td>4.8%</td><td>7</td><td>2.57</td></tr>
-      <tr><td>纳斯达克</td><td>1,249</td><td>53.2%</td><td>US$34.87</td><td>+435.5%</td><td>7.6%</td><td>7</td><td>3.30</td></tr>
-      <tr><td>黄金</td><td>1,239</td><td>56.9%</td><td>US$29.34</td><td>+363.5%</td><td>5.8%</td><td>4</td><td>3.37</td></tr>
-    </tbody></table></div>
-    <p class="fine">数据来源：运营者自行回测（用历史数据模拟，不是真实账户的交易记录）<br>每种方法只列出运营者挑选过、表现较好的测试品种；没有列出的品种，结果可能明显较差。收益率以初始资金 10,000 美元计算。</p>
+    <h2 id="h-perf">绩效</h2>
+    <div class="status-card"><p><span class="st weak">自己的测试结果不好</span></p><p>我们自己测试的结果不好（亏损或没有达到自己的标准），所以这里不放数字。说明写在下面“会吃亏的时候”。</p></div>
     <div class="risk-box" role="note">
-      <h3>风险声明</h3>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>风险声明</h3>
       <p>以上数字是用历史数据做的回测模拟，不是真实账户的交易记录，而且是运营者从多个测试品种中挑出的较好结果，可能高估实际表现。</p>
       <p>过去的业绩不代表未来的结果。本网站和所有交易机器人都不保证盈利，也不保证不会亏损。外汇、差价合约（CFD）、加密货币等杠杆品种风险很高，你可能亏掉全部本金。</p>
       <p>实际交易会受到滑点、点差、手续费、隔夜利息、券商报价和成交速度影响，结果可能和回测差很多。</p>
       <p>本网站内容只用来说明交易方法，不是投资建议，也不是针对任何人的买卖建议。请只用你能承受损失的资金交易，需要时先咨询合格的专业人士。</p>
-      <p><a href="../../terms.html">完整内容请看《使用条款与风险声明》</a></p>
+      <p><a href="../terms.html">完整内容请看《使用条款与风险声明》</a></p>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="how" aria-labelledby="h-how">
   <div class="wrap">
-    <h2>这是什么</h2>
-    <div class="explain" style="margin-top:28px">
-      <h3>怎么做</h3><p>先画出几条流动性线：前一个交易日的高低点、亚洲盘高低点、伦敦盘高低点。K 线超过还没被碰过的高点（或跌破低点）就算“扫单”。有两种模式，在设置里二选一。
-模式 1“纽约 10 点时段缺口”（默认）：从纽约 08:30 起，看最近一次被扫的是哪一边。下方被扫就只找做多，上方被扫就只找做空。在 10:00–11:00 之间，找扫单后第一个顺向的三根 K 线缺口（三根都要在时段内、都已收盘），在缺口近端（可改成缺口一半）挂限价单。止损放在这三根 K 线的最低点或最高点。每天只看第一个缺口，11:00 前没成交就撤单。
-模式 2“扫单＋结构转换＋位移缺口”：在纽约 08:30–11:00（可加伦敦 02:00–05:00）先等扫单，扫完继续往同方向走就更新极点，止损放在这个极点。之后几根 K 线内要有收盘突破扫单前最近的短线转折点（结构转换），再从这段急走里找最新、还没被碰过的顺向缺口挂限价单。每个时段最多一笔，时段结束没成交就撤单。
-止盈两种模式相同：方向上最近、还没被碰过、至少一倍止损距离远的流动性线（也算今天纽约 00:00 起的最高或最低），找不到够远的目标就不做。也可以改成固定倍数止盈。如果还没成交价格就先跑到止盈，会撤单。纽约 16:00 或换交易日还没出场就平仓，不留过夜。只用已收盘的 K 线，一次只有一笔单，每笔都有止损。EA 重开时会接回自己的挂单，按原本的规则撤单。图上会画出流动性线、扫单箭头、结构转换线、缺口方框和进场、止损、止盈线。</p>
-      <h3>适合</h3><p>设计给纽约早盘波动大的品种：纳斯达克、标普等美股指数差价合约和黄金。也可以套用在外汇或加密货币差价合约，但时段要自己调。默认 5 分钟 K 线。</p>
-      <h3>交易频率</h3><p>低频：模式 1 一天最多一笔，模式 2 每个时段最多一笔。要先扫单、再出现缺口、价格还要回到缺口才成交，很多天没有单，也常常挂了单没成交。</p>
-      <h3>会吃亏的时候</h3><p>1. 我们自己的历史测试结果并不好：美股指数上大部分设置是亏的，黄金上的结果也很小，而且换一段时间就变号。换句话说，目前没有看到稳定的优势，请先用模拟账户测试，不要直接上真仓。
-2. 打到止盈的比例很低，大部分单是止损出场，或到 16:00 时间到才平仓。连续止损可能拖很久，资金和心理都要能撑住。
-3. 用限价单等价格回到缺口，很多次价格没回来就直接走掉，挂单被撤掉，等于白等。
-4. 做多和做空的表现常常差很多，换品种、换一段时间，哪一边比较好也会变。
-5. 这是把“流动性、扫单、缺口”这类常见看图方法写成固定规则的近似版本。方向只看最近哪一边被扫，不看日线、周线的大方向；流动性只用几条固定的线，看图的人会用的其他目标都没算；也不量位移的力度，只要有缺口就算。所以信号比较多、质量比较参差。
-6. 没有新闻过滤。08:30、10:00 的数据公布常常就在这个时段里，容易被急拉急杀打到止损。
-7. 时段全部用纽约时间，平台和纽约的时差要在设置里设对。美国和欧洲夏令时间错开的那几周，时段可能差一小时（可开自动夏令选项）。
-8. 止损跟着缺口或扫单极点走，大行情的日子止损会比较宽。建议用“每笔风险 %”控制手数。点差、滑点都会让结果变差。
-只是工具，不保证盈利。</p>
-      <h3>文件</h3><p><code>TM_S_Y2_NYWindowFVG.ex5</code></p>
+    <h2 id="h-how">这是什么</h2>
+    <div class="explain">
+      <h3>怎么做</h3><div class="body"><p>先画出几条流动性线：前一个交易日的高低点、亚洲盘高低点、伦敦盘高低点。K 线超过还没被碰过的高点（或跌破低点）就算“扫单”。有两种模式，在设置里二选一。</p>
+<p>模式 1“纽约 10 点时段缺口”（默认）：从纽约 08:30 起，看最近一次被扫的是哪一边。下方被扫就只找做多，上方被扫就只找做空。在 10:00–11:00 之间，找扫单后第一个顺向的三根 K 线缺口（三根都要在时段内、都已收盘），在缺口近端（可改成缺口一半）挂限价单。止损放在这三根 K 线的最低点或最高点。每天只看第一个缺口，11:00 前没成交就撤单。</p>
+<p>模式 2“扫单＋结构转换＋位移缺口”：在纽约 08:30–11:00（可加伦敦 02:00–05:00）先等扫单，扫完继续往同方向走就更新极点，止损放在这个极点。之后几根 K 线内要有收盘突破扫单前最近的短线转折点（结构转换），再从这段急走里找最新、还没被碰过的顺向缺口挂限价单。每个时段最多一笔，时段结束没成交就撤单。</p>
+<p>止盈两种模式相同：方向上最近、还没被碰过、至少一倍止损距离远的流动性线（也算今天纽约 00:00 起的最高或最低），找不到够远的目标就不做。也可以改成固定倍数止盈。如果还没成交价格就先跑到止盈，会撤单。纽约 16:00 或换交易日还没出场就平仓，不留过夜。只用已收盘的 K 线，一次只有一笔单，每笔都有止损。EA 重开时会接回自己的挂单，按原本的规则撤单。图上会画出流动性线、扫单箭头、结构转换线、缺口方框和进场、止损、止盈线。</p></div>
+      <h3>适合</h3><div class="body"><p>设计给纽约早盘波动大的品种：纳斯达克、标普等美股指数差价合约和黄金。也可以套用在外汇或加密货币差价合约，但时段要自己调。默认 5 分钟 K 线。</p></div>
+      <h3>交易频率</h3><div class="body"><p>低频：模式 1 一天最多一笔，模式 2 每个时段最多一笔。要先扫单、再出现缺口、价格还要回到缺口才成交，很多天没有单，也常常挂了单没成交。</p></div>
+      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><ol><li>我们自己的历史测试结果并不好：美股指数上大部分设置是亏的，黄金上的结果也很小，而且换一段时间就变号。换句话说，目前没有看到稳定的优势，请先用模拟账户测试，不要直接上真仓。</li><li>打到止盈的比例很低，大部分单是止损出场，或到 16:00 时间到才平仓。连续止损可能拖很久，资金和心理都要能撑住。</li><li>用限价单等价格回到缺口，很多次价格没回来就直接走掉，挂单被撤掉，等于白等。</li><li>做多和做空的表现常常差很多，换品种、换一段时间，哪一边比较好也会变。</li><li>这是把“流动性、扫单、缺口”这类常见看图方法写成固定规则的近似版本。方向只看最近哪一边被扫，不看日线、周线的大方向；流动性只用几条固定的线，看图的人会用的其他目标都没算；也不量位移的力度，只要有缺口就算。所以信号比较多、质量比较参差。</li><li>没有新闻过滤。08:30、10:00 的数据公布常常就在这个时段里，容易被急拉急杀打到止损。</li><li>时段全部用纽约时间，平台和纽约的时差要在设置里设对。美国和欧洲夏令时间错开的那几周，时段可能差一小时（可开自动夏令选项）。</li><li>止损跟着缺口或扫单极点走，大行情的日子止损会比较宽。建议用“每笔风险 %”控制手数。点差、滑点都会让结果变差。</li></ol>
+<p>只是工具，不保证盈利。</p></div>
+      <h3>文件</h3><div class="body"><p><code>TM_S_Y2_NYWindowFVG.ex5</code></p></div>
     </div>
   </div>
 </section>
 
-<section class="band mist">
+<section class="band mist" id="settings" aria-labelledby="h-rec">
   <div class="wrap">
-    <h2>建议设置</h2>
-    <p class="lead">开始之前先看这几项，订阅后先用模拟账户跑一段时间。</p>
-    <div class="rec">
-      <div><span>挂在哪个周期的图上</span><b>M5</b></div>
-      <div><span>建议起始资金</span><b class="empty">暂未提供</b></div>
-      <div><span>建议杠杆</span><b class="empty">暂未提供</b></div>
-      <div><span>账户类型</span><b class="empty">暂未提供</b></div>
-    </div>
-    <div class="h2-row"><h2 style="font-size:24px">可以调整的设置</h2><a href="../guide.html">安装手册</a></div>
-    <p class="lead" style="margin-bottom:20px">挂上图表后，在“输入”标签页可以修改这些设置，不改就用默认值。</p>
-    <table class="ptable"><thead><tr><th>设置名称</th><th>默认值</th><th>说明</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">④ 模式</td></tr>
-      <tr><td><code>InpModel</code></td><td>Y2_MODEL_WINDOW</td><td>用哪個模式</td></tr>
-      <tr><td><code>InpTargetMode</code></td><td>Y2_TGT_POOL</td><td>停利方式</td></tr>
-      <tr><td><code>InpFixedRR</code></td><td>2.0</td><td>固定倍數（停利方式＝固定倍數時用）</td></tr>
-      <tr><td><code>InpMinPoolRR</code></td><td>1.0</td><td>流動性目標最少要離進場幾倍風險（不夠遠就不做）</td></tr>
-      <tr><td><code>InpEntryMode</code></td><td>Y2_ENTRY_NEAR</td><td>掛單價位</td></tr>
-      <tr><td><code>InpSignalTF</code></td><td>PERIOD_M5</td><td>訊號用的 K 棒週期（預設 5 分）</td></tr>
-      <tr><td class="g" colspan="3">⑤ 時間（全部用紐約時間，HHMM 寫法；平台時差在「③ 其他」）</td></tr>
-      <tr><td><code>InpDayStart</code></td><td>1800</td><td>交易日從幾點開始（紐約 18:00）</td></tr>
-      <tr><td><code>InpAsiaStart</code></td><td>2000</td><td>亞洲區間 開始</td></tr>
-      <tr><td><code>InpAsiaEnd</code></td><td>2400</td><td>亞洲區間 結束（2400 = 半夜 12 點）</td></tr>
-      <tr><td><code>InpLondonStart</code></td><td>200</td><td>倫敦區間 開始</td></tr>
-      <tr><td><code>InpLondonEnd</code></td><td>500</td><td>倫敦區間 結束</td></tr>
-      <tr><td><code>InpExitTime</code></td><td>1600</td><td>還沒出場的單，幾點強制平倉（最晚到美股收盤前 5 分鐘）</td></tr>
-      <tr><td class="g" colspan="3">⑥ 模式 1：紐約 10 點時段缺口</td></tr>
-      <tr><td><code>InpWinSweepStart</code></td><td>830</td><td>從幾點開始算「掃單」</td></tr>
-      <tr><td><code>InpWinStart</code></td><td>1000</td><td>時段 開始</td></tr>
-      <tr><td><code>InpWinEnd</code></td><td>1100</td><td>時段 結束（沒成交就撤單）</td></tr>
-      <tr><td><code>InpWinMinFrameATR</code></td><td>1.0</td><td>最小空間：目標距離至少幾倍 ATR（0 = 不檢查）</td></tr>
-      <tr><td><code>InpATRPeriod</code></td><td>14</td><td>ATR 根數（簡單平均）</td></tr>
-      <tr><td class="g" colspan="3">⑦ 模式 2：掃單＋位移缺口</td></tr>
-      <tr><td><code>InpSessNYStart</code></td><td>830</td><td>紐約時段 開始</td></tr>
-      <tr><td><code>InpSessNYEnd</code></td><td>1100</td><td>紐約時段 結束（沒成交就撤單）</td></tr>
-      <tr><td><code>InpUseLondonSess</code></td><td>false</td><td>也做倫敦時段</td></tr>
-      <tr><td><code>InpSessLonStart</code></td><td>200</td><td>倫敦時段 開始</td></tr>
-      <tr><td><code>InpSessLonEnd</code></td><td>500</td><td>倫敦時段 結束</td></tr>
-      <tr><td><code>InpMaxShiftBars</code></td><td>12</td><td>掃完後最多等幾根 K 棒出現結構轉換</td></tr>
-      <tr><td><code>InpFVGWaitBars</code></td><td>3</td><td>結構轉換後最多再等幾根 K 棒出現缺口</td></tr>
-      <tr><td><code>InpSwingLookback</code></td><td>60</td><td>往回找短線高低點最多幾根</td></tr>
-      <tr><td class="g" colspan="3">⑧ 畫圖</td></tr>
-      <tr><td><code>InpDraw</code></td><td>true</td><td>在圖上畫流動性、缺口、進出場線</td></tr>
-      <tr><td><code>InpReplayBars</code></td><td>600</td><td>啟動時往回重播幾根 K 棒（只畫圖不下單）</td></tr>
-      <tr><td><code>InpShowPanel</code></td><td>true</td><td>左上角狀態顯示流動性與目前設定</td></tr>
-    </tbody></table>
-    <details class="core"><summary>每个机器人都有的通用设置（手数、风险、时间）</summary><table class="ptable"><thead><tr><th>设置名称</th><th>默认值</th><th>说明</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手數（下面的風險 % 是 0 時用）</td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每筆最多賠淨值幾 %（0 = 用固定手數）</td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手數上限</td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>當天虧損達淨值幾 % 就停止開新單（0 = 不限）</td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>點差超過幾點就不進場（0 = 不限）</td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>週五收盤前平倉（加密貨幣週末有開盤可關掉）</td></tr>
-      <tr><td class="g" colspan="3">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自動處理夏令時間（建議開著；關掉就用下面的固定時差）</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</td></tr>
-      <tr><td><code>InpMagic</code></td><td>TM_MAGIC_DEFAULT</td><td>識別碼（同一帳戶多支策略要不同）</td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允許滑價（點）</td></tr>
-    </tbody></table></details>
+    <h2 id="h-rec">开始之前</h2>
+    <p class="lead">订阅后先在模拟账户运行一段时间，熟悉了再决定用多少手数。</p>
+    <dl class="rec">
+      <div><dt>挂在哪个周期的图上</dt><dd>M5</dd></div>
+      <div><dt>默认下单量</dt><dd>每笔 0.01 手</dd></div>
+      <div><dt>适合的品种</dt><dd>纳斯达克、标普、黄金、欧元、英镑</dd></div>
+    </dl>
+    <div class="h2-row"><h2 id="h-params">可以调整的设置</h2><a href="../guide.html">安装手册</a></div>
+    <p class="lead">挂上图表后，在“输入”标签页可以修改这些设置，不改就用默认值。 MT5“输入”页里的设置说明是繁体中文；下表是简体中文翻译。</p>
+    <div class="table-scroll"><table class="data params" aria-label="可以调整的设置"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 模式</td></tr>
+      <tr><td><code>InpModel</code></td><td>Y2_MODEL_WINDOW</td><td><span lang="zh-Hant">用哪個模式</span></td></tr>
+      <tr><td><code>InpTargetMode</code></td><td>Y2_TGT_POOL</td><td><span lang="zh-Hant">停利方式</span></td></tr>
+      <tr><td><code>InpFixedRR</code></td><td>2.0</td><td><span lang="zh-Hant">固定倍數（停利方式＝固定倍數時用）</span></td></tr>
+      <tr><td><code>InpMinPoolRR</code></td><td>1.0</td><td><span lang="zh-Hant">流動性目標最少要離進場幾倍風險（不夠遠就不做）</span></td></tr>
+      <tr><td><code>InpEntryMode</code></td><td>Y2_ENTRY_NEAR</td><td><span lang="zh-Hant">掛單價位</span></td></tr>
+      <tr><td><code>InpSignalTF</code></td><td>PERIOD_M5</td><td><span lang="zh-Hant">訊號用的 K 棒週期（預設 5 分）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑤ 時間（全部用紐約時間，HHMM 寫法；平台時差在「③ 其他」）</td></tr>
+      <tr><td><code>InpDayStart</code></td><td>1800</td><td><span lang="zh-Hant">交易日從幾點開始（紐約 18:00）</span></td></tr>
+      <tr><td><code>InpAsiaStart</code></td><td>2000</td><td><span lang="zh-Hant">亞洲區間 開始</span></td></tr>
+      <tr><td><code>InpAsiaEnd</code></td><td>2400</td><td><span lang="zh-Hant">亞洲區間 結束（2400 = 半夜 12 點）</span></td></tr>
+      <tr><td><code>InpLondonStart</code></td><td>200</td><td><span lang="zh-Hant">倫敦區間 開始</span></td></tr>
+      <tr><td><code>InpLondonEnd</code></td><td>500</td><td><span lang="zh-Hant">倫敦區間 結束</span></td></tr>
+      <tr><td><code>InpExitTime</code></td><td>1600</td><td><span lang="zh-Hant">還沒出場的單，幾點強制平倉（最晚到美股收盤前 5 分鐘）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑥ 模式 1：紐約 10 點時段缺口</td></tr>
+      <tr><td><code>InpWinSweepStart</code></td><td>830</td><td><span lang="zh-Hant">從幾點開始算「掃單」</span></td></tr>
+      <tr><td><code>InpWinStart</code></td><td>1000</td><td><span lang="zh-Hant">時段 開始</span></td></tr>
+      <tr><td><code>InpWinEnd</code></td><td>1100</td><td><span lang="zh-Hant">時段 結束（沒成交就撤單）</span></td></tr>
+      <tr><td><code>InpWinMinFrameATR</code></td><td>1.0</td><td><span lang="zh-Hant">最小空間：目標距離至少幾倍 ATR（0 = 不檢查）</span></td></tr>
+      <tr><td><code>InpATRPeriod</code></td><td>14</td><td><span lang="zh-Hant">ATR 根數（簡單平均）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑦ 模式 2：掃單＋位移缺口</td></tr>
+      <tr><td><code>InpSessNYStart</code></td><td>830</td><td><span lang="zh-Hant">紐約時段 開始</span></td></tr>
+      <tr><td><code>InpSessNYEnd</code></td><td>1100</td><td><span lang="zh-Hant">紐約時段 結束（沒成交就撤單）</span></td></tr>
+      <tr><td><code>InpUseLondonSess</code></td><td>false</td><td><span lang="zh-Hant">也做倫敦時段</span></td></tr>
+      <tr><td><code>InpSessLonStart</code></td><td>200</td><td><span lang="zh-Hant">倫敦時段 開始</span></td></tr>
+      <tr><td><code>InpSessLonEnd</code></td><td>500</td><td><span lang="zh-Hant">倫敦時段 結束</span></td></tr>
+      <tr><td><code>InpMaxShiftBars</code></td><td>12</td><td><span lang="zh-Hant">掃完後最多等幾根 K 棒出現結構轉換</span></td></tr>
+      <tr><td><code>InpFVGWaitBars</code></td><td>3</td><td><span lang="zh-Hant">結構轉換後最多再等幾根 K 棒出現缺口</span></td></tr>
+      <tr><td><code>InpSwingLookback</code></td><td>60</td><td><span lang="zh-Hant">往回找短線高低點最多幾根</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑧ 畫圖</td></tr>
+      <tr><td><code>InpDraw</code></td><td>true</td><td><span lang="zh-Hant">在圖上畫流動性、缺口、進出場線</span></td></tr>
+      <tr><td><code>InpReplayBars</code></td><td>600</td><td><span lang="zh-Hant">啟動時往回重播幾根 K 棒（只畫圖不下單）</span></td></tr>
+      <tr><td><code>InpShowPanel</code></td><td>true</td><td><span lang="zh-Hant">左上角狀態顯示流動性與目前設定</span></td></tr>
+    </tbody></table></div>
+    <details class="core"><summary>每个机器人都有的通用设置（手数、风险、时间）</summary><div class="table-scroll"><table class="data params" aria-label="每个机器人都有的通用设置（手数、风险、时间）"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
+      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+    </tbody></table></div></details>
   </div>
 </section>
 
-
-
-<section class="band"><div class="wrap"><div class="h2-row"><h2>同分类的其他策略</h2><a href="../#library">返回策略库</a></div>
-  <ul class="related" style="margin-top:24px">
-    <li><a href="a1.html"><span class="tag SMC">SMC 流动性</span><b>纽约早盘缺口回踩</b><span class="tf">M5</span></a></li>
-    <li><a href="a2.html"><span class="tag SMC">SMC 流动性</span><b>扫前高前低→结构转变→缺口回踩</b><span class="tf">M5</span></a></li>
-    <li><a href="a3.html"><span class="tag SMC">SMC 流动性</span><b>亚洲区间扫单顺势</b><span class="tf">M15</span></a></li>
+<section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同分类的其他策略</h2><a href="../#library">返回策略库</a></div>
+  <ul class="neighbors">
+    <li><a href="y3.html"><span class="code">Y3</span><b>指数流动性扫单反转</b><span class="tf">M1</span></a></li>
+    <li><a href="y1.html"><span class="code">Y1</span><b>时段高低点扫单＋结构确认</b><span class="tf">M1（另看 M5、H1、H4）</span></a></li>
+    <li><a href="a1.html"><span class="code">A1</span><b>纽约早盘缺口回踩</b><span class="tf">M5</span></a></li>
   </ul></div></section>
 
-<section class="band navy cta-band">
+<section class="band mist" aria-labelledby="h-close">
   <div class="wrap">
-    <div><h2>订阅后先在模拟账户熟悉</h2><p>一组授权码，模拟账户和真实账户都能用。跑顺了再上真实账户。</p></div>
-    <div><a class="cta gold" href="../#pricing">方案</a></div>
+    <div class="closing on-dark">
+      <div><h2 id="h-close">先在模拟账户试</h2><p>订阅后拿到授权码，先挂在模拟账户运行一段时间，熟悉了再决定要不要上真实账户、用多少手数。</p></div>
+      <div class="btns"><a class="cta gold" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=RljuQBTrm4l7M1t2AUEISQ%3D%3D">订阅这一种</a><a class="cta ghost" href="../#pricing">看全部方案</a></div>
+    </div>
   </div>
 </section>
 </main>
-
-<footer>
+<div class="buybar" id="buybar"><div><b>纽约 10 点时段缺口＋扫单位移缺口</b><span>US$49／月</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=RljuQBTrm4l7M1t2AUEISQ%3D%3D">订阅这一种</a></div>
+<footer class="site">
   <div class="wrap">
-    <div class="brand"><i aria-hidden="true"></i>復盤人生</div>
-    <span>复盘人生｜软件工具，不是投资建议、不是代客操盘。交易有亏损全部本金的风险，盈亏自负。</span> <a href="../../terms.html">使用条款与风险声明</a>
+    <div class="cols">
+      <div class="about">
+        <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>复盘人生</b></div>
+        <p>复盘人生｜软件工具，不是投资建议、不是代客操盘。交易有亏损全部本金的风险，盈亏自负。</p>
+      </div>
+      <nav aria-labelledby="ft-site">
+        <h2 id="ft-site">网站</h2>
+        <ul><li><a href="../#library">策略库</a></li><li><a href="../#pricing">方案</a></li><li><a href="../#start">怎么开始</a></li><li><a href="../#faq">常见问题</a></li><li><a href="../guide.html">安装手册</a></li><li><a href="../terms.html">使用条款与风险声明</a></li></ul>
+      </nav>
+      <div>
+        <h2>联系</h2>
+        <p><a href="mailto:fupanrensheng@gmail.com">fupanrensheng@gmail.com</a></p>
+        <h2 class="mt">语言</h2><div class="langs"><a href="../../s/y2.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="y2.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans" aria-current="true">简体中文</a><a href="../../en/s/y2.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../../ko/s/y2.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="../../ja/s/y2.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
+      </div>
+    </div>
+    <p class="copy">© 2026 复盘人生</p>
   </div>
 </footer>
 </body>

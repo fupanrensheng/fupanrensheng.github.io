@@ -1,7 +1,7 @@
 'use strict';
 const { esc, json, inlineSource } = require('./html');
 const { GENERATED, sitePage } = require('./layout');
-const { strategyBar } = require('./strategy');
+const { notFound } = require('./strategy');
 
 /*
  * Old addresses that must keep working:
@@ -20,7 +20,7 @@ const { strategyBar } = require('./strategy');
  * - An unknown or missing code does nothing: the page shows its "not found" message.
  */
 function forwardOldStrategyAddress(codes, urls, def) {
-  var query = new URLSearchParams(location.search), code = String(query.get("c") || "").toLowerCase(), lang = query.get("lang"), root = document.documentElement, rest;
+  var query = new URLSearchParams(location.search), code = String(query.get("c") || "").trim().toLowerCase(), lang = query.get("lang"), root = document.documentElement, rest;
   if (codes.indexOf(code) < 0) return;
   if (!Object.prototype.hasOwnProperty.call(urls, lang)) lang = "";
   if (lang !== def) query.delete("lang");
@@ -40,12 +40,10 @@ function strategyRedirect(p, pEn) {
   const urls = {};
   for (const lang of p.config.LANGS) urls[lang.key] = p.url.strategy('{code}', lang.key);
   return sitePage(p, {
-    title: p.t('brand'),
-    bar: strategyBar(p),
+    title: p.t('nf_title') + '｜' + p.brand.mark,
+    noindex: true,
     inlineScript: `(${inlineSource(forwardOldStrategyAddress)})(${json(codes)},${json(urls)},${json(p.config.DEFAULT_LANG)})`,
-    content: `<main id="app">
-<section class="band"><div class="wrap"><h1>${esc(p.t('sp_notfound'))}</h1><p lang="${esc(pEn.lang)}">${esc(pEn.t('sp_notfound'))}</p><p><a class="cta" href="${esc(p.url.home())}#library">${esc(p.t('sp_back'))}</a><a class="cta ghost" href="${esc(pEn.url.home())}#library" lang="${esc(pEn.lang)}">${esc(pEn.t('sp_back'))}</a></p></div></section>
-</main>`,
+    content: notFound(p, pEn),
   });
 }
 
@@ -64,7 +62,7 @@ ${GENERATED}
 <title>${esc(title)}</title>
 <script>location.replace(${json(url)}+location.hash)</script>
 <meta http-equiv="refresh" content="0; url=${esc(url)}">
-<link rel="icon" href="data:,">
+<meta name="robots" content="noindex">
 </head>
 <body>
 <p><a href="${esc(url)}">${esc(title)}</a></p>

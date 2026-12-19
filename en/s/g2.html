@@ -5,167 +5,208 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>15-Minute Main Signal (Gold)｜FuPan Life</title>
-<meta name="description" content="A breakout signal on the 15-minute chart that follows the bigger direction. It avoids the Asian session, and every trade has a stop-loss and a take-profit.">
-<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../../s/g2.html","zh-Hans":"../../zh-hans/s/g2.html","en":"g2.html","ko":"../../ko/s/g2.html","ja":"../../ja/s/g2.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0b3256">
+<title>15-Minute Main Signal (Gold) – MT5 EA | FuPan Life</title>
+<meta name="description" content="A breakout signal on the 15-minute chart that follows the bigger direction. MT5 EA. No profit guarantee.">
+<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../../s/g2.html","zh-Hans":"../../zh-hans/s/g2.html","en":"g2.html","ko":"../../ko/s/g2.html","ja":"../../ja/s/g2.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
+<link rel="canonical" href="https://fupanrensheng.github.io/en/s/g2.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/g2.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://fupanrensheng.github.io/zh-hans/s/g2.html">
+<link rel="alternate" hreflang="en" href="https://fupanrensheng.github.io/en/s/g2.html">
+<link rel="alternate" hreflang="ko" href="https://fupanrensheng.github.io/ko/s/g2.html">
+<link rel="alternate" hreflang="ja" href="https://fupanrensheng.github.io/ja/s/g2.html">
+<link rel="alternate" hreflang="x-default" href="https://fupanrensheng.github.io/s/g2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FuPan Life 復盤人生">
+<meta property="og:title" content="15-Minute Main Signal (Gold) – MT5 EA | FuPan Life">
+<meta property="og:description" content="A breakout signal on the 15-minute chart that follows the bigger direction. MT5 EA. No profit guarantee.">
+<meta property="og:url" content="https://fupanrensheng.github.io/en/s/g2.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css">
-<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="../../assets/site.css?v=ed71d4dc">
+<script src="../../assets/site.js?v=c20e1b0c" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strategy Library","item":"https://fupanrensheng.github.io/en/"},{"@type":"ListItem","position":2,"name":"15-Minute Main Signal (Gold)","item":"https://fupanrensheng.github.io/en/s/g2.html"}]}</script>
 </head>
-<body>
-<div class="bar">
-  <div class="wrap">
-    <a class="brand" href="../" id="homeLink"><i aria-hidden="true"></i>復盤人生</a>
-    <nav>
-      <a href="../#library" class="keep" id="libLink">Strategy Library</a>
-      <a href="../#pricing" id="priceLink">Plans</a>
-      <select class="lang" id="lang" aria-label="Language">
-        <option value="zh-Hant" data-href="../../s/g2.html">繁體中文</option>
-        <option value="zh-Hans" data-href="../../zh-hans/s/g2.html">简体中文</option>
-        <option value="en" data-href="g2.html" selected>English</option>
-        <option value="ko" data-href="../../ko/s/g2.html">한국어</option>
-        <option value="ja" data-href="../../ja/s/g2.html">日本語</option>
-      </select>
+<body class="has-buybar">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="bar" id="top">
+  <div class="wrap bar-in">
+    <a class="brand" href="../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b><small lang="en">FuPan Life</small></a>
+    <nav class="nav" aria-label="Menu">
+      <a href="../#library">Strategy Library</a>
+      <a href="../#pricing">Plans</a>
+      <a href="../#start">How to Start</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../guide.html">Install guide</a>
     </nav>
-  </div>
-</div>
-
-<main id="app">
-<div class="wrap crumb"><a href="../#library">Strategy Library</a><span>/</span>Gold Picks<span>/</span>15-Minute Main Signal (Gold)</div>
-<header class="sp-hero">
-  <div class="wrap">
-    <div>
-      <span class="tag GOLD">Gold Picks</span>
-      <h1>15-Minute Main Signal (Gold)</h1>
-      <p class="lead">A breakout signal on the 15-minute chart that follows the bigger direction.</p>
-      <div class="facts">
-        <div><b>M15</b><span>Timeframe</span></div>
-        <div><b>Every trade has a stop loss</b><span>Set when the order is placed</span></div>
-        <div><b>Works on demo and live accounts</b><span>Same license key</span></div>
-      </div>
-      <div class="chips" aria-label="Suitable markets"><span>Gold</span></div>
-      <a class="cta" href="https://fupanren.gumroad.com/l/single">Subscribe to this one</a><a class="cta ghost" href="../#pricing">See all plans</a>
-      <p class="buy-note">US$49 per month for a single strategy. This one is also included in the category bundles and the all-strategies plan.</p>
+    <div class="bar-end">
+      <select class="lang" id="lang" aria-label="Language"><option value="zh-Hant" data-href="../../s/g2.html" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="../../zh-hans/s/g2.html" lang="zh-Hans">简体中文</option><option value="en" data-href="g2.html" lang="en" selected>English</option><option value="ko" data-href="../../ko/s/g2.html" lang="ko">한국어</option><option value="ja" data-href="../../ja/s/g2.html" lang="ja">日本語</option></select>
+      <a class="cta sm" href="../#pricing">Plans</a>
+      <details class="menu">
+        <summary aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></summary>
+        <div class="menu-panel">
+          <nav aria-label="Menu"><a href="../#library">Strategy Library</a><a href="../#pricing">Plans</a><a href="../#start">How to Start</a><a href="../#faq">FAQ</a><a href="../guide.html">Install guide</a></nav>
+          <div class="langs" aria-label="Language" role="group"><a href="../../s/g2.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../zh-hans/s/g2.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="g2.html" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="../../ko/s/g2.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="../../ja/s/g2.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
+        </div>
+      </details>
     </div>
-    <aside class="perf-card" aria-labelledby="pcT">
+  </div>
+</header>
+<main id="main">
+<nav class="wrap crumb" aria-label="Breadcrumb"><ol>
+  <li><a href="../#library">Strategy Library</a></li>
+  <li>Gold Picks</li>
+  <li><span aria-current="page">15-Minute Main Signal (Gold)</span></li>
+</ol></nav>
+<section class="sp-hero" aria-labelledby="h-name">
+  <div class="wrap sp-hero-in">
+    <div>
+      <div class="sp-tags"><span class="code" title="Code">G2</span><a class="tag" href="../#library">Gold Picks</a></div>
+      <h1 id="h-name">15-Minute Main Signal (Gold)</h1>
+      <p class="intro">A breakout signal on the 15-minute chart that follows the bigger direction.</p>
+      <dl class="facts"><div><dt>Timeframe</dt><dd>M15</dd></div><div><dt>Gaps and slippage can make the actual loss larger</dt><dd>Every order is sent with a stop-loss price</dd></div><div><dt>Both need a license key</dt><dd>Works on demo and live accounts</dd></div></dl>
+      <p class="fits"><b>Suitable markets</b><span>Gold</span></p>
+      <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=pbC6QUczmOBtHHQiQb-I8A%3D%3D">Subscribe to this one</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=T9cFir4HZT8jfZikiOkgaA%3D%3D">Subscribe to the whole Gold Picks category</a></div>
+      <ul class="buy-notes">
+        <li>Opens the Gumroad checkout with &quot;15 分主訊號（黃金） [G2]&quot; already selected. Single strategy: US$49/month.</li>
+        <li class="launch-note">Launch offer: 50% off the first month of a monthly plan, applied automatically.</li>
+        <li>There is no free trial; demo accounts need a subscription too. <a href="../#pricing">See all plans</a></li>
+      </ul>
+    </div>
+    <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">Performance</h2>
       <div class="kpis"><div><b>64.5%</b><span>Take-profit hit rate</span></div><div><b>US$30.21</b><span>Average per trade</span></div><div><b>8.6%</b><span>Max drawdown</span></div></div>
-       <p class="meta">Backtest period：2022.01–2026.11　Market tested：Gold<br>3 more test markets below<br>Data source：Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)</p>
-       <p class="meta warn">Selected backtest results. Past performance does not indicate future results, and profit is not guaranteed.</p>
+      <p class="meta">Market tested: Gold<br>Backtest period: Jan 2022 – Nov 2026<br>Data source: Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)</p>
+      <p class="meta warn">Selected backtest results. Past performance does not indicate future results, and profit is not guaranteed.</p>
       <p class="meta"><a href="#perf">See the full numbers</a></p>
     </aside>
   </div>
-</header>
+</section>
+<div class="subnav" aria-label="15-Minute Main Signal (Gold)">
+  <div class="wrap subnav-in">
+    <a class="jump" href="#perf">Performance</a>
+    <a class="jump" href="#how">What it is</a>
+    <a class="jump" href="#settings">Adjustable parameters</a>
+    <span class="price-note">US$49/month</span>
+    <a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=pbC6QUczmOBtHHQiQb-I8A%3D%3D">Subscribe to this one</a>
+  </div>
+</div>
 
-<section class="band mist" id="perf">
+<section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
-    <h2>Performance</h2>
+    <h2 id="h-perf">Performance</h2>
     <p class="lead">The take-profit hit rate counts only trades that actually hit the take-profit. Break-even exits and small gains do not count as wins.</p>
-    <p class="perf-period">Backtest period：2022.01–2026.11</p>
-    <div class="ptable-wrap"><table class="ptable perf-table"><thead><tr><th>Market tested</th><th>Number of trades</th><th>Take-profit hit rate</th><th>Average per trade</th><th>Return</th><th>Max drawdown</th><th>Longest losing streak</th><th>Profit factor</th></tr></thead><tbody>
-      <tr><td>Gold</td><td>1,648</td><td>64.5%</td><td>US$30.21</td><td>+497.9%</td><td>8.6%</td><td>5</td><td>2.77</td></tr>
-      <tr><td>Nasdaq 100</td><td>1,473</td><td>58.1%</td><td>US$28.59</td><td>+421.2%</td><td>6.8%</td><td>5</td><td>2.95</td></tr>
-      <tr><td>S&amp;P 500</td><td>1,591</td><td>62.5%</td><td>US$25.16</td><td>+400.4%</td><td>5.8%</td><td>6</td><td>2.73</td></tr>
-      <tr><td>Apple (AAPL)</td><td>1,183</td><td>63.0%</td><td>US$36.94</td><td>+437.0%</td><td>6.3%</td><td>4</td><td>2.95</td></tr>
-    </tbody></table></div>
-    <p class="fine">Data source：Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)<br>For each method, only the test markets the operator selected as the better performers are listed. Markets not listed may have performed noticeably worse. Returns are based on a starting balance of US$10,000.</p>
+    <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
+      <caption id="perfCap">Backtest period: Jan 2022 – Nov 2026</caption>
+      <thead><tr><th scope="col">Market tested</th><th scope="col">Number of trades</th><th scope="col">Take-profit hit rate</th><th scope="col">Average per trade</th><th scope="col">Return</th><th scope="col">Max drawdown</th><th scope="col">Longest losing streak</th><th scope="col">Profit factor</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Gold</th><td data-label="Number of trades">1,648</td><td data-label="Take-profit hit rate">64.5%</td><td data-label="Average per trade">US$30.21</td><td data-label="Return">+497.9%</td><td data-label="Max drawdown">8.6%</td><td data-label="Longest losing streak">5</td><td data-label="Profit factor">2.77</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">Data source: Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)<br>For each method, only the test markets the operator selected as the better performers are listed. Markets not listed may have performed noticeably worse. Returns are based on a starting balance of US$10,000.</p>
     <div class="risk-box" role="note">
-      <h3>Risk disclosure</h3>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>Risk disclosure</h3>
       <p>The figures above come from backtests on historical data, not from a live trading account, and they are the better results the operator selected from several test markets. They may overstate real performance.</p>
       <p>Past performance does not indicate future results. Neither this website nor any of the trading robots guarantees a profit or protects you from losses. Leveraged products such as forex, CFDs and cryptocurrencies carry a high level of risk, and you can lose all of your capital.</p>
       <p>Live trading is affected by slippage, spreads, commissions, swap fees, broker pricing and execution speed, so real results can differ greatly from a backtest.</p>
       <p>Content on this website explains trading methods only. It is not investment advice or a personal recommendation to buy or sell anything. Trade only with money you can afford to lose, and consult a qualified professional if you need advice.</p>
-      <p><a href="../../terms.html">Read the full Terms of Use and Risk Disclosure</a></p>
+      <p><a href="../terms.html">Read the full Terms of Use and Risk Disclosure</a></p>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="how" aria-labelledby="h-how">
   <div class="wrap">
-    <h2>What it is</h2>
-    <div class="explain" style="margin-top:28px">
-      <h3>How it works</h3><p>A breakout signal on the 15-minute chart that follows the bigger direction. It avoids the Asian session, and every trade has a stop-loss and a take-profit.</p>
-      <h3>Suits</h3><p>Gold (XAUUSD).</p>
-      <h3>Trade frequency</h3><p>Roughly ten trades a month.</p>
-      <h3>When it loses</h3><p>The stop-loss is fairly wide, and a small account may not survive a run of consecutive stop-losses.</p>
-      <h3>File</h3><p><code>TM_Main15.ex5</code></p>
+    <h2 id="h-how">What it is</h2>
+    <div class="explain">
+      <h3>How it works</h3><div class="body"><p>A breakout signal on the 15-minute chart that follows the bigger direction. It avoids the Asian session, and every trade has a stop-loss and a take-profit.</p></div>
+      <h3>Suits</h3><div class="body"><p>Gold (XAUUSD).</p></div>
+      <h3>Trade frequency</h3><div class="body"><p>Roughly ten trades a month.</p></div>
+      <h3 id="risk-text">When it loses</h3><div class="body"><p>The stop-loss is fairly wide, and a small account may not survive a run of consecutive stop-losses.</p></div>
+      <h3>File</h3><div class="body"><p><code>TM_Main15.ex5</code></p></div>
     </div>
   </div>
 </section>
 
-<section class="band mist">
+<section class="band mist" id="settings" aria-labelledby="h-rec">
   <div class="wrap">
-    <h2>Recommended settings</h2>
-    <p class="lead">Check these items before you start. After subscribing, run it on a demo account for a while first.</p>
-    <div class="rec">
-      <div><span>Chart timeframe to attach it to</span><b>M15</b></div>
-      <div><span>Recommended starting capital</span><b class="empty">Not provided yet</b></div>
-      <div><span>Recommended leverage</span><b class="empty">Not provided yet</b></div>
-      <div><span>Account type</span><b class="empty">Not provided yet</b></div>
-    </div>
-    <div class="h2-row"><h2 style="font-size:24px">Adjustable parameters</h2><a href="../guide.html">Setup guide</a></div>
-    <p class="lead" style="margin-bottom:20px">After attaching it to a chart, you can change these on the Inputs tab. If you change nothing, the defaults apply. Parameter descriptions are only available in Chinese for now.</p>
-    <table class="ptable"><thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">① 口數</td></tr>
-      <tr><td><code>InpFixedLots</code></td><td>0.01</td><td>固定口數（下面的風險 % 設 0 時用這個）</td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每筆最多賠帳戶淨值幾 %（0 = 用固定口數）</td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>0.50</td><td>口數上限（手）</td></tr>
-      <tr><td><code>InpRiskUSD</code></td><td>0.0</td><td>每筆停損最多賠幾美元（&gt; 0 就用這個算口數，優先於上面兩項；最小口數也超過就跳過）</td></tr>
-      <tr><td class="g" colspan="3">② 規則（和回測相同，一般不用改）</td></tr>
-      <tr><td><code>InpStopAtr</code></td><td>4.0</td><td>停損 = 幾倍 15 分 ATR14</td></tr>
-      <tr><td><code>InpMinRR</code></td><td>1.5</td><td>停利至少是停損的幾倍</td></tr>
-      <tr><td><code>InpMaxRR</code></td><td>3.5</td><td>關鍵位超過停損的幾倍就不採用</td></tr>
-      <tr><td><code>InpBlockAsia</code></td><td>true</td><td>紐約 18:00～02:59 不進場（擋亞洲盤）</td></tr>
-      <tr><td class="g" colspan="3">③ 保護</td></tr>
-      <tr><td><code>InpMaxSpread</code></td><td>0.35</td><td>點差超過幾美元就不進場</td></tr>
-      <tr><td><code>InpStopEquity</code></td><td>0.0</td><td>淨值低於多少美元就停止進場（0 = 不用）</td></tr>
-      <tr><td class="g" colspan="3">④ 其他</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>伺服器時間 − 紐約時間（Pepperstone = 7）</td></tr>
-      <tr><td><code>InpMagic</code></td><td>20261222</td><td>EA 識別碼</td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允許滑價（點）</td></tr>
-    </tbody></table>
-    <details class="core"><summary>Common settings every robot has (lot size, risk, time)</summary><table class="ptable"><thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手數（下面的風險 % 是 0 時用）</td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每筆最多賠淨值幾 %（0 = 用固定手數）</td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手數上限</td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>當天虧損達淨值幾 % 就停止開新單（0 = 不限）</td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>點差超過幾點就不進場（0 = 不限）</td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>週五收盤前平倉（加密貨幣週末有開盤可關掉）</td></tr>
-      <tr><td class="g" colspan="3">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自動處理夏令時間（建議開著；關掉就用下面的固定時差）</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</td></tr>
-      <tr><td><code>InpMagic</code></td><td>TM_MAGIC_DEFAULT</td><td>識別碼（同一帳戶多支策略要不同）</td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允許滑價（點）</td></tr>
-    </tbody></table></details>
+    <h2 id="h-rec">Before you start</h2>
+    <p class="lead">After subscribing, run it on a demo account for a while, then decide on your position size.</p>
+    <dl class="rec">
+      <div><dt>Chart timeframe to attach it to</dt><dd>M15</dd></div>
+      <div><dt>Default position size</dt><dd>0.01 lot per trade</dd></div>
+      <div><dt>Suitable instruments</dt><dd>Gold</dd></div>
+    </dl>
+    <div class="h2-row"><h2 id="h-params">Adjustable parameters</h2><a href="../guide.html">Setup guide</a></div>
+    <p class="lead">After attaching it to a chart, you can change these on the Inputs tab. If you change nothing, the defaults apply. In MT5&#39;s Inputs tab these settings are described in Traditional Chinese; the table below translates them.</p>
+    <div class="table-scroll"><table class="data params" aria-label="Adjustable parameters"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">① 口數</td></tr>
+      <tr><td><code>InpFixedLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定口數（下面的風險 % 設 0 時用這個）</span></td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠帳戶淨值幾 %（0 = 用固定口數）</span></td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>0.50</td><td><span lang="zh-Hant">口數上限（手）</span></td></tr>
+      <tr><td><code>InpRiskUSD</code></td><td>0.0</td><td><span lang="zh-Hant">每筆停損最多賠幾美元（&gt; 0 就用這個算口數，優先於上面兩項；最小口數也超過就跳過）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 規則（和回測相同，一般不用改）</td></tr>
+      <tr><td><code>InpStopAtr</code></td><td>4.0</td><td><span lang="zh-Hant">停損 = 幾倍 15 分 ATR14</span></td></tr>
+      <tr><td><code>InpMinRR</code></td><td>1.5</td><td><span lang="zh-Hant">停利至少是停損的幾倍</span></td></tr>
+      <tr><td><code>InpMaxRR</code></td><td>3.5</td><td><span lang="zh-Hant">關鍵位超過停損的幾倍就不採用</span></td></tr>
+      <tr><td><code>InpBlockAsia</code></td><td>true</td><td><span lang="zh-Hant">紐約 18:00～02:59 不進場（擋亞洲盤）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 保護</td></tr>
+      <tr><td><code>InpMaxSpread</code></td><td>0.35</td><td><span lang="zh-Hant">點差超過幾美元就不進場</span></td></tr>
+      <tr><td><code>InpStopEquity</code></td><td>0.0</td><td><span lang="zh-Hant">淨值低於多少美元就停止進場（0 = 不用）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 其他</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">伺服器時間 − 紐約時間（Pepperstone = 7）</span></td></tr>
+      <tr><td><code>InpMagic</code></td><td>20261222</td><td><span lang="zh-Hant">EA 識別碼</span></td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+    </tbody></table></div>
+    
   </div>
 </section>
 
-
-
-<section class="band"><div class="wrap"><div class="h2-row"><h2>Other strategies in this category</h2><a href="../#library">Back to the strategy library</a></div>
-  <ul class="related" style="margin-top:24px">
-    <li><a href="g1.html"><span class="tag GOLD">Gold Picks</span><b>Previous High/Low Breakout (Gold)</b><span class="tf">M15</span></a></li>
-    <li><a href="g3.html"><span class="tag GOLD">Gold Picks</span><b>Five Modules (Gold)</b><span class="tf">M1–M15</span></a></li>
-    <li><a href="g4.html"><span class="tag GOLD">Gold Picks</span><b>Fifteen Modules (Gold)</b><span class="tf">M1–M15</span></a></li>
+<section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">Other strategies in this category</h2><a href="../#library">Back to the strategy library</a></div>
+  <ul class="neighbors">
+    <li><a href="g3.html"><span class="code">G3</span><b>Five Modules (Gold)</b><span class="tf">M1–M15</span></a></li>
+    <li><a href="g1.html"><span class="code">G1</span><b>Previous High/Low Breakout (Gold)</b><span class="tf">M15</span></a></li>
+    <li><a href="g4.html"><span class="code">G4</span><b>Fifteen Modules (Gold)</b><span class="tf">M1–M15</span></a></li>
   </ul></div></section>
 
-<section class="band navy cta-band">
+<section class="band mist" aria-labelledby="h-close">
   <div class="wrap">
-    <div><h2>After subscribing, get familiar on a demo account first</h2><p>One license key works on both demo and live accounts. Move to a live account once it runs smoothly.</p></div>
-    <div><a class="cta gold" href="../#pricing">Plans</a></div>
+    <div class="closing on-dark">
+      <div><h2 id="h-close">Try it on a demo account first</h2><p>Your license key also works on demo accounts. Run the robot there for a while, then decide whether to go live and with what position size.</p></div>
+      <div class="btns"><a class="cta gold" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=pbC6QUczmOBtHHQiQb-I8A%3D%3D">Subscribe to this one</a><a class="cta ghost" href="../#pricing">See all plans</a></div>
+    </div>
   </div>
 </section>
 </main>
-
-<footer>
+<div class="buybar" id="buybar"><div><b>15-Minute Main Signal (Gold)</b><span>US$49/month</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=pbC6QUczmOBtHHQiQb-I8A%3D%3D">Subscribe to this one</a></div>
+<footer class="site">
   <div class="wrap">
-    <div class="brand"><i aria-hidden="true"></i>復盤人生</div>
-    <span>FuPan Life | A software tool, not investment advice and not managed trading. Trading carries the risk of losing all of your capital, and you are responsible for your own gains and losses.</span> <a href="../../terms.html">Terms of Use and Risk Disclosure</a>
+    <div class="cols">
+      <div class="about">
+        <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b><small lang="en">FuPan Life</small></div>
+        <p>FuPan Life | A software tool, not investment advice and not managed trading. Trading carries the risk of losing all of your capital, and you are responsible for your own gains and losses.</p>
+      </div>
+      <nav aria-labelledby="ft-site">
+        <h2 id="ft-site">Site</h2>
+        <ul><li><a href="../#library">Strategy Library</a></li><li><a href="../#pricing">Plans</a></li><li><a href="../#start">How to Start</a></li><li><a href="../#faq">FAQ</a></li><li><a href="../guide.html">Install guide</a></li><li><a href="../terms.html">Terms of Use and Risk Disclosure</a></li></ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <p><a href="mailto:fupanrensheng@gmail.com">fupanrensheng@gmail.com</a></p>
+        <h2 class="mt">Language</h2><div class="langs"><a href="../../s/g2.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../zh-hans/s/g2.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="g2.html" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="../../ko/s/g2.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="../../ja/s/g2.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
+      </div>
+    </div>
+    <p class="copy">© 2026 復盤人生 FuPan Life</p>
   </div>
 </footer>
 </body>

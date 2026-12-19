@@ -4,8 +4,8 @@ const { json, inlineSource } = require('./html');
 /*
  * The tiny inline script that runs in <head>, before anything paints, on every page that exists in several languages.
  *
- * Which language does the visitor want? Same order as the old detectLang():
- *   1. ?lang= in the URL   2. the saved choice (localStorage.lang)   3. the time zone   4. the browser languages   5. the fallback
+ * Which language does the visitor want?
+ *   1. ?lang= in the URL   2. the saved choice (localStorage.lang)   3. the browser languages   4. the time zone   5. the fallback
  *
  * - A page of the DEFAULT language sends the visitor to the same page in the wanted language (keeps #hash, drops ?lang=).
  *   Crawlers and link-preview bots are never sent away by steps 2-5, so they always get the page they asked for.
@@ -27,7 +27,6 @@ function chooseLanguage(here, def, fallback, urls, zones) {
   function detect() {
     var list, i, x;
     try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}
-    try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}
     list = navigator.languages || [navigator.language || ""];
     for (i = 0; i < list.length; i++) {
       x = String(list[i]).toLowerCase();
@@ -37,6 +36,7 @@ function chooseLanguage(here, def, fallback, urls, zones) {
       if (x.indexOf("ja") === 0) return "ja";
       if (x.indexOf("en") === 0) return "en";
     }
+    try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}
     return fallback;
   }
   if (!has(urls, want)) {

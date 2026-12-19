@@ -1,26 +1,17 @@
 'use strict';
-const { esc, lines } = require('./html');
+const { esc, lines, icon, richText, fmt } = require('./html');
 const { sitePage } = require('./layout');
 
 /*
  * One strategy page, one function per section, in page order:
- * breadcrumb · hero (with the performance card) · performance · what is this · settings + parameters · version notes ·
- * related strategies · final call to action.
+ * breadcrumb · hero (with the performance card or the status card) · in-page bar · performance + risk ·
+ * what it does · before you start + settings · other strategies of the category · closing panel · phone buy bar.
  *
- * `s` is the strategy from src/data/i18n.js (code, group, file, name, tf, how, suits, freq, risk).
- * Its backtest figures come from src/data/perf.js: { period, rows: [{ m, trades, tpwin, avg, ret, dd, streak, pf }] }.
- * A strategy without rows shows the "pending" state; the single-figure fields (P.tpwin, P.market, P.deposit, P.version …)
- * are the older format that the page still understands.
+ * `s` is the strategy from src/data/i18n.js (code, group, file, name, tf, how, suits, freq, risk, lead).
+ * Backtest rows come from src/data/perf.js and only appear when they pass the rules in src/templates/perf-rules.js.
  */
 
 const PERF_COLUMNS = ['trades', 'tpwin', 'avg', 'ret', 'dd', 'streak', 'pf'];
-
-// The first sentence of a text (the whole text when the first sentence is very short).
-function firstSentence(x) {
-  const m = String(x || '').match(/^[\s\S]*?(?:[。！？]|[.!?](?=\s|$))/);
-  const f = m ? m[0].trim() : String(x || '');
-  return f.length > 12 ? f : String(x || '');
-}
 
 // A market's name: from src/data/markets.js, else from PERF_TEXT.mk (test instruments such as QQQ), else its id.
 function marketName(p, id) {
@@ -28,241 +19,296 @@ function marketName(p, id) {
   return market ? (market[p.lang] || market.en || id) : ((p.pt('mk') || {})[id] || id);
 }
 
+// The backtest period in the reader's format ("2023.01–2026.11" stays as it is for Chinese and Japanese).
+function periodText(p, period) {
+  const m = String(period || '').match(/^(\d{4})\.(\d{2})\s*[–-]\s*(\d{4})\.(\d{2})$/);
+  if (!m) return String(period || '');
+  if (p.lang === 'en') {
+    const mon = i => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+i - 1];
+    return `${mon(m[2])} ${m[1]} – ${mon(m[4])} ${m[3]}`;
+  }
+  if (p.lang === 'ko') return `${m[1]}년 ${+m[2]}월 ~ ${m[3]}년 ${+m[4]}월`;
+  return `${m[1]}.${m[2]}–${m[3]}.${m[4]}`;
+}
+
 // ---- Hero ----
 
 function breadcrumb(p, s) {
-  return `<div class="wrap crumb"><a href="${esc(p.url.home())}#library">${esc(p.t('nav_library'))}</a><span>/</span>${esc(p.t('group_' + s.group))}<span>/</span>${esc(s.name)}</div>`;
+  return `<nav class="wrap crumb" aria-label="Breadcrumb"><ol>
+  <li><a href="${esc(p.url.home())}#library">${esc(p.t('nav_library'))}</a></li>
+  <li>${esc(p.t('group_' + s.group))}</li>
+  <li><span aria-current="page">${esc(s.name)}</span></li>
+</ol></nav>`;
 }
 
-// The markets this strategy fits, as small chips.
 function marketChips(p, s) {
   const ids = p.fit(s.code);
-  if (!ids) return '';
+  if (!ids || !ids.length) return '';
   const chips = ids.map(id => {
     const market = p.markets.find(x => x.id === id);
     return `<span>${esc(market ? p.marketLabel(market) : id)}</span>`;
   });
-  return `<div class="chips" aria-label="${esc(p.t('sp_markets'))}">${chips.join('')}</div>`;
+  return `<p class="fits"><b>${esc(p.t('sp_markets'))}</b>${chips.join('')}</p>`;
 }
 
 const kpi = (value, label) => `<div><b>${esc(value)}</b><span>${esc(label)}</span></div>`;
 
-// The three big numbers of the performance card, with the lines under them. assets/site.js shrinks the numbers to fit.
-function perfCardBody(p, P, rows, hasPerf) {
-  const R0 = rows[0];
-  if (R0) {
-    return `<div class="kpis">${kpi(R0.tpwin, p.t('sp_perf_tpwin'))}${kpi(R0.avg, p.t('sp_perf_avg'))}${kpi(R0.dd, p.t('sp_perf_dd'))}</div>
-       <p class="meta">${esc(p.t('sp_perf_period'))}：${esc(P.period)}　${esc(p.t('sp_perf_market'))}：${esc(marketName(p, R0.m))}${rows.length > 1 ? '<br>' + esc(p.pt('more').replace('{n}', rows.length - 1)) : ''}<br>${esc(p.t('sp_perf_source'))}：${esc(p.pt('source'))}</p>
-       <p class="meta warn">${esc(p.pt('card'))}</p>`;
+// The navy card with three numbers (first published row), or the status card when nothing is published.
+function perfCard(p, s, P, perf) {
+  if (perf.state === 'published') {
+    const R0 = perf.rows[0], c = p.colon;
+    return `<aside class="perf-card on-dark" aria-labelledby="pcT">
+      <h2 id="pcT">${esc(p.t('sp_perf'))}</h2>
+      <div class="kpis">${kpi(R0.tpwin, p.t('sp_perf_tpwin'))}${kpi(R0.avg, p.t('sp_perf_avg'))}${kpi(R0.dd, p.t('sp_perf_dd'))}</div>
+      <p class="meta">${esc(p.t('sp_perf_market'))}${c}${esc(marketName(p, R0.m))}<br>${esc(p.t('sp_perf_period'))}${c}${esc(periodText(p, P.period))}${perf.rows.length > 1 ? '<br>' + esc(p.pt('more').replace('{n}', perf.rows.length - 1)) : ''}<br>${esc(p.t('sp_perf_source'))}${c}${esc(p.pt('source'))}</p>
+      <p class="meta warn">${esc(p.pt('card'))}</p>
+      <p class="meta"><a href="#perf">${esc(p.t('sp_perf_more'))}</a></p>
+    </aside>`;
   }
-  if (hasPerf) {
-    return `<div class="kpis">${kpi(P.tpwin || '—', p.t('sp_perf_tpwin'))}${kpi(P.avg || P.ret || '—', P.avg ? p.t('sp_perf_avg') : p.t('sp_perf_ret'))}${kpi(P.dd || '—', p.t('sp_perf_dd'))}</div>
-       <p class="meta">${P.period ? esc(p.t('sp_perf_period')) + '：' + esc(P.period) + '　' : ''}${P.market ? esc(p.t('sp_perf_market')) + '：' + esc(P.market) : ''}<br>${esc(p.t('sp_perf_source'))}：${esc(P.source || p.t('sp_perf_nosource'))}</p>`;
-  }
-  return `<div class="pending">${esc(p.t('sp_perf_pending'))}</div>`;
+  return `<aside class="status-card" aria-labelledby="pcT">
+      <h2 id="pcT">${esc(p.t('sp_perf'))}</h2>
+      <p><span class="st ${esc(perf.state)}">${esc(p.t('st_' + perf.state))}</span></p>
+      <p>${esc(p.t('st_' + perf.state + '_d'))}</p>
+      <a href="#risk-text">${esc(p.t('lib_risk'))}</a>
+    </aside>`;
 }
 
-function hero(p, s, P, rows, hasPerf) {
-  const home = p.url.home();
-  return `<header class="sp-hero">
-  <div class="wrap">
+function hero(p, s, P, perf) {
+  const buyUrl = p.buy('single', s.code);
+  const facts = [
+    [s.tf, p.t('sp_tf')],
+    [p.t('sp_stop'), p.t('sp_stop_sub')],
+    [p.t('sp_demo'), p.t('sp_demo_sub')],
+  ].map(([value, label]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`);
+  const group = p.t('group_' + s.group);
+  const notes = [p.tf('sp_buy_note', { name: p.zhName(s.code), code: s.code, price: p.price('single') })];
+  return `<section class="sp-hero" aria-labelledby="h-name">
+  <div class="wrap sp-hero-in">
     <div>
-      <span class="tag ${esc(s.group)}">${esc(p.t('group_' + s.group))}</span>
-      <h1>${esc(s.name)}</h1>
-      <p class="lead">${esc(firstSentence(s.how))}</p>
-      <div class="facts">
-        <div><b>${esc(s.tf)}</b><span>${esc(p.t('sp_tf'))}</span></div>
-        <div><b>${esc(p.t('sp_stop'))}</b><span>${esc(p.t('sp_stop_sub'))}</span></div>
-        <div><b>${esc(p.t('sp_demo'))}</b><span>${esc(p.t('sp_demo_sub'))}</span></div>
-      </div>
+      <div class="sp-tags"><span class="code" title="${esc(p.t('sp_code'))}">${esc(s.code)}</span><a class="tag" href="${esc(p.url.home())}#library">${esc(group)}</a>${perf.state !== 'published' ? `<span class="st ${esc(perf.state)}">${esc(p.t('st_' + perf.state))}</span>` : ''}</div>
+      <h1 id="h-name">${esc(s.name)}</h1>
+      <p class="intro">${esc(p.lead(s))}</p>
+      <dl class="facts">${facts.join('')}</dl>
       ${marketChips(p, s)}
-      <a class="cta" href="${esc(p.config.GUMROAD.single)}">${esc(p.t('lib_subscribe'))}</a><a class="cta ghost" href="${esc(home)}#pricing">${esc(p.t('sp_try'))}</a>
-      <p class="buy-note">${esc(p.t('sp_buy_note'))}</p>
+      <div class="btns" id="heroBuy"><a class="cta" href="${esc(buyUrl)}">${esc(p.t('lib_subscribe'))}</a><a class="cta ghost" href="${esc(p.buy('pack', s.group))}">${esc(p.tf('sp_pack_btn', { group }))}</a></div>
+      <ul class="buy-notes">
+        <li>${esc(notes[0])}</li>
+        ${p.config.LAUNCH_CODE ? `<li class="launch-note">${esc(p.t('sp_launch'))}</li>` : ''}
+        <li>${esc(p.t('pre_4'))} <a href="${esc(p.url.home())}#pricing">${esc(p.t('sp_try'))}</a></li>
+      </ul>
     </div>
-    <aside class="perf-card" aria-labelledby="pcT">
-      <h2 id="pcT">${esc(p.t('sp_perf'))}</h2>
-      ${perfCardBody(p, P, rows, hasPerf)}
-      <p class="meta"><a href="#perf">${esc(p.t('sp_perf_more'))}</a></p>
-    </aside>
+    ${perfCard(p, s, P, perf)}
   </div>
-</header>`;
+</section>`;
+}
+
+// The bar under the hero: jump links + subscribe (desktop). Phones get the buy bar at the bottom instead.
+function subnav(p, s) {
+  return `<div class="subnav" aria-label="${esc(s.name)}">
+  <div class="wrap subnav-in">
+    <a class="jump" href="#perf">${esc(p.t('sp_perf'))}</a>
+    <a class="jump" href="#how">${esc(p.t('sp_what'))}</a>
+    <a class="jump" href="#settings">${esc(p.t('sp_params'))}</a>
+    <span class="price-note">${esc(p.price('single'))}${esc(p.t('per_month'))}</span>
+    <a class="cta sm" href="${esc(p.buy('single', s.code))}">${esc(p.t('lib_subscribe'))}</a>
+  </div>
+</div>`;
 }
 
 // ---- Performance section ----
 
-// The table with one row per tested market.
-function perfTable(p, rows) {
-  const head = `<th>${esc(p.t('sp_perf_market'))}</th>${PERF_COLUMNS.map(k => `<th>${esc(p.t('sp_perf_' + k))}</th>`).join('')}`;
-  const body = rows.map(r => `<tr><td>${esc(marketName(p, r.m))}</td>${PERF_COLUMNS.map(k => `<td>${esc(r[k])}</td>`).join('')}</tr>`);
-  return `<div class="ptable-wrap"><table class="ptable perf-table"><thead><tr>${head}</tr></thead><tbody>
+function perfTable(p, P, rows) {
+  const head = `<th scope="col">${esc(p.t('sp_perf_market'))}</th>${PERF_COLUMNS.map(k => `<th scope="col">${esc(p.t('sp_perf_' + k))}</th>`).join('')}`;
+  const body = rows.map(r => `<tr><th scope="row">${esc(marketName(p, r.m))}</th>${PERF_COLUMNS.map(k => `<td data-label="${esc(p.t('sp_perf_' + k))}">${esc(r[k])}</td>`).join('')}</tr>`);
+  return `<div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
+      <caption id="perfCap">${esc(p.t('sp_perf_period'))}${esc(p.colon)}${esc(periodText(p, P.period))}</caption>
+      <thead><tr>${head}</tr></thead>
+      <tbody>
 ${lines(body, 6)}
-    </tbody></table></div>`;
+      </tbody>
+    </table></div>`;
 }
 
-// The risk statement under the table, with the link to the terms.
+// The risk statement, shown in every state, with the link to the terms.
 function riskBox(p) {
   const paragraphs = (p.pt('risk') || []).map(x => `<p>${esc(x)}</p>`);
   return `<div class="risk-box" role="note">
-      <h3>${esc(p.pt('risk_title'))}</h3>
+      <h3>${icon('alert')}${esc(p.pt('risk_title'))}</h3>
 ${lines(paragraphs, 6)}
       <p><a href="${esc(p.url.terms())}">${esc(p.pt('terms'))}</a></p>
     </div>`;
 }
 
-// One cell of the older single-figure grid.
-const cell = (p, value, label) => `<div><span>${esc(label)}</span>${value ? `<b>${esc(value)}</b>` : `<b class="empty">${esc(p.t('sp_perf_none'))}</b>`}</div>`;
-
-// What the performance section shows when a strategy has no rows: the single-figure grid, or "none yet" cells.
-function perfWithoutRows(p, P, hasPerf) {
-  return `<div class="perf-grid">
-      ${cell(p, P.period, p.t('sp_perf_period'))}${cell(p, P.market, p.t('sp_perf_market'))}${cell(p, P.trades, p.t('sp_perf_trades'))}
-      ${cell(p, P.tpwin, p.t('sp_perf_tpwin'))}${cell(p, P.avg, p.t('sp_perf_avg'))}${cell(p, P.ret, p.t('sp_perf_ret'))}
-      ${cell(p, P.dd, p.t('sp_perf_dd'))}${cell(p, P.streak, p.t('sp_perf_streak'))}${cell(p, P.pf, p.t('sp_perf_pf'))}
-    </div>
-    ${P.curve ? `<figure class="curve"><img src="${esc(p.url.to('perf/' + P.curve))}" alt="${esc(p.t('sp_perf_curve'))}" loading="lazy"></figure>` : ''}
-    <p class="fine">${hasPerf ? esc(p.t('sp_perf_source')) + '：' + esc(P.source || p.t('sp_perf_nosource')) + '<br>' : ''}${esc(p.t('sp_perf_disclaimer'))}${P.note ? '<br>' + esc(P.note).replace(/\n/g, '<br>') : ''}</p>`;
-}
-
-function perfSection(p, P, rows, hasPerf) {
-  return `<section class="band mist" id="perf">
+function perfSection(p, P, perf) {
+  const body = perf.state === 'published'
+    ? `<p class="lead">${esc(p.t('sp_tpwin_note'))}</p>
+    ${perfTable(p, P, perf.rows)}
+    <p class="fine">${esc(p.t('sp_perf_source'))}${esc(p.colon)}${esc(p.pt('source'))}<br>${esc(p.pt('picked'))}</p>`
+    : `<div class="status-card"><p><span class="st ${esc(perf.state)}">${esc(p.t('st_' + perf.state))}</span></p><p>${esc(p.t('st_' + perf.state + '_d'))}</p></div>`;
+  return `<section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
-    <h2>${esc(p.t('sp_perf'))}</h2>
-    <p class="lead">${esc(p.t('sp_tpwin_note'))}</p>
-    ${rows.length ? `<p class="perf-period">${esc(p.t('sp_perf_period'))}：${esc(P.period)}</p>
-    ${perfTable(p, rows)}
-    <p class="fine">${esc(p.t('sp_perf_source'))}：${esc(p.pt('source'))}<br>${esc(p.pt('picked'))}</p>
-    ${riskBox(p)}` : perfWithoutRows(p, P, hasPerf)}
+    <h2 id="h-perf">${esc(p.t('sp_perf'))}</h2>
+    ${body}
+    ${riskBox(p)}
   </div>
 </section>`;
 }
 
-// ---- What is this ----
+// ---- What it does ----
 
 function explain(p, s) {
-  return `<section class="band">
+  const block = (title, text, id) => `<h3${id ? ` id="${id}"` : ''}>${esc(title)}</h3><div class="body">${richText(text)}</div>`;
+  return `<section class="band" id="how" aria-labelledby="h-how">
   <div class="wrap">
-    <h2>${esc(p.t('sp_what'))}</h2>
-    <div class="explain" style="margin-top:28px">
-      <h3>${esc(p.t('lib_how'))}</h3><p>${esc(s.how)}</p>
-      ${s.suits ? `<h3>${esc(p.t('lib_suits'))}</h3><p>${esc(s.suits)}</p>` : ''}
-      ${s.freq ? `<h3>${esc(p.t('lib_freq'))}</h3><p>${esc(s.freq)}</p>` : ''}
-      ${s.risk ? `<h3>${esc(p.t('lib_risk'))}</h3><p>${esc(s.risk)}</p>` : ''}
-      <h3>${esc(p.t('lib_file'))}</h3><p><code>${esc(s.file)}</code></p>
+    <h2 id="h-how">${esc(p.t('sp_what'))}</h2>
+    <div class="explain">
+      ${block(p.t('lib_how'), s.how)}
+      ${s.suits ? block(p.t('lib_suits'), s.suits) : ''}
+      ${s.freq ? block(p.t('lib_freq'), s.freq) : ''}
+      ${s.risk ? block(p.t('lib_risk'), s.risk, 'risk-text') : ''}
+      <h3>${esc(p.t('lib_file'))}</h3><div class="body"><p><code>${esc(s.file)}</code></p></div>
     </div>
   </div>
 </section>`;
 }
 
-// ---- Recommended settings + parameter tables ----
+// ---- Before you start + settings ----
 
-// One "recommended" card: the value, or "to be added" when there is none.
-const recCard = (p, label, value) => `<div><span>${esc(label)}</span>${value ? `<b>${esc(value)}</b>` : `<b class="empty">${esc(p.t('sp_rec_pending'))}</b>`}</div>`;
+// The robot's default position size, read from its own settings (or the shared ones).
+function defaultSize(p, s) {
+  const own = p.params(s.code), core = p.coreParams;
+  const val = name => { const row = own.find(x => x.n === name) || core.find(x => x.n === name); return row ? Number(row.v) : NaN; };
+  const ownHas = name => own.some(x => x.n === name);
+  const fixed = [val('InpFixedLot'), val('InpFixedLots')].find(v => v > 0);
+  if (fixed) return fmt(p.t('sp_def_lots'), { lots: fixed });
+  const risk = val('InpRiskPct');
+  if (risk > 0 && (ownHas('InpRiskPct') || !ownHas('InpLots'))) return fmt(p.t('sp_def_risk'), { pct: risk, max: val('InpMaxLots') });
+  const lots = val('InpLots');
+  return lots > 0 ? fmt(p.t('sp_def_lots'), { lots }) : '—';
+}
 
 // Table rows for a list of parameters { g: group heading, n: name, v: default, c: comment }.
-// A row with the group heading is added whenever the group changes.
-function paramRows(list) {
+function paramRows(p, list) {
   let g = null;
   const rows = [];
+  const translated = (kind, text) => p.paramText(kind, text);
   list.forEach(param => {
-    if (param.g && param.g !== g) { g = param.g; rows.push(`<tr><td class="g" colspan="3">${esc(g)}</td></tr>`); }
-    rows.push(`<tr><td><code>${esc(param.n)}</code></td><td>${esc(param.v)}</td><td>${esc(param.c)}</td></tr>`);
+    if (param.g && param.g !== g) {
+      g = param.g;
+      const tg = p.lang === 'zh-Hant' ? null : translated('g', g);
+      rows.push(`<tr class="grp"><td class="g" colspan="3"${tg ? '' : (p.lang === 'zh-Hant' ? '' : ' lang="zh-Hant"')}>${esc(tg || g)}</td></tr>`);
+    }
+    const value = /^TM_MAGIC/.test(String(param.v)) ? p.t('sp_magic_auto') : (param.v === '' ? '—' : param.v);
+    const tc = p.lang === 'zh-Hant' ? null : translated('c', param.c);
+    const desc = tc ? esc(tc) : `<span${p.lang === 'zh-Hant' ? '' : ' lang="zh-Hant"'}>${esc(param.c)}</span>`;
+    rows.push(`<tr><td><code>${esc(param.n)}</code></td><td>${esc(value)}</td><td>${desc}</td></tr>`);
   });
   return rows;
 }
 
-function paramTable(p, list) {
-  return `<table class="ptable"><thead><tr><th>${esc(p.t('sp_param_name'))}</th><th>${esc(p.t('sp_param_default'))}</th><th>${esc(p.t('sp_param_desc'))}</th></tr></thead><tbody>
-${lines(paramRows(list), 6)}
-    </tbody></table>`;
+function paramTable(p, list, label) {
+  return `<div class="table-scroll"><table class="data params" aria-label="${esc(label)}"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">${esc(p.t('sp_param_name'))}</th><th scope="col">${esc(p.t('sp_param_default'))}</th><th scope="col">${esc(p.t('sp_param_desc'))}</th></tr></thead><tbody>
+${lines(paramRows(p, list), 6)}
+    </tbody></table></div>`;
 }
 
-function settings(p, s, P) {
-  const own = p.params(s.code), core = p.coreParams;
-  // The parameter comments are written in Chinese; the other languages get a short note about that.
-  const chinese = p.lang === 'zh-Hant' || p.lang === 'zh-Hans';
-  return `<section class="band mist">
+function settings(p, s) {
+  const own = p.params(s.code);
+  // The four gold robots have their own complete settings; the shared "core" settings are for the library robots.
+  const usesCore = !/^G\d/.test(s.code);
+  const core = usesCore ? p.coreParams.filter(c => !own.some(o => o.n === c.n)) : [];
+  const note = p.lang === 'zh-Hant' ? '' : p.t('sp_params_lang_note');
+  const sep = p.lang === 'en' || p.lang === 'ko' ? ', ' : '、';
+  const fitNames = (p.fit(s.code) || []).map(id => { const m = p.markets.find(x => x.id === id); return m ? p.marketLabel(m) : id; }).join(sep);
+  return `<section class="band mist" id="settings" aria-labelledby="h-rec">
   <div class="wrap">
-    <h2>${esc(p.t('sp_rec'))}</h2>
+    <h2 id="h-rec">${esc(p.t('sp_rec'))}</h2>
     <p class="lead">${esc(p.t('sp_rec_lead'))}</p>
-    <div class="rec">
-      <div><span>${esc(p.t('sp_rec_tf'))}</span><b>${esc(s.tf)}</b></div>
-      ${recCard(p, p.t('sp_rec_deposit'), P.deposit)}
-      ${recCard(p, p.t('sp_rec_leverage'), P.leverage)}
-      ${recCard(p, p.t('sp_rec_account'), P.account)}
-    </div>
-    <div class="h2-row"><h2 style="font-size:24px">${esc(p.t('sp_params'))}</h2><a href="${esc(p.url.guide())}">${esc(p.t('btn_guide'))}</a></div>
-    <p class="lead" style="margin-bottom:20px">${esc(p.t('sp_params_lead'))}${chinese ? '' : ' ' + esc(p.t('sp_params_lang_note'))}</p>
-    ${own.length ? paramTable(p, own) : `<p>${esc(p.t('sp_params_none'))}</p>`}
-    ${core.length ? `<details class="core"><summary>${esc(p.t('sp_params_core'))}</summary>${paramTable(p, core)}</details>` : ''}
+    <dl class="rec">
+      <div><dt>${esc(p.t('sp_rec_tf'))}</dt><dd>${esc(s.tf)}</dd></div>
+      <div><dt>${esc(p.t('sp_def_size'))}</dt><dd>${esc(defaultSize(p, s))}</dd></div>
+      <div><dt>${esc(p.t('sp_fits'))}</dt><dd>${esc(fitNames || '—')}</dd></div>
+    </dl>
+    <div class="h2-row"><h2 id="h-params">${esc(p.t('sp_params'))}</h2><a href="${esc(p.url.guide())}">${esc(p.t('btn_guide'))}</a></div>
+    <p class="lead">${esc(p.t('sp_params_lead'))}${note ? ' ' + esc(note) : ''}</p>
+    ${own.length ? paramTable(p, own, p.t('sp_params')) : `<p>${esc(p.t('sp_params_none'))}</p>`}
+    ${core.length ? `<details class="core"><summary>${esc(p.t('sp_params_core'))}</summary>${paramTable(p, core, p.t('sp_params_core'))}</details>` : ''}
   </div>
 </section>`;
 }
 
-// ---- The bottom of the page ----
+// ---- Bottom of the page ----
 
-const versionNotes = (p, P) => (P.version
-  ? `<section class="band"><div class="wrap"><h2>${esc(p.t('sp_version'))}</h2><p class="ver">${esc(P.version)}</p></div></section>`
-  : '');
-
-// The first three other strategies of the same category.
-function related(p, s) {
-  const others = p.strategies.filter(x => x.group === s.group && x.code !== s.code).slice(0, 3);
-  if (!others.length) return '';
-  const group = p.t('group_' + s.group);
-  const items = others.map(r => `<li><a href="${esc(p.url.strategy(r.code))}"><span class="tag ${esc(r.group)}">${esc(group)}</span><b>${esc(r.name)}</b><span class="tf">${esc(r.tf)}</span></a></li>`);
-  return `<section class="band"><div class="wrap"><div class="h2-row"><h2>${esc(p.t('sp_related'))}</h2><a href="${esc(p.url.home())}#library">${esc(p.t('sp_back'))}</a></div>
-  <ul class="related" style="margin-top:24px">
+// The strategies next to this one in its category (previous, next, and one more), so every strategy is linked from two others.
+function neighbors(p, s) {
+  const list = p.strategies.filter(x => x.group === s.group);
+  if (list.length < 2) return '';
+  const at = list.findIndex(x => x.code === s.code);
+  const picks = [];
+  for (const d of [1, -1, 2, -2]) {
+    const x = list[(at + d + list.length) % list.length];
+    if (x.code !== s.code && !picks.includes(x)) picks.push(x);
+    if (picks.length === 3) break;
+  }
+  const items = picks.map(r => `<li><a href="${esc(p.url.strategy(r.code))}"><span class="code">${esc(r.code)}</span><b>${esc(r.name)}</b><span class="tf">${esc(r.tf)}</span></a></li>`);
+  return `<section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">${esc(p.t('sp_neighbors'))}</h2><a href="${esc(p.url.home())}#library">${esc(p.t('sp_back'))}</a></div>
+  <ul class="neighbors">
 ${lines(items, 4)}
   </ul></div></section>`;
 }
 
-function ctaBand(p) {
-  return `<section class="band navy cta-band">
+function closing(p, s) {
+  return `<section class="band mist" aria-labelledby="h-close">
   <div class="wrap">
-    <div><h2>${esc(p.t('sp_cta_title'))}</h2><p>${esc(p.t('sp_cta_desc'))}</p></div>
-    <div><a class="cta gold" href="${esc(p.url.home())}#pricing">${esc(p.t('nav_pricing'))}</a></div>
+    <div class="closing on-dark">
+      <div><h2 id="h-close">${esc(p.t('sp_cta_title'))}</h2><p>${esc(p.t('sp_cta_desc'))}</p></div>
+      <div class="btns"><a class="cta gold" href="${esc(p.buy('single', s.code))}">${esc(p.t('lib_subscribe'))}</a><a class="cta ghost" href="${esc(p.url.home())}#pricing">${esc(p.t('sp_try'))}</a></div>
+    </div>
   </div>
 </section>`;
 }
 
-// The top bar of the strategy pages (also used by the old strategy.html address).
-function strategyBar(p) {
-  const home = p.url.home();
-  return {
-    brandHref: home,
-    brandId: 'homeLink',
-    nav: [
-      { href: home + '#library', text: p.t('nav_library'), keep: true, id: 'libLink' },
-      { href: home + '#pricing', text: p.t('nav_pricing'), id: 'priceLink' },
-    ],
-  };
+function buyBar(p, s) {
+  return `<div class="buybar" id="buybar"><div><b>${esc(s.name)}</b><span>${esc(p.price('single'))}${esc(p.t('per_month'))}</span></div><a class="cta sm" href="${esc(p.buy('single', s.code))}">${esc(p.t('lib_subscribe'))}</a></div>`;
 }
 
 function strategy(p, s) {
   const P = p.perf(s.code);
-  const rows = Array.isArray(P.rows) ? P.rows : [];
-  const hasPerf = rows.length > 0 || ['tpwin', 'avg', 'ret', 'dd', 'trades', 'pf', 'streak'].some(k => P[k]);
+  const perf = p.perfOf(s.code);
+  const description = p.lead(s) + p.t('sp_desc_suffix');
+  const jsonLd = [{
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: p.t('nav_library'), item: p.abs(p.alternatePaths ? p.alternatePaths[p.lang].replace(/s\/[^/]+$/, '') : '') },
+      { '@type': 'ListItem', position: 2, name: s.name, item: p.abs(p.sitePath) },
+    ],
+  }];
   return sitePage(p, {
-    title: s.name + '｜' + p.t('brand'),
-    description: s.how,
-    bar: strategyBar(p),
-    content: `<main id="app">
-${breadcrumb(p, s)}
-${hero(p, s, P, rows, hasPerf)}
+    title: s.name + p.t('sp_title_suffix'),
+    description,
+    ogType: 'article',
+    jsonLd,
+    bodyClass: 'has-buybar',
+    content: `${breadcrumb(p, s)}
+${hero(p, s, P, perf)}
+${subnav(p, s)}
 
-${perfSection(p, P, rows, hasPerf)}
+${perfSection(p, P, perf)}
 
 ${explain(p, s)}
 
-${settings(p, s, P)}
+${settings(p, s)}
 
-${versionNotes(p, P)}
+${neighbors(p, s)}
 
-${related(p, s)}
-
-${ctaBand(p)}
-</main>`,
+${closing(p, s)}`,
+    after: buyBar(p, s),
   });
 }
 
-module.exports = { strategy, strategyBar, firstSentence };
+// The not-found view of the old strategy.html address.
+function notFound(p, pEn) {
+  return `<section class="nf"><div class="wrap"><h1>${esc(p.t('sp_notfound'))}</h1><p lang="${esc(pEn.lang)}">${esc(pEn.t('sp_notfound'))}</p><div class="btns"><a class="cta" href="${esc(p.url.home())}#library">${esc(p.t('sp_back'))}</a><a class="cta ghost" href="${esc(pEn.url.home())}#library" lang="${esc(pEn.lang)}">${esc(pEn.t('sp_back'))}</a></div></div></section>`;
+}
+
+module.exports = { strategy, notFound };

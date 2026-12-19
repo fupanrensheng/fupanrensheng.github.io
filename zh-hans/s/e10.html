@@ -5,158 +5,216 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Camarilla 枢轴反弹与突破｜复盘人生</title>
-<meta name="description" content="每天用前一日的最高、最低、收盘算出上下四条线（内侧 H3／L3、外侧 H4／L4）。K 线收盘时，如果价格碰到 H3 又收回下方就做空、碰到 L3 又收回上方就做多，止损放在 H4／L4 外面，止盈设在中线（前一日收盘）；如果收盘刚站上 H4 就做多、刚跌破 L4 就做空，止损放回 H3／L3，止盈是止损距离的固定倍数。也可以改成另一派做法：把 H4／L4 当成极端位置，碰到又收回就反向，止损放在那根 K 线的高点或低点外，止盈回到中线。一次只持有一张单，每天有次数上限（重新启动也照算），默认在纽约换日前把单子平掉。">
-<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/e10.html","zh-Hans":"e10.html","en":"../../en/s/e10.html","ko":"../../ko/s/e10.html","ja":"../../ja/s/e10.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0b3256">
+<title>Camarilla 枢轴反弹与突破｜MT5 EA 策略说明｜复盘人生</title>
+<meta name="description" content="每天用前一日的最高、最低、收盘算出上下四条线（内侧 H3／L3、外侧 H4／L4）。（MT5 EA，不保证盈利）">
+<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/e10.html","zh-Hans":"e10.html","en":"../../en/s/e10.html","ko":"../../ko/s/e10.html","ja":"../../ja/s/e10.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
+<link rel="canonical" href="https://fupanrensheng.github.io/zh-hans/s/e10.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/e10.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://fupanrensheng.github.io/zh-hans/s/e10.html">
+<link rel="alternate" hreflang="en" href="https://fupanrensheng.github.io/en/s/e10.html">
+<link rel="alternate" hreflang="ko" href="https://fupanrensheng.github.io/ko/s/e10.html">
+<link rel="alternate" hreflang="ja" href="https://fupanrensheng.github.io/ja/s/e10.html">
+<link rel="alternate" hreflang="x-default" href="https://fupanrensheng.github.io/s/e10.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="复盘人生">
+<meta property="og:title" content="Camarilla 枢轴反弹与突破｜MT5 EA 策略说明｜复盘人生">
+<meta property="og:description" content="每天用前一日的最高、最低、收盘算出上下四条线（内侧 H3／L3、外侧 H4／L4）。（MT5 EA，不保证盈利）">
+<meta property="og:url" content="https://fupanrensheng.github.io/zh-hans/s/e10.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hans.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css">
-<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap"></noscript>
+<link rel="stylesheet" href="../../assets/site.css?v=ed71d4dc">
+<script src="../../assets/site.js?v=c20e1b0c" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"策略库","item":"https://fupanrensheng.github.io/zh-hans/"},{"@type":"ListItem","position":2,"name":"Camarilla 枢轴反弹与突破","item":"https://fupanrensheng.github.io/zh-hans/s/e10.html"}]}</script>
 </head>
-<body>
-<div class="bar">
-  <div class="wrap">
-    <a class="brand" href="../" id="homeLink"><i aria-hidden="true"></i>復盤人生</a>
-    <nav>
-      <a href="../#library" class="keep" id="libLink">策略库</a>
-      <a href="../#pricing" id="priceLink">方案</a>
-      <select class="lang" id="lang" aria-label="Language">
-        <option value="zh-Hant" data-href="../../s/e10.html">繁體中文</option>
-        <option value="zh-Hans" data-href="e10.html" selected>简体中文</option>
-        <option value="en" data-href="../../en/s/e10.html">English</option>
-        <option value="ko" data-href="../../ko/s/e10.html">한국어</option>
-        <option value="ja" data-href="../../ja/s/e10.html">日本語</option>
-      </select>
+<body class="has-buybar">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="bar" id="top">
+  <div class="wrap bar-in">
+    <a class="brand" href="../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>复盘人生</b></a>
+    <nav class="nav" aria-label="菜单">
+      <a href="../#library">策略库</a>
+      <a href="../#pricing">方案</a>
+      <a href="../#start">怎么开始</a>
+      <a href="../#faq">常见问题</a>
+      <a href="../guide.html">安装手册</a>
     </nav>
-  </div>
-</div>
-
-<main id="app">
-<div class="wrap crumb"><a href="../#library">策略库</a><span>/</span>反转与均值回归<span>/</span>Camarilla 枢轴反弹与突破</div>
-<header class="sp-hero">
-  <div class="wrap">
-    <div>
-      <span class="tag REV">反转与均值回归</span>
-      <h1>Camarilla 枢轴反弹与突破</h1>
-      <p class="lead">每天用前一日的最高、最低、收盘算出上下四条线（内侧 H3／L3、外侧 H4／L4）。</p>
-      <div class="facts">
-        <div><b>M15</b><span>周期</span></div>
-        <div><b>每笔都带止损</b><span>下单时就设好</span></div>
-        <div><b>模拟、真实账户都能用</b><span>同一组授权码</span></div>
-      </div>
-      <div class="chips" aria-label="适合的品种"><span>黄金</span><span>白银</span><span>纳斯达克</span><span>标普</span><span>德国 DAX</span><span>日经</span><span>欧元</span><span>英镑</span><span>日元</span><span>原油</span><span>比特币</span><span>以太币</span></div>
-      <a class="cta" href="https://fupanren.gumroad.com/l/single">订阅这一种</a><a class="cta ghost" href="../#pricing">看全部方案</a>
-      <p class="buy-note">单一策略 US$49／月。这支也包含在分类包和全部策略方案里。</p>
+    <div class="bar-end">
+      <select class="lang" id="lang" aria-label="语言"><option value="zh-Hant" data-href="../../s/e10.html" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="e10.html" lang="zh-Hans" selected>简体中文</option><option value="en" data-href="../../en/s/e10.html" lang="en">English</option><option value="ko" data-href="../../ko/s/e10.html" lang="ko">한국어</option><option value="ja" data-href="../../ja/s/e10.html" lang="ja">日本語</option></select>
+      <a class="cta sm" href="../#pricing">方案</a>
+      <details class="menu">
+        <summary aria-label="菜单"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>菜单</span></summary>
+        <div class="menu-panel">
+          <nav aria-label="菜单"><a href="../#library">策略库</a><a href="../#pricing">方案</a><a href="../#start">怎么开始</a><a href="../#faq">常见问题</a><a href="../guide.html">安装手册</a></nav>
+          <div class="langs" aria-label="语言" role="group"><a href="../../s/e10.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="e10.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans" aria-current="true">简体中文</a><a href="../../en/s/e10.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../../ko/s/e10.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="../../ja/s/e10.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
+        </div>
+      </details>
     </div>
-    <aside class="perf-card" aria-labelledby="pcT">
+  </div>
+</header>
+<main id="main">
+<nav class="wrap crumb" aria-label="Breadcrumb"><ol>
+  <li><a href="../#library">策略库</a></li>
+  <li>反转与均值回归</li>
+  <li><span aria-current="page">Camarilla 枢轴反弹与突破</span></li>
+</ol></nav>
+<section class="sp-hero" aria-labelledby="h-name">
+  <div class="wrap sp-hero-in">
+    <div>
+      <div class="sp-tags"><span class="code" title="代号">E10</span><a class="tag" href="../#library">反转与均值回归</a></div>
+      <h1 id="h-name">Camarilla 枢轴反弹与突破</h1>
+      <p class="intro">每天用前一日的最高、最低、收盘算出上下四条线（内侧 H3／L3、外侧 H4／L4）。</p>
+      <dl class="facts"><div><dt>周期</dt><dd>M15</dd></div><div><dt>跳空或滑点时，实际亏损可能超过止损</dt><dd>每笔下单都附止损价</dd></div><div><dt>都需要授权码</dt><dd>模拟、真实账户都能用</dd></div></dl>
+      <p class="fits"><b>适合的品种</b><span>黄金</span><span>白银</span><span>纳斯达克</span><span>标普</span><span>德国 DAX</span><span>日经</span><span>欧元</span><span>英镑</span><span>日元</span><span>原油</span><span>比特币</span><span>以太币</span></p>
+      <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=kAL6mHpr55pD3HI_4Dq02Q%3D%3D">订阅这一种</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=4hZKqMxSakG9Erb2riSL6w%3D%3D">订阅整个“反转与均值回归”分类</a></div>
+      <ul class="buy-notes">
+        <li>会到 Gumroad 结账，已经帮你选好「Camarilla 樞軸反彈與突破 [E10]」。单一策略 US$49／月。</li>
+        <li class="launch-note">开业优惠：月付第一个月 5 折，优惠码会自动套用。</li>
+        <li>没有免费试用；模拟账户也要先订阅。 <a href="../#pricing">看全部方案</a></li>
+      </ul>
+    </div>
+    <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">绩效</h2>
       <div class="kpis"><div><b>65.5%</b><span>止盈胜率</span></div><div><b>US$27.92</b><span>平均每笔</span></div><div><b>6.4%</b><span>最大回撤</span></div></div>
-       <p class="meta">回测期间：2021.01–2026.11　测试品种：纳斯达克<br>另有 3 个测试品种，见下方<br>数据来源：运营者自行回测（用历史数据模拟，不是真实账户的交易记录）</p>
-       <p class="meta warn">挑选后的回测结果。过去业绩不代表未来，也不保证盈利。</p>
+      <p class="meta">测试品种：纳斯达克<br>回测期间：2021.01–2026.11<br>另有 3 个测试品种，见下方<br>数据来源：运营者自行回测（用历史数据模拟，不是真实账户的交易记录）</p>
+      <p class="meta warn">挑选后的回测结果。过去业绩不代表未来，也不保证盈利。</p>
       <p class="meta"><a href="#perf">查看完整数字</a></p>
     </aside>
   </div>
-</header>
+</section>
+<div class="subnav" aria-label="Camarilla 枢轴反弹与突破">
+  <div class="wrap subnav-in">
+    <a class="jump" href="#perf">绩效</a>
+    <a class="jump" href="#how">这是什么</a>
+    <a class="jump" href="#settings">可以调整的设置</a>
+    <span class="price-note">US$49／月</span>
+    <a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=kAL6mHpr55pD3HI_4Dq02Q%3D%3D">订阅这一种</a>
+  </div>
+</div>
 
-<section class="band mist" id="perf">
+<section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
-    <h2>绩效</h2>
+    <h2 id="h-perf">绩效</h2>
     <p class="lead">止盈胜率只算真正打到止盈的单，保本、小赚都不算赢。</p>
-    <p class="perf-period">回测期间：2021.01–2026.11</p>
-    <div class="ptable-wrap"><table class="ptable perf-table"><thead><tr><th>测试品种</th><th>交易笔数</th><th>止盈胜率</th><th>平均每笔</th><th>收益率</th><th>最大回撤</th><th>最长连亏</th><th>盈利因子</th></tr></thead><tbody>
-      <tr><td>纳斯达克</td><td>1,317</td><td>65.5%</td><td>US$27.92</td><td>+367.7%</td><td>6.4%</td><td>4</td><td>3.00</td></tr>
-      <tr><td>比特币</td><td>1,646</td><td>71.5%</td><td>US$18.74</td><td>+308.5%</td><td>10.1%</td><td>5</td><td>3.02</td></tr>
-      <tr><td>黄金</td><td>1,504</td><td>67.7%</td><td>US$19.50</td><td>+293.2%</td><td>6.8%</td><td>4</td><td>2.95</td></tr>
-      <tr><td>白银</td><td>1,527</td><td>71.9%</td><td>US$14.32</td><td>+218.6%</td><td>6.9%</td><td>5</td><td>2.71</td></tr>
-    </tbody></table></div>
+    <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
+      <caption id="perfCap">回测期间：2021.01–2026.11</caption>
+      <thead><tr><th scope="col">测试品种</th><th scope="col">交易笔数</th><th scope="col">止盈胜率</th><th scope="col">平均每笔</th><th scope="col">收益率</th><th scope="col">最大回撤</th><th scope="col">最长连亏</th><th scope="col">盈利因子</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">纳斯达克</th><td data-label="交易笔数">1,317</td><td data-label="止盈胜率">65.5%</td><td data-label="平均每笔">US$27.92</td><td data-label="收益率">+367.7%</td><td data-label="最大回撤">6.4%</td><td data-label="最长连亏">4</td><td data-label="盈利因子">3.00</td></tr>
+      <tr><th scope="row">比特币</th><td data-label="交易笔数">1,646</td><td data-label="止盈胜率">71.5%</td><td data-label="平均每笔">US$18.74</td><td data-label="收益率">+308.5%</td><td data-label="最大回撤">10.1%</td><td data-label="最长连亏">5</td><td data-label="盈利因子">3.02</td></tr>
+      <tr><th scope="row">黄金</th><td data-label="交易笔数">1,504</td><td data-label="止盈胜率">67.7%</td><td data-label="平均每笔">US$19.50</td><td data-label="收益率">+293.2%</td><td data-label="最大回撤">6.8%</td><td data-label="最长连亏">4</td><td data-label="盈利因子">2.95</td></tr>
+      <tr><th scope="row">白银</th><td data-label="交易笔数">1,527</td><td data-label="止盈胜率">71.9%</td><td data-label="平均每笔">US$14.32</td><td data-label="收益率">+218.6%</td><td data-label="最大回撤">6.9%</td><td data-label="最长连亏">5</td><td data-label="盈利因子">2.71</td></tr>
+      </tbody>
+    </table></div>
     <p class="fine">数据来源：运营者自行回测（用历史数据模拟，不是真实账户的交易记录）<br>每种方法只列出运营者挑选过、表现较好的测试品种；没有列出的品种，结果可能明显较差。收益率以初始资金 10,000 美元计算。</p>
     <div class="risk-box" role="note">
-      <h3>风险声明</h3>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>风险声明</h3>
       <p>以上数字是用历史数据做的回测模拟，不是真实账户的交易记录，而且是运营者从多个测试品种中挑出的较好结果，可能高估实际表现。</p>
       <p>过去的业绩不代表未来的结果。本网站和所有交易机器人都不保证盈利，也不保证不会亏损。外汇、差价合约（CFD）、加密货币等杠杆品种风险很高，你可能亏掉全部本金。</p>
       <p>实际交易会受到滑点、点差、手续费、隔夜利息、券商报价和成交速度影响，结果可能和回测差很多。</p>
       <p>本网站内容只用来说明交易方法，不是投资建议，也不是针对任何人的买卖建议。请只用你能承受损失的资金交易，需要时先咨询合格的专业人士。</p>
-      <p><a href="../../terms.html">完整内容请看《使用条款与风险声明》</a></p>
+      <p><a href="../terms.html">完整内容请看《使用条款与风险声明》</a></p>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="how" aria-labelledby="h-how">
   <div class="wrap">
-    <h2>这是什么</h2>
-    <div class="explain" style="margin-top:28px">
-      <h3>怎么做</h3><p>每天用前一日的最高、最低、收盘算出上下四条线（内侧 H3／L3、外侧 H4／L4）。K 线收盘时，如果价格碰到 H3 又收回下方就做空、碰到 L3 又收回上方就做多，止损放在 H4／L4 外面，止盈设在中线（前一日收盘）；如果收盘刚站上 H4 就做多、刚跌破 L4 就做空，止损放回 H3／L3，止盈是止损距离的固定倍数。也可以改成另一派做法：把 H4／L4 当成极端位置，碰到又收回就反向，止损放在那根 K 线的高点或低点外，止盈回到中线。一次只持有一张单，每天有次数上限（重新启动也照算），默认在纽约换日前把单子平掉。</p>
-      <h3>适合</h3><p>黄金、指数差价合约（如 NAS100）、外汇、加密货币差价合约都能套用；为日内设计，建议 5～15 分钟图；线每天重算，当天的线只在当天用。</p>
-      <h3>交易频率</h3><p>一天 0～2 笔（每天上限可调）</p>
-      <h3>会吃亏的时候</h3><p>震荡时突破单容易连续被打止损，单边大行情时反弹单容易被一路带走；反弹单止损放在 H4／L4 外，止损距离比止盈远，需要靠较高的命中次数撑住；前一日波动很小时线会挤在一起，信号变多也比较杂；周一的线受周末或周日短 K 线影响（看券商）；换日前强制平仓可能刚好平在不利的位置；以券商的日线换日时间为准，不同券商算出的线会不一样。</p>
-      <h3>文件</h3><p><code>TM_S_E10_Camarilla.ex5</code></p>
+    <h2 id="h-how">这是什么</h2>
+    <div class="explain">
+      <h3>怎么做</h3><div class="body"><p>每天用前一日的最高、最低、收盘算出上下四条线（内侧 H3／L3、外侧 H4／L4）。K 线收盘时，如果价格碰到 H3 又收回下方就做空、碰到 L3 又收回上方就做多，止损放在 H4／L4 外面，止盈设在中线（前一日收盘）；如果收盘刚站上 H4 就做多、刚跌破 L4 就做空，止损放回 H3／L3，止盈是止损距离的固定倍数。也可以改成另一派做法：把 H4／L4 当成极端位置，碰到又收回就反向，止损放在那根 K 线的高点或低点外，止盈回到中线。一次只持有一张单，每天有次数上限（重新启动也照算），默认在纽约换日前把单子平掉。</p></div>
+      <h3>适合</h3><div class="body"><p>黄金、指数差价合约（如 NAS100）、外汇、加密货币差价合约都能套用；为日内设计，建议 5～15 分钟图；线每天重算，当天的线只在当天用。</p></div>
+      <h3>交易频率</h3><div class="body"><p>一天 0～2 笔（每天上限可调）</p></div>
+      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><p>震荡时突破单容易连续被打止损，单边大行情时反弹单容易被一路带走；反弹单止损放在 H4／L4 外，止损距离比止盈远，需要靠较高的命中次数撑住；前一日波动很小时线会挤在一起，信号变多也比较杂；周一的线受周末或周日短 K 线影响（看券商）；换日前强制平仓可能刚好平在不利的位置；以券商的日线换日时间为准，不同券商算出的线会不一样。</p></div>
+      <h3>文件</h3><div class="body"><p><code>TM_S_E10_Camarilla.ex5</code></p></div>
     </div>
   </div>
 </section>
 
-<section class="band mist">
+<section class="band mist" id="settings" aria-labelledby="h-rec">
   <div class="wrap">
-    <h2>建议设置</h2>
-    <p class="lead">开始之前先看这几项，订阅后先用模拟账户跑一段时间。</p>
-    <div class="rec">
-      <div><span>挂在哪个周期的图上</span><b>M15</b></div>
-      <div><span>建议起始资金</span><b class="empty">暂未提供</b></div>
-      <div><span>建议杠杆</span><b class="empty">暂未提供</b></div>
-      <div><span>账户类型</span><b class="empty">暂未提供</b></div>
-    </div>
-    <div class="h2-row"><h2 style="font-size:24px">可以调整的设置</h2><a href="../guide.html">安装手册</a></div>
-    <p class="lead" style="margin-bottom:20px">挂上图表后，在“输入”标签页可以修改这些设置，不改就用默认值。</p>
-    <table class="ptable"><thead><tr><th>设置名称</th><th>默认值</th><th>说明</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">④ 策略參數</td></tr>
-      <tr><td><code>InpTF</code></td><td>PERIOD_M15</td><td>訊號週期（建議 5～15 分，要小於日線）</td></tr>
-      <tr><td><code>InpMode</code></td><td>CAM_BOTH</td><td>做法</td></tr>
-      <tr><td><code>InpCoef</code></td><td>1.1</td><td>樞軸係數（通常 1.1）</td></tr>
-      <tr><td><code>InpBufAtr</code></td><td>0.25</td><td>停損緩衝 = ATR(14) 的幾倍</td></tr>
-      <tr><td><code>InpBreakTpR</code></td><td>2.0</td><td>突破單停利 = 停損的幾倍（0 = 不設）</td></tr>
-      <tr><td><code>InpMaxPerDay</code></td><td>2</td><td>每天最多進場幾次</td></tr>
-      <tr><td><code>InpDayEndFlat</code></td><td>true</td><td>紐約 16:50 換日前平倉（當天的線只用當天）</td></tr>
-    </tbody></table>
-    <details class="core"><summary>每个机器人都有的通用设置（手数、风险、时间）</summary><table class="ptable"><thead><tr><th>设置名称</th><th>默认值</th><th>说明</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手數（下面的風險 % 是 0 時用）</td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每筆最多賠淨值幾 %（0 = 用固定手數）</td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手數上限</td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>當天虧損達淨值幾 % 就停止開新單（0 = 不限）</td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>點差超過幾點就不進場（0 = 不限）</td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>週五收盤前平倉（加密貨幣週末有開盤可關掉）</td></tr>
-      <tr><td class="g" colspan="3">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自動處理夏令時間（建議開著；關掉就用下面的固定時差）</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</td></tr>
-      <tr><td><code>InpMagic</code></td><td>TM_MAGIC_DEFAULT</td><td>識別碼（同一帳戶多支策略要不同）</td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允許滑價（點）</td></tr>
-    </tbody></table></details>
+    <h2 id="h-rec">开始之前</h2>
+    <p class="lead">订阅后先在模拟账户运行一段时间，熟悉了再决定用多少手数。</p>
+    <dl class="rec">
+      <div><dt>挂在哪个周期的图上</dt><dd>M15</dd></div>
+      <div><dt>默认下单量</dt><dd>每笔 0.01 手</dd></div>
+      <div><dt>适合的品种</dt><dd>黄金、白银、纳斯达克、标普、德国 DAX、日经、欧元、英镑、日元、原油、比特币、以太币</dd></div>
+    </dl>
+    <div class="h2-row"><h2 id="h-params">可以调整的设置</h2><a href="../guide.html">安装手册</a></div>
+    <p class="lead">挂上图表后，在“输入”标签页可以修改这些设置，不改就用默认值。 MT5“输入”页里的设置说明是繁体中文；下表是简体中文翻译。</p>
+    <div class="table-scroll"><table class="data params" aria-label="可以调整的设置"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
+      <tr><td><code>InpTF</code></td><td>PERIOD_M15</td><td><span lang="zh-Hant">訊號週期（建議 5～15 分，要小於日線）</span></td></tr>
+      <tr><td><code>InpMode</code></td><td>CAM_BOTH</td><td><span lang="zh-Hant">做法</span></td></tr>
+      <tr><td><code>InpCoef</code></td><td>1.1</td><td><span lang="zh-Hant">樞軸係數（通常 1.1）</span></td></tr>
+      <tr><td><code>InpBufAtr</code></td><td>0.25</td><td><span lang="zh-Hant">停損緩衝 = ATR(14) 的幾倍</span></td></tr>
+      <tr><td><code>InpBreakTpR</code></td><td>2.0</td><td><span lang="zh-Hant">突破單停利 = 停損的幾倍（0 = 不設）</span></td></tr>
+      <tr><td><code>InpMaxPerDay</code></td><td>2</td><td><span lang="zh-Hant">每天最多進場幾次</span></td></tr>
+      <tr><td><code>InpDayEndFlat</code></td><td>true</td><td><span lang="zh-Hant">紐約 16:50 換日前平倉（當天的線只用當天）</span></td></tr>
+    </tbody></table></div>
+    <details class="core"><summary>每个机器人都有的通用设置（手数、风险、时间）</summary><div class="table-scroll"><table class="data params" aria-label="每个机器人都有的通用设置（手数、风险、时间）"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
+      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+    </tbody></table></div></details>
   </div>
 </section>
 
-
-
-<section class="band"><div class="wrap"><div class="h2-row"><h2>同分类的其他策略</h2><a href="../#library">返回策略库</a></div>
-  <ul class="related" style="margin-top:24px">
-    <li><a href="e5.html"><span class="tag REV">反转与均值回归</span><b>RSI(2) 均值回归</b><span class="tf">D1</span></a></li>
-    <li><a href="e8.html"><span class="tag REV">反转与均值回归</span><b>布林带触轨均值回归</b><span class="tf">M15</span></a></li>
-    <li><a href="e9.html"><span class="tag REV">反转与均值回归</span><b>传统枢轴点 R1/S1 反弹或突破</b><span class="tf">M15</span></a></li>
+<section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同分类的其他策略</h2><a href="../#library">返回策略库</a></div>
+  <ul class="neighbors">
+    <li><a href="e12.html"><span class="code">E12</span><b>亚洲区间被伦敦假突破后反向</b><span class="tf">M15</span></a></li>
+    <li><a href="e9.html"><span class="code">E9</span><b>传统枢轴点 R1/S1 反弹或突破</b><span class="tf">M15</span></a></li>
+    <li><a href="m4.html"><span class="code">M4</span><b>伦敦4点定盘后反转</b><span class="tf">M1（波动用 H1 ATR）</span></a></li>
   </ul></div></section>
 
-<section class="band navy cta-band">
+<section class="band mist" aria-labelledby="h-close">
   <div class="wrap">
-    <div><h2>订阅后先在模拟账户熟悉</h2><p>一组授权码，模拟账户和真实账户都能用。跑顺了再上真实账户。</p></div>
-    <div><a class="cta gold" href="../#pricing">方案</a></div>
+    <div class="closing on-dark">
+      <div><h2 id="h-close">先在模拟账户试</h2><p>订阅后拿到授权码，先挂在模拟账户运行一段时间，熟悉了再决定要不要上真实账户、用多少手数。</p></div>
+      <div class="btns"><a class="cta gold" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=kAL6mHpr55pD3HI_4Dq02Q%3D%3D">订阅这一种</a><a class="cta ghost" href="../#pricing">看全部方案</a></div>
+    </div>
   </div>
 </section>
 </main>
-
-<footer>
+<div class="buybar" id="buybar"><div><b>Camarilla 枢轴反弹与突破</b><span>US$49／月</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=kAL6mHpr55pD3HI_4Dq02Q%3D%3D">订阅这一种</a></div>
+<footer class="site">
   <div class="wrap">
-    <div class="brand"><i aria-hidden="true"></i>復盤人生</div>
-    <span>复盘人生｜软件工具，不是投资建议、不是代客操盘。交易有亏损全部本金的风险，盈亏自负。</span> <a href="../../terms.html">使用条款与风险声明</a>
+    <div class="cols">
+      <div class="about">
+        <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>复盘人生</b></div>
+        <p>复盘人生｜软件工具，不是投资建议、不是代客操盘。交易有亏损全部本金的风险，盈亏自负。</p>
+      </div>
+      <nav aria-labelledby="ft-site">
+        <h2 id="ft-site">网站</h2>
+        <ul><li><a href="../#library">策略库</a></li><li><a href="../#pricing">方案</a></li><li><a href="../#start">怎么开始</a></li><li><a href="../#faq">常见问题</a></li><li><a href="../guide.html">安装手册</a></li><li><a href="../terms.html">使用条款与风险声明</a></li></ul>
+      </nav>
+      <div>
+        <h2>联系</h2>
+        <p><a href="mailto:fupanrensheng@gmail.com">fupanrensheng@gmail.com</a></p>
+        <h2 class="mt">语言</h2><div class="langs"><a href="../../s/e10.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="e10.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans" aria-current="true">简体中文</a><a href="../../en/s/e10.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../../ko/s/e10.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="../../ja/s/e10.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
+      </div>
+    </div>
+    <p class="copy">© 2026 复盘人生</p>
   </div>
 </footer>
 </body>

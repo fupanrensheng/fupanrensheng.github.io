@@ -5,382 +5,375 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>復盤人生｜MT5 交易機器人策略庫</title>
-<meta name="description" content="復盤人生 MT5 機器人：突破、趨勢、SMC 流動性、纏論、價格行為、均值回歸等多種交易方法，黃金、美股指數、外匯、加密貨幣都能用。只是工具，不保證獲利。">
-<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"./","zh-Hans":"zh-hans/","en":"en/","ko":"ko/","ja":"ja/"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0b3256">
+<title>MT5 EA 策略庫｜54 種自動交易機器人｜復盤人生</title>
+<meta name="description" content="54 支 MT5 EA 交易機器人：突破、趨勢、SMC、纏論、均值回歸。黃金、指數、外匯、加密貨幣都能掛，每支都寫明進出場規則和會吃虧的行情。軟體工具，不保證獲利。">
+<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"./","zh-Hans":"zh-hans/","en":"en/","ko":"ko/","ja":"ja/"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
+<link rel="canonical" href="https://fupanrensheng.github.io/">
+<link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/">
+<link rel="alternate" hreflang="zh-Hans" href="https://fupanrensheng.github.io/zh-hans/">
+<link rel="alternate" hreflang="en" href="https://fupanrensheng.github.io/en/">
+<link rel="alternate" hreflang="ko" href="https://fupanrensheng.github.io/ko/">
+<link rel="alternate" hreflang="ja" href="https://fupanrensheng.github.io/ja/">
+<link rel="alternate" hreflang="x-default" href="https://fupanrensheng.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="復盤人生">
+<meta property="og:title" content="復盤人生｜54 種 MT5 EA 自動交易機器人">
+<meta property="og:description" content="54 支 MT5 EA 交易機器人：突破、趨勢、SMC、纏論、均值回歸。黃金、指數、外匯、加密貨幣都能掛，每支都寫明進出場規則和會吃虧的行情。軟體工具，不保證獲利。">
+<meta property="og:url" content="https://fupanrensheng.github.io/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/site.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap"></noscript>
+<link rel="stylesheet" href="assets/site.css?v=ed71d4dc">
+<script src="assets/site.js?v=c20e1b0c" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"復盤人生","alternateName":"FuPan Life","url":"https://fupanrensheng.github.io/","logo":"https://fupanrensheng.github.io/assets/icons/icon-512.png","email":"fupanrensheng@gmail.com"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"復盤人生","url":"https://fupanrensheng.github.io/","inLanguage":"zh-Hant"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"復盤人生｜54 種 MT5 EA 自動交易機器人","description":"54 支 MT5 EA 交易機器人：突破、趨勢、SMC、纏論、均值回歸。黃金、指數、外匯、加密貨幣都能掛，每支都寫明進出場規則和會吃虧的行情。軟體工具，不保證獲利。","brand":{"@type":"Brand","name":"FuPan Life"},"offers":[{"@type":"Offer","name":"單一策略","price":"49","priceCurrency":"USD","url":"https://fupanren.gumroad.com/l/single","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"分類包","price":"99","priceCurrency":"USD","url":"https://fupanren.gumroad.com/l/pack","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"全部策略","price":"199","priceCurrency":"USD","url":"https://fupanren.gumroad.com/l/full","availability":"https://schema.org/InStock"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"保證賺錢嗎？","acceptedAnswer":{"@type":"Answer","text":"不保證。這些是交易方法的自動化工具，未來可能虧損，也可能虧掉全部本金。請只用輸得起的錢，訂閱後先在模擬帳戶熟悉。"}},{"@type":"Question","name":"這是投資建議或代操嗎？","acceptedAnswer":{"@type":"Answer","text":"不是。這是軟體，你自己決定用哪幾種方法、用多少手數、用哪家券商。我們不提供任何個別的買賣建議。"}},{"@type":"Question","name":"需要什麼？","acceptedAnswer":{"@type":"Answer","text":"MT5 電腦版（Windows）、券商帳戶、一台一直開著的電腦或 VPS。手機只能看，不能跑機器人。"}},{"@type":"Question","name":"授權碼怎麼拿？","acceptedAnswer":{"@type":"Answer","text":"付款後收據和購買頁上就有。第一次使用前（模擬、真實帳戶都一樣），要在 MT5「工具 → 選項 → EA 交易」允許連線到 https://api.gumroad.com 。"}},{"@type":"Question","name":"可以同時跑好幾種嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。每一種掛在不同的圖上，各自有自己的識別碼。跑越多種，同時開的單可能越多，風險也跟著變大。"}},{"@type":"Question","name":"取消或到期會怎樣？","acceptedAnswer":{"@type":"Answer","text":"取消後用到當期結束。訂閱結束後機器人不再開新單，但已經開的單會照常管理到出場。"}},{"@type":"Question","name":"可以退款嗎？","acceptedAnswer":{"@type":"Answer","text":"數位商品，付款後授權碼會立刻發出；發出後除法律另有規定外不退款。重複扣款或系統錯誤會全額退還。訂閱前請先看清楚每支策略的說明頁。"}},{"@type":"Question","name":"有免費試用嗎？","acceptedAnswer":{"@type":"Answer","text":"沒有。模擬帳戶也需要授權碼，所以要先訂閱。月繳可以隨時取消，用到當期結束；授權碼發出後不退款。"}},{"@type":"Question","name":"結帳時要填哪一個 MT5 帳號？","acceptedAnswer":{"@type":"Answer","text":"填你要跑機器人的那一個真實帳戶號碼（MT5 登入用的數字）。任何模擬帳戶都能用同一組授權碼。一組授權碼只能用在這一個真實帳號；要換帳號請寫信給我們。"}},{"@type":"Question","name":"單一策略或分類包，要在哪裡選是哪一種？","acceptedAnswer":{"@type":"Answer","text":"在 Gumroad 的商品頁選。每個選項後面有代號（例如 [G1]、[SMC]），和本站上的代號相同。從策略頁按「訂閱這一種」、或在方案區點分類，會先幫你選好。付款前請再看一次結帳頁上選的是哪一個。"}},{"@type":"Question","name":"機器人會把什麼資料傳出去？","acceptedAnswer":{"@type":"Answer","text":"只會連到 api.gumroad.com 確認訂閱，送出的只有授權碼和商品編號，不會送出你的交易紀錄、餘額或密碼。交易日誌只有在你自己打開 Telegram 通知時，才會把訊息送到你自己的 Telegram。"}},{"@type":"Question","name":"價格是什麼幣別？","acceptedAnswer":{"@type":"Answer","text":"價格以美元計，由 Gumroad 收款。結帳時 Gumroad 可能依你的所在地加收稅金。"}},{"@type":"Question","name":"要怎麼取消？","acceptedAnswer":{"@type":"Answer","text":"在 Gumroad 的訂閱管理頁取消（付款收據裡有連結，也可以登入 gumroad.com 找到）。取消後用到當期結束，之後機器人不再開新單，已經開的單照常管理到出場。"}}]}</script>
 </head>
 <body>
-<div class="bar">
-  <div class="wrap">
-    <a class="brand" href="#"><i aria-hidden="true"></i>復盤人生</a>
-    <nav>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="bar" id="top">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b></a>
+    <nav class="nav" aria-label="選單">
       <a href="#library">策略庫</a>
-      <a href="#pricing" class="keep">方案</a>
+      <a href="#pricing">方案</a>
       <a href="#start">怎麼開始</a>
       <a href="#faq">常見問題</a>
-      <select class="lang" id="lang" aria-label="Language">
-        <option value="zh-Hant" data-href="./" selected>繁體中文</option>
-        <option value="zh-Hans" data-href="zh-hans/">简体中文</option>
-        <option value="en" data-href="en/">English</option>
-        <option value="ko" data-href="ko/">한국어</option>
-        <option value="ja" data-href="ja/">日本語</option>
-      </select>
+      <a href="guide.html">安裝手冊</a>
     </nav>
-  </div>
-</div>
-
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <h1><span id="heroT1">54 種交易方法，</span><br><span>掛上去就自己跑。</span></h1>
-      <p>突破、趨勢、SMC 流動性、纏論、價格行為、均值回歸，每一種都寫成 MT5 機器人：看到訊號就下單，每筆都帶停損。黃金、美股指數、外匯、加密貨幣都能用。訂閱後拿到授權碼，模擬帳戶和真實帳戶都能用。</p>
-      <a class="cta" href="#library">挑一種方法</a>
-      <a class="cta ghost" href="#pricing">看方案</a>
+    <div class="bar-end">
+      <select class="lang" id="lang" aria-label="語言"><option value="zh-Hant" data-href="./" lang="zh-Hant" selected>繁體中文</option><option value="zh-Hans" data-href="zh-hans/" lang="zh-Hans">简体中文</option><option value="en" data-href="en/" lang="en">English</option><option value="ko" data-href="ko/" lang="ko">한국어</option><option value="ja" data-href="ja/" lang="ja">日本語</option></select>
+      <a class="cta sm" href="#pricing">方案</a>
+      <details class="menu">
+        <summary aria-label="選單"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>選單</span></summary>
+        <div class="menu-panel">
+          <nav aria-label="選單"><a href="#library">策略庫</a><a href="#pricing">方案</a><a href="#start">怎麼開始</a><a href="#faq">常見問題</a><a href="guide.html">安裝手冊</a></nav>
+          <div class="langs" aria-label="語言" role="group"><a href="./?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant" aria-current="true">繁體中文</a><a href="zh-hans/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="en/" lang="en" hreflang="en" data-lang="en">English</a><a href="ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
+        </div>
+      </details>
     </div>
-    <figure class="chart">
-      <svg id="heroChart" viewBox="0 0 520 330" role="img" aria-labelledby="chartCap"><line x1="0" x2="520" y1="16" y2="16" class="gl" stroke-width="1"/><line x1="0" x2="520" y1="88.5" y2="88.5" class="gl" stroke-width="1"/><line x1="0" x2="520" y1="161" y2="161" class="gl" stroke-width="1"/><line x1="0" x2="520" y1="233.5" y2="233.5" class="gl" stroke-width="1"/><line x1="0" x2="520" y1="306" y2="306" class="gl" stroke-width="1"/><rect class="lvl box" style="animation-delay:.2s" x="65.62162162162161" y="186.17431725370224" width="241.2972972972973" height="84.62550553677582" rx="4"/><g class="cdl" style="animation-delay:0.00s"><line x1="18.7027027027027" x2="18.7027027027027" y1="223.2785171804606" y2="251.41309136255668" class="d" stroke-width="1.5"/><rect class="d" x="14.412972972972973" y="230.4292038884971" width="8.579459459459459" height="15.997325668834264" rx="1"/></g><g class="cdl" style="animation-delay:0.04s"><line x1="32.108108108108105" x2="32.108108108108105" y1="232.65942646560566" y2="261.9195421243528" class="d" stroke-width="1.5"/><rect class="d" x="27.818378378378377" y="246.42652955733138" width="8.579459459459459" height="8.9561628689859" rx="1"/></g><g class="cdl" style="animation-delay:0.09s"><line x1="45.51351351351351" x2="45.51351351351351" y1="238.60903589717662" y2="262.9388978901068" class="u" stroke-width="1.5"/><rect class="u" x="41.22378378378378" y="246.08926372001423" width="8.579459459459459" height="9.293428706303047" rx="1"/></g><g class="cdl" style="animation-delay:0.14s"><line x1="58.91891891891892" x2="58.91891891891892" y1="242.5928804856532" y2="259.01371755968836" class="d" stroke-width="1.5"/><rect class="d" x="54.62918918918919" y="246.08926372001423" width="8.579459459459459" height="1.5071148791266467" rx="1"/></g><g class="cdl" style="animation-delay:0.18s"><line x1="72.32432432432432" x2="72.32432432432432" y1="241.51165651838895" y2="262.497418662144" class="d" stroke-width="1.5"/><rect class="d" x="68.0345945945946" y="247.59637859914088" width="8.579459459459459" height="5.491744928681783" rx="1"/></g><g class="cdl" style="animation-delay:0.22s"><line x1="85.72972972972974" x2="85.72972972972974" y1="228.5806585562696" y2="254.44301111512442" class="u" stroke-width="1.5"/><rect class="u" x="81.44000000000001" y="234.7029809710932" width="8.579459459459459" height="18.38514255672945" rx="1"/></g><g class="cdl" style="animation-delay:0.27s"><line x1="99.13513513513514" x2="99.13513513513514" y1="222.93868794439408" y2="251.722474651979" class="d" stroke-width="1.5"/><rect class="d" x="94.84540540540542" y="234.7029809710932" width="8.579459459459459" height="7.541914466030079" rx="1"/></g><g class="cdl" style="animation-delay:0.32s"><line x1="112.54054054054055" x2="112.54054054054055" y1="228.70547216937948" y2="246.00173741672398" class="u" stroke-width="1.5"/><rect class="u" x="108.25081081081082" y="236.36539987094812" width="8.579459459459459" height="5.879495566175166" rx="1"/></g><g class="cdl" style="animation-delay:0.36s"><line x1="125.94594594594595" x2="125.94594594594595" y1="223.62587088223012" y2="240.62283848741168" class="d" stroke-width="1.5"/><rect class="d" x="121.65621621621622" y="236.36539987094812" width="8.579459459459459" height="4.07161691500832" rx="1"/></g><g class="cdl" style="animation-delay:0.40s"><line x1="139.35135135135135" x2="139.35135135135135" y1="231.22108358723784" y2="258.16445905463036" class="d" stroke-width="1.5"/><rect class="d" x="135.0616216216216" y="240.43701678595644" width="8.579459459459459" height="6.317840208789676" rx="1"/></g><g class="cdl" style="animation-delay:0.45s"><line x1="152.75675675675677" x2="152.75675675675677" y1="240.60797106920236" y2="270.79982279047806" class="d" stroke-width="1.5"/><rect class="d" x="148.46702702702703" y="246.75485699474612" width="8.579459459459459" height="9.853167465397718" rx="1"/></g><g class="cdl" style="animation-delay:0.49s"><line x1="166.16216216216216" x2="166.16216216216216" y1="245.18750539461107" y2="266.377297437936" class="u" stroke-width="1.5"/><rect class="u" x="161.87243243243242" y="246.73792488023838" width="8.579459459459459" height="9.870099579905457" rx="1"/></g><g class="cdl" style="animation-delay:0.54s"><line x1="179.56756756756758" x2="179.56756756756758" y1="221.21275134888836" y2="261.1605773419757" class="u" stroke-width="1.5"/><rect class="u" x="175.27783783783784" y="226.34102268871735" width="8.579459459459459" height="20.396902191521036" rx="1"/></g><g class="cdl" style="animation-delay:0.58s"><line x1="192.97297297297297" x2="192.97297297297297" y1="214.86212103650053" y2="256.1016670217357" class="d" stroke-width="1.5"/><rect class="d" x="188.68324324324323" y="226.34102268871735" width="8.579459459459459" height="16.831728872257173" rx="1"/></g><g class="cdl" style="animation-delay:0.63s"><line x1="206.3783783783784" x2="206.3783783783784" y1="219.74532636432988" y2="245.840034139388" class="u" stroke-width="1.5"/><rect class="u" x="202.08864864864864" y="224.33597642706226" width="8.579459459459459" height="18.836775133912255" rx="1"/></g><g class="cdl" style="animation-delay:0.67s"><line x1="219.78378378378378" x2="219.78378378378378" y1="201.7153402419232" y2="236.04448999892674" class="u" stroke-width="1.5"/><rect class="u" x="215.49405405405403" y="216.88312698710072" width="8.579459459459459" height="7.45284943996154" rx="1"/></g><g class="cdl" style="animation-delay:0.72s"><line x1="233.1891891891892" x2="233.1891891891892" y1="192.82179320722668" y2="223.78624264167698" class="u" stroke-width="1.5"/><rect class="u" x="228.89945945945945" y="205.6302650824844" width="8.579459459459459" height="11.25286190461631" rx="1"/></g><g class="cdl" style="animation-delay:0.77s"><line x1="246.5945945945946" x2="246.5945945945946" y1="195.78191517796955" y2="222.5319576728023" class="d" stroke-width="1.5"/><rect class="d" x="242.30486486486487" y="205.6302650824844" width="8.579459459459459" height="16.51808677299016" rx="1"/></g><g class="cdl" style="animation-delay:0.81s"><line x1="260" x2="260" y1="197.2799702932756" y2="227.7754395894476" class="u" stroke-width="1.5"/><rect class="u" x="255.71027027027026" y="210.58530454866988" width="8.579459459459459" height="11.563047306804691" rx="1"/></g><g class="cdl" style="animation-delay:0.85s"><line x1="273.4054054054054" x2="273.4054054054054" y1="205.53497018046434" y2="221.24467985743638" class="u" stroke-width="1.5"/><rect class="u" x="269.1156756756757" y="205.5555961661724" width="8.579459459459459" height="5.029708382497489" rx="1"/></g><g class="cdl" style="animation-delay:0.90s"><line x1="286.81081081081084" x2="286.81081081081084" y1="191.02732392782352" y2="216.42303647522652" class="u" stroke-width="1.5"/><rect class="u" x="282.5210810810811" y="199.82339768181728" width="8.579459459459459" height="5.732198484355109" rx="1"/></g><g class="cdl" style="animation-delay:0.94s"><line x1="300.2162162162162" x2="300.2162162162162" y1="186.17431725370224" y2="217.17576455483854" class="d" stroke-width="1.5"/><rect class="d" x="295.92648648648645" y="199.82339768181728" width="8.579459459459459" height="10.412435382306313" rx="1"/></g><g class="cdl" style="animation-delay:0.99s"><line x1="313.6216216216216" x2="313.6216216216216" y1="165.8711369790858" y2="217.04237531919745" class="u" stroke-width="1.5"/><rect class="u" x="309.33189189189187" y="181.84020687163488" width="8.579459459459459" height="28.39562619248872" rx="1"/></g><g class="cdl" style="animation-delay:1.03s"><line x1="327.02702702702703" x2="327.02702702702703" y1="148.11249920821885" y2="185.44924308678085" class="u" stroke-width="1.5"/><rect class="u" x="322.7372972972973" y="156.2369887891333" width="8.579459459459459" height="25.60321808250157" rx="1"/></g><g class="cdl" style="animation-delay:1.08s"><line x1="340.43243243243245" x2="340.43243243243245" y1="155.4051148194081" y2="171.2563437584914" class="d" stroke-width="1.5"/><rect class="d" x="336.1427027027027" y="156.2369887891333" width="8.579459459459459" height="1.783747047899368" rx="1"/></g><g class="cdl" style="animation-delay:1.13s"><line x1="353.83783783783787" x2="353.83783783783787" y1="152.4082357129664" y2="167.15519850929752" class="d" stroke-width="1.5"/><rect class="d" x="349.5481081081081" y="158.02073583703267" width="8.579459459459459" height="1.5" rx="1"/></g><g class="cdl" style="animation-delay:1.17s"><line x1="367.2432432432432" x2="367.2432432432432" y1="144.67787211933629" y2="160.03622637799276" class="u" stroke-width="1.5"/><rect class="u" x="362.9535135135135" y="152.23391038380475" width="8.579459459459459" height="6.106462618579712" rx="1"/></g><g class="cdl" style="animation-delay:1.21s"><line x1="380.64864864864865" x2="380.64864864864865" y1="143.27802406090154" y2="161.4020895460876" class="u" stroke-width="1.5"/><rect class="u" x="376.3589189189189" y="146.07075353839977" width="8.579459459459459" height="6.163156845404984" rx="1"/></g><g class="cdl" style="animation-delay:1.26s"><line x1="394.05405405405406" x2="394.05405405405406" y1="120.98707626512117" y2="147.6462759818505" class="u" stroke-width="1.5"/><rect class="u" x="389.7643243243243" y="135.78679232033494" width="8.579459459459459" height="10.283961218064832" rx="1"/></g><g class="cdl" style="animation-delay:1.30s"><line x1="407.4594594594595" x2="407.4594594594595" y1="99.30658770809251" y2="148.17556429095345" class="u" stroke-width="1.5"/><rect class="u" x="403.16972972972974" y="115.2112544800266" width="8.579459459459459" height="20.575537840308343" rx="1"/></g><g class="cdl" style="animation-delay:1.35s"><line x1="420.86486486486484" x2="420.86486486486484" y1="98.66841436118793" y2="128.99000749979518" class="u" stroke-width="1.5"/><rect class="u" x="416.5751351351351" y="104.58108639594869" width="8.579459459459459" height="10.630168084077908" rx="1"/></g><g class="cdl" style="animation-delay:1.40s"><line x1="434.27027027027026" x2="434.27027027027026" y1="83.9740680773298" y2="109.47386560204998" class="u" stroke-width="1.5"/><rect class="u" x="429.9805405405405" y="92.0100990547557" width="8.579459459459459" height="12.570987341192989" rx="1"/></g><g class="cdl" style="animation-delay:1.44s"><line x1="447.6756756756757" x2="447.6756756756757" y1="78.0481661409196" y2="107.41001649789187" class="u" stroke-width="1.5"/><rect class="u" x="443.38594594594593" y="82.15405934940517" width="8.579459459459459" height="9.856039705350526" rx="1"/></g><g class="cdl" style="animation-delay:1.48s"><line x1="461.0810810810811" x2="461.0810810810811" y1="56.85758712543622" y2="84.50752804711901" class="u" stroke-width="1.5"/><rect class="u" x="456.79135135135135" y="71.4231601526958" width="8.579459459459459" height="10.730899196709373" rx="1"/></g><g class="lvl" style="animation-delay:1.68s"><line x1="65.62162162162161" x2="516" y1="182.97430114374572" y2="182.97430114374572" class="ent" stroke-width="1.5" stroke-dasharray="5 4"/><text x="514" y="175.97430114374572" text-anchor="end" font-size="13" class="t-ent" font-weight="600">突破掛單</text></g><g class="lvl" style="animation-delay:1.93s"><line x1="65.62162162162161" x2="516" y1="273.99983890043455" y2="273.99983890043455" class="stp" stroke-width="1.5" /><text x="514" y="266.99983890043455" text-anchor="end" font-size="13" class="t-stp" font-weight="600">停損</text></g><g class="lvl" style="animation-delay:2.18s"><line x1="65.62162162162161" x2="516" y1="37.33344073304363" y2="37.33344073304363" class="tgt" stroke-width="1.5" stroke-dasharray="5 4"/><text x="514" y="30.33344073304363" text-anchor="end" font-size="13" class="t-tgt" font-weight="600">停利</text></g><text class="lvl t-rng" style="animation-delay:.3s" x="179.56756756756758" y="290.79982279047806" text-anchor="middle" font-size="12">區間整理</text></svg>
-      <figcaption id="chartCap">示意：區間整理後突破掛單成交，停損在區間下方。圖是畫出來說明用的，不是真實行情。</figcaption>
-    </figure>
   </div>
 </header>
-
-<main>
-<div class="figures">
-  <div class="wrap">
-    <div class="stats">
-      <div><b id="statN">54</b><span>種交易方法</span></div>
-      <div><b id="statG">7</b><span>大分類</span></div>
-      <div><b>5</b><span>種語言</span></div>
-      <div><b>US$49</b><span>每月起</span></div>
+<main id="main">
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap hero-in">
+    <div>
+      <h1 id="h-hero"><span>54 種交易方法，</span><span>掛上圖表，照規則自動下單。</span></h1>
+      <p class="intro">突破、趨勢、SMC 流動性、纏論、價格行為、均值回歸，每一種都寫成 MetaTrader 5 機器人：出現訊號就下單，每筆下單都附停損價。訂閱後拿到授權碼，模擬帳戶和真實帳戶都能用。</p>
+      <div class="btns"><a class="cta" href="#library">挑一種方法</a><a class="cta ghost" href="#pricing">看方案</a></div>
+      <ul class="facts-list"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Windows 電腦版 MT5</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg>每月 US$49 起，隨時可取消</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg>黃金、指數、外匯、加密貨幣</li></ul>
+      <p class="risk-line"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg><span>軟體工具，不保證獲利。槓桿交易可能虧損全部本金。 <a href="terms.html">使用條款與風險聲明</a></span></p>
     </div>
-  </div>
-</div>
-<div class="wrap">
-  <div class="markets">
-    <span><strong>黃金</strong>XAUUSD</span>
-    <span><strong>那斯達克</strong>NAS100</span>
-    <span><strong>標普</strong>US500</span>
-    <span><strong>比特幣</strong>BTCUSD</span>
-    <span><strong>外匯</strong>EURUSD…</span>
-    <span>（看你的券商 MT5 有哪些商品）</span>
-  </div>
-</div>
-
-<section id="library" class="band mist">
-  <div class="wrap">
-    <h2>策略庫</h2>
-    <p class="lead">點開每一種，看它怎麼進場、怎麼出場、適合什麼行情、會在哪裡吃虧。</p>
-    <div class="filters" id="filters" role="group" aria-label="策略庫">
-      <button type="button" data-g="all" aria-pressed="true">全部 54</button>
-      <button type="button" data-g="GOLD" aria-pressed="false">黃金精選 5</button>
-      <button type="button" data-g="BRK" aria-pressed="false">突破 8</button>
-      <button type="button" data-g="TRD" aria-pressed="false">趨勢跟隨 11</button>
-      <button type="button" data-g="SMC" aria-pressed="false">SMC 流動性 13</button>
-      <button type="button" data-g="CPA" aria-pressed="false">纏論＋價格行為 7</button>
-      <button type="button" data-g="REV" aria-pressed="false">反轉與均值回歸 8</button>
-      <button type="button" data-g="SCP" aria-pressed="false">剝頭皮 2</button>
-    </div>
-    <div class="mkt-row" id="mktRow">
-      <label for="mkt">依商品</label>
-      <select class="lang" id="mkt">
-        <option value="all">全部商品</option>
-        <option value="XAUUSD">黃金</option>
-        <option value="XAGUSD">白銀</option>
-        <option value="NAS100">那斯達克</option>
-        <option value="US500">標普</option>
-        <option value="DAX">德國 DAX</option>
-        <option value="NIKKEI">日經</option>
-        <option value="EURUSD">歐元</option>
-        <option value="GBPUSD">英鎊</option>
-        <option value="USDJPY">日圓</option>
-        <option value="WTI">原油</option>
-        <option value="BTC">比特幣</option>
-        <option value="ETH">以太幣</option>
-      </select>
-      <span class="small" id="mktNote">依策略的設計判斷適合哪些商品，不代表在該商品上一定賺錢。</span>
-    </div>
-    <ul class="lib" id="lib">
-      <li data-g="GOLD" data-m="XAUUSD"><a class="row" href="s/g1.html"><span class="tag GOLD">黃金精選</span><span class="nm">前高前低突破（黃金）<small>在前一天、前一週、前一個月的高低點掛突破單，價格衝過去就跟進，每筆都帶停損停利。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="GOLD" data-m="XAUUSD"><a class="row" href="s/g2.html"><span class="tag GOLD">黃金精選</span><span class="nm">15 分主訊號（黃金）<small>15 分鐘圖上順著大方向的突破訊號，避開亞洲盤，每筆帶停損停利。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="GOLD" data-m="XAUUSD"><a class="row" href="s/g3.html"><span class="tag GOLD">黃金精選</span><span class="nm">五個模組（黃金）<small>五套短線規則同時跑（突破、趨勢、回檔），每筆帶停損停利。</small></span><span class="tf">M1～M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="GOLD" data-m="XAUUSD"><a class="row" href="s/g4.html"><span class="tag GOLD">黃金精選</span><span class="nm">十五個模組（黃金）<small>十五套規則一起跑，單最多、波動最大。</small></span><span class="tf">M1～M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="GOLD" data-m="XAUUSD"><a class="row" href="s/m1.html"><span class="tag GOLD">黃金精選</span><span class="nm">黃金亞洲時段做多<small>紐約晚上 7 點（東京開盤附近）做多黃金，停損是日線 ATR 的 0.4 倍，停利 1 倍停損；倫敦開盤（紐約凌晨 3 點）還沒出場就平倉。</small></span><span class="tf">M1（停損用日線 ATR）</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="BRK" data-m="XAUUSD XAGUSD NAS100 US500"><a class="row" href="s/e1.html"><span class="tag BRK">突破</span><span class="nm">開盤區間突破<small>開盤後先觀察一段時間（15、30 或 60 分鐘，預設紐約 09:30 開盤），記下這段時間的最高價和最低價當作區間。區間走完後，價格突破高點就做多、跌破低點就做空，可選觸價就進場（在區間上下兩側掛突破單）或等 5 分 K 收盤確認。其中一邊成交，另一邊的掛單會立刻取消，一次只持有一筆。區間走完時價格如果已經在區間外，當天就不做，不追價。停損放在區間另一側（或區間中點），停利是區間寬度的倍數，到設定的平倉時間還沒出場就全部平倉，不留過夜。</small></span><span class="tf">M1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="BRK" data-m="XAUUSD XAGUSD NAS100 US500"><a class="row" href="s/e2.html"><span class="tag BRK">突破</span><span class="nm">開盤首根K方向突破<small>每天開盤後的第一根 5 分 K 收盤時看方向：收紅就做多、收黑就做空，十字或這根 K 太小就當天不做。第二根 K 一開始就市價進場，停損放在第一根 K 的另一端（做多放最低點、做空放最高點）。停利設得很遠（預設風險的 10 倍），沒打到停利或停損的話，到設定的收盤時間就自動平倉，一天最多一筆。</small></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="BRK" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e3.html"><span class="tag BRK">突破</span><span class="nm">唐奇安通道突破<small>價格突破前 N 根 K 棒的最高價就做多，跌破前 N 根的最低價就做空；預設要等 K 棒收盤確認突破，也可以改成價格一碰到通道就進場。每筆一進場就設好停損，距離是 ATR 的倍數。之後停損會跟著出場通道往有利的方向移動：多單跌破前 M 根的最低價就出場，空單漲破前 M 根的最高價就出場。不設固定停利，一次只持有一筆，不加碼。</small></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="BRK" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e7.html"><span class="tag BRK">突破</span><span class="nm">布林通道擠壓後突破<small>先等布林通道收得很窄，也就是行情進入盤整、波動變小。擠壓期間或剛結束的幾根 K 棒內，只要收盤第一次站上上軌就做多，第一次跌破下軌就做空；擠壓本身看不出方向，所以方向完全由突破決定。每筆單進場時都會依近期平均波動（ATR）設停損，K 棒收盤反向穿過中軌就出場，也可以另外設定固定停利（中軌出場關掉時一定要設停利）。</small></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="BRK" data-m="XAUUSD XAGUSD EURUSD GBPUSD"><a class="row" href="s/e11.html"><span class="tag BRK">突破</span><span class="nm">倫敦開盤突破亞洲區間<small>亞洲盤結束時（預設倫敦時間 07:00），取亞洲盤這段時間的最高點和最低點，在高點上方、低點下方各掛一張突破單，價格往哪邊突破就順著那邊進場，另一邊的掛單自動取消。停損放在區間另一側（也可以改成區間中點），停利是停損距離的固定倍數。到了出場時間（預設倫敦時間 15:00）還沒出場就平倉，沒成交的掛單也一起取消，一天最多一筆。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="BRK" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e13.html"><span class="tag BRK">突破</span><span class="nm">NR7窄幅日突破<small>前一天收完後，如果它的高低幅度是最近 7 天最窄的一天，今天開盤後就在開盤價上下各掛一張突破單，距離是最近 10 天開盤後常見的延伸幅度。往哪邊先突破就跟哪邊進場，另一張自動取消；停損放在另一邊的突破點，一天最多進場一次、不反手。預設不設停利，到紐約時間收盤前（16:50）平倉，當天沒突破就把掛單取消。</small></span><span class="tf">D1 訊號</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="BRK" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e14.html"><span class="tag BRK">突破</span><span class="nm">一目均衡表雲層突破<small>每根 K 棒收盤後檢查：收盤價站上雲層、轉換線在基準線上方、而且收盤價高於 26 根前的收盤價，三個條件剛同時成立就在下一根開盤做多；做空完全相反。停損預設放在雲層的另一側（太近時至少拉到一定的 ATR 距離），也可以改成固定 ATR 倍數。收盤跌回雲層內，或轉換線反向穿過基準線時出場，預設不設固定停利。</small></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="BRK" data-m="NAS100 US500"><a class="row" href="s/m2.html"><span class="tag BRK">突破</span><span class="nm">那指雜訊區間動能<small>紐約 10:00 到 15:30 每個整點、半點檢查一次：價格跑出過去 14 天同一時段的正常波動範圍，就順勢進場，停損放在今天開盤價，回到範圍內或 16:00 出場。</small></span><span class="tf">M1（每 30 分鐘檢查一次）</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e4.html"><span class="tag TRD">趨勢跟隨</span><span class="nm">均線交叉<small>快的均線由下往上穿過慢的均線就做多，由上往下就做空。停損放在 ATR 的固定倍數，預設等到反向交叉才出場並反手。</small></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e6.html"><span class="tag TRD">趨勢跟隨</span><span class="nm">MACD 訊號線交叉＋趨勢濾網<small>每根 K 棒收盤後檢查 MACD 線有沒有穿過訊號線：往上穿而且收盤價在 200 EMA 之上就做多，往下穿而且收盤價在 200 EMA 之下就做空（可選零軸條件：不限／回檔版／動能版）。每筆進場都依 ATR 倍數設停損；預設等 MACD 反向交叉才出場，出場後若條件符合會反手，也可以改成固定停利。</small></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e15.html"><span class="tag TRD">趨勢跟隨</span><span class="nm">SuperTrend 趨勢跟隨<small>機器人用 ATR 自己畫出 SuperTrend 線。K 棒收盤時翻成多方就做多，翻成空方就做空；預設只在大週期（日線）的 SuperTrend 也是同方向時才進場。停損放在 SuperTrend 線上，之後每根新 K 棒都跟著線往有利方向移動；趨勢反向翻轉時平倉，方向允許的話就直接反手；如果手上的單跟目前趨勢方向相反，會在下一根 K 棒平掉。</small></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/c8.html"><span class="tag TRD">趨勢跟隨</span><span class="nm">拋物線 SAR 趨勢<small>每根 4 小時 K 收盤後檢查拋物線 SAR：SAR 從價格上方翻到下方就在下一根開盤做多，從下方翻到上方就做空。停損放在 SAR 點（最少保留一段 ATR 距離），之後每根新 K 把停損跟著 SAR 往有利方向移動；可設停損距離幾倍的固定停利。SAR 反向翻轉時平掉原本的單並反手，停損被打到後就等下一次翻轉才再進場。</small></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/a5.html"><span class="tag TRD">趨勢跟隨</span><span class="nm">62–79% 深回撤進場<small>每根 K 棒收盤後檢查：如果剛收盤那根是實體特別大的順勢 K 棒（實體至少 ATR 的幾倍），就從它往回找這段推動的起點，量出推動段的高低點，然後在回撤 62%～79% 的區域（預設中點 70.5%）掛限價單，順著推動方向進場。停損放在推動起點外再加一點緩衝（也可以改放在 79% 外），停利設在回到推動段的極值（也可以改成延伸到 161.8%）。推動段如果繼續創新高（新低），就重新量、重新掛單；推動起點被打破，或掛單經過設定的 K 棒數都沒成交，就自動取消。重新啟動後留下、沒有對應推動段的掛單也會自動取消。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/pb1.html"><span class="tag TRD">趨勢跟隨</span><span class="nm">均線回踩<small>用兩條指數均線（預設 EMA20 和 EMA50）判斷趨勢：EMA20 在 EMA50 之上，而且 EMA50 比幾根 K 之前高，就當作多頭。接著等價格回調：K 棒收盤落到 EMA20 以下，但沒有收破 EMA50。之後只要出現一根收盤重新站回 EMA20 的 K，就在下一根開盤順勢做多。停損放在這段回調的最低點外面，再多留一點 ATR 當緩衝。停利預設取「前高」和「固定倍數停損距離」中比較近的那個；如果離前高還不到一倍停損距離，代表上方空間不夠，這筆就不做。也可以改成只用固定倍數停利。持倉期間如果有 K 棒收盤跌破 EMA50，就提早平倉。空單規則完全相反。所有判斷只看已經收盤的 K 棒，一次只持有一筆單，EA 重新啟動也不會在同一根 K 重複進場。預設用 1 小時圖，黃金、指數、加密貨幣都能用，距離都用 ATR 換算，不寫死價格。</small></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/pb2.html"><span class="tag TRD">趨勢跟隨</span><span class="nm">三根回調<small>先確認趨勢夠強：ADX(14) 高於門檻，而且上一根 K 收盤在 EMA50 上方（只做多）或下方（只做空）。接著從上一根 K 往回數連續的回調 K：做多時，陰線或高點比前一根低的 K 都算一根；做空時反過來。回調至少要有設定的根數（預設三根），太長就不做，然後在上一根 K 的高點掛買進突破單；做空則在低點掛賣出突破單。這張掛單只留一根 K：沒成交、回調又多一根時，會撤掉，改掛到新那根 K 的高（低）點。新 K 開盤如果已經跳過突破價，只差一點點就直接市價進場，跳太遠就不追。停損放在整段回調的最低（最高）點外，再加一小段 ATR 當緩衝；停利是停損距離的固定倍數，可以自己調。只用已收盤的 K 棒判斷，一次只持有一筆，同一段回調只進場一次。EA 重新開啟也會查歷史紀錄，不會重複下單。預設用 30 分鐘圖，所有距離都用 ATR 和 K 棒高低點計算，黃金、指數、外匯、加密貨幣都能用。</small></span><span class="tf">M30</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/x2.html"><span class="tag TRD">趨勢跟隨</span><span class="nm">趨勢回調均線＋K線確認<small>1. 定方向：看 1 小時 EMA50、EMA200，以及最近一根已收盤的 1 小時 K。EMA50 在 EMA200 之上、而且收盤在 EMA50 之上，才做多；空單反過來。
-2. 回調：在 15 分 K 最近 5 根內，最低價碰到 EMA20。從第一次碰到開始，每根都要收在 EMA50 之上。
-3. 前面有一段漲勢：最近 10 根內，至少有一根創 20 根新高。
-4. 確認 K（三選一）：多頭吞噬、錘子（下影線至少是實體的 2 倍、收在上 1/3）、收盤重新站回 EMA20。
-5. 進場：在確認 K 高點上方 1 跳掛突破買單，並加上目前點差。3 根 K 內沒成交就取消；還沒成交就先跌破停損位置，或先走到停利，也會取消。
-6. 停損：回調低點再減 0.5 倍 ATR(14)，回調低點已包含確認 K 的低點。空單的停損另外加上點差。以下情況不下單：停損超過 3 倍 ATR、停損不到點差 3 倍、ATR 沒有高於最近 100 根的中位數。
-7. 停利：2R；最近 10 根的前高比較遠時，改用前高。
-8. 保本：賺到 1R 時，停損移到開倉價。
-9. 價格已越過掛單價時改用市價進場，但現價已經碰到停損或停利、或停損會超過 3 倍 ATR 就不做。
-10. 一次只有一筆持倉或掛單；EA 重開也會查歷史單，不會重複下單。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/x3.html"><span class="tag TRD">趨勢跟隨</span><span class="nm">斐波那契回調延續<small>在 1 小時圖上找一個已經確認的擺動高點（左右各 3 根 K），它也必須是前 20 根 K 的新高。起點是這個高點之前最近的擺動低點，取那一段裡的最低價。起點到高點要至少 3 倍 ATR(14)。從起點到高點畫斐波那契的 50%、61.8%、78.6% 和 -27.2%。
-
-進場有兩種，在設定裡選：
-- 掛單版（預設）：在 50% 掛限價買單，回調比例可以改成 0.618。如果在擺動點確認之前價格就已經碰過 50%，這段不追。
-- 嚴格版：價格回到 50% 之後，等 15 分鐘圖第一次收盤重新站上 EMA20，或第一次出現多頭吞噬，才用市價進場。
-
-停損有兩種選法：78.6% 再往外 0.2 倍 ATR，或起點再往外 0.2 倍 ATR。停利也有兩種：高點（0%），或 -27.2% 延伸。
-
-會取消的情況：
-- 還沒回到 50% 就先創新高。用 15 分鐘的收盤 K 檢查，掛單版和嚴格版都會取消。
-- 擺動點確認後 24 根 1 小時 K 還沒進場。
-- 嚴格版還沒等到確認，價格就已經到停損位置。
-
-趨勢過濾：1 小時 EMA50 在 EMA200 之上才做多，之下才做空，可以關掉。空單完全相反。如果多空同時成立，取比較新的那段；兩段同時確認就不做。
-
-其他保護：
-- 只用已收盤的 K。每根 15 分 K 只處理一次，資料還沒準備好會在同一根 K 重試。
-- 一次只有一筆。有持倉時會取消所有掛單。
-- 同一段急走只做一次，用券商的下單紀錄（從擺動點確認那一刻算起）檢查，EA 重開也不會重複下單。
-- 停損小於目前點差 3 倍就跳過。可以另外設最低風報比，預設不檢查。
-
-因為一次只持有一筆，原規則裡「成交後再加碼」沒有做。</small></span><span class="tf">H1／M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD NAS100 EURUSD GBPUSD"><a class="row" href="s/y4.html"><span class="tag TRD">趨勢跟隨</span><span class="nm">15 分支撐壓力回調掛單<small>只做「順著當天方向的回調」，盤整、沒方向的時候不做。
-
-1. 判斷當天方向：用 5 分鐘圖的擺動高低點（左右各 2 根 K）。最近兩個高點和兩個低點都墊高就偏多，都降低就偏空。15 分 K 收盤突破當天之前的最高點也改判偏多，跌破最低點改判偏空。每根 15 分 K 收盤更新一次。
-2. 找推動段、畫 0.5：做多時從今天的最高點往前，找最近一個 5 分擺動低點，這一段就是推動段，取中間的 0.5。只在 0.5 以下（折價區）找進場位置。做空相反，在 0.5 以上（溢價區）找。
-3. 15 分鐘支撐壓力水平：同一天裡一根陰 K 接一根陽 K 是支撐，陽 K 接陰 K 是壓力，價位取第二根 K 的開盤價（可改成影線極值）。之後有 K 收盤穿過，支撐壓力角色互換。只被影線碰到就算「不新鮮」。預設只用新鮮的水平，往回找今天加前 3 個交易日。
-4. 掛單：做多選 0.5 以下、推動段低點以上、現價以下的新鮮支撐，有好幾條時選最靠近 0.5 的那條，掛限價買單等價格回來，不追價。做空相反。每根 15 分 K 收盤重算，水平或停損變了就換單。
-5. 停損：放在 1 小時圖上同方向的支撐壓力水平外（離進場水平 0.5～4 倍 ATR 之間，選最近的一條），再多拉一點 ATR。找不到就放推動段起點外。
-6. 停利：做多是當天最高點，做空是當天最低點。成交後改成成交前那一刻的當日高低。停利距離不到停損距離 1 倍就不做。
-7. 時間規則：倫敦開盤前後 15 分鐘不掛單。倫敦開盤時，之前成交的單停損移到進場價，已經在虧損那一側就直接出場。台北半夜 12 點後不開新單，台北凌晨 4 點還沒出場就平倉，不留過夜。美國銀行假日、每月第一個週五（非農）不做，一天最多 1 筆。
-
-可以在設定裡打開的選項：只用從沒被碰過、也沒翻轉過的水平；要先出現結構轉換才掛單；紐約開盤也移到進場價；停損改用 15 分水平；每月第一週整週不做。
-圖上會畫出 15 分支撐壓力水平、推動段、0.5、折價／溢價區、掛單價、停損、停利和倫敦／紐約開盤時間線。只用已收盤的 K 棒，每筆都帶停損。</small></span><span class="tf">M15／M5／H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="US500"><a class="row" href="s/m3.html"><span class="tag TRD">趨勢跟隨</span><span class="nm">標普500尾盤動能<small>紐約 15:30 順著「前一天收盤到今天早上 10:00」的漲跌方向進場，停損 1 倍 30 分鐘 ATR，16:00 收盤前全部平倉。</small></span><span class="tf">M1（停損用 M30 ATR）</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD NAS100 US500 EURUSD GBPUSD USDJPY WTI"><a class="row" href="s/a1.html"><span class="tag SMC">SMC 流動性</span><span class="nm">紐約早盤缺口回踩<small>在紐約時間 10:00–11:00（可改成 03:00–04:00 或 14:00–15:00）裡，找當天第一個三根 K 缺口（三根要連續、都已收盤）：往上缺口就在缺口邊緣（或缺口一半）掛買進限價單，往下缺口就掛賣出限價單，等價格回到缺口才成交；幾根 K 內沒回來就自動取消。停損放在缺口第一根 K 的另一側（太近時會自動放寬到至少一小段 ATR 距離），停利是停損距離的固定倍數，到紐約 15:55 還沒出場就全部平倉，一天最多一筆（EA 重開也不會重複）。找缺口的週期要 20 分鐘以下，預設 5 分鐘。</small></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD NAS100 US500 DAX EURUSD GBPUSD USDJPY WTI"><a class="row" href="s/a2.html"><span class="tag SMC">SMC 流動性</span><span class="nm">掃前高前低→結構轉變→缺口回踩<small>在倫敦或紐約時段，價格先刺破前一天或最近一段時間的高點或低點（掃單），接著出現一根大實體 K 棒、收盤突破反方向最近的波段點（結構轉變），這段急走留下的三根 K 棒缺口就是進場區，機器人在缺口邊緣或一半的位置掛限價單等回踩。停損放在掃單的最高點或最低點外面一點，停利是停損距離的固定倍數；結構轉變後如果價格又破掃單極值，這次訊號就作廢；掛單等太久、時段結束都會自動取消，每天到設定的紐約時間全部平倉。</small></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD DAX EURUSD GBPUSD"><a class="row" href="s/a3.html"><span class="tag SMC">SMC 流動性</span><span class="nm">亞洲區間掃單順勢<small>先記下亞洲盤（紐約時間晚上 8 點到午夜）的最高點、最低點和紐約午夜開盤價。倫敦時段（紐約時間凌晨 2 點到 5 點）如果價格先跌破亞洲低點、又有一根 K 棒收盤回到區間內並突破前幾根的高點，而且大週期的收盤價在均線上方，就做多；做空反過來。停損放在被掃的最低（最高）點外面一點，停利是停損距離的固定倍數，每天最多一筆，到設定的紐約時間還沒出場就平倉，過了這個時間也不再開新單。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD NAS100 US500 DAX EURUSD GBPUSD"><a class="row" href="s/a4.html"><span class="tag SMC">SMC 流動性</span><span class="nm">日內三段（累積→操縱→派發）<small>1. 累積：每天紐約時間 00:00 到倫敦開盤前（預設 03:00），記下這段時間的最高價和最低價，當作當天的「累積區間」。區間結束時間要剛好落在 K 棒的分界上。也可以設定區間太寬的那天就不做。
-2. 操縱：區間結束後，在倫敦和紐約的開盤時段（預設到紐約 11:30），如果價格只穿出區間的一側（例如漲破最高價），另一側沒被碰到，就把它當成可能的假突破。
-3. 收回確認：要有一根 K 棒在找訊號的時段內收盤收回區間內（前一根收在區間外，或這一根自己穿出去又收回來），才算確認是假突破。只用已收盤的 K 棒判斷，不偷看未來；資料有斷層或不是當天的 K 棒，就不下單。
-4. 派發進場：確認後往反方向用市價進場（假突破上緣就做空，假突破下緣就做多）。
-5. 停損：放在假突破那一段的最高點（或最低點）再往外一點，往外多少用 ATR 的倍數來算。
-6. 停利：放在區間另一側再往外延伸一段，延伸多少用區間寬度的倍數來算。如果停利距離不到停損距離的設定倍數，這次就跳過。
-7. 出場：碰到停損或停利就出場；都沒碰到的話，紐約下午固定時間（預設 15:55）全部平倉。
-8. 每天最多一筆，一次只持有一單。EA 重新啟動時會先查當天的成交紀錄，不會重複下單。距離都用 ATR 和區間寬度來算，黃金、指數、外匯、加密貨幣差價合約都能用。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/a6.html"><span class="tag SMC">SMC 流動性</span><span class="nm">二十日假突破反轉<small>找出前 20 根 K 棒的最高點和最低點，而且這個點至少是 4 根以前形成的。剛收盤的那根 K 棒如果跌破舊低點、收盤又收回低點上方，就在下一根開盤做多；突破舊高點後又收回來就做空（另一個模式是：收盤還在外面時，下一根站回舊高低點才用掛單進場，一根內沒成交就取消）。停損放在假突破那根的最高或最低點外面一點，停利是停損距離的倍數，持有太多根還沒結束也會自動平倉。</small></span><span class="tf">D1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/b1.html"><span class="tag SMC">SMC 流動性</span><span class="nm">結構突破＋訂單塊回踩<small>程式用擺動高低點畫出市場結構，當一根K棒收盤突破前一個擺動高點（或跌破擺動低點），就找出造成這波突破之前的最後一根反向K當作「訂單塊」，在訂單塊邊緣掛限價單等價格回來。停損放在訂單塊和這波回檔最低點（做空時是最高點）兩者中更外側的位置，再加一點緩衝；停利是停損距離的固定倍數。掛單太久沒成交、出現新的結構突破、或已經有持倉時，會自動取消掛單。可選擇用較大週期的均線只順著大方向做。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/b2.html"><span class="tag SMC">SMC 流動性</span><span class="nm">三根K缺口回踩<small>每根K棒收盤後，檢查最近三根已收盤的K：第1根和第3根影線沒有重疊，中間就是一個缺口。缺口寬度要夠大，才會在缺口邊緣或一半的位置掛限價單，順著缺口方向等價格回來。停損放在第1根K外再多留一點距離，停利是停損距離的固定倍數（也可以不設停利）。掛單過了設定的K棒數還沒成交就自動取消；出現新缺口時，舊掛單會換成新的。另一種做法：缺口被反方向收盤穿越後，價格回踩這個缺口時反方向進場，停損放在缺口另一側外。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/b3.html"><span class="tag SMC">SMC 流動性</span><span class="nm">前高前低掃單反轉<small>程式會標出前一天的高點和低點，以及近期兩個幾乎一樣高的高點（等高）或一樣低的低點（等低）。某根 K 棒收盤後，如果它的影線穿過這些位置、收盤卻又收回來，就當成「掃單」：掃到上方就做空，掃到下方就做多，在下一根開盤時進場。停損放在掃單那根影線外再多一點，停利設在停損距離的固定倍數；同一個高低點只會用一次，一次只持有一筆。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD NAS100 US500"><a class="row" href="s/c1.html"><span class="tag SMC">SMC 流動性</span><span class="nm">流動性掃單＋結構確認<small>1. 每天先標出亞洲盤（紐約時間 20:00–00:00）和倫敦盤（紐約時間 02:00–05:00）的高點、低點。到紐約時段開始前一直沒被碰到的，才當作「還在的流動性」。
-2. 紐約時段內（預設 09:30–11:00），只要有 K 棒的影線刺破其中一個高點或低點，就算「掃單」，並一路記下掃單之後的最高點或最低點（極值）。
-3. 掃單後幾根 K 棒之內，如果有一根 K 棒的收盤價突破極值之前最近的擺動點，方向和掃單相反（例如上面被掃、收盤卻跌破前一個擺動低點），就算「結構轉變確認」。擺動點一定要等它右邊的 K 棒都收完才會使用，不會偷看之後的價格。
-4. 確認之後，在這段急走的回檔位置（預設是一半）掛限價單，等價格回踩再成交。停損放在掃單極值外面再加一點緩衝，停利可以選「停損的固定倍數（預設 2 倍）」，或者「對側的亞洲／倫敦高低點」（至少要有 1 倍停損的距離）。
-5. 每天只處理當天第一個確認，最多做一筆。掛單太久沒成交、或還沒成交價格就先走到停利位置，都會自動取消；到了指定時間（預設紐約 15:55）會全部平倉，平倉時間要設得比開始找掃單的時間晚。所有判斷都只用已經收盤的 K 棒，距離都用 ATR 換算，黃金、指數、外匯、加密貨幣差價合約都能用。EA 重新啟動也會先查當天的下單紀錄，不會重複下單。</small></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD NAS100 US500"><a class="row" href="s/x1.html"><span class="tag SMC">SMC 流動性</span><span class="nm">關鍵位掃單＋反轉缺口確認<small>只在紐約時間 09:30–11:00 進場，每天最多 2 筆，11:30 全部平倉。每根 1 分鐘 K 收盤時處理一次。
-1. 定方向（預設）：看日線、4 小時、1 小時的缺口，15 分鐘可以在設定裡加進來。每個週期取最近一個已經被測試過的缺口：守住就給缺口方向 +1，被收盤穿過就給 -1。總分 ≥ +2 只做多，≤ -2 只做空，其他不做。也可以改成用 1 小時 EMA200 定方向，這是另一個版本，兩個版本可以分開測。
-2. 急走：往回看 180 根 1 分鐘 K，取最低點，再取最低點之前的最高點。從最高點跌到最低點這一段就是急走。做空時把價格上下翻轉，用同一套邏輯算。
-3. 反轉缺口：在急走裡依 5 分、3 分、2 分、1 分的順序找反向缺口（做多找空方缺口：bar[i] 的高點低於 bar[i-2] 的低點），用週期最高的那一個。同一個週期剛收盤的 K 棒，收盤價穿過缺口上緣，而且是第一次穿過，就在下一根開盤時市價進場。如果穿過發生在更早的 K 棒，就不追。
-4. 關鍵位：急走開始前就已經存在、還沒被補完的位置，而且急走的低點要碰到。三種都可以在設定裡個別開關：3 分到 4 小時的缺口、15 分和 1 小時的前低前高（左右各 2 根）、15 分和 1 小時的長影線拒絕 K（影線至少是實體的 2 倍，而且至少 0.5 倍 ATR）。
-5. 停損：放在急走極值外 0.1 倍 ATR(14)，ATR 用反轉缺口那個週期，至少 1 跳。停利：上方最近、還沒被掃過的 1 小時擺動高點（做空就是下方的擺動低點）。距離不到 1.5 倍停損就不做，超過 3 倍就停在 3 倍。
-6. 防重複：同一段急走只處理一次，每天筆數和這段急走有沒有進場過，都從券商的成交紀錄查，所以 EA 重開也不會重複下單。這支策略不用掛單，如果有殘留的掛單會直接取消。</small></span><span class="tf">M1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="NAS100 US500"><a class="row" href="s/y1.html"><span class="tag SMC">SMC 流動性</span><span class="nm">時段高低點掃單＋結構確認<small>- 先標出今天要看的高低點：亞洲盤、倫敦盤、前一個交易日的高點和低點，加上最近的 1 小時、4 小時擺動高低點。只算還沒被價格碰過的位置。
-- 紐約 09:30 以後，價格碰到上面的高點就準備做空，碰到下面的低點就準備做多（影線碰到就算）。可以設一個對照指數（預設標普 US500），兩個商品任一個掃到都算。
-- 5 分圖確認：掃單之後，要有 5 分 K 收盤穿過最近的擺動點（結構突破），或收盤穿過同方向的缺口（缺口反轉）。有對照指數時，兩個都要確認同方向，而且要在 10:30 前完成，不然當天不做。
-- 等回檔：價格回到這段走勢的一半（均衡點），或回到 5 分缺口。
-- 1 分圖進場：先出現一次往回檔方向的破結構，再出現一次往原方向的破結構，下一根開盤市價進場。進場前價格如果超過掃單的極值，這次就作廢。
-- 停損放在兩次破結構之間的最高點（做多是最低點）外面。停損太近就不做。
-- 停利是對面最近、還沒被碰過的高低點，至少要有停損的 1 倍遠，找不到就不做。可以打開分批：第一目標先平一半，剩下的停損移到進場價，再看第二目標。
-- 可以打開 1 小時趨勢過濾，只做跟 1 小時結構同方向的單。
-- 每天最多 1 筆，紐約 16:00 還沒出場就平倉，不留過夜。圖上會畫出各個高低點、掃單位置、確認線、均衡點、進場、停損和停利。</small></span><span class="tf">M1（另看 M5、H1、H4）</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="NAS100 US500 XAUUSD EURUSD GBPUSD"><a class="row" href="s/y2.html"><span class="tag SMC">SMC 流動性</span><span class="nm">紐約 10 點時段缺口＋掃單位移缺口<small>先畫出幾條流動性線：前一個交易日的高低點、亞洲盤高低點、倫敦盤高低點。K 棒超過還沒被碰過的高點（或跌破低點）就算「掃單」。有兩種模式，在設定裡二選一。
-模式 1「紐約 10 點時段缺口」（預設）：從紐約 08:30 起，看最近一次被掃的是哪一邊。下方被掃就只找做多，上方被掃就只找做空。在 10:00–11:00 之間，找掃單後第一個順向的三根 K 缺口（三根都要在時段內、都已收盤），在缺口近端（可改成缺口一半）掛限價單。停損放在這三根 K 的最低點或最高點。每天只看第一個缺口，11:00 前沒成交就撤單。
-模式 2「掃單＋結構轉換＋位移缺口」：在紐約 08:30–11:00（可加倫敦 02:00–05:00）先等掃單，掃完繼續往同方向走就更新極點，停損放在這個極點。之後幾根 K 內要有收盤突破掃單前最近的短線轉折點（結構轉換），再從這段急走裡找最新、還沒被碰過的順向缺口掛限價單。每個時段最多一筆，時段結束沒成交就撤單。
-停利兩種模式相同：方向上最近、還沒被碰過、至少一倍停損距離遠的流動性線（也算今天紐約 00:00 起的最高或最低），找不到夠遠的目標就不做。也可以改成固定倍數停利。如果還沒成交價格就先跑到停利，會撤單。紐約 16:00 或換交易日還沒出場就平倉，不留過夜。只用已收盤的 K 棒，一次只有一筆單，每筆都有停損。EA 重開時會接回自己的掛單，照原本的規則撤單。圖上會畫出流動性線、掃單箭頭、結構轉換線、缺口方框和進場、停損、停利線。</small></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="NAS100 US500"><a class="row" href="s/y3.html"><span class="tag SMC">SMC 流動性</span><span class="nm">指數流動性掃單反轉<small>只在紐約開盤後的半小時內找進場，每天最多 1 筆，中午還沒出場就全部平倉。每根 1 分鐘 K 收盤時處理一次。
-1. 定方向：看 1 小時和 4 小時最近發生的缺口事件。新的多方缺口出現就只做多，新的空方缺口出現就只做空；缺口被收盤穿過，方向就反過來。沒有方向的日子不做。
-2. 掃單腿：開盤後價格常常先往反方向衝一段，把一邊的停損單掃掉。EA 在最近一段 1 分鐘 K 裡找「先到最高點、之後跌到最低點」這一段（做空完全相反），最低點要出現在紐約開盤之後。
-3. 關鍵位：這個最低點要碰到 5 分、15 分、1 小時或 4 小時還沒被收盤穿過的缺口，沒碰到就不做。
-4. 反轉確認：在這段下跌裡，從 5 分往 1 分依序找反向缺口，用週期最高的那一個。等那個週期的 K 棒第一次收盤站回缺口另一邊，就在下一根開盤時市價進場。
-5. 停損放在最低點那根 K 的實體外（可以改成影線外）；停損太小或太大都跳過。停利預設和停損一樣遠，也可以改成看附近還沒被碰到的缺口或前高前低。
-6. 圖上會畫出關鍵位、掃單腿、反轉缺口和進場、停損、停利線。每筆都帶停損。</small></span><span class="tf">M1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="CPA" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/ch1.html"><span class="tag CPA">纏論＋價格行為</span><span class="nm">纏論中樞突破<small>每根 K 線收盤後，EA 用最近一段已收盤的 K 線重新整理一次走勢：
-・先處理 K 線包含關係：一根 K 線完全被另一根包住時就合併。向上走時取「高中取高」，向下走時取「低中取低」。
-・在合併後的 K 線上找頂分型和底分型。頂和底要交替出現，中間隔夠多根，才連成一「筆」。
-・連續三筆的重疊區間就是「中樞」，有上緣和下緣。之後的筆只要還碰到這個區間，都算中樞延伸。
-・第三類買點（做多）：離開中樞的那一筆有 K 線收盤站上中樞上緣，接著回踩的那一筆，最低點沒有跌回上緣以下。回踩的底分型被下一根 K 線確認的那一刻，就市價做多。第三類賣點（做空）方向相反。錯過確認那一根就不追。
-・停損預設放在回踩低點（做空時是反彈高點）外，再加一點 ATR 緩衝；也可以改成放在中樞另一側外。停利是停損距離的固定倍數，可以自己調。停損太近或太遠的訊號會跳過。
-・每一次離開中樞只做一次，同方向不加碼；如果出現反方向的第三類買賣點，可以選擇平倉後反手（先確認新訊號能做才會平掉舊單）。
-所有距離都用 ATR 和實際走出來的高低點計算，沒有寫死的價格或點數，黃金、指數、外匯、加密貨幣差價合約都能用。</small></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="CPA" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/ch2.html"><span class="tag CPA">纏論＋價格行為</span><span class="nm">纏論背馳轉折<small>這是纏論的簡化版，用來抓「同方向推了兩段、第二段已經沒力」的轉折點。
-1. 切段：用 MACD 柱把走勢切成一段一段。這裡的 MACD 柱是「快慢線差減掉訊號線」，也就是一般看盤軟體的紅綠柱（MT5 內建 MACD 畫的柱子不是這個）。柱子在零軸上方算一段、下方算一段，太短的段當成雜訊，併進前一段。
-2. 找背馳：最近兩段同方向的走勢，後一段價格創了新高（或新低），但 MACD 柱的力道比前一段弱到設定的比例以下，就算背馳。力道預設比整段面積，也可以改比最長那根。
-3. 等確認：價格在新極值做出反向分型才進場（頂分型＝中間那根的高點和低點都比左右兩根高，底分型相反）。分型那根必須就是第二段的極值，而且右邊那根要收盤確認。只看已收盤的 K 棒，下一根開盤用市價進場。
-4. 停損：放在第二段的極值外面，再加一小段 ATR 緩衝；停損太近時會自動放寬到最小距離。
-5. 停利：目標是回到兩段之間的中樞。預設是中樞中間（第一段極值和回檔極值的中點），也可以改成中樞的另一端。到目標的距離至少要達到設定的停損倍數，不夠就不做；價格已經跑到目標也不做。
-6. 手上有反方向的單、而且新的背馳訊號完全合格時，會先平掉舊單再反手；新訊號不合格就不動舊單。同一段走勢只做一次，EA 重新啟動也會查交易紀錄，不會重複下單。
-距離都用 ATR 和實際的高低點算，黃金、指數、外匯、加密貨幣差價合約都能用。</small></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="CPA" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/pa1.html"><span class="tag CPA">纏論＋價格行為</span><span class="nm">關鍵位長影線拒絕<small>每根 K 棒收盤後，檢查剛收盤的那一根是不是「長影線拒絕 K」。拒絕方向的影線要明顯比實體長（預設至少兩倍，可以調），也要比另一邊的影線長，收盤落在 K 棒另一端的三分之一內，而且整根 K 的高低差不能太小（以 ATR 衡量）。接著確認影線碰到了關鍵位附近。關鍵位有兩種：拒絕 K 所在那天的前一日高點或低點，以及最近一個已經確認的擺動高點或低點。整個實體也必須在關鍵位的另一側，例如看漲拒絕 K 是下影線碰到關鍵位、開盤和收盤都在關鍵位之上。最後只做和大週期同方向的單：預設看四小時圖的指數移動平均線，大週期收盤在均線之上才做多，在均線之下才做空。條件都符合時，在下一根 K 開盤以市價進場。停損放在影線外，再多留一點 ATR 緩衝；停利是停損距離的固定倍數，可以自己調。一次只持有一筆，每筆都有停損。預設用十五分鐘圖。黃金、指數、外匯、加密貨幣差價合約都可以用，因為距離全部用 ATR 和 K 棒本身換算。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="CPA" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/pa2.html"><span class="tag CPA">纏論＋價格行為</span><span class="nm">均線回調吞噬<small>先看大趨勢：EMA50 在 EMA200 之上只找做多，在之下只找做空。等價格回調到 EMA20 附近（吞噬 K 和它前面幾根內，有一根碰到 EMA20，可容許一點 ATR 距離），接著出現順勢的吞噬 K：前一根是反向 K，這一根的實體完全包住前一根的實體而且比較大，並收在 EMA20 的順勢一側。條件在 K 棒收盤後確認，下一根開盤用市價進場。停損放在吞噬 K（含被吞噬的那根）的最低點或最高點外，再加一小段 ATR 緩衝；停利是停損距離的固定倍數（可在參數調整）。一次只持一筆，吞噬 K 太長、停損太遠的訊號會跳過。所有距離都用 ATR 和 K 線高低計算，黃金、指數、外匯、加密貨幣差價合約都能用。</small></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="CPA" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/pa3.html"><span class="tag CPA">纏論＋價格行為</span><span class="nm">內包線突破<small>1. 找型態：先出現一根「母 K」，後面跟著 1～3 根「內包線」。內包線就是高點和低點都沒有超出母 K 的 K 棒，代表行情暫時收縮。只用已經收盤的 K 棒判斷。
-2. 看趨勢：在母 K 那根看 EMA50。收盤在 EMA 之上、EMA 也在往上，就只做多；兩個條件都反過來，就只做空；方向不明就不做。這個過濾可以關掉，關掉後上下兩邊都會掛單。
-3. 掛突破單：做多的掛單放在母 K 高點再往上一點，做空的放在母 K 低點再往下一點。往外加的距離用 ATR 算，所以黃金、指數、加密貨幣都能用。母 K 太小或太大（拿 ATR 比）的型態會跳過。
-4. 停損和停利：停損可以選放在母 K 的另一端，或放在母 K 的中點（停損比較小）。停利預設是停損距離的 2 倍。
-5. 什麼時候取消：
-- 之後只要有 K 棒收盤在母 K 外面（反方向收出去算突破失敗；往突破方向收出去但沒碰到掛單價也一樣），這組型態就結束，取消掛單。
-- 最後一根內包線之後，過了設定的根數（預設 3 根）還沒突破，也取消。
-- 兩邊都有掛單時，一邊成交就取消另一邊。
-- 開盤跳空直接越過停利價時，不追價。
-6. 一組型態只做一次，停損或停利之後不會再進場。EA 重新啟動時會先檢查現有的持倉、掛單和成交紀錄，不會重複下單。</small></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="CPA" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/pa4.html"><span class="tag CPA">纏論＋價格行為</span><span class="nm">假突破內包線<small>先找一根「母 K」，緊接著一根高低點都在母 K 範圍內的「內包線」。之後在設定的幾根 K 之內，若有一根 K 只往其中一側突破內包線，收盤卻又收回母 K 範圍內（也可設定成必須收回內包線範圍內，條件更嚴），就判定為假突破。EA 在下一根 K 開盤時往假突破的反方向市價進場：向上假突破就做空，向下假突破就做多。停損放在假突破那根 K 的最高（或最低）點外，再加一小段依 ATR 計算的緩衝。停利以母 K 的另一端為目標，但會限制在停損距離的最小與最大倍數之間（倍數可調）。母 K 幅度太小的不做；也可以開啟 EMA 順勢過濾，只做順著均線方向的訊號。只用已收盤的 K 棒判斷，一次只持有一筆，EA 重新啟動後會查成交紀錄，同一個訊號不會做第二次。所有距離都用 ATR 和 K 線高低點計算，黃金、指數、外匯、加密貨幣差價合約都能使用。</small></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="CPA" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/y5.html"><span class="tag CPA">纏論＋價格行為</span><span class="nm">完整纏論結構（筆、線段、中樞、三類買賣點）<small>每根 K 線收盤後，EA 把新的一根加進去，一步一步整理出纏論的結構，並畫在圖上：
-・K 線包含處理：一根 K 線完全被另一根包住時就合併。向上走取「高中取高」，向下走取「低中取低」。
-・在合併後的 K 線上找頂分型、底分型。頂底要交替，中間至少隔一根獨立的 K 線，而且終點要是這一筆裡最高（最低）的地方，才連成一「筆」。最新一筆如果又出現更高的頂或更低的底，終點會跟著延伸。
-・線段：用特徵序列判斷線段在哪裡結束，有缺口和沒缺口兩種情況分開處理。線段只畫在圖上給你看，不影響下單。
-・中樞：連續三筆的重疊區間，有上緣 ZG 和下緣 ZD。之後的筆只要還碰到這個區間，都算中樞延伸。
-・買賣點（設定裡選一種來下單，其他種類一樣會標在圖上）：
-　三買／三賣：中樞還在的時候，最新一筆離開中樞、回踩的低點沒有回到上緣以下（做空相反）。
-　一買／一賣：最新一筆創了中樞的新低（新高），但這一筆的 MACD 面積比進入中樞那一筆小，代表力道變弱（背馳）。
-　二買／二賣：一買之後第一次回踩，低點沒有跌破一買的低點（做空相反）。
-　趨勢背馳一買／一賣：跟一買一樣，但前面要先有兩個同方向、不重疊的中樞。
-・訊號出現在剛收盤的那一根，下一個報價就用市價進場。停損放在結構點外面，再加一點 ATR 緩衝；太近的話會放寬到最小距離。停利是停損距離的固定倍數（預設兩倍），可以自己調。
-・一次只抱一張單，同方向不加碼；出現反方向的同類訊號時，可以選擇平倉後反手。也可以關掉下單，只把結構畫在圖上看。
-所有距離都用 ATR 和實際走出來的高低點算，沒有寫死的價格，黃金、指數、外匯、加密貨幣差價合約都能用。</small></span><span class="tf">M30</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="REV" data-m="XAUUSD NAS100 US500 DAX NIKKEI BTC ETH"><a class="row" href="s/e5.html"><span class="tag REV">反轉與均值回歸</span><span class="nm">RSI(2) 均值回歸<small>每根 K 棒收盤後檢查：收盤在 200 均線上方、而且兩期 RSI 跌到極低（預設低於 5），代表大趨勢向上但短線跌深，下一根開盤就做多；空單是鏡像，預設關閉。進場同時掛 ATR 倍數的保護停損。收盤重新站回 5 均線就出場（也可改成 RSI 回升到 70 以上出場），持有超過設定的根數也會平倉；平倉沒成功會自動重試。</small></span><span class="tf">D1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="REV" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY"><a class="row" href="s/e8.html"><span class="tag REV">反轉與均值回歸</span><span class="nm">布林通道碰軌均值回歸<small>每根K棒收盤後檢查：收盤跌出布林通道下軌就做多，漲出上軌就做空（也可以改成影線碰到軌道就算，或加上RSI濾網）。停損放在「訊號K棒高低點」和「軌道」兩者中較外面的那個，再往外加一段ATR距離。預設在價格回到中軌時出場（進場時先把停利掛在當時的中軌，之後K棒收盤越過中軌也會平倉），也可以改成固定倍數停利；持有太久沒回中軌也會自動平倉。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="REV" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e9.html"><span class="tag REV">反轉與均值回歸</span><span class="nm">傳統樞軸點 R1/S1 反彈或突破<small>每天用前一日的高、低、收盤價算出中軸 PP 和上下兩條線 R1、S1。預設的反彈模式：K 棒收盤後確認碰到 S1 又收紅站回線上就做多，碰到 R1 又收黑跌回線下就做空，停損放在碰線那根 K 棒的極值外，目標回到中軸 PP；也可以改成突破模式，收盤穿過 R1 做多、跌破 S1 做空（預設要求成交量比前 20 根平均大），目標看下一條線 R2／S2，停損放在被突破那條線的另一側。一次只持有一張單，同方向一天最多進場一次；預設在紐約時間 16:45 平掉還沒出場的單，如果那段時間沒有報價，換日後第一個報價就會平掉前一天留下的單。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="REV" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e10.html"><span class="tag REV">反轉與均值回歸</span><span class="nm">Camarilla 樞軸反彈與突破<small>每天用前一日的最高、最低、收盤算出上下四條線（內側 H3／L3、外側 H4／L4）。K 棒收盤時，如果價格碰到 H3 又收回下方就做空、碰到 L3 又收回上方就做多，停損放在 H4／L4 外面，停利設在中線（前一日收盤）；如果收盤剛站上 H4 就做多、剛跌破 L4 就做空，停損放回 H3／L3，停利是停損距離的固定倍數。也可以改成另一派做法：把 H4／L4 當成極端位置，碰到又收回就反向，停損放在那根 K 棒的高點或低點外，停利回到中線。一次只持有一張單，每天有次數上限（重新啟動也照算），預設在紐約換日前把單子平掉。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="REV" data-m="XAUUSD XAGUSD DAX EURUSD GBPUSD"><a class="row" href="s/e12.html"><span class="tag REV">反轉與均值回歸</span><span class="nm">亞洲區間被倫敦假突破後反向<small>先記下倫敦時間凌晨 0 點到 8 點（亞洲盤）的最高價和最低價。倫敦開盤後，如果某根 K 棒收在區間外面、下一根又收回區間裡面，就當成假突破、往反方向做：預設在區間中點掛單，價格回到中點才進場（如果價格已經越過中點，就直接市價進場），也可以改成收回後直接市價進場。停損放在假突破那段走勢的最高（或最低）點外面，停利是停損距離的固定倍數；到了倫敦下午設定的時間還沒出場就全部平倉，沒成交的掛單也會取消。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="REV" data-m="EURUSD GBPUSD"><a class="row" href="s/m4.html"><span class="tag REV">反轉與均值回歸</span><span class="nm">倫敦4點定盤後反轉<small>倫敦 16:00 外匯定盤後，反向做定盤前 35 分鐘的走勢，停損放在那段的最高（低）點外面，停利 1 倍停損，17:30 還沒出場就平倉。</small></span><span class="tf">M1（波動用 H1 ATR）</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="REV" data-m="WTI"><a class="row" href="s/m5.html"><span class="tag REV">反轉與均值回歸</span><span class="nm">原油庫存報告後反向回補<small>每週三紐約 10:30 美國公布原油庫存（EIA）。公布後半小時如果價格衝得很大（超過 2 倍 ATR），11:00 反向進場，賭它回吐一半；停損放在衝出去的最高（低）點外面，14:30 結算前平倉。</small></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="REV" data-m="BTC"><a class="row" href="s/m6.html"><span class="tag REV">反轉與均值回歸</span><span class="nm">比特幣週末缺口回補<small>比特幣週末漲跌超過 0.5% 時，週日紐約 18:00 反向進場，目標是回到週五紐約 17:00 的價格；停損等於缺口大小，最晚週三紐約 17:00 平倉。</small></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SCP" data-m="XAUUSD NAS100 US500"><a class="row" href="s/x4.html"><span class="tag SCP">剝頭皮</span><span class="nm">紐約開盤VWAP回調頭皮<small>- 方向：紐約 09:30 開盤 VWAP 重新算（沒有 tick 量就改用開盤後平均價）。09:35 時，收盤在分界線之上、而且 5 分鐘 EMA9 &gt; EMA21 只做多；反過來只做空；兩個不一致當天不做。
-- 回調：1～5 分 K 的範圍碰到分界線或 EMA20 的容許區（0.1 倍 ATR），收盤仍在分界線正確的一側。
-- 進場：在回調 K 外側掛突破單，只放 1 根 K。
-- 停損：回調 K 外再加 0.3 倍 ATR，最少 1 倍 ATR。
-- 停利：1.5R 或開盤後高（低）點，取比較近的。離高（低）點不到 1R 就不做，可以關掉。
-- 時間：09:35～11:00 進場，11:30 全部平倉。
-- 每天限制：最多 3 筆、虧 2 筆就停，從帳戶歷史算。
-- 點差檢查：點差大於停損 0.15 倍、或停損不到 3 倍點差就不做。
-- 新聞：美元重要新聞前後 10 分鐘不進場，回測裡沒有作用。</small></span><span class="tf">M1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SCP" data-m="XAUUSD EURUSD GBPUSD"><a class="row" href="s/x5.html"><span class="tag SCP">剝頭皮</span><span class="nm">倫敦開盤區間突破動能頭皮<small>結論：亞洲區間 → 倫敦開盤後第一根收盤突破 → 動能夠強就下一根開盤進場，一天最多一筆。
-
-1. 亞洲區間：倫敦時間 00:00–07:00 的最高和最低點。區間高度要在日線 ATR(14) 的 0.5～1.5 倍之間才做。
-2. 找訊號：倫敦 07:00–09:30，找當天第一根收盤超出區間 0.1 倍 ATR 的 K。這裡的 ATR 用那根 K 收盤當下的值。
-3. 動能條件：這根 K 的實體至少佔全長 60%、全長至少 1 倍 ATR、實體方向跟突破方向一致。第一根突破 K 動能不夠的話，當天就不做。
-4. 進場：訊號 K 的下一根一開盤就市價進場，錯過了不追。
-5. 停損：1.5 倍 ATR 和區間中點，取離進場價比較近的。
-6. 出場：預設固定 1.5R 停利；也可以選「到 1R 移保本，之後用 1 倍 ATR 追蹤」。倫敦 12:00 全部平倉。
-7. 擋單條件：點差超過 0.25 倍 ATR 不做，停損小於 3 倍點差也不做。查成交歷史，EA 重開後當天也不會再進場。</small></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
-    </ul>
-    <p class="note">這些是交易方法的自動化工具，不保證獲利，也可能虧損全部本金。每一種方法都有不擅長的行情，例如趨勢策略遇到盤整會連續小賠、反轉策略遇到單邊大行情會一直被停損。訂閱後建議先掛在模擬帳戶跑一段時間，再決定用哪幾種、用多少手數。</p>
+    <figure class="chart">
+      <svg viewBox="0 0 520 330" role="img" aria-labelledby="chartCap"><line x1="0" x2="520" y1="14.0" y2="14.0" class="gl" stroke-width="1"/><line x1="0" x2="520" y1="89.5" y2="89.5" class="gl" stroke-width="1"/><line x1="0" x2="520" y1="165.0" y2="165.0" class="gl" stroke-width="1"/><line x1="0" x2="520" y1="240.5" y2="240.5" class="gl" stroke-width="1"/><line x1="0" x2="520" y1="316.0" y2="316.0" class="gl" stroke-width="1"/><rect class="lvl box" style="animation-delay:.2s" x="55.6" y="184.2" width="205.4" height="82.1" rx="4"/><g class="cdl" style="animation-delay:0.00s"><line x1="15.7" x2="15.7" y1="220.2" y2="247.5" class="d" stroke-width="1.4"/><rect class="d" x="12.3" y="227.2" width="6.8" height="15.5" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.04s"><line x1="27.1" x2="27.1" y1="229.3" y2="257.7" class="d" stroke-width="1.4"/><rect class="d" x="23.7" y="242.7" width="6.8" height="8.7" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.09s"><line x1="38.5" x2="38.5" y1="235.1" y2="258.7" class="u" stroke-width="1.4"/><rect class="u" x="35.1" y="242.4" width="6.8" height="9.0" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.14s"><line x1="49.9" x2="49.9" y1="239.0" y2="254.9" class="d" stroke-width="1.4"/><rect class="d" x="46.5" y="242.4" width="6.8" height="1.5" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.18s"><line x1="61.4" x2="61.4" y1="237.9" y2="258.3" class="d" stroke-width="1.4"/><rect class="d" x="57.9" y="243.8" width="6.8" height="5.3" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.22s"><line x1="72.8" x2="72.8" y1="225.4" y2="250.5" class="u" stroke-width="1.4"/><rect class="u" x="69.3" y="231.3" width="6.8" height="17.8" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.27s"><line x1="84.2" x2="84.2" y1="219.9" y2="247.8" class="d" stroke-width="1.4"/><rect class="d" x="80.8" y="231.3" width="6.8" height="7.3" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.32s"><line x1="95.6" x2="95.6" y1="225.5" y2="242.3" class="u" stroke-width="1.4"/><rect class="u" x="92.2" y="232.9" width="6.8" height="5.7" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.36s"><line x1="107.0" x2="107.0" y1="220.6" y2="237.1" class="d" stroke-width="1.4"/><rect class="d" x="103.6" y="232.9" width="6.8" height="3.9" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.40s"><line x1="118.4" x2="118.4" y1="227.9" y2="254.1" class="d" stroke-width="1.4"/><rect class="d" x="115.0" y="236.9" width="6.8" height="6.1" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.45s"><line x1="129.8" x2="129.8" y1="237.0" y2="266.3" class="d" stroke-width="1.4"/><rect class="d" x="126.4" y="243.0" width="6.8" height="9.6" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.49s"><line x1="141.2" x2="141.2" y1="241.5" y2="262.0" class="u" stroke-width="1.4"/><rect class="u" x="137.8" y="243.0" width="6.8" height="9.6" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.54s"><line x1="152.6" x2="152.6" y1="218.2" y2="257.0" class="u" stroke-width="1.4"/><rect class="u" x="149.2" y="223.2" width="6.8" height="19.8" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.58s"><line x1="164.1" x2="164.1" y1="212.1" y2="252.1" class="d" stroke-width="1.4"/><rect class="d" x="160.6" y="223.2" width="6.8" height="16.3" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.63s"><line x1="175.5" x2="175.5" y1="216.8" y2="242.1" class="u" stroke-width="1.4"/><rect class="u" x="172.0" y="221.3" width="6.8" height="18.3" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.67s"><line x1="186.9" x2="186.9" y1="199.3" y2="232.6" class="u" stroke-width="1.4"/><rect class="u" x="183.5" y="214.0" width="6.8" height="7.2" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.72s"><line x1="198.3" x2="198.3" y1="190.7" y2="220.7" class="u" stroke-width="1.4"/><rect class="u" x="194.9" y="203.1" width="6.8" height="10.9" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.77s"><line x1="209.7" x2="209.7" y1="193.6" y2="219.5" class="d" stroke-width="1.4"/><rect class="d" x="206.3" y="203.1" width="6.8" height="16.0" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.81s"><line x1="221.1" x2="221.1" y1="195.0" y2="224.6" class="u" stroke-width="1.4"/><rect class="u" x="217.7" y="207.9" width="6.8" height="11.2" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.85s"><line x1="232.5" x2="232.5" y1="203.0" y2="218.3" class="u" stroke-width="1.4"/><rect class="u" x="229.1" y="203.0" width="6.8" height="4.9" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.90s"><line x1="243.9" x2="243.9" y1="189.0" y2="213.6" class="u" stroke-width="1.4"/><rect class="u" x="240.5" y="197.5" width="6.8" height="5.6" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.94s"><line x1="255.4" x2="255.4" y1="184.2" y2="214.3" class="d" stroke-width="1.4"/><rect class="d" x="251.9" y="197.5" width="6.8" height="10.1" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.99s"><line x1="266.8" x2="266.8" y1="164.6" y2="214.2" class="u" stroke-width="1.4"/><rect class="u" x="263.3" y="180.0" width="6.8" height="27.5" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.03s"><line x1="278.2" x2="278.2" y1="147.3" y2="183.5" class="u" stroke-width="1.4"/><rect class="u" x="274.8" y="155.2" width="6.8" height="24.8" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.08s"><line x1="289.6" x2="289.6" y1="154.4" y2="169.8" class="d" stroke-width="1.4"/><rect class="d" x="286.2" y="155.2" width="6.8" height="1.7" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.13s"><line x1="301.0" x2="301.0" y1="151.5" y2="165.8" class="d" stroke-width="1.4"/><rect class="d" x="297.6" y="156.9" width="6.8" height="1.5" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.17s"><line x1="312.4" x2="312.4" y1="144.0" y2="158.9" class="u" stroke-width="1.4"/><rect class="u" x="309.0" y="151.3" width="6.8" height="5.9" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.21s"><line x1="323.8" x2="323.8" y1="142.6" y2="160.2" class="u" stroke-width="1.4"/><rect class="u" x="320.4" y="145.3" width="6.8" height="6.0" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.26s"><line x1="335.2" x2="335.2" y1="121.0" y2="146.9" class="u" stroke-width="1.4"/><rect class="u" x="331.8" y="135.4" width="6.8" height="10.0" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.30s"><line x1="346.6" x2="346.6" y1="100.0" y2="147.4" class="u" stroke-width="1.4"/><rect class="u" x="343.2" y="115.4" width="6.8" height="20.0" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.35s"><line x1="358.1" x2="358.1" y1="99.4" y2="128.8" class="u" stroke-width="1.4"/><rect class="u" x="354.6" y="105.1" width="6.8" height="10.3" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.40s"><line x1="369.5" x2="369.5" y1="85.1" y2="109.8" class="u" stroke-width="1.4"/><rect class="u" x="366.0" y="92.9" width="6.8" height="12.2" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.44s"><line x1="380.9" x2="380.9" y1="79.4" y2="107.8" class="u" stroke-width="1.4"/><rect class="u" x="377.5" y="83.3" width="6.8" height="9.6" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.48s"><line x1="392.3" x2="392.3" y1="58.8" y2="85.6" class="u" stroke-width="1.4"/><rect class="u" x="388.9" y="72.9" width="6.8" height="10.4" rx="1" stroke-width="1.2"/></g><g class="lvl" style="animation-delay:1.68s"><line x1="55.6" x2="516" y1="181.1" y2="181.1" class="ent" stroke-width="1.6" stroke-dasharray="5 4"/><text x="514" y="174.1" text-anchor="end" font-size="13" class="t-ent" font-weight="600">突破掛單</text></g><g class="lvl" style="animation-delay:1.93s"><line x1="55.6" x2="516" y1="269.4" y2="269.4" class="stp" stroke-width="1.6"/><text x="514" y="286.4" text-anchor="end" font-size="13" class="t-stp" font-weight="600">停損</text></g><g class="lvl" style="animation-delay:2.18s"><line x1="55.6" x2="516" y1="39.9" y2="39.9" class="tgt" stroke-width="1.6" stroke-dasharray="5 4"/><text x="514" y="32.9" text-anchor="end" font-size="13" class="t-tgt" font-weight="600">停利</text></g><text class="lvl t-rng" style="animation-delay:.3s" x="61.4" y="286.4" font-size="12">區間整理</text></svg>
+      <figcaption id="chartCap">示意圖：區間整理後突破掛單成交，停損在區間下方。價格也可能反向，直接打到停損。圖是畫出來說明用的，不是真實行情。</figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="pricing" class="band">
+<section id="library" class="band mist" aria-labelledby="h-lib">
   <div class="wrap">
-    <h2>方案</h2>
-    <p class="lead" style="margin-bottom:18px">每月自動續訂，隨時可以取消。一組授權碼，模擬帳戶和真實帳戶都能用。</p>
-    <div class="launch">開幕優惠：結帳輸入 LAUNCH50，首月 5 折</div>
+    <h2 id="h-lib">策略庫</h2>
+    <p class="lead">每一種都有自己的說明頁：怎麼進場、怎麼出場、適合什麼商品、什麼時候會吃虧。</p>
+    <div class="lib-tools" id="libTools">
+      <div class="chips-row" id="filters" role="group" aria-label="策略庫">
+        <button type="button" data-g="all" aria-pressed="true">全部<span class="num">54</span></button>
+        <button type="button" data-g="GOLD" aria-pressed="false">黃金精選<span class="num">5</span></button>
+        <button type="button" data-g="BRK" aria-pressed="false">突破<span class="num">8</span></button>
+        <button type="button" data-g="TRD" aria-pressed="false">趨勢跟隨<span class="num">11</span></button>
+        <button type="button" data-g="SMC" aria-pressed="false">SMC 流動性<span class="num">13</span></button>
+        <button type="button" data-g="CPA" aria-pressed="false">纏論＋價格行為<span class="num">7</span></button>
+        <button type="button" data-g="REV" aria-pressed="false">反轉與均值回歸<span class="num">8</span></button>
+        <button type="button" data-g="SCP" aria-pressed="false">剝頭皮<span class="num">2</span></button>
+      </div>
+      <div class="tools-row">
+        <label for="mkt">依商品</label>
+        <select class="lang" id="mkt"><option value="all">全部商品</option><option value="XAUUSD">黃金</option><option value="XAGUSD">白銀</option><option value="NAS100">那斯達克</option><option value="US500">標普</option><option value="DAX">德國 DAX</option><option value="NIKKEI">日經</option><option value="EURUSD">歐元</option><option value="GBPUSD">英鎊</option><option value="USDJPY">日圓</option><option value="WTI">原油</option><option value="BTC">比特幣</option><option value="ETH">以太幣</option></select>
+        <span class="count" id="libCount" aria-live="polite" data-tpl="顯示 {n} 種">顯示 54 種</span>
+        <p class="note">依策略的設計判斷適合哪些商品，不代表在該商品上一定賺錢。</p>
+      </div>
+    </div>
+    <div id="lib">
+    <section class="cat" data-g="GOLD" aria-labelledby="cat-GOLD">
+      <div class="cat-head">
+        <h3 id="cat-GOLD">黃金精選</h3><span class="num">5</span>
+        <p>專為黃金寫的機器人，掛在 XAUUSD 上。</p>
+        <a class="pack-link" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=T9cFir4HZT8jfZikiOkgaA%3D%3D">整類訂閱 US$99／月</a>
+      </div>
+      <ul class="rows">
+        <li data-m="XAUUSD"><a href="s/g1.html"><span class="code">G1</span><span class="txt"><span class="nm">前高前低突破（黃金）<span class="st checking">回測數字核對中</span></span><span class="ld">在前一天、前一週、前一個月的高低點掛突破單，價格衝過去就跟進，每筆都帶停損停利。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD"><a href="s/g2.html"><span class="code">G2</span><span class="txt"><span class="nm">15 分主訊號（黃金）</span><span class="ld">15 分鐘圖上順著大方向的突破訊號，避開亞洲盤，每筆帶停損停利。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD"><a href="s/g3.html"><span class="code">G3</span><span class="txt"><span class="nm">五個模組（黃金）<span class="st checking">回測數字核對中</span></span><span class="ld">五套短線規則同時跑（突破、趨勢、回檔），每筆帶停損停利。</span></span><span class="tf">M1～M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD"><a href="s/g4.html"><span class="code">G4</span><span class="txt"><span class="nm">十五個模組（黃金）<span class="st checking">回測數字核對中</span></span><span class="ld">十五套規則一起跑，單最多、波動最大。</span></span><span class="tf">M1～M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD"><a href="s/m1.html"><span class="code">M1</span><span class="txt"><span class="nm">黃金亞洲時段做多<span class="st weak">自己的測試結果不好</span></span><span class="ld">紐約晚上 7 點（東京開盤附近）做多黃金，停損是日線 ATR 的 0.4 倍，停利 1 倍停損…</span></span><span class="tf">M1（停損用日線 ATR）</span><span class="go" aria-hidden="true"></span></a></li>
+      </ul>
+      <button type="button" class="more" hidden>看這類全部 5 種</button>
+    </section>
+    <section class="cat" data-g="BRK" aria-labelledby="cat-BRK">
+      <div class="cat-head">
+        <h3 id="cat-BRK">突破</h3><span class="num">8</span>
+        <p>價格衝出區間或前高前低時跟進。</p>
+        <a class="pack-link" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=TRP4SOG4A51pYD6tVRtbwA%3D%3D">整類訂閱 US$99／月</a>
+      </div>
+      <ul class="rows">
+        <li data-m="XAUUSD XAGUSD NAS100 US500"><a href="s/e1.html"><span class="code">E1</span><span class="txt"><span class="nm">開盤區間突破<span class="st checking">回測數字核對中</span></span><span class="ld">開盤後先觀察一段時間（15、30 或 60 分鐘，預設紐約 09:30 開盤），記下這段時間的最高價和最低價當作區間。</span></span><span class="tf">M1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500"><a href="s/e2.html"><span class="code">E2</span><span class="txt"><span class="nm">開盤首根K方向突破</span><span class="ld">每天開盤後的第一根 5 分 K 收盤時看方向：收紅就做多、收黑就做空，十字或這根 K 太小就當天不做。</span></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e3.html"><span class="code">E3</span><span class="txt"><span class="nm">唐奇安通道突破</span><span class="ld">價格突破前 N 根 K 棒的最高價就做多，跌破前 N 根的最低價就做空；預設要等 K 棒收盤確認突破…</span></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e7.html"><span class="code">E7</span><span class="txt"><span class="nm">布林通道擠壓後突破</span><span class="ld">先等布林通道收得很窄，也就是行情進入盤整、波動變小。</span></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD EURUSD GBPUSD"><a href="s/e11.html"><span class="code">E11</span><span class="txt"><span class="nm">倫敦開盤突破亞洲區間</span><span class="ld">亞洲盤結束時（預設倫敦時間 07:00），取亞洲盤這段時間的最高點和最低點，在高點上方、低點下方各掛一張突破單…</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e13.html"><span class="code">E13</span><span class="txt"><span class="nm">NR7窄幅日突破</span><span class="ld">前一天收完後，如果它的高低幅度是最近 7 天最窄的一天，今天開盤後就在開盤價上下各掛一張突破單…</span></span><span class="tf">D1 訊號</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e14.html"><span class="code">E14</span><span class="txt"><span class="nm">一目均衡表雲層突破</span><span class="ld">每根 K 棒收盤後檢查：收盤價站上雲層、轉換線在基準線上方、而且收盤價高於 26 根前的收盤價…</span></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="NAS100 US500"><a href="s/m2.html"><span class="code">M2</span><span class="txt"><span class="nm">那指雜訊區間動能</span><span class="ld">紐約 10:00 到 15:30 每個整點、半點檢查一次：價格跑出過去 14 天同一時段的正常波動範圍，就順勢進場…</span></span><span class="tf">M1（每 30 分鐘檢查一次）</span><span class="go" aria-hidden="true"></span></a></li>
+      </ul>
+      <button type="button" class="more" hidden>看這類全部 8 種</button>
+    </section>
+    <section class="cat" data-g="TRD" aria-labelledby="cat-TRD">
+      <div class="cat-head">
+        <h3 id="cat-TRD">趨勢跟隨</h3><span class="num">11</span>
+        <p>順著已經出現的趨勢進場；盤整時容易連續小賠。</p>
+        <a class="pack-link" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D">整類訂閱 US$99／月</a>
+      </div>
+      <ul class="rows">
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e4.html"><span class="code">E4</span><span class="txt"><span class="nm">均線交叉</span><span class="ld">快的均線由下往上穿過慢的均線就做多，由上往下就做空。</span></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e6.html"><span class="code">E6</span><span class="txt"><span class="nm">MACD 訊號線交叉＋趨勢濾網</span><span class="ld">每根 K 棒收盤後檢查 MACD 線有沒有穿過訊號線：往上穿而且收盤價在 200 EMA 之上就做多…</span></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e15.html"><span class="code">E15</span><span class="txt"><span class="nm">SuperTrend 趨勢跟隨</span><span class="ld">機器人用 ATR 自己畫出 SuperTrend 線。</span></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/c8.html"><span class="code">C8</span><span class="txt"><span class="nm">拋物線 SAR 趨勢</span><span class="ld">每根 4 小時 K 收盤後檢查拋物線 SAR：SAR 從價格上方翻到下方就在下一根開盤做多，從下方翻到上方就做空。</span></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/a5.html"><span class="code">A5</span><span class="txt"><span class="nm">62–79% 深回撤進場</span><span class="ld">每根 K 棒收盤後檢查：如果剛收盤那根是實體特別大的順勢 K 棒（實體至少 ATR 的幾倍）…</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/pb1.html"><span class="code">PB1</span><span class="txt"><span class="nm">均線回踩</span><span class="ld">用兩條指數均線（預設 EMA20 和 EMA50）判斷趨勢：EMA20 在 EMA50 之上…</span></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/pb2.html"><span class="code">PB2</span><span class="txt"><span class="nm">三根回調</span><span class="ld">先確認趨勢夠強：ADX(14) 高於門檻，而且上一根 K 收盤在 EMA50 上方（只做多）或下方（只做空）。</span></span><span class="tf">M30</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/x2.html"><span class="code">X2</span><span class="txt"><span class="nm">趨勢回調均線＋K線確認<span class="st untested">尚未回測</span></span><span class="ld">定方向：看 1 小時 EMA50、EMA200，以及最近一根已收盤的 1 小時 K。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/x3.html"><span class="code">X3</span><span class="txt"><span class="nm">斐波那契回調延續<span class="st untested">尚未回測</span></span><span class="ld">在 1 小時圖上找一個已經確認的擺動高點（左右各 3 根 K），它也必須是前 20 根 K 的新高。</span></span><span class="tf">H1／M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD NAS100 EURUSD GBPUSD"><a href="s/y4.html"><span class="code">Y4</span><span class="txt"><span class="nm">15 分支撐壓力回調掛單<span class="st weak">自己的測試結果不好</span></span><span class="ld">只做「順著當天方向的回調」，盤整、沒方向的時候不做。</span></span><span class="tf">M15／M5／H1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="US500"><a href="s/m3.html"><span class="code">M3</span><span class="txt"><span class="nm">標普500尾盤動能<span class="st weak">自己的測試結果不好</span></span><span class="ld">紐約 15:30 順著「前一天收盤到今天早上 10:00」的漲跌方向進場，停損 1 倍 30 分鐘 ATR…</span></span><span class="tf">M1（停損用 M30 ATR）</span><span class="go" aria-hidden="true"></span></a></li>
+      </ul>
+      <button type="button" class="more" hidden>看這類全部 11 種</button>
+    </section>
+    <section class="cat" data-g="SMC" aria-labelledby="cat-SMC">
+      <div class="cat-head">
+        <h3 id="cat-SMC">SMC 流動性</h3><span class="num">13</span>
+        <p>等價格掃過前高前低、結構轉變後的回踩再進場。</p>
+        <a class="pack-link" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D">整類訂閱 US$99／月</a>
+      </div>
+      <ul class="rows">
+        <li data-m="XAUUSD XAGUSD NAS100 US500 EURUSD GBPUSD USDJPY WTI"><a href="s/a1.html"><span class="code">A1</span><span class="txt"><span class="nm">紐約早盤缺口回踩</span><span class="ld">在紐約時間 10:00–11:00（可改成 03:00–04:00 或 14:00–15:00）裡…</span></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX EURUSD GBPUSD USDJPY WTI"><a href="s/a2.html"><span class="code">A2</span><span class="txt"><span class="nm">掃前高前低→結構轉變→缺口回踩</span><span class="ld">在倫敦或紐約時段，價格先刺破前一天或最近一段時間的高點或低點（掃單），接著出現一根大實體 K 棒…</span></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD DAX EURUSD GBPUSD"><a href="s/a3.html"><span class="code">A3</span><span class="txt"><span class="nm">亞洲區間掃單順勢<span class="st checking">回測數字核對中</span></span><span class="ld">先記下亞洲盤（紐約時間晚上 8 點到午夜）的最高點、最低點和紐約午夜開盤價。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX EURUSD GBPUSD"><a href="s/a4.html"><span class="code">A4</span><span class="txt"><span class="nm">日內三段（累積→操縱→派發）<span class="st checking">回測數字核對中</span></span><span class="ld">累積：每天紐約時間 00:00 到倫敦開盤前（預設 03:00），記下這段時間的最高價和最低價，當作當天的「累積區間」。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/a6.html"><span class="code">A6</span><span class="txt"><span class="nm">二十日假突破反轉<span class="st untested">尚未回測</span></span><span class="ld">找出前 20 根 K 棒的最高點和最低點，而且這個點至少是 4 根以前形成的。</span></span><span class="tf">D1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/b1.html"><span class="code">B1</span><span class="txt"><span class="nm">結構突破＋訂單塊回踩</span><span class="ld">程式用擺動高低點畫出市場結構，當一根K棒收盤突破前一個擺動高點（或跌破擺動低點）…</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/b2.html"><span class="code">B2</span><span class="txt"><span class="nm">三根K缺口回踩</span><span class="ld">每根K棒收盤後，檢查最近三根已收盤的K：第1根和第3根影線沒有重疊，中間就是一個缺口。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/b3.html"><span class="code">B3</span><span class="txt"><span class="nm">前高前低掃單反轉</span><span class="ld">程式會標出前一天的高點和低點，以及近期兩個幾乎一樣高的高點（等高）或一樣低的低點（等低）。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500"><a href="s/c1.html"><span class="code">C1</span><span class="txt"><span class="nm">流動性掃單＋結構確認<span class="st checking">回測數字核對中</span></span><span class="ld">每天先標出亞洲盤（紐約時間 20:00–00:00）和倫敦盤（紐約時間 02:00–05:00）的高點、低點。</span></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD NAS100 US500"><a href="s/x1.html"><span class="code">X1</span><span class="txt"><span class="nm">關鍵位掃單＋反轉缺口確認<span class="st untested">尚未回測</span></span><span class="ld">只在紐約時間 09:30–11:00 進場，每天最多 2 筆，11:30 全部平倉。</span></span><span class="tf">M1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="NAS100 US500"><a href="s/y1.html"><span class="code">Y1</span><span class="txt"><span class="nm">時段高低點掃單＋結構確認<span class="st weak">自己的測試結果不好</span></span><span class="ld">先標出今天要看的高低點：亞洲盤、倫敦盤、前一個交易日的高點和低點，加上最近的 1 小時、4 小時擺動高低點。</span></span><span class="tf">M1（另看 M5、H1、H4）</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="NAS100 US500 XAUUSD EURUSD GBPUSD"><a href="s/y2.html"><span class="code">Y2</span><span class="txt"><span class="nm">紐約 10 點時段缺口＋掃單位移缺口<span class="st weak">自己的測試結果不好</span></span><span class="ld">先畫出幾條流動性線：前一個交易日的高低點、亞洲盤高低點、倫敦盤高低點。</span></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="NAS100 US500"><a href="s/y3.html"><span class="code">Y3</span><span class="txt"><span class="nm">指數流動性掃單反轉<span class="st untested">尚未回測</span></span><span class="ld">只在紐約開盤後的半小時內找進場，每天最多 1 筆，中午還沒出場就全部平倉。</span></span><span class="tf">M1</span><span class="go" aria-hidden="true"></span></a></li>
+      </ul>
+      <button type="button" class="more" hidden>看這類全部 13 種</button>
+    </section>
+    <section class="cat" data-g="CPA" aria-labelledby="cat-CPA">
+      <div class="cat-head">
+        <h3 id="cat-CPA">纏論＋價格行為</h3><span class="num">7</span>
+        <p>纏論的中樞、背馳，加上 K 線型態。</p>
+        <a class="pack-link" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=HtDMhZvM3CxyhV6MheMW7Q%3D%3D">整類訂閱 US$99／月</a>
+      </div>
+      <ul class="rows">
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/ch1.html"><span class="code">CH1</span><span class="txt"><span class="nm">纏論中樞突破<span class="st untested">尚未回測</span></span><span class="ld">每根 K 線收盤後，EA 用最近一段已收盤的 K 線重新整理一次走勢：</span></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/ch2.html"><span class="code">CH2</span><span class="txt"><span class="nm">纏論背馳轉折</span><span class="ld">這是纏論的簡化版，用來抓「同方向推了兩段、第二段已經沒力」的轉折點。</span></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/pa1.html"><span class="code">PA1</span><span class="txt"><span class="nm">關鍵位長影線拒絕</span><span class="ld">每根 K 棒收盤後，檢查剛收盤的那一根是不是「長影線拒絕 K」。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/pa2.html"><span class="code">PA2</span><span class="txt"><span class="nm">均線回調吞噬</span><span class="ld">先看大趨勢：EMA50 在 EMA200 之上只找做多，在之下只找做空。</span></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/pa3.html"><span class="code">PA3</span><span class="txt"><span class="nm">內包線突破</span><span class="ld">找型態：先出現一根「母 K」，後面跟著 1～3 根「內包線」。</span></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/pa4.html"><span class="code">PA4</span><span class="txt"><span class="nm">假突破內包線</span><span class="ld">先找一根「母 K」，緊接著一根高低點都在母 K 範圍內的「內包線」。</span></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/y5.html"><span class="code">Y5</span><span class="txt"><span class="nm">完整纏論結構（筆、線段、中樞、三類買賣點）<span class="st weak">自己的測試結果不好</span></span><span class="ld">每根 K 線收盤後，EA 把新的一根加進去，一步一步整理出纏論的結構，並畫在圖上：</span></span><span class="tf">M30</span><span class="go" aria-hidden="true"></span></a></li>
+      </ul>
+      <button type="button" class="more" hidden>看這類全部 7 種</button>
+    </section>
+    <section class="cat" data-g="REV" aria-labelledby="cat-REV">
+      <div class="cat-head">
+        <h3 id="cat-REV">反轉與均值回歸</h3><span class="num">8</span>
+        <p>價格偏離太遠時，等它回到平均附近；單邊大行情時會一直停損。</p>
+        <a class="pack-link" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=4hZKqMxSakG9Erb2riSL6w%3D%3D">整類訂閱 US$99／月</a>
+      </div>
+      <ul class="rows">
+        <li data-m="XAUUSD NAS100 US500 DAX NIKKEI BTC ETH"><a href="s/e5.html"><span class="code">E5</span><span class="txt"><span class="nm">RSI(2) 均值回歸</span><span class="ld">每根 K 棒收盤後檢查：收盤在 200 均線上方、而且兩期 RSI 跌到極低（預設低於 5），代表大趨勢向上但短線跌深…</span></span><span class="tf">D1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY"><a href="s/e8.html"><span class="code">E8</span><span class="txt"><span class="nm">布林通道碰軌均值回歸</span><span class="ld">每根K棒收盤後檢查：收盤跌出布林通道下軌就做多，漲出上軌就做空（也可以改成影線碰到軌道就算，或加上RSI濾網）。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e9.html"><span class="code">E9</span><span class="txt"><span class="nm">傳統樞軸點 R1/S1 反彈或突破</span><span class="ld">每天用前一日的高、低、收盤價算出中軸 PP 和上下兩條線 R1、S1。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e10.html"><span class="code">E10</span><span class="txt"><span class="nm">Camarilla 樞軸反彈與突破</span><span class="ld">每天用前一日的最高、最低、收盤算出上下四條線（內側 H3／L3、外側 H4／L4）。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD DAX EURUSD GBPUSD"><a href="s/e12.html"><span class="code">E12</span><span class="txt"><span class="nm">亞洲區間被倫敦假突破後反向<span class="st checking">回測數字核對中</span></span><span class="ld">先記下倫敦時間凌晨 0 點到 8 點（亞洲盤）的最高價和最低價。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="EURUSD GBPUSD"><a href="s/m4.html"><span class="code">M4</span><span class="txt"><span class="nm">倫敦4點定盤後反轉<span class="st weak">自己的測試結果不好</span></span><span class="ld">倫敦 16:00 外匯定盤後，反向做定盤前 35 分鐘的走勢，停損放在那段的最高（低）點外面，停利 1 倍停損…</span></span><span class="tf">M1（波動用 H1 ATR）</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="WTI"><a href="s/m5.html"><span class="code">M5</span><span class="txt"><span class="nm">原油庫存報告後反向回補<span class="st weak">自己的測試結果不好</span></span><span class="ld">每週三紐約 10:30 美國公布原油庫存（EIA）。</span></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="BTC"><a href="s/m6.html"><span class="code">M6</span><span class="txt"><span class="nm">比特幣週末缺口回補<span class="st weak">自己的測試結果不好</span></span><span class="ld">比特幣週末漲跌超過 0.5% 時，週日紐約 18:00 反向進場，目標是回到週五紐約 17:00 的價格…</span></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
+      </ul>
+      <button type="button" class="more" hidden>看這類全部 8 種</button>
+    </section>
+    <section class="cat" data-g="SCP" aria-labelledby="cat-SCP">
+      <div class="cat-head">
+        <h3 id="cat-SCP">剝頭皮</h3><span class="num">2</span>
+        <p>開盤時段的短線，單多、持倉時間短。</p>
+        <a class="pack-link" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=Qpd0xJLHlc8sim867SgPYQ%3D%3D">整類訂閱 US$99／月</a>
+      </div>
+      <ul class="rows">
+        <li data-m="XAUUSD NAS100 US500"><a href="s/x4.html"><span class="code">X4</span><span class="txt"><span class="nm">紐約開盤VWAP回調頭皮<span class="st weak">自己的測試結果不好</span></span><span class="ld">方向：紐約 09:30 開盤 VWAP 重新算（沒有 tick 量就改用開盤後平均價）。</span></span><span class="tf">M1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD EURUSD GBPUSD"><a href="s/x5.html"><span class="code">X5</span><span class="txt"><span class="nm">倫敦開盤區間突破動能頭皮<span class="st untested">尚未回測</span></span><span class="ld">結論：亞洲區間 → 倫敦開盤後第一根收盤突破 → 動能夠強就下一根開盤進場，一天最多一筆。</span></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
+      </ul>
+      <button type="button" class="more" hidden>看這類全部 2 種</button>
+    </section>
+    </div>
+    <div class="empty" id="libEmpty" hidden><span>沒有符合這個分類和商品的策略。</span><button type="button" class="cta ghost sm" id="libReset">看全部策略</button></div>
+    <p class="lib-note">這些是交易方法的自動化工具，不保證獲利，也可能虧損全部本金。每一種方法都有不擅長的行情，例如趨勢策略遇到盤整會連續小賠、反轉策略遇到單邊大行情會一直被停損。訂閱後建議先掛在模擬帳戶跑一段時間，再決定用哪幾種、用多少手數。</p>
+  </div>
+</section>
+
+<section id="pricing" class="band" aria-labelledby="h-pricing">
+  <div class="wrap">
+    <h2 id="h-pricing">方案</h2>
+    <p class="lead">月繳或年繳，隨時可以在 Gumroad 取消。一組授權碼，模擬帳戶和真實帳戶都能用。</p>
+    <div class="offer"><span class="launch">開幕優惠：從本站按「訂閱」月繳方案，第一個月 5 折（優惠碼 LAUNCH50 會自動套用，結帳頁會顯示折扣）。</span><p class="plan-status">新上線：目前還沒有用戶評價，也沒有實單紀錄。請先在模擬帳戶上自己測試。</p></div>
     <div class="plans">
       <div class="plan">
         <h3>單一策略</h3>
         <div class="price">US$49<small>／月</small></div>
-        <p>從策略庫任選一種，適合已經知道自己要哪種方法的人。</p>
-        <ul><li>授權碼自動發放</li><li>多種商品通用</li><li>附送交易日誌</li></ul>
-        <a class="cta" href="https://fupanren.gumroad.com/l/single">訂閱單一策略</a>
+        <p class="yearly">年繳 US$490，等於 10 個月的價錢<br><a href="https://fupanren.gumroad.com/l/single?recurrence=yearly">改選年繳</a></p>
+        <p class="desc">從策略庫任選一種，適合已經知道自己要哪種方法的人。</p>
+        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>54 種裡任選 1 種</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>授權碼自動發放</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>附送交易日誌</span></li></ul>
+        <a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50">訂閱單一策略</a>
       </div>
       <div class="plan hot">
-        <span class="badge">最多人選</span>
         <h3>分類包</h3>
         <div class="price">US$99<small>／月</small></div>
-        <p>任選一個分類，整類全部可用，例如整個 SMC 流動性或整個突破類。</p>
-        <ul id="packList"><li>黃金精選 (5)</li><li>突破 (8)</li><li>趨勢跟隨 (11)</li><li>SMC 流動性 (13)</li><li>纏論＋價格行為 (7)</li><li>反轉與均值回歸 (8)</li><li>剝頭皮 (2)</li></ul>
-        <a class="cta" href="https://fupanren.gumroad.com/l/pack">訂閱分類包</a>
+        <p class="yearly">年繳 US$990，等於 10 個月的價錢<br><a href="https://fupanren.gumroad.com/l/pack?recurrence=yearly">改選年繳</a></p>
+        <p class="desc">任選一個分類，整類都能用。點下面的分類，直接到結帳頁。</p>
+        <ul class="packs"><li><a href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=T9cFir4HZT8jfZikiOkgaA%3D%3D"><span>黃金精選</span><span class="num">5</span></a></li><li><a href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=TRP4SOG4A51pYD6tVRtbwA%3D%3D"><span>突破</span><span class="num">8</span></a></li><li><a href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D"><span>趨勢跟隨</span><span class="num">11</span></a></li><li><a href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D"><span>SMC 流動性</span><span class="num">13</span></a></li><li><a href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=HtDMhZvM3CxyhV6MheMW7Q%3D%3D"><span>纏論＋價格行為</span><span class="num">7</span></a></li><li><a href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=4hZKqMxSakG9Erb2riSL6w%3D%3D"><span>反轉與均值回歸</span><span class="num">8</span></a></li><li><a href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=Qpd0xJLHlc8sim867SgPYQ%3D%3D"><span>剝頭皮</span><span class="num">2</span></a></li></ul>
+        <a class="cta" href="https://fupanren.gumroad.com/l/pack/LAUNCH50">訂閱分類包</a>
       </div>
       <div class="plan">
         <h3>全部策略</h3>
         <div class="price">US$199<small>／月</small></div>
-        <p>全部方法都能用，之後新上架的也包含。</p>
-        <ul><li>之後新上架的策略</li><li>授權碼自動發放</li><li>附送交易日誌</li></ul>
-        <a class="cta" href="https://fupanren.gumroad.com/l/full">訂閱全部</a>
+        <p class="yearly">年繳 US$1,990，等於 10 個月的價錢<br><a href="https://fupanren.gumroad.com/l/full?option=C-NiBt0ZHz5b6YX7JIa0GQ%3D%3D&amp;recurrence=yearly">改選年繳</a></p>
+        <p class="desc">全部方法都能用，之後新上架的也包含。</p>
+        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>全部 54 種都能用</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>之後新上架的策略</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>授權碼自動發放</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>附送交易日誌</span></li></ul>
+        <a class="cta" href="https://fupanren.gumroad.com/l/full/LAUNCH50?option=C-NiBt0ZHz5b6YX7JIa0GQ%3D%3D">訂閱全部</a>
       </div>
     </div>
-    <p class="small" style="margin-top:16px">年繳 10 個月的價錢，送 2 個月</p>
-  </div>
-</section>
-
-<section class="band navy">
-  <div class="wrap">
-    <h2>付款後全自動</h2>
-    <div class="auto">
-      <div><h3>授權碼自動發</h3><p>付款完成，收據上就有授權碼，貼進機器人，模擬帳戶和真實帳戶都能用。</p></div>
-      <div><h3>訂閱狀態自動確認</h3><p>機器人定期連線確認訂閱。取消後用到當期結束，不會突然停掉。</p></div>
-      <div><h3>已開的單不會被丟著</h3><p>訂閱結束只停止開新單，已經開的單照常管理到出場。</p></div>
-      <div><h3>多種商品通用</h3><p>停損停利依每個商品自己的波動計算，黃金、指數、外匯、加密貨幣都能掛。</p></div>
+    <div class="pre">
+      <h3>訂閱前請確認</h3>
+      <ul>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12.5" rx="1.5"/><path d="M8.5 20.5h7M12 16.5v4"/></svg><span>只支援 Windows 電腦版 MetaTrader 5；不支援 MT4，手機 App 也不能跑機器人。</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span>機器人運作時，電腦或 VPS 要一直開著、連著網路。</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4M16 7l2.5 2.5M14 9l2 2"/></svg><span>一組授權碼可用在任何模擬帳戶，加上結帳時填的 1 個真實 MT5 帳號。</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.8"/><path d="M3 10h18M7 15h4"/></svg><span>沒有免費試用；模擬帳戶也要先訂閱。</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5M9.5 12.5h6M9.5 16h6"/></svg><span>數位商品，付款後授權碼會立刻發出；發出後除法律另有規定外不退款。可隨時取消，用到當期結束。</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg><span>這是軟體工具，不保證獲利，可能虧損全部本金。</span></li>
+      </ul>
+      <p><a href="terms.html">使用條款與風險聲明</a></p>
     </div>
   </div>
 </section>
 
-<section id="start" class="band mist">
+<section id="start" class="band mist" aria-labelledby="h-start">
   <div class="wrap">
-    <h2>怎麼開始</h2>
+    <h2 id="h-start">怎麼開始</h2>
     <p class="lead">訂閱後馬上拿到授權碼和下載連結。建議先掛在模擬帳戶熟悉，再上真實帳戶。</p>
     <ol class="steps">
-      <li>選一個方案訂閱，結帳時填你的 MT5 帳號號碼。</li>
-      <li>付款後在收據頁下載機器人，放進 MT5 的 Experts 資料夾。</li>
+      <li>在方案區選好方案，到 Gumroad 結帳，填你要跑機器人的 MT5 真實帳號號碼。</li>
+      <li>付款後在收據頁下載機器人，放進 MT5 的 MQL5\Experts 資料夾。</li>
       <li>把收據上的授權碼貼進機器人設定，先掛在模擬帳戶熟悉。</li>
       <li>跑順了再換到真實帳戶，用附送的交易日誌看真實結果。</li>
     </ol>
-    <p style="margin:32px 0 0"><a class="cta" href="#pricing">看方案</a><a class="cta ghost" id="guideLink" href="guide.html">安裝手冊</a></p>
+    <div class="after">
+      <h3>付款後自動發授權碼</h3>
+      <div class="after-grid">
+        <div><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4M16 7l2.5 2.5M14 9l2 2"/></svg></span><b>授權碼自動發</b><p>付款完成，收據上就有授權碼，貼進機器人，模擬帳戶和真實帳戶都能用。</p></div>
+        <div><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20.5V16h-4.5"/></svg></span><b>訂閱狀態自動確認</b><p>機器人定期連線確認訂閱。取消後用到當期結束。連不上網路超過 72 小時會暫停開新單，連上後自動恢復。</p></div>
+        <div><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg></span><b>已開的單不會被丟著</b><p>訂閱結束只停止開新單，已經開的單照常管理到出場。</p></div>
+      </div>
+    </div>
+    <div class="btns start-btns"><a class="cta" href="#pricing">方案</a><a class="cta ghost" href="guide.html">安裝手冊</a></div>
   </div>
 </section>
 
-<section class="band navy">
+<section class="band navy on-dark" aria-labelledby="h-journal">
   <div class="wrap journal">
     <div>
-      <h2>附送：交易日誌</h2>
-      <p>自動記錄你的每一筆單。保本、小賺不算贏，只算真正打到停利的單，再加上平均 R、最長連虧、最大回撤。哪一種方法適合你，用自己的紀錄決定。資料只留在你自己的電腦。</p>
+      <h2 id="h-journal">附送：交易日誌</h2>
+      <p class="slogan">打到停利<small>才算贏。這是我們算勝率的方式。</small></p>
+      <p>交易日誌（TradeMirror）會把你平倉的每一筆單寫成紀錄檔，再用附帶的報告頁看：停利勝率、平均 R、最長連虧、最大回撤。保本、小賺不算贏。資料只留在你自己的電腦。</p>
       <a class="cta gold" href="#pricing">看方案</a>
     </div>
-    <div class="big"><span style="display:inline;font-size:inherit;color:inherit;margin:0;letter-spacing:inherit">打到停利</span><span>才算贏。這是我們算勝率的方式。</span></div>
+    <figure class="mock">
+      <table>
+        <thead><tr><th>平倉時間</th><th>商品</th><th>結果</th><th>R</th></tr></thead>
+        <tbody>
+          <tr><td class="num">2026-11-03 21:40</td><td class="num">XAUUSD</td><td><span class="res tp"><i></i>打到停利</span></td><td class="num">+2.0R</td></tr>
+          <tr><td class="num">2026-11-04 16:05</td><td class="num">NAS100</td><td><span class="res be"><i></i>保本出場</span></td><td class="num">0.0R</td></tr>
+          <tr><td class="num">2026-11-05 22:30</td><td class="num">XAUUSD</td><td><span class="res sl"><i></i>停損</span></td><td class="num">−1.0R</td></tr>
+          <tr><td class="num">2026-11-06 15:15</td><td class="num">US500</td><td><span class="res sm"><i></i>小賺出場</span></td><td class="num">+0.3R</td></tr>
+        </tbody>
+      </table>
+      <div class="rule"><span>停利勝率 = 打到停利的筆數 ÷ 全部筆數</span><b>這個例子：1 ÷ 4 = 25%</b></div>
+      <figcaption>示意：報告頁怎麼算停利勝率（範例資料）</figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="faq" class="band faq">
+<section id="faq" class="band" aria-labelledby="h-faq">
   <div class="wrap faq-wrap">
-    <h2>常見問題</h2>
-    <div id="faqList">
+    <div class="faq-side">
+      <h2 id="h-faq">常見問題</h2>
+      <div class="contact">
+        <h3>還有問題？</h3>
+        <p>寫信給我們。換 MT5 帳號、授權、退款的問題，請附上 Gumroad 收據。</p>
+        <a class="cta ghost sm" href="mailto:fupanrensheng@gmail.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.8"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>fupanrensheng@gmail.com</a>
+      </div>
+    </div>
+    <div class="qa">
       <details><summary>保證賺錢嗎？</summary><p>不保證。這些是交易方法的自動化工具，未來可能虧損，也可能虧掉全部本金。請只用輸得起的錢，訂閱後先在模擬帳戶熟悉。</p></details>
       <details><summary>這是投資建議或代操嗎？</summary><p>不是。這是軟體，你自己決定用哪幾種方法、用多少手數、用哪家券商。我們不提供任何個別的買賣建議。</p></details>
       <details><summary>需要什麼？</summary><p>MT5 電腦版（Windows）、券商帳戶、一台一直開著的電腦或 VPS。手機只能看，不能跑機器人。</p></details>
       <details><summary>授權碼怎麼拿？</summary><p>付款後收據和購買頁上就有。第一次使用前（模擬、真實帳戶都一樣），要在 MT5「工具 → 選項 → EA 交易」允許連線到 https://api.gumroad.com 。</p></details>
       <details><summary>可以同時跑好幾種嗎？</summary><p>可以。每一種掛在不同的圖上，各自有自己的識別碼。跑越多種，同時開的單可能越多，風險也跟著變大。</p></details>
       <details><summary>取消或到期會怎樣？</summary><p>取消後用到當期結束。訂閱結束後機器人不再開新單，但已經開的單會照常管理到出場。</p></details>
-      <details><summary>可以退款嗎？</summary><p>數位商品，授權碼發出後不退款；重複扣款或系統錯誤會全額退還。訂閱前請先看清楚每支策略的說明頁。</p></details>
+      <details><summary>可以退款嗎？</summary><p>數位商品，付款後授權碼會立刻發出；發出後除法律另有規定外不退款。重複扣款或系統錯誤會全額退還。訂閱前請先看清楚每支策略的說明頁。</p></details>
+      <details><summary>有免費試用嗎？</summary><p>沒有。模擬帳戶也需要授權碼，所以要先訂閱。月繳可以隨時取消，用到當期結束；授權碼發出後不退款。</p></details>
+      <details><summary>結帳時要填哪一個 MT5 帳號？</summary><p>填你要跑機器人的那一個真實帳戶號碼（MT5 登入用的數字）。任何模擬帳戶都能用同一組授權碼。一組授權碼只能用在這一個真實帳號；要換帳號請寫信給我們。</p></details>
+      <details><summary>單一策略或分類包，要在哪裡選是哪一種？</summary><p>在 Gumroad 的商品頁選。每個選項後面有代號（例如 [G1]、[SMC]），和本站上的代號相同。從策略頁按「訂閱這一種」、或在方案區點分類，會先幫你選好。付款前請再看一次結帳頁上選的是哪一個。</p></details>
+      <details><summary>機器人會把什麼資料傳出去？</summary><p>只會連到 api.gumroad.com 確認訂閱，送出的只有授權碼和商品編號，不會送出你的交易紀錄、餘額或密碼。交易日誌只有在你自己打開 Telegram 通知時，才會把訊息送到你自己的 Telegram。</p></details>
+      <details><summary>價格是什麼幣別？</summary><p>價格以美元計，由 Gumroad 收款。結帳時 Gumroad 可能依你的所在地加收稅金。</p></details>
+      <details><summary>要怎麼取消？</summary><p>在 Gumroad 的訂閱管理頁取消（付款收據裡有連結，也可以登入 gumroad.com 找到）。取消後用到當期結束，之後機器人不再開新單，已經開的單照常管理到出場。</p></details>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
+<footer class="site">
   <div class="wrap">
-    <div class="brand"><i aria-hidden="true"></i>復盤人生</div>
-    <span>復盤人生｜軟體工具，不是投資建議、不是代操。交易有虧損全部本金的風險，盈虧自負。</span> <a href="terms.html">使用條款與風險聲明</a>
+    <div class="cols">
+      <div class="about">
+        <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b></div>
+        <p>復盤人生｜軟體工具，不是投資建議、不是代操。交易有虧損全部本金的風險，盈虧自負。</p>
+      </div>
+      <nav aria-labelledby="ft-site">
+        <h2 id="ft-site">網站</h2>
+        <ul><li><a href="#library">策略庫</a></li><li><a href="#pricing">方案</a></li><li><a href="#start">怎麼開始</a></li><li><a href="#faq">常見問題</a></li><li><a href="guide.html">安裝手冊</a></li><li><a href="terms.html">使用條款與風險聲明</a></li></ul>
+      </nav>
+      <div>
+        <h2>聯絡</h2>
+        <p><a href="mailto:fupanrensheng@gmail.com">fupanrensheng@gmail.com</a></p>
+        <h2 class="mt">語言</h2><div class="langs"><a href="./?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant" aria-current="true">繁體中文</a><a href="zh-hans/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="en/" lang="en" hreflang="en" data-lang="en">English</a><a href="ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
+      </div>
+    </div>
+    <p class="copy">© 2026 復盤人生</p>
   </div>
 </footer>
 </body>

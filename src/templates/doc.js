@@ -1,12 +1,14 @@
 'use strict';
 const { esc } = require('./html');
-const { head } = require('./head');
-const { htmlDocument, languageScript } = require('./layout');
+const { sitePage } = require('./layout');
 
 /*
- * The document pages: the installation manual (guide, five languages) and the terms (zh-Hant only).
- * They keep their own simple look: a plain top line and one narrow column of text.
- * Their body text lives in src/content/; their CSS is the "html.doc" block at the end of assets/site.css.
+ * The document pages: the installation manual (guide) and the terms, in every language.
+ * Their body text lives in src/content/<name>.<lang>.html. The page adds an anchor to every <h2>
+ * and builds a table of contents from them (a sticky column on wide screens, a fold-out box on phones).
+ *
+ * Placeholders in the content: {{url:home}} {{url:library}} {{url:pricing}} {{url:faq}} {{url:terms}}
+ * {{url:terms-original}} {{url:guide}} {{email}}.
  */
 
 // The page title is the text of the content's <h1>.
@@ -15,39 +17,63 @@ function titleOf(content) {
   return m ? m[1].replace(/<[^>]+>/g, '').trim() : '';
 }
 
-// A link to the home page of the page's own language. For the default language the link says so explicitly,
-// so that the visitor stays in the language of the document they are reading.
-const ownHomeUrl = p => p.url.home() + (p.isDefaultLang ? '?lang=' + p.lang : '');
+const plain = html => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
-// The manual's language links (the current one is marked).
-function guideLanguageLinks(p) {
-  return p.config.LANGS.map(lang => {
-    const url = p.url.guide(lang.key) + (lang.key === p.config.DEFAULT_LANG ? '?lang=' + lang.key : '');
-    return `<a${lang.key === p.lang ? ' class="on"' : ''} href="${esc(url)}">${esc(lang.short)}</a>`;
-  }).join('');
+// The first paragraph after the h1, as plain text (the meta description).
+function descriptionOf(content) {
+  const m = content.replace(/<h1[\s\S]*?<\/h1>/, '').match(/<p[^>]*>([\s\S]*?)<\/p>/);
+  const text = m ? plain(m[1]) : '';
+  return text.length > 155 ? text.slice(0, 152).replace(/\s+\S*$/, '') + '…' : text;
 }
 
-/*
- * A document page.
- *   content       the HTML inside <main> (starts with the <h1>)
- *   topLinks      the links on the right of the top line
- */
-function docPage(p, { content, topLinks }) {
-  return htmlDocument({
-    lang: p.lang,
-    htmlClass: 'doc',
-    head: head(p, { title: titleOf(content), inlineScript: languageScript(p) }),
-    body: `<div class="top"><div class="wrap"><header><a class="brand" href="${esc(ownHomeUrl(p))}"><i aria-hidden="true"></i>${esc(p.config.BRAND)}</a><span class="langs">${topLinks}</span></header></div></div>
-<div class="wrap"><main>
-${content.trim()}
+function fillPlaceholders(p, content, problems) {
+  const home = p.url.home();
+  const urls = {
+    home, library: home + '#library', pricing: home + '#pricing', faq: home + '#faq',
+    terms: p.url.terms(), 'terms-original': p.url.termsOriginal(), guide: p.url.guide(),
+  };
+  return content
+    .replace(/\{\{url:([a-z-]+)\}\}/g, (all, key) => {
+      if (urls[key] == null) { problems.add(`unknown placeholder ${all} in a content file`); return '#'; }
+      return esc(urls[key]);
+    })
+    .replace(/\{\{email\}\}/g, `<a href="mailto:${esc(p.config.CONTACT_EMAIL)}">${esc(p.config.CONTACT_EMAIL)}</a>`);
+}
 
-</main></div>`,
+// Give every <h2> an id (s1, s2, ...) and collect the table of contents.
+function withAnchors(content) {
+  const toc = [];
+  const html = content.replace(/<h2>([\s\S]*?)<\/h2>/g, (all, inner) => {
+    const id = 's' + (toc.length + 1);
+    toc.push({ id, text: plain(inner) });
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+  return { html, toc };
+}
+
+function docPage(p, content, problems) {
+  const filled = fillPlaceholders(p, content.trim(), problems);
+  const { html, toc } = withAnchors(filled);
+  const items = toc.map(x => `<li><a href="#${x.id}">${esc(x.text)}</a></li>`).join('');
+  const tocBlock = toc.length > 2 ? `<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">${esc(p.t('doc_toc'))}</h2><ol>${items}</ol></nav>` : '<div></div>';
+  const tocMobile = toc.length > 2 ? `<details class="toc-m"><summary>${esc(p.t('doc_toc'))}</summary><ol>${items}</ol></details>` : '';
+  return sitePage(p, {
+    title: titleOf(content) + '｜' + (p.brand.latin || p.brand.mark),
+    description: descriptionOf(content),
+    ogTitle: titleOf(content),
+    ogType: 'article',
+    content: `<div class="wrap doc-layout">
+${tocBlock}
+<article class="doc">
+${tocMobile}
+${html}
+<div class="doc-foot"><a class="cta" href="${esc(p.url.home())}#pricing">${esc(p.t('nav_pricing'))}</a><a class="cta ghost" href="${esc(p.url.home())}#library">${esc(p.t('nav_library'))}</a></div>
+</article>
+</div>`,
   });
 }
 
-const guide = (p, content) => docPage(p, { content, topLinks: guideLanguageLinks(p) });
-
-// The terms exist in the default language only; the link on the right goes to the visitor's own home page.
-const terms = (p, content) => docPage(p, { content, topLinks: `<a href="${esc(p.url.home())}">回首頁 / Home</a>` });
+const guide = (p, content, problems) => docPage(p, content, problems);
+const terms = (p, content, problems) => docPage(p, content, problems);
 
 module.exports = { guide, terms, titleOf };

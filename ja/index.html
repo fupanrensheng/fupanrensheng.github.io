@@ -5,382 +5,375 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>FuPan Life｜MT5 自動売買ロボット 戦略ライブラリ</title>
-<meta name="description" content="FuPan Life の MT5 ロボット：ブレイクアウト、トレンド、SMC 流動性、纏論（チャン理論）、プライスアクション、平均回帰など多彩な売買手法。ゴールド、米国株価指数、FX、暗号資産で使えます。ツールであり、利益を保証するものではありません。">
-<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("ja","zh-Hant","en",{"zh-Hant":"../","zh-Hans":"../zh-hans/","en":"../en/","ko":"../ko/","ja":"./"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0b3256">
+<title>MT5 EA 自動売買ロボット 54 種｜戦略ライブラリ｜FuPan Life</title>
+<meta name="description" content="MT5 用 EA（自動売買ロボット）54 種。ブレイクアウト、トレンド、SMC、平均回帰。ゴールド・指数・FX・暗号資産に対応。ルールと苦手な相場を公開。利益保証なし。">
+<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("ja","zh-Hant","en",{"zh-Hant":"../","zh-Hans":"../zh-hans/","en":"../en/","ko":"../ko/","ja":"./"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
+<link rel="canonical" href="https://fupanrensheng.github.io/ja/">
+<link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/">
+<link rel="alternate" hreflang="zh-Hans" href="https://fupanrensheng.github.io/zh-hans/">
+<link rel="alternate" hreflang="en" href="https://fupanrensheng.github.io/en/">
+<link rel="alternate" hreflang="ko" href="https://fupanrensheng.github.io/ko/">
+<link rel="alternate" hreflang="ja" href="https://fupanrensheng.github.io/ja/">
+<link rel="alternate" hreflang="x-default" href="https://fupanrensheng.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FuPan Life 復盤人生">
+<meta property="og:title" content="FuPan Life｜MT5 EA 自動売買ロボット 54 種">
+<meta property="og:description" content="MT5 用 EA（自動売買ロボット）54 種。ブレイクアウト、トレンド、SMC、平均回帰。ゴールド・指数・FX・暗号資産に対応。ルールと苦手な相場を公開。利益保証なし。">
+<meta property="og:url" content="https://fupanrensheng.github.io/ja/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap"></noscript>
+<link rel="stylesheet" href="../assets/site.css?v=ed71d4dc">
+<script src="../assets/site.js?v=c20e1b0c" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"復盤人生","alternateName":"FuPan Life","url":"https://fupanrensheng.github.io/","logo":"https://fupanrensheng.github.io/assets/icons/icon-512.png","email":"fupanrensheng@gmail.com"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"FuPan Life","url":"https://fupanrensheng.github.io/ja/","inLanguage":"ja"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"FuPan Life｜MT5 EA 自動売買ロボット 54 種","description":"MT5 用 EA（自動売買ロボット）54 種。ブレイクアウト、トレンド、SMC、平均回帰。ゴールド・指数・FX・暗号資産に対応。ルールと苦手な相場を公開。利益保証なし。","brand":{"@type":"Brand","name":"FuPan Life"},"offers":[{"@type":"Offer","name":"単一戦略","price":"49","priceCurrency":"USD","url":"https://fupanren.gumroad.com/l/single","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"カテゴリパック","price":"99","priceCurrency":"USD","url":"https://fupanren.gumroad.com/l/pack","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"全戦略","price":"199","priceCurrency":"USD","url":"https://fupanren.gumroad.com/l/full","availability":"https://schema.org/InStock"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"利益は保証されますか？","acceptedAnswer":{"@type":"Answer","text":"保証されません。これらは売買手法を自動化するツールで、今後損失が出ることもあり、元本をすべて失う可能性もあります。失っても困らない資金だけを使い、購読後はまずデモ口座で慣れてください。"}},{"@type":"Question","name":"投資助言や運用代行ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。これはソフトウェアです。どの手法を使うか、何ロットにするか、どのブローカーを使うかは、ご自身で決めます。個別の売買の助言は一切行いません。"}},{"@type":"Question","name":"何が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"MT5 のパソコン版（Windows）、ブローカーの口座、常時起動しておくパソコンまたは VPS が必要です。スマートフォンは閲覧のみで、ロボットは動かせません。"}},{"@type":"Question","name":"ライセンスキーはどうやって受け取りますか？","acceptedAnswer":{"@type":"Answer","text":"お支払い後、領収書と購入ページに記載されます。初めて使う前に（デモ口座・リアル口座とも）、MT5 の「ツール → オプション → エキスパートアドバイザ」で https://api.gumroad.com への接続を許可してください。"}},{"@type":"Question","name":"複数を同時に動かせますか？","acceptedAnswer":{"@type":"Answer","text":"できます。それぞれ別のチャートに載せれば、各自の識別番号で動きます。たくさん動かすほど、同時に保有するポジションが増える可能性があり、リスクも大きくなります。"}},{"@type":"Question","name":"解約や期限切れになるとどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"解約しても、その期間の終わりまでは使えます。購読が終わるとロボットは新規の注文を出さなくなりますが、すでに保有中のポジションは決済されるまで通常どおり管理されます。"}},{"@type":"Question","name":"返金はできますか？","acceptedAnswer":{"@type":"Answer","text":"デジタル商品のため、お支払い後すぐにライセンスキーが発行され、発行後は法律で定められた場合を除き返金できません。二重請求やシステムエラーは全額返金します。購読前に各戦略の解説ページをよくお読みください。"}},{"@type":"Question","name":"無料体験はありますか？","acceptedAnswer":{"@type":"Answer","text":"ありません。デモ口座でもライセンスキーが必要なため、先に購読が必要です。月払いはいつでも解約でき、支払い済みの期間が終わるまで使えます。ライセンスキー発行後の返金はできません。"}},{"@type":"Question","name":"決済時に入力する MT5 の口座番号はどれですか？","acceptedAnswer":{"@type":"Answer","text":"ロボットを動かすリアル口座 1 つの番号（MT5 のログインに使う数字）を入力します。同じライセンスキーがどのデモ口座でも使えます。ライセンスキーが使えるリアル口座はその 1 つだけで、変更したい場合はメールでご連絡ください。"}},{"@type":"Question","name":"単一戦略やカテゴリパックは、どこで選びますか？","acceptedAnswer":{"@type":"Answer","text":"Gumroad の商品ページで選びます。各オプションの末尾にコード（例：[G1]、[SMC]）があり、当サイトのコードと同じです。戦略ページの「この戦略を購読」ボタンや、プラン欄のカテゴリから進むと、あらかじめ選択されます。支払い前に決済ページをもう一度ご確認ください。"}},{"@type":"Question","name":"ロボットは外部にどんなデータを送りますか？","acceptedAnswer":{"@type":"Answer","text":"購読確認のために api.gumroad.com に接続するだけで、送信するのはライセンスキーと商品 ID のみです。取引履歴、残高、パスワードは送信しません。トレード日誌は、ご自身で Telegram 通知をオンにした場合だけ、ご自身の Telegram にメッセージを送ります。"}},{"@type":"Question","name":"価格はどの通貨ですか？","acceptedAnswer":{"@type":"Answer","text":"米ドル建てで、Gumroad が代金を受け取ります。お住まいの地域により、決済時に Gumroad が税金を加算する場合があります。"}},{"@type":"Question","name":"解約の方法は？","acceptedAnswer":{"@type":"Answer","text":"Gumroad の購読管理ページで解約します（お支払いの領収書にリンクがあり、gumroad.com にログインしても見つかります）。解約後もその期間の終わりまで使え、その後ロボットは新規注文を出さず、保有中の取引は決済まで管理を続けます。"}}]}</script>
 </head>
 <body>
-<div class="bar">
-  <div class="wrap">
-    <a class="brand" href="#"><i aria-hidden="true"></i>復盤人生</a>
-    <nav>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="bar" id="top">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b><small lang="en">FuPan Life</small></a>
+    <nav class="nav" aria-label="メニュー">
       <a href="#library">戦略ライブラリ</a>
-      <a href="#pricing" class="keep">プラン</a>
+      <a href="#pricing">プラン</a>
       <a href="#start">はじめ方</a>
       <a href="#faq">よくある質問</a>
-      <select class="lang" id="lang" aria-label="Language">
-        <option value="zh-Hant" data-href="../">繁體中文</option>
-        <option value="zh-Hans" data-href="../zh-hans/">简体中文</option>
-        <option value="en" data-href="../en/">English</option>
-        <option value="ko" data-href="../ko/">한국어</option>
-        <option value="ja" data-href="./" selected>日本語</option>
-      </select>
+      <a href="guide.html">インストールガイド</a>
     </nav>
-  </div>
-</div>
-
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <h1><span id="heroT1">54 種類の売買手法、</span><br><span>チャートに載せれば自動で動きます。</span></h1>
-      <p>ブレイクアウト、トレンド、SMC 流動性、纏論（チャン理論）、プライスアクション、平均回帰。どれも MT5 のロボットとして作られていて、シグナルが出れば注文を出し、すべてのトレードにストップロスが付きます。ゴールド、米国株価指数、FX、暗号資産で使えます。購読するとライセンスキーが届き、デモ口座でもリアル口座でも使えます。</p>
-      <a class="cta" href="#library">手法を選ぶ</a>
-      <a class="cta ghost" href="#pricing">プランを見る</a>
+    <div class="bar-end">
+      <select class="lang" id="lang" aria-label="言語"><option value="zh-Hant" data-href="../" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="../zh-hans/" lang="zh-Hans">简体中文</option><option value="en" data-href="../en/" lang="en">English</option><option value="ko" data-href="../ko/" lang="ko">한국어</option><option value="ja" data-href="./" lang="ja" selected>日本語</option></select>
+      <a class="cta sm" href="#pricing">プラン</a>
+      <details class="menu">
+        <summary aria-label="メニュー"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></summary>
+        <div class="menu-panel">
+          <nav aria-label="メニュー"><a href="#library">戦略ライブラリ</a><a href="#pricing">プラン</a><a href="#start">はじめ方</a><a href="#faq">よくある質問</a><a href="guide.html">インストールガイド</a></nav>
+          <div class="langs" aria-label="言語" role="group"><a href="../?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../en/" lang="en" hreflang="en" data-lang="en">English</a><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="./" lang="ja" hreflang="ja" data-lang="ja" aria-current="true">日本語</a></div>
+        </div>
+      </details>
     </div>
-    <figure class="chart">
-      <svg id="heroChart" viewBox="0 0 520 330" role="img" aria-labelledby="chartCap"><line x1="0" x2="520" y1="16" y2="16" class="gl" stroke-width="1"/><line x1="0" x2="520" y1="88.5" y2="88.5" class="gl" stroke-width="1"/><line x1="0" x2="520" y1="161" y2="161" class="gl" stroke-width="1"/><line x1="0" x2="520" y1="233.5" y2="233.5" class="gl" stroke-width="1"/><line x1="0" x2="520" y1="306" y2="306" class="gl" stroke-width="1"/><rect class="lvl box" style="animation-delay:.2s" x="65.62162162162161" y="186.17431725370224" width="241.2972972972973" height="84.62550553677582" rx="4"/><g class="cdl" style="animation-delay:0.00s"><line x1="18.7027027027027" x2="18.7027027027027" y1="223.2785171804606" y2="251.41309136255668" class="d" stroke-width="1.5"/><rect class="d" x="14.412972972972973" y="230.4292038884971" width="8.579459459459459" height="15.997325668834264" rx="1"/></g><g class="cdl" style="animation-delay:0.04s"><line x1="32.108108108108105" x2="32.108108108108105" y1="232.65942646560566" y2="261.9195421243528" class="d" stroke-width="1.5"/><rect class="d" x="27.818378378378377" y="246.42652955733138" width="8.579459459459459" height="8.9561628689859" rx="1"/></g><g class="cdl" style="animation-delay:0.09s"><line x1="45.51351351351351" x2="45.51351351351351" y1="238.60903589717662" y2="262.9388978901068" class="u" stroke-width="1.5"/><rect class="u" x="41.22378378378378" y="246.08926372001423" width="8.579459459459459" height="9.293428706303047" rx="1"/></g><g class="cdl" style="animation-delay:0.14s"><line x1="58.91891891891892" x2="58.91891891891892" y1="242.5928804856532" y2="259.01371755968836" class="d" stroke-width="1.5"/><rect class="d" x="54.62918918918919" y="246.08926372001423" width="8.579459459459459" height="1.5071148791266467" rx="1"/></g><g class="cdl" style="animation-delay:0.18s"><line x1="72.32432432432432" x2="72.32432432432432" y1="241.51165651838895" y2="262.497418662144" class="d" stroke-width="1.5"/><rect class="d" x="68.0345945945946" y="247.59637859914088" width="8.579459459459459" height="5.491744928681783" rx="1"/></g><g class="cdl" style="animation-delay:0.22s"><line x1="85.72972972972974" x2="85.72972972972974" y1="228.5806585562696" y2="254.44301111512442" class="u" stroke-width="1.5"/><rect class="u" x="81.44000000000001" y="234.7029809710932" width="8.579459459459459" height="18.38514255672945" rx="1"/></g><g class="cdl" style="animation-delay:0.27s"><line x1="99.13513513513514" x2="99.13513513513514" y1="222.93868794439408" y2="251.722474651979" class="d" stroke-width="1.5"/><rect class="d" x="94.84540540540542" y="234.7029809710932" width="8.579459459459459" height="7.541914466030079" rx="1"/></g><g class="cdl" style="animation-delay:0.32s"><line x1="112.54054054054055" x2="112.54054054054055" y1="228.70547216937948" y2="246.00173741672398" class="u" stroke-width="1.5"/><rect class="u" x="108.25081081081082" y="236.36539987094812" width="8.579459459459459" height="5.879495566175166" rx="1"/></g><g class="cdl" style="animation-delay:0.36s"><line x1="125.94594594594595" x2="125.94594594594595" y1="223.62587088223012" y2="240.62283848741168" class="d" stroke-width="1.5"/><rect class="d" x="121.65621621621622" y="236.36539987094812" width="8.579459459459459" height="4.07161691500832" rx="1"/></g><g class="cdl" style="animation-delay:0.40s"><line x1="139.35135135135135" x2="139.35135135135135" y1="231.22108358723784" y2="258.16445905463036" class="d" stroke-width="1.5"/><rect class="d" x="135.0616216216216" y="240.43701678595644" width="8.579459459459459" height="6.317840208789676" rx="1"/></g><g class="cdl" style="animation-delay:0.45s"><line x1="152.75675675675677" x2="152.75675675675677" y1="240.60797106920236" y2="270.79982279047806" class="d" stroke-width="1.5"/><rect class="d" x="148.46702702702703" y="246.75485699474612" width="8.579459459459459" height="9.853167465397718" rx="1"/></g><g class="cdl" style="animation-delay:0.49s"><line x1="166.16216216216216" x2="166.16216216216216" y1="245.18750539461107" y2="266.377297437936" class="u" stroke-width="1.5"/><rect class="u" x="161.87243243243242" y="246.73792488023838" width="8.579459459459459" height="9.870099579905457" rx="1"/></g><g class="cdl" style="animation-delay:0.54s"><line x1="179.56756756756758" x2="179.56756756756758" y1="221.21275134888836" y2="261.1605773419757" class="u" stroke-width="1.5"/><rect class="u" x="175.27783783783784" y="226.34102268871735" width="8.579459459459459" height="20.396902191521036" rx="1"/></g><g class="cdl" style="animation-delay:0.58s"><line x1="192.97297297297297" x2="192.97297297297297" y1="214.86212103650053" y2="256.1016670217357" class="d" stroke-width="1.5"/><rect class="d" x="188.68324324324323" y="226.34102268871735" width="8.579459459459459" height="16.831728872257173" rx="1"/></g><g class="cdl" style="animation-delay:0.63s"><line x1="206.3783783783784" x2="206.3783783783784" y1="219.74532636432988" y2="245.840034139388" class="u" stroke-width="1.5"/><rect class="u" x="202.08864864864864" y="224.33597642706226" width="8.579459459459459" height="18.836775133912255" rx="1"/></g><g class="cdl" style="animation-delay:0.67s"><line x1="219.78378378378378" x2="219.78378378378378" y1="201.7153402419232" y2="236.04448999892674" class="u" stroke-width="1.5"/><rect class="u" x="215.49405405405403" y="216.88312698710072" width="8.579459459459459" height="7.45284943996154" rx="1"/></g><g class="cdl" style="animation-delay:0.72s"><line x1="233.1891891891892" x2="233.1891891891892" y1="192.82179320722668" y2="223.78624264167698" class="u" stroke-width="1.5"/><rect class="u" x="228.89945945945945" y="205.6302650824844" width="8.579459459459459" height="11.25286190461631" rx="1"/></g><g class="cdl" style="animation-delay:0.77s"><line x1="246.5945945945946" x2="246.5945945945946" y1="195.78191517796955" y2="222.5319576728023" class="d" stroke-width="1.5"/><rect class="d" x="242.30486486486487" y="205.6302650824844" width="8.579459459459459" height="16.51808677299016" rx="1"/></g><g class="cdl" style="animation-delay:0.81s"><line x1="260" x2="260" y1="197.2799702932756" y2="227.7754395894476" class="u" stroke-width="1.5"/><rect class="u" x="255.71027027027026" y="210.58530454866988" width="8.579459459459459" height="11.563047306804691" rx="1"/></g><g class="cdl" style="animation-delay:0.85s"><line x1="273.4054054054054" x2="273.4054054054054" y1="205.53497018046434" y2="221.24467985743638" class="u" stroke-width="1.5"/><rect class="u" x="269.1156756756757" y="205.5555961661724" width="8.579459459459459" height="5.029708382497489" rx="1"/></g><g class="cdl" style="animation-delay:0.90s"><line x1="286.81081081081084" x2="286.81081081081084" y1="191.02732392782352" y2="216.42303647522652" class="u" stroke-width="1.5"/><rect class="u" x="282.5210810810811" y="199.82339768181728" width="8.579459459459459" height="5.732198484355109" rx="1"/></g><g class="cdl" style="animation-delay:0.94s"><line x1="300.2162162162162" x2="300.2162162162162" y1="186.17431725370224" y2="217.17576455483854" class="d" stroke-width="1.5"/><rect class="d" x="295.92648648648645" y="199.82339768181728" width="8.579459459459459" height="10.412435382306313" rx="1"/></g><g class="cdl" style="animation-delay:0.99s"><line x1="313.6216216216216" x2="313.6216216216216" y1="165.8711369790858" y2="217.04237531919745" class="u" stroke-width="1.5"/><rect class="u" x="309.33189189189187" y="181.84020687163488" width="8.579459459459459" height="28.39562619248872" rx="1"/></g><g class="cdl" style="animation-delay:1.03s"><line x1="327.02702702702703" x2="327.02702702702703" y1="148.11249920821885" y2="185.44924308678085" class="u" stroke-width="1.5"/><rect class="u" x="322.7372972972973" y="156.2369887891333" width="8.579459459459459" height="25.60321808250157" rx="1"/></g><g class="cdl" style="animation-delay:1.08s"><line x1="340.43243243243245" x2="340.43243243243245" y1="155.4051148194081" y2="171.2563437584914" class="d" stroke-width="1.5"/><rect class="d" x="336.1427027027027" y="156.2369887891333" width="8.579459459459459" height="1.783747047899368" rx="1"/></g><g class="cdl" style="animation-delay:1.13s"><line x1="353.83783783783787" x2="353.83783783783787" y1="152.4082357129664" y2="167.15519850929752" class="d" stroke-width="1.5"/><rect class="d" x="349.5481081081081" y="158.02073583703267" width="8.579459459459459" height="1.5" rx="1"/></g><g class="cdl" style="animation-delay:1.17s"><line x1="367.2432432432432" x2="367.2432432432432" y1="144.67787211933629" y2="160.03622637799276" class="u" stroke-width="1.5"/><rect class="u" x="362.9535135135135" y="152.23391038380475" width="8.579459459459459" height="6.106462618579712" rx="1"/></g><g class="cdl" style="animation-delay:1.21s"><line x1="380.64864864864865" x2="380.64864864864865" y1="143.27802406090154" y2="161.4020895460876" class="u" stroke-width="1.5"/><rect class="u" x="376.3589189189189" y="146.07075353839977" width="8.579459459459459" height="6.163156845404984" rx="1"/></g><g class="cdl" style="animation-delay:1.26s"><line x1="394.05405405405406" x2="394.05405405405406" y1="120.98707626512117" y2="147.6462759818505" class="u" stroke-width="1.5"/><rect class="u" x="389.7643243243243" y="135.78679232033494" width="8.579459459459459" height="10.283961218064832" rx="1"/></g><g class="cdl" style="animation-delay:1.30s"><line x1="407.4594594594595" x2="407.4594594594595" y1="99.30658770809251" y2="148.17556429095345" class="u" stroke-width="1.5"/><rect class="u" x="403.16972972972974" y="115.2112544800266" width="8.579459459459459" height="20.575537840308343" rx="1"/></g><g class="cdl" style="animation-delay:1.35s"><line x1="420.86486486486484" x2="420.86486486486484" y1="98.66841436118793" y2="128.99000749979518" class="u" stroke-width="1.5"/><rect class="u" x="416.5751351351351" y="104.58108639594869" width="8.579459459459459" height="10.630168084077908" rx="1"/></g><g class="cdl" style="animation-delay:1.40s"><line x1="434.27027027027026" x2="434.27027027027026" y1="83.9740680773298" y2="109.47386560204998" class="u" stroke-width="1.5"/><rect class="u" x="429.9805405405405" y="92.0100990547557" width="8.579459459459459" height="12.570987341192989" rx="1"/></g><g class="cdl" style="animation-delay:1.44s"><line x1="447.6756756756757" x2="447.6756756756757" y1="78.0481661409196" y2="107.41001649789187" class="u" stroke-width="1.5"/><rect class="u" x="443.38594594594593" y="82.15405934940517" width="8.579459459459459" height="9.856039705350526" rx="1"/></g><g class="cdl" style="animation-delay:1.48s"><line x1="461.0810810810811" x2="461.0810810810811" y1="56.85758712543622" y2="84.50752804711901" class="u" stroke-width="1.5"/><rect class="u" x="456.79135135135135" y="71.4231601526958" width="8.579459459459459" height="10.730899196709373" rx="1"/></g><g class="lvl" style="animation-delay:1.68s"><line x1="65.62162162162161" x2="516" y1="182.97430114374572" y2="182.97430114374572" class="ent" stroke-width="1.5" stroke-dasharray="5 4"/><text x="514" y="175.97430114374572" text-anchor="end" font-size="13" class="t-ent" font-weight="600">ブレイクアウト注文</text></g><g class="lvl" style="animation-delay:1.93s"><line x1="65.62162162162161" x2="516" y1="273.99983890043455" y2="273.99983890043455" class="stp" stroke-width="1.5" /><text x="514" y="266.99983890043455" text-anchor="end" font-size="13" class="t-stp" font-weight="600">ストップロス</text></g><g class="lvl" style="animation-delay:2.18s"><line x1="65.62162162162161" x2="516" y1="37.33344073304363" y2="37.33344073304363" class="tgt" stroke-width="1.5" stroke-dasharray="5 4"/><text x="514" y="30.33344073304363" text-anchor="end" font-size="13" class="t-tgt" font-weight="600">テイクプロフィット</text></g><text class="lvl t-rng" style="animation-delay:.3s" x="179.56756756756758" y="290.79982279047806" text-anchor="middle" font-size="12">レンジ</text></svg>
-      <figcaption id="chartCap">イメージ図：レンジ形成後にブレイクアウトの待機注文が約定し、ストップロスはレンジの下に置きます。説明用に描いた図で、実際の相場ではありません。</figcaption>
-    </figure>
   </div>
 </header>
-
-<main>
-<div class="figures">
-  <div class="wrap">
-    <div class="stats">
-      <div><b id="statN">54</b><span>種類の売買手法</span></div>
-      <div><b id="statG">7</b><span>カテゴリ</span></div>
-      <div><b>5</b><span>言語</span></div>
-      <div><b>US$49</b><span>月額から</span></div>
+<main id="main">
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap hero-in">
+    <div>
+      <h1 id="h-hero"><span>54 種類の売買手法、</span><span>チャートに載せると、ルールどおりに自動で注文します。</span></h1>
+      <p class="intro">ブレイクアウト、トレンド、SMC 流動性、纏論（チャン理論）、プライスアクション、平均回帰を、それぞれ MetaTrader 5 のロボットにしました。シグナルが出れば注文を出し、すべての注文に損切り価格を付けます。購読するとライセンスキーが届き、デモ口座でもリアル口座でも使えます。</p>
+      <div class="btns"><a class="cta" href="#library">手法を選ぶ</a><a class="cta ghost" href="#pricing">プランを見る</a></div>
+      <ul class="facts-list"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Windows パソコン版 MT5</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg>月額 US$49 から、いつでも解約可</li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg>ゴールド、指数、FX、暗号資産</li></ul>
+      <p class="risk-line"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg><span>利益を保証しないソフトウェアツールです。レバレッジ取引では元本をすべて失う可能性があります。 <a href="terms.html">利用規約とリスク開示</a></span></p>
     </div>
-  </div>
-</div>
-<div class="wrap">
-  <div class="markets">
-    <span><strong>ゴールド</strong>XAUUSD</span>
-    <span><strong>ナスダック</strong>NAS100</span>
-    <span><strong>S&amp;P 500</strong>US500</span>
-    <span><strong>ビットコイン</strong>BTCUSD</span>
-    <span><strong>FX</strong>EURUSD…</span>
-    <span>（ご利用のブローカーの MT5 にある銘柄によります）</span>
-  </div>
-</div>
-
-<section id="library" class="band mist">
-  <div class="wrap">
-    <h2>戦略ライブラリ</h2>
-    <p class="lead">ひとつずつ開いて、どう入ってどう出るのか、どんな相場に向くのか、どこで負けやすいのかを確認できます。</p>
-    <div class="filters" id="filters" role="group" aria-label="戦略ライブラリ">
-      <button type="button" data-g="all" aria-pressed="true">すべて 54</button>
-      <button type="button" data-g="GOLD" aria-pressed="false">ゴールド厳選 5</button>
-      <button type="button" data-g="BRK" aria-pressed="false">ブレイクアウト 8</button>
-      <button type="button" data-g="TRD" aria-pressed="false">トレンドフォロー 11</button>
-      <button type="button" data-g="SMC" aria-pressed="false">SMC 流動性 13</button>
-      <button type="button" data-g="CPA" aria-pressed="false">纏論＋プライスアクション 7</button>
-      <button type="button" data-g="REV" aria-pressed="false">反転と平均回帰 8</button>
-      <button type="button" data-g="SCP" aria-pressed="false">スキャルピング 2</button>
-    </div>
-    <div class="mkt-row" id="mktRow">
-      <label for="mkt">銘柄別</label>
-      <select class="lang" id="mkt">
-        <option value="all">すべての銘柄</option>
-        <option value="XAUUSD">ゴールド</option>
-        <option value="XAGUSD">シルバー</option>
-        <option value="NAS100">ナスダック100</option>
-        <option value="US500">S&amp;P500</option>
-        <option value="DAX">ドイツDAX</option>
-        <option value="NIKKEI">日経225</option>
-        <option value="EURUSD">ユーロ/ドル</option>
-        <option value="GBPUSD">ポンド/ドル</option>
-        <option value="USDJPY">ドル/円</option>
-        <option value="WTI">WTI原油</option>
-        <option value="BTC">ビットコイン</option>
-        <option value="ETH">イーサリアム</option>
-      </select>
-      <span class="small" id="mktNote">各戦略が想定している銘柄で分けたものです。その銘柄で必ず利益が出るという意味ではありません。</span>
-    </div>
-    <ul class="lib" id="lib">
-      <li data-g="GOLD" data-m="XAUUSD"><a class="row" href="s/g1.html"><span class="tag GOLD">ゴールド厳選</span><span class="nm">前日・前週・前月の高値安値ブレイクアウト（ゴールド）<small>前日、前週、前月の高値と安値にブレイクアウト注文を置き、価格が抜けたら追随してエントリーします。すべてのトレードにストップロスとテイクプロフィットが付きます。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="GOLD" data-m="XAUUSD"><a class="row" href="s/g2.html"><span class="tag GOLD">ゴールド厳選</span><span class="nm">15分メインシグナル（ゴールド）<small>15分足で大きな方向に沿ったブレイクアウトのシグナルです。アジア時間は避け、すべてのトレードにストップロスとテイクプロフィットが付きます。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="GOLD" data-m="XAUUSD"><a class="row" href="s/g3.html"><span class="tag GOLD">ゴールド厳選</span><span class="nm">5 つのモジュール（ゴールド）<small>5 つの短期ルール（ブレイクアウト、トレンド、押し目）を同時に動かします。すべてのトレードにストップロスとテイクプロフィットが付きます。</small></span><span class="tf">M1～M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="GOLD" data-m="XAUUSD"><a class="row" href="s/g4.html"><span class="tag GOLD">ゴールド厳選</span><span class="nm">15 のモジュール（ゴールド）<small>15 のルールを一緒に動かします。取引が最も多く、値動きの振れ幅も最大です。</small></span><span class="tf">M1～M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="GOLD" data-m="XAUUSD"><a class="row" href="s/m1.html"><span class="tag GOLD">ゴールド厳選</span><span class="nm">ゴールドのアジア時間の買い<small>ニューヨークの夜 7 時（東京の寄り付き付近）にゴールドを買い、ストップロスは日足 ATR の 0.4 倍、テイクプロフィットはストップロスの 1 倍です。ロンドンの寄り付き（ニューヨークの午前 3 時）までに決済されなければ手仕舞いします。</small></span><span class="tf">M1（ストップロスは日足 ATR を使用）</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="BRK" data-m="XAUUSD XAGUSD NAS100 US500"><a class="row" href="s/e1.html"><span class="tag BRK">ブレイクアウト</span><span class="nm">オープニングレンジ・ブレイクアウト<small>寄り付き後、一定時間（15 分、30 分または 60 分、デフォルトはニューヨーク 09:30 の始値）を観察し、その間の最高値と最安値をレンジとして記録します。レンジが終わったあと、価格が高値を上抜ければ買い、安値を下抜ければ売りです。触れた時点でエントリーする（レンジの上下にブレイクアウト注文を置く）か、5 分足の終値で確認するかを選べます。片方が約定すると反対側の注文はすぐに取り消され、一度に保有するのは 1 つだけです。レンジが終わった時点で価格がすでにレンジの外にある場合は、その日は取引せず、追いかけません。ストップロスはレンジの反対側（またはレンジの中間）に置き、テイクプロフィットはレンジ幅の倍数で、設定した決済時刻までに決済されていなければすべて決済し、持ち越しはしません。</small></span><span class="tf">M1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="BRK" data-m="XAUUSD XAGUSD NAS100 US500"><a class="row" href="s/e2.html"><span class="tag BRK">ブレイクアウト</span><span class="nm">寄り付き最初のローソク足の方向ブレイクアウト<small>毎日、寄り付き後の最初の 5 分足が確定したときに方向を見ます。陽線なら買い、陰線なら売りで、十字線やこのローソク足が小さすぎる場合はその日は取引しません。2 本目のローソク足の始まりですぐに成行でエントリーし、ストップロスは最初のローソク足の反対側の端（買いなら安値、売りなら高値）に置きます。テイクプロフィットはとても遠く（デフォルトはリスクの 10 倍）に置き、テイクプロフィットにもストップロスにも届かなければ、設定した終了時刻に自動で決済します。1 日最大 1 回です。</small></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="BRK" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e3.html"><span class="tag BRK">ブレイクアウト</span><span class="nm">ドンチャン・チャネル・ブレイクアウト<small>価格が直近 N 本の最高値を上抜けたら買い、直近 N 本の最安値を下抜けたら売りです。デフォルトでは足の確定を待ってブレイクアウトを確認し、価格がチャネルに触れた時点でエントリーするように変更することもできます。エントリーと同時にストップロスを設定し、距離は ATR の倍数です。その後ストップロスは、決済用のチャネルに沿って有利な方向へ動きます。買いは直近 M 本の最安値を下抜けたら決済、売りは直近 M 本の最高値を上抜けたら決済です。固定のテイクプロフィットはなく、一度に保有するのは 1 つだけで、ナンピン（追加エントリー）はしません。</small></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="BRK" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e7.html"><span class="tag BRK">ブレイクアウト</span><span class="nm">ボリンジャーバンド・スクイーズ後のブレイクアウト<small>まずボリンジャーバンドがとても狭くなるのを待ちます。つまり相場がレンジに入り、値動きが小さくなった状態です。スクイーズ中、またはスクイーズが終わった直後の数本以内に、終値が初めて上のバンドの上に出たら買い、初めて下のバンドの下に出たら売りです。スクイーズ自体は方向を示さないため、方向はブレイクアウトだけで決まります。すべてのトレードで、エントリー時に直近の平均的な値動き（ATR）に基づいてストップロスを設定し、足が終値でミドルバンドを反対方向に抜けたら決済します。固定のテイクプロフィットを別に設定することもできます（ミドルバンドでの決済をオフにしたときは必ずテイクプロフィットを設定してください）。</small></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="BRK" data-m="XAUUSD XAGUSD EURUSD GBPUSD"><a class="row" href="s/e11.html"><span class="tag BRK">ブレイクアウト</span><span class="nm">ロンドン寄り付きでのアジアレンジ・ブレイクアウト<small>アジア時間が終わるとき（デフォルトはロンドン時間 07:00）に、アジア時間の最高値と最安値を取り、高値の上と安値の下にブレイクアウト注文を 1 つずつ置きます。価格がどちらへ抜けても、その方向へエントリーし、反対側の注文は自動的に取り消されます。ストップロスはレンジの反対側（またはレンジの中間）に置き、テイクプロフィットはストップロス距離の固定倍数です。決済時刻（デフォルトはロンドン時間 15:00）までに決済されていなければ決済し、約定していない注文も一緒に取り消します。1 日最大 1 回です。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="BRK" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e13.html"><span class="tag BRK">ブレイクアウト</span><span class="nm">NR7 狭いレンジの日のブレイクアウト<small>前日が終わったあと、その日の高値と安値の幅が直近 7 日で最も狭い日だった場合、今日の寄り付き後に始値の上下にブレイクアウト注文を 1 つずつ置きます。距離は、直近 10 日間の寄り付き後によく見られた伸び幅です。先に抜けた方向についていってエントリーし、もう一方の注文は自動的に取り消されます。ストップロスは反対側のブレイクアウト地点に置き、1 日に最大 1 回だけエントリーして、ドテン（反対売買）はしません。デフォルトではテイクプロフィットはなく、ニューヨーク時間の終了前（16:50）に決済し、その日ブレイクアウトがなければ注文を取り消します。</small></span><span class="tf">D1 シグナル</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="BRK" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e14.html"><span class="tag BRK">ブレイクアウト</span><span class="nm">一目均衡表の雲ブレイクアウト<small>足が確定するたびに確認します。終値が雲の上にあり、転換線が基準線の上にあり、さらに終値が 26 本前の終値より高いという 3 つの条件が同時に成立したばかりであれば、次の足の始値で買います。売りはその正反対です。ストップロスはデフォルトで雲の反対側に置き（近すぎる場合は一定の ATR 距離まで広げる）、固定の ATR 倍数に変更することもできます。終値が雲の中に戻ったとき、または転換線が基準線を反対に抜けたときに決済し、デフォルトでは固定のテイクプロフィットはありません。</small></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="BRK" data-m="NAS100 US500"><a class="row" href="s/m2.html"><span class="tag BRK">ブレイクアウト</span><span class="nm">ナスダックのノイズバンド・モメンタム<small>ニューヨーク 10:00 から 15:30 まで、毎正時と 30 分に 1 回ずつ確認します。価格が過去 14 日間の同じ時間帯の通常の値動きの範囲を外れたら、その方向にエントリーし、ストップロスは今日の始値に置いて、範囲内に戻るか 16:00 に決済します。</small></span><span class="tf">M1（30 分ごとに確認）</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e4.html"><span class="tag TRD">トレンドフォロー</span><span class="nm">移動平均線クロス<small>速い移動平均線が下から上へ遅い移動平均線を抜けたら買い、上から下へ抜けたら売りです。ストップロスは ATR の固定倍数に置き、デフォルトでは反対のクロスが出るまで待って決済し、ドテンします。</small></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e6.html"><span class="tag TRD">トレンドフォロー</span><span class="nm">MACD シグナル線クロス＋トレンドフィルター<small>足が確定するたびに、MACD ラインがシグナルラインを抜けたかどうかを確認します。上に抜けて終値が 200 EMA の上なら買い、下に抜けて終値が 200 EMA の下なら売りです（選択できるゼロライン条件：制限なし／押し目型／モメンタム型）。すべてのエントリーで ATR の倍数でストップロスを設定し、デフォルトでは MACD の反対のクロスまで待って決済し、決済後に条件が合えばドテンします。固定のテイクプロフィットに変更することもできます。</small></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e15.html"><span class="tag TRD">トレンドフォロー</span><span class="nm">スーパートレンド・トレンドフォロー<small>ロボットが ATR を使って自分でスーパートレンドの線を描きます。足が確定したときに上昇に転換すれば買い、下降に転換すれば売りです。デフォルトでは、上位の時間足（日足）のスーパートレンドも同じ方向のときだけエントリーします。ストップロスはスーパートレンドの線上に置き、その後は新しい足ごとに線に沿って有利な方向へ動かします。トレンドが反対に転換したら決済し、方向が許されていればそのままドテンします。保有中のポジションが現在のトレンドと反対方向なら、次の足で決済します。</small></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/c8.html"><span class="tag TRD">トレンドフォロー</span><span class="nm">パラボリック SAR トレンド<small>4 時間足が確定するたびにパラボリック SAR を確認します。SAR が価格の上から下に切り替わったら次の足の始値で買い、下から上に切り替わったら売りです。ストップロスは SAR の点に置き（最低でも一定の ATR 距離は確保）、その後は新しい足ごとにストップロスを SAR に沿って有利な方向へ動かします。ストップロス距離の何倍かで固定のテイクプロフィットを設定できます。SAR が反対に切り替わったら元のポジションを決済してドテンし、ストップロスに掛かったあとは次の切り替わりを待ってから再びエントリーします。</small></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/a5.html"><span class="tag TRD">トレンドフォロー</span><span class="nm">62～79% の深い押し・戻りでのエントリー<small>足が確定するたびに確認します。確定したばかりの足が、実体が特に大きいトレンド方向の足（実体が ATR の何倍か以上）なら、そこから遡ってこの推進波の起点を探し、推進波の高値と安値を測って、62%～79% の押し・戻りの範囲（デフォルトは中間の 70.5%）に推進波の方向で指値注文を置きます。ストップロスは推進波の起点の外側に少し余裕を持たせて置き（79% の外側に変更することも可能）、テイクプロフィットは推進波の極値に戻る位置（161.8% まで伸ばすように変更することも可能）に置きます。推進波がさらに高値（安値）を更新したら、測り直して注文を置き直し、推進波の起点が破られたとき、または設定した本数が過ぎても注文が約定しなかったときは自動的に取り消します。再起動後に残った、対応する推進波のない注文も自動的に取り消します。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/pb1.html"><span class="tag TRD">トレンドフォロー</span><span class="nm">移動平均線への押し目<small>2 本の指数移動平均線（デフォルトは EMA20 と EMA50）でトレンドを判断します。EMA20 が EMA50 の上にあり、かつ EMA50 が数本前より高ければ上昇トレンドとみなします。次に価格の押しを待ちます。足の終値が EMA20 を下回り、ただし EMA50 は割り込まないことが条件です。その後、終値が再び EMA20 の上に戻った足が 1 本出たら、次の足の始値でトレンド方向に買います。ストップロスはこの押しの最安値の外側に置き、ATR を少し足して余裕を持たせます。テイクプロフィットはデフォルトでは「直近高値」と「固定倍数のストップロス距離」のうち近い方です。直近高値までの距離がストップロス距離の 1 倍にも満たなければ、上値の余地が足りないということなので、そのトレードは見送ります。固定倍数のテイクプロフィットだけを使うように変更することもできます。保有中に終値が EMA50 を割り込んだ足が出たら、早めに決済します。売りのルールは正反対です。すべての判断は確定した足だけを見て行い、一度に保有するのは 1 つだけで、EA を再起動しても同じ足で重複してエントリーすることはありません。デフォルトは 1 時間足で、ゴールド、指数、暗号資産で使え、距離はすべて ATR で換算し、価格を固定していません。</small></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/pb2.html"><span class="tag TRD">トレンドフォロー</span><span class="nm">3 本の押し<small>まずトレンドが十分に強いことを確認します。ADX(14) がしきい値より高く、直前の足が EMA50 の上（買いのみ）または下（売りのみ）で確定していることが条件です。次に、直前の足から遡って連続した押しの足を数えます。買いの場合は、陰線または高値が 1 本前より低い足を 1 本として数え、売りの場合はその逆です。押しは設定した本数（デフォルトは 3 本）以上必要で、長すぎる場合は見送り、その後、直前の足の高値に買いのストップ注文を置きます。売りなら安値に売りのストップ注文を置きます。この注文は足 1 本の間だけ残します。約定せず押しがさらに 1 本長くなったら取り消し、新しい足の高値（安値）に置き直します。新しい足の始値がすでにブレイクアウト価格を飛び越えていた場合、ほんの少しなら成行でそのままエントリーし、飛びすぎていれば追いません。ストップロスは押し全体の最安値（最高値）の外側に小さな ATR の余裕を足して置き、テイクプロフィットはストップロス距離の固定倍数で、自分で調整できます。確定した足だけで判断し、一度に保有するのは 1 つだけで、同じ押しでは 1 回しかエントリーしません。EA を再び起動したときも履歴を調べるため、注文が重複することはありません。デフォルトは 30 分足で、距離はすべて ATR と足の高値・安値で計算し、ゴールド、指数、FX、暗号資産で使えます。</small></span><span class="tf">M30</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/x2.html"><span class="tag TRD">トレンドフォロー</span><span class="nm">トレンドの押しでの移動平均線＋ローソク足の確認<small>1. 方向を決める：1 時間足の EMA50、EMA200 と、直近に確定した 1 時間足を見ます。EMA50 が EMA200 の上にあり、かつ終値が EMA50 の上にあるときだけ買いで、売りは逆です。
-2. 押し：15 分足の直近 5 本以内で、安値が EMA20 に触れます。最初に触れたときから、すべての足が EMA50 の上で確定している必要があります。
-3. その前の上昇：直近 10 本以内に、少なくとも 1 本が 20 本の新高値をつけています。
-4. 確認のローソク足（3 つのうち 1 つ）：陽線の包み足（ブルッシュ・エンゴルフィング）、ハンマー（下ヒゲが実体の 2 倍以上で、上側 3 分の 1 で確定）、終値が EMA20 の上に戻った足。
-5. エントリー：確認足の高値の 1 ティック上にブレイクアウトの買いストップ注文を置き、現在のスプレッドを加えます。3 本以内に約定しなければ取り消し、約定する前に価格が先にストップロスの位置まで下がった場合、または先にテイクプロフィットに届いた場合も取り消します。
-6. ストップロス：押しの安値から 0.5 倍 ATR(14) を引いた位置で、押しの安値にはすでに確認足の安値が含まれています。売りのストップロスにはスプレッドを別に足します。次の場合は注文しません：ストップロスが ATR の 3 倍を超える、ストップロスがスプレッドの 3 倍に満たない、ATR が直近 100 本の中央値より高くない。
-7. テイクプロフィット：2R で、直近 10 本の前の高値のほうが遠いときは、前の高値を使います。
-8. 建値：1R の利益になったら、ストップロスを建値に移します。
-9. 価格がすでに注文価格を超えているときは成行でエントリーしますが、現在価格がすでにストップロスやテイクプロフィットに触れている場合、またはストップロスが ATR の 3 倍を超える場合は取引しません。
-10. 一度に持つポジションまたは待機注文は 1 つだけです。EA を再起動しても過去の注文を調べるので、注文が重複しません。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/x3.html"><span class="tag TRD">トレンドフォロー</span><span class="nm">フィボナッチ押し・戻りの継続<small>1 時間足で、確認済みのスイング高値（左右各 3 本）を探します。それは直近 20 本の新高値でもなければなりません。起点はこの高値より前の最も近いスイング安値で、その区間の最安値を取ります。起点から高値までは、少なくとも 3 倍 ATR(14) 必要です。起点から高値に向けて、フィボナッチの 50%、61.8%、78.6%、-27.2% を引きます。
-
-エントリーの方法は 2 種類あり、設定で選びます。
-- 待機注文版（デフォルト）：50% に買いの指値注文を置き、押しの比率は 0.618 に変更できます。スイングポイントが確認される前に価格がすでに 50% に触れていた場合、この区間は追いかけません。
-- 厳格版：価格が 50% に戻ったあと、15 分足で終値が初めて EMA20 の上に戻る、または初めて陽線の包み足が出るのを待ってから、成行でエントリーします。
-
-ストップロスの置き方は 2 種類あります。78.6% からさらに 0.2 倍 ATR 外側、または起点からさらに 0.2 倍 ATR 外側。テイクプロフィットも 2 種類あります。高値（0%）、または -27.2% への延長。
-
-取り消しになる場合：
-- 50% に戻る前に先に新高値をつけたとき。15 分足の確定した足で確認し、待機注文版も厳格版も取り消します。
-- スイングポイントの確認後、1 時間足が 24 本過ぎてもエントリーしなかったとき。
-- 厳格版で、確認を待っている間に価格が先にストップロスの位置に達したとき。
-
-トレンドフィルター：1 時間足の EMA50 が EMA200 の上にあるときだけ買い、下にあるときだけ売りで、オフにできます。売りはまったく逆です。買いと売りが同時に成立した場合は、より新しい方の区間を取り、2 つの区間が同時に確認された場合は取引しません。
-
-その他の保護：
-- 確定した足だけを使います。15 分足 1 本につき 1 回だけ処理し、データがまだ準備できていなければ同じ足の中で再試行します。
-- 一度に取引するのは 1 つだけです。ポジションがあるときは、すべての待機注文を取り消します。
-- 同じ急な動きは 1 回だけ取引し、ブローカーの注文履歴（スイングポイントが確認された瞬間から数える）で確認するので、EA を再起動しても注文が重複しません。
-- ストップロスが現在のスプレッドの 3 倍より小さいときは見送ります。最低のリスクリワードを別に設定でき、デフォルトではチェックしません。
-
-一度に保有するのは 1 つだけなので、元のルールにある「約定後の追加エントリー（ナンピン）」は実装していません。</small></span><span class="tf">H1／M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="XAUUSD NAS100 EURUSD GBPUSD"><a class="row" href="s/y4.html"><span class="tag TRD">トレンドフォロー</span><span class="nm">15 分足のサポート・レジスタンスの押し目指値<small>「その日の方向に沿った押し」だけを取引し、レンジで方向がないときは取引しません。
-
-1. その日の方向を判断：5 分足のスイング高値・安値（左右それぞれ 2 本）を使います。直近の 2 つの高値と 2 つの安値がどちらも切り上がっていれば買い寄り、どちらも切り下がっていれば売り寄りです。15 分足がその日のそれまでの最高値を超えて確定したら買い寄りに、最安値を割って確定したら売り寄りに判断し直します。15 分足が確定するたびに 1 回更新します。
-2. 推進の足取りを探して 0.5 を引く：買いの場合は今日の最高値から遡って、最も近い 5 分足のスイング安値を探し、この区間が推進の足取りで、その中間の 0.5 を取ります。0.5 より下（ディスカウントゾーン）でだけエントリー位置を探します。売りは逆で、0.5 より上（プレミアムゾーン）で探します。
-3. 15 分足のサポート・レジスタンス水準：同じ日の中で、陰線の次に陽線が来ればサポート、陽線の次に陰線が来ればレジスタンスとし、価格は 2 本目の足の始値を使います（ヒゲの極値に変更可）。その後、足が終値で抜けると、サポートとレジスタンスの役割が入れ替わります。ヒゲで触れられただけでも「新鮮ではない」とみなします。デフォルトでは新鮮な水準だけを使い、今日と前の 3 営業日まで遡って探します。
-4. 注文を置く：買いは、0.5 より下、推進の足取りの安値より上、現在値より下にある新鮮なサポートを選び、複数あれば 0.5 に最も近いものを選んで、買いの指値注文を置いて価格が戻るのを待ちます。追いかけません。売りは逆です。15 分足が確定するたびに再計算し、水準やストップロスが変わったら注文を入れ替えます。
-5. ストップロス：1 時間足の同じ方向のサポート・レジスタンス水準の外側に置きます（エントリー水準から 0.5～4 倍の ATR の間にある、最も近いもの）。そこにさらに ATR を少し足します。見つからなければ、推進の足取りの始点の外側に置きます。
-6. テイクプロフィット：買いはその日の最高値、売りはその日の最安値です。約定した後は、約定する直前の時点のその日の高値・安値に切り替えます。テイクプロフィットまでの距離がストップロス幅の 1 倍に満たない場合は取引しません。
-7. 時間のルール：ロンドンの寄り付きの前後 15 分は注文を置きません。ロンドンの寄り付き時に、すでに約定している取引のストップロスをエントリー価格に移し、すでに含み損の側にあればそのまま決済します。台北の深夜 12 時以降は新規注文を出さず、台北の午前 4 時までに決済されなければ手仕舞いし、持ち越しはしません。米国の銀行休業日と毎月第 1 金曜日（雇用統計）は取引せず、1 日最大 1 回です。
-
-設定でオンにできるオプション：一度も触れられておらず反転もしていない水準だけを使う、構造転換が先に出てから注文する、ニューヨークの寄り付きでもエントリー価格に移す、ストップロスに 15 分足の水準を使う、毎月第 1 週をまるごと休む。
-チャートには 15 分足のサポート・レジスタンス水準、推進の足取り、0.5、ディスカウント／プレミアムゾーン、注文価格、ストップロス、テイクプロフィット、ロンドン／ニューヨークの寄り付きの時間線が描かれます。確定した足だけを使い、すべての取引にストップロスが付きます。</small></span><span class="tf">M15／M5／H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="TRD" data-m="US500"><a class="row" href="s/m3.html"><span class="tag TRD">トレンドフォロー</span><span class="nm">S&amp;P 500 の引け際のモメンタム<small>ニューヨーク 15:30 に、「前日の終値から今日の午前 10:00 まで」の上げ下げの方向に沿ってエントリーし、ストップロスは 30 分足 ATR の 1 倍で、16:00 の引けの前にすべて決済します。</small></span><span class="tf">M1（ストップロスは M30 の ATR を使用）</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD NAS100 US500 EURUSD GBPUSD USDJPY WTI"><a class="row" href="s/a1.html"><span class="tag SMC">SMC 流動性</span><span class="nm">ニューヨーク午前の窓（FVG）への戻り<small>ニューヨーク時間 10:00～11:00（03:00～04:00 または 14:00～15:00 に変更可能）の間に、その日最初の 3 本足のギャップ（フェアバリューギャップ。3 本が連続していて、すべて確定済みであること）を探します。上向きのギャップならギャップの端（またはギャップの半分）に買いの指値注文を、下向きのギャップなら売りの指値注文を置き、価格がギャップに戻ってきて初めて約定します。数本以内に戻らなければ自動的に取り消します。ストップロスはギャップの 1 本目の足の反対側に置き（近すぎる場合は少なくとも小さな ATR 距離まで自動で広げる）、テイクプロフィットはストップロス距離の固定倍数で、ニューヨーク 15:55 までに決済されていなければすべて決済します。1 日最大 1 回です（EA を再起動しても重複しません）。ギャップを探す時間足は 20 分以下で、デフォルトは 5 分です。</small></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD NAS100 US500 DAX EURUSD GBPUSD USDJPY WTI"><a class="row" href="s/a2.html"><span class="tag SMC">SMC 流動性</span><span class="nm">前日高値・安値の掃き取り → 市場構造の転換 → ギャップへの戻り<small>ロンドンまたはニューヨークの時間帯に、価格がまず前日または直近の一定期間の高値か安値を突き刺し（流動性スイープ）、続いて実体の大きい足が出て、反対方向の直近のスイングポイントを終値で抜けます（市場構造の転換）。この急な動きが残した 3 本足のギャップがエントリーゾーンで、ロボットはギャップの端または半分の位置に指値注文を置いて戻りを待ちます。ストップロスは掃かれた最高値または最安値の少し外側に置き、テイクプロフィットはストップロス距離の固定倍数です。構造の転換のあとで価格がまたスイープの極値を破った場合、このシグナルは無効になります。注文を待ちすぎたとき、時間帯が終わったときは自動的に取り消され、毎日設定したニューヨーク時間にすべて決済します。</small></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD DAX EURUSD GBPUSD"><a class="row" href="s/a3.html"><span class="tag SMC">SMC 流動性</span><span class="nm">アジアレンジのスイープ後の順張り<small>まずアジア時間（ニューヨーク時間の夜 8 時から深夜 0 時）の最高値、最安値と、ニューヨークの深夜 0 時の始値を記録します。ロンドン時間帯（ニューヨーク時間の午前 2 時から 5 時）に、価格がまずアジアの安値を割り込み、そのあと 1 本の足が終値でレンジ内に戻りつつ直前数本の高値を上抜け、さらに上位の時間足の終値が移動平均線の上にあれば、買いです。売りはその逆です。ストップロスは掃かれた安値（高値）の少し外側に置き、テイクプロフィットはストップロス距離の固定倍数で、1 日最大 1 回、設定したニューヨーク時間までに決済されていなければ決済し、その時刻を過ぎたら新しい取引は行いません。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD NAS100 US500 DAX EURUSD GBPUSD"><a class="row" href="s/a4.html"><span class="tag SMC">SMC 流動性</span><span class="nm">日中の 3 段階（蓄積 → 操作 → 分配）<small>1. 蓄積：毎日ニューヨーク時間 00:00 からロンドン寄り付き前（デフォルトは 03:00）までの最高値と最安値を記録し、その日の「蓄積レンジ」とします。レンジの終了時刻は足の区切りにぴったり合っている必要があります。レンジが広すぎる日は取引しないように設定することもできます。
-2. 操作：レンジが終わったあと、ロンドンとニューヨークの寄り付きの時間帯（デフォルトはニューヨーク 11:30 まで）に、価格がレンジの片側だけを抜けて（たとえば最高値を上抜け）、反対側には触れなかった場合、だましのブレイクアウトの可能性があるとみなします。
-3. 戻りの確認：シグナルを探す時間帯の中で、1 本の足が終値でレンジ内に戻ってくる（前の足がレンジ外で確定した、またはこの足自身が外に出てから戻ってきた）ことで、だましのブレイクアウトと確認します。確定した足だけで判断し、未来を覗くことはしません。データに欠けがある場合や、その日の足でない場合は、注文しません。
-4. 分配のエントリー：確認後、反対方向に成行でエントリーします（レンジ上端のだましなら売り、下端のだましなら買い）。
-5. ストップロス：だましのブレイクアウトの区間の最高値（または最安値）の少し外側に置き、どれだけ外側にするかは ATR の倍数で計算します。
-6. テイクプロフィット：レンジの反対側のさらに外側へ少し延長した位置に置き、どれだけ延長するかはレンジ幅の倍数で計算します。テイクプロフィット距離がストップロス距離の設定倍数に満たない場合は、このトレードを見送ります。
-7. 決済：ストップロスかテイクプロフィットに届いたら決済し、どちらにも届かなければ、ニューヨークの午後の決まった時刻（デフォルトは 15:55）にすべて決済します。
-8. 1 日最大 1 回で、一度に保有するのは 1 つだけです。EA を再起動すると、まずその日の約定履歴を確認するため、注文が重複することはありません。距離はすべて ATR とレンジ幅で計算するので、ゴールド、指数、FX、暗号資産 CFD で使えます。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/a6.html"><span class="tag SMC">SMC 流動性</span><span class="nm">20 日だましのブレイクアウト反転<small>直近 20 本の最高値と最安値を探します。ただし、その点は少なくとも 4 本以上前に形成されたものである必要があります。確定したばかりの足が以前の安値を割り込み、終値がまた安値の上に戻っていたら次の足の始値で買い、以前の高値を抜けたあとに戻ってきたら売りです（もう 1 つのモード：終値がまだ外にあるときは、次の足が以前の高値・安値の内側に戻ったところで指値注文でエントリーし、1 本以内に約定しなければ取り消す）。ストップロスはだましのブレイクアウトとなった足の最高値または最安値の少し外側に置き、テイクプロフィットはストップロス距離の倍数で、あまりに多くの本数を保有しても終わらない場合は自動的に決済します。</small></span><span class="tf">D1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/b1.html"><span class="tag SMC">SMC 流動性</span><span class="nm">市場構造のブレイク＋オーダーブロックへの戻り<small>プログラムがスイングの高値・安値で市場構造を描きます。足が終値で直前のスイング高値を上抜けた（またはスイング安値を下抜けた）ら、このブレイクの直前にある最後の逆方向の足を探して「オーダーブロック」とし、オーダーブロックの端に指値注文を置いて価格が戻ってくるのを待ちます。ストップロスは、オーダーブロックとこの押しの最安値（売りなら最高値）のうち、より外側の位置に少し余裕を足して置き、テイクプロフィットはストップロス距離の固定倍数です。注文が長く約定しないとき、新しい市場構造のブレイクが出たとき、またはすでにポジションがあるときは、自動的に注文を取り消します。より大きな時間足の移動平均線を使って、大きな方向にだけ従うように選ぶこともできます。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/b2.html"><span class="tag SMC">SMC 流動性</span><span class="nm">3 本足のギャップ（FVG）への戻り<small>足が確定するたびに、直近の確定した 3 本を確認します。1 本目と 3 本目のヒゲが重なっていなければ、間にギャップがあります。ギャップの幅が十分に大きい場合に限り、ギャップの端または半分の位置にギャップの方向で指値注文を置き、価格が戻ってくるのを待ちます。ストップロスは 1 本目の足の外側に少し余裕を持たせて置き、テイクプロフィットはストップロス距離の固定倍数です（テイクプロフィットを設定しないこともできます）。設定した本数が過ぎても約定しない注文は自動的に取り消され、新しいギャップが出たときは古い注文が新しいものに置き換えられます。別のやり方として、ギャップが反対方向の終値で突き抜けられたあと、価格がそのギャップに戻ってきたときに反対方向でエントリーし、ストップロスはギャップの反対側の外側に置きます。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/b3.html"><span class="tag SMC">SMC 流動性</span><span class="nm">前日高値・安値のスイープ反転<small>プログラムが前日の高値と安値、および直近のほぼ同じ高さの 2 つの高値（イコールハイ）または同じ高さの 2 つの安値（イコールロー）に印を付けます。ある足が確定したあと、そのヒゲがこれらの位置を突き抜けたのに終値がまた戻っていたら、「スイープ」とみなします。上側を掃いたら売り、下側を掃いたら買いで、次の足の始値でエントリーします。ストップロスはスイープしたヒゲの少し外側に置き、テイクプロフィットはストップロス距離の固定倍数で、同じ高値・安値は 1 回しか使わず、一度に保有するのは 1 つだけです。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD XAGUSD NAS100 US500"><a class="row" href="s/c1.html"><span class="tag SMC">SMC 流動性</span><span class="nm">流動性スイープ＋市場構造の確認<small>1. 毎日まず、アジア時間（ニューヨーク時間 20:00～00:00）とロンドン時間（ニューヨーク時間 02:00～05:00）の高値と安値に印を付けます。ニューヨーク時間帯が始まる前まで触れられていないものだけを、「まだ残っている流動性」とみなします。
-2. ニューヨーク時間帯の中（デフォルトは 09:30～11:00）で、足のヒゲがそれらの高値か安値のどれかを突き刺したら「スイープ」とし、スイープのあとの最高値または最安値（極値）をずっと記録します。
-3. スイープのあと数本以内に、ある足の終値が、極値の直前にある最も近いスイングポイントを、スイープと反対の方向に抜けたら（たとえば上側が掃かれたあと、終値が直前のスイング安値を割り込んだ）、「市場構造の転換を確認」とします。スイングポイントは、その右側の足がすべて確定してから使うため、その後の価格を覗くことはありません。
-4. 確認後、この急な動きの押し・戻りの位置（デフォルトは半分）に指値注文を置き、価格が戻ってきたら約定します。ストップロスはスイープの極値の外側に少し余裕を足して置き、テイクプロフィットは「ストップロスの固定倍数（デフォルトは 2 倍）」か「反対側のアジア／ロンドンの高値・安値」（ストップロスの少なくとも 1 倍の距離が必要）から選べます。
-5. 毎日その日の最初の確認だけを処理し、最大 1 回だけ取引します。注文が長く約定しないとき、または約定する前に価格が先にテイクプロフィットの位置まで行ってしまったときは、自動的に取り消します。指定した時刻（デフォルトはニューヨーク 15:55）にすべて決済し、決済時刻は、スイープを探し始める時刻より遅く設定する必要があります。すべての判断は確定した足だけで行い、距離は ATR で換算し、ゴールド、指数、FX、暗号資産 CFD で使えます。EA を再起動したときも、まずその日の注文履歴を調べるため、注文が重複することはありません。</small></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="XAUUSD NAS100 US500"><a class="row" href="s/x1.html"><span class="tag SMC">SMC 流動性</span><span class="nm">重要な価格帯のスイープ＋反転ギャップ（IFVG）の確認<small>ニューヨーク時間 09:30～11:00 にだけエントリーし、1 日最大 2 回で、11:30 にすべて決済します。1 分足が確定するたびに 1 回処理します。
-1. 方向を決める（デフォルト）：日足、4 時間足、1 時間足のギャップ（フェアバリューギャップ）を見ます（15 分足は設定で追加できます）。各時間足で、すでにテスト済みの直近のギャップを 1 つ取り、守られていればギャップの方向に +1、終値で抜けられていれば -1 とします。合計が +2 以上なら買いだけ、-2 以下なら売りだけで、それ以外は取引しません。1 時間足の EMA200 で方向を決めるように変更することもでき、これは別のバージョンで、2 つのバージョンは別々にテストできます。
-2. 急な動き：1 分足を 180 本さかのぼって最安値を取り、その最安値より前の最高値を取ります。最高値から最安値までの区間が急な動きです。売りのときは価格を上下反転させて、同じロジックで計算します。
-3. 反転ギャップ：急な動きの中で、5 分、3 分、2 分、1 分の順に反対方向のギャップを探し（買いなら弱気のギャップを探します：bar[i] の高値が bar[i-2] の安値より低い）、最も上位の時間足のものを使います。同じ時間足で確定したばかりの足の終値が、ギャップの上端を初めて抜けたら、次の足の始値で成行でエントリーします。抜けたのがもっと前の足であれば、追いかけません。
-4. 重要な価格帯：急な動きが始まる前からすでに存在していて、まだ埋まっていない位置で、急な動きの安値が触れている必要があります。3 種類すべて、設定で個別にオン・オフできます。3 分～4 時間足のギャップ、15 分足と 1 時間足の前の安値・高値（左右各 2 本）、15 分足と 1 時間足の長いヒゲの拒否足（ヒゲが実体の 2 倍以上で、かつ ATR の 0.5 倍以上）。
-5. ストップロス：急な動きの極値の外側 0.1 倍 ATR(14) に置き、ATR は反転ギャップの時間足のものを使い、最低 1 ティックです。テイクプロフィット：上側で最も近く、まだ掃かれていない 1 時間足のスイング高値（売りなら下側のスイング安値）です。距離がストップロスの 1.5 倍に満たなければ取引せず、3 倍を超えるなら 3 倍で止めます。
-6. 重複の防止：同じ急な動きは 1 回しか処理せず、1 日の取引回数と、この急な動きですでにエントリーしたかどうかは、どちらもブローカーの約定履歴から確認するので、EA を再起動しても注文が重複しません。この戦略は待機注文を使わず、残っている待機注文があればそのまま取り消します。</small></span><span class="tf">M1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="NAS100 US500"><a class="row" href="s/y1.html"><span class="tag SMC">SMC 流動性</span><span class="nm">セッションの高値・安値スイープ＋構造の確認<small>- まず今日見る高値と安値に印を付けます。アジア時間、ロンドン時間、前営業日の高値と安値、それに直近の 1 時間足・4 時間足のスイング高値と安値です。まだ価格が触れていない水準だけを数えます。
-- ニューヨーク時間 09:30 以降、価格が上の高値に触れたら売りを、下の安値に触れたら買いを準備します（ヒゲでの接触も含む）。比較用の指数（デフォルトは S&amp;P の US500）を設定でき、2 つの銘柄のどちらかがスイープされれば成立とみなします。
-- 5 分足での確認：スイープの後、5 分足が直近のスイングポイントを越えて確定する（構造ブレイク）か、同じ方向のギャップを越えて確定する（ギャップ反転）必要があります。比較指数を使う場合は、両方が同じ方向で確認できることと、10:30 までに完了していることが条件で、満たさなければその日は取引しません。
-- 押し待ち：価格がこの値動きの半分（均衡点）か、5 分足のギャップまで戻るのを待ちます。
-- 1 分足でのエントリー：押しの方向への構造ブレイクが 1 回、続いて元の方向への構造ブレイクが 1 回出たら、次の足の始値で成行エントリーします。エントリー前に価格がスイープの極値を超えた場合は、このシグナルは無効です。
-- ストップロスは、2 回の構造ブレイクの間の最高値（買いは最安値）の外側に置きます。ストップロスが近すぎる場合は取引しません。
-- テイクプロフィットは、反対側で最も近い、まだ触れられていない高値か安値で、ストップロス幅の 1 倍以上離れている必要があり、見つからなければ取引しません。分割決済をオンにできます。第 1 目標で半分を決済し、残りのストップロスをエントリー価格に移して、第 2 目標を狙います。
-- 1 時間足のトレンドフィルターをオンにすると、1 時間足の構造と同じ方向の取引だけを行います。
-- 1 日最大 1 回で、ニューヨーク 16:00 までに決済されなければ手仕舞いし、持ち越しはしません。チャートには各高値・安値、スイープの位置、確認線、均衡点、エントリー、ストップロス、テイクプロフィットが描かれます。</small></span><span class="tf">M1（M5、H1、H4も参照）</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="NAS100 US500 XAUUSD EURUSD GBPUSD"><a class="row" href="s/y2.html"><span class="tag SMC">SMC 流動性</span><span class="nm">ニューヨーク 10 時の時間帯ギャップ＋スイープ後の変位ギャップ<small>最初に流動性のラインを何本か描きます。前営業日の高値と安値、アジア時間の高値と安値、ロンドン時間の高値と安値です。足がまだ触れられていない高値を超える（または安値を割る）と「スイープ」とみなします。モードは 2 つあり、設定でどちらかを選びます。
-モード 1「ニューヨーク 10 時の時間帯ギャップ」（デフォルト）：ニューヨーク 08:30 から、直近でどちら側がスイープされたかを見ます。下側がスイープされたら買いだけ、上側がスイープされたら売りだけを探します。10:00～11:00 の間に、スイープ後に最初に出る同方向の 3 本足のギャップ（3 本とも時間帯の中で確定済み）を探し、ギャップの手前側（ギャップの半分に変更可）に指値注文を置きます。ストップロスはその 3 本の最安値または最高値に置きます。毎日、最初のギャップだけを見て、11:00 までに約定しなければ注文を取り消します。
-モード 2「スイープ＋構造転換＋変位ギャップ」：ニューヨーク 08:30～11:00（ロンドン 02:00～05:00 を追加可）で、まずスイープを待ちます。スイープ後も同じ方向に進み続けたら極値を更新し、ストップロスはこの極値に置きます。その後、数本の足のうちに、スイープ前の直近の短期の転換点を終値で突破する必要があり（構造転換）、その急な動きの中から、最新でまだ触れられていない同方向のギャップに指値注文を置きます。時間帯ごとに最大 1 回で、時間帯が終わるまでに約定しなければ注文を取り消します。
-テイクプロフィットは 2 つのモードで共通です。方向上で最も近い、まだ触れられていない、ストップロス幅の 1 倍以上離れた流動性ライン（今日のニューヨーク 00:00 以降の最高値・最安値も含む）で、十分に遠い目標が見つからなければ取引しません。固定倍率のテイクプロフィットに変更することもできます。約定する前に価格がテイクプロフィットに先に届いた場合は、注文を取り消します。ニューヨーク 16:00 または営業日が変わるまでに決済されなければ手仕舞いし、持ち越しはしません。確定した足だけを使い、一度に持つのは 1 ポジションで、すべての取引にストップロスが付きます。EA を再起動すると、自分の出した注文を引き継ぎ、元のルールどおりに取り消します。チャートには流動性ライン、スイープの矢印、構造転換のライン、ギャップの枠、エントリー・ストップロス・テイクプロフィットのラインが描かれます。</small></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SMC" data-m="NAS100 US500"><a class="row" href="s/y3.html"><span class="tag SMC">SMC 流動性</span><span class="nm">指数の流動性スイープからの反転<small>ニューヨークの寄り付き後の 30 分間だけでエントリーを探し、1 日最大 1 回で、正午までに決済されなければすべて手仕舞いします。1 分足が確定するたびに 1 回処理します。
-1. 方向を決める：1 時間足と 4 時間足で直近に発生したギャップのイベントを見ます。新しい上昇ギャップが出たら買いだけ、新しい下落ギャップが出たら売りだけを行います。ギャップが終値で抜かれたら、方向は逆になります。方向のない日は取引しません。
-2. スイープの足取り：寄り付き後、価格はまず反対方向へひと走りして、片側のストップ注文を刈り取ることがよくあります。EA は直近の 1 分足の中から「先に最高値まで行き、その後に最安値まで下がった」区間を探し（売りは完全に逆）、最安値はニューヨークの寄り付きより後に出ている必要があります。
-3. 重要な水準：この最安値が、5 分足、15 分足、1 時間足、または 4 時間足の、まだ終値で抜かれていないギャップに触れている必要があり、触れていなければ取引しません。
-4. 反転の確認：この下落の中で、5 分足から 1 分足の順に反対方向のギャップを探し、あるもののうち最も上位の時間軸を使います。その時間軸の足が初めてギャップの反対側で確定したら、次の足の始値で成行エントリーします。
-5. ストップロスは最安値の足の実体の外側に置きます（ヒゲの外側に変更可）。ストップロスが小さすぎる場合や大きすぎる場合は見送ります。テイクプロフィットはデフォルトでストップロスと同じ幅で、近くのまだ触れられていないギャップや前の高値・安値を見るように変更することもできます。
-6. チャートには重要な水準、スイープの足取り、反転のギャップ、エントリー・ストップロス・テイクプロフィットのラインが描かれます。すべての取引にストップロスが付きます。</small></span><span class="tf">M1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="CPA" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/ch1.html"><span class="tag CPA">纏論＋プライスアクション</span><span class="nm">纏論（チャン理論）の中枢ブレイクアウト<small>足が確定するたびに、EA は直近の確定した足を使って値動きを整理し直します。
-・まず足の包含関係を処理します。ある足が別の足に完全に包まれたら統合します。上向きの動きのときは高値のうち高い方、下向きの動きのときは安値のうち低い方を取ります。
-・統合した足の上で、トップのフラクタル（頂分型）とボトムのフラクタル（底分型）を探します。頂と底は交互に現れ、間に十分な本数が空いて初めて 1 つの「筆」としてつながります。
-・連続する 3 本の筆が重なる範囲が「中枢」（ピボット）で、上端と下端があります。そのあとの筆がこの範囲にまだ触れているなら、中枢の延長とみなします。
-・第三類買い点（買い）：中枢を離れる筆で、足が終値で中枢の上端の上に定着し、続く押しの筆で、安値が上端より下に戻らなかったときです。押しの底分型が次の足で確認された瞬間に、成行で買います。第三類売り点（売り）は方向が逆です。確認の足を逃したら追いません。
-・ストップロスはデフォルトで押しの安値（売りなら戻りの高値）の外側に、ATR の余裕を少し足して置き、中枢の反対側の外側に変更することもできます。テイクプロフィットはストップロス距離の固定倍数で、自分で調整できます。ストップロスが近すぎる、または遠すぎるシグナルは見送ります。
-・中枢を離れるたびに 1 回しか取引せず、同じ方向への追加エントリーはしません。反対方向の第三類買い・売り点が出たら、決済してドテンすることも選べます（新しいシグナルが取引できると確認してから、古いポジションを決済します）。
-すべての距離は ATR と実際に形成された高値・安値で計算し、固定の価格やポイントはないため、ゴールド、指数、FX、暗号資産 CFD で使えます。</small></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="CPA" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/ch2.html"><span class="tag CPA">纏論＋プライスアクション</span><span class="nm">纏論（チャン理論）のダイバージェンス転換<small>これは纏論の簡略版で、「同じ方向に 2 回押して、2 回目はもう力が尽きている」転換点を捉えるためのものです。
-1. 区間の切り分け：MACD のヒストグラムで値動きを区間ごとに切ります。ここでの MACD のヒストグラムは「速い線と遅い線の差からシグナルラインを引いたもの」、つまり一般的なチャートソフトの赤と緑のバーです（MT5 標準の MACD が描くバーはこれではありません）。バーがゼロラインの上にあれば 1 区間、下にあれば 1 区間とし、短すぎる区間はノイズとして前の区間に統合します。
-2. ダイバージェンスを探す：直近の同じ方向の 2 つの区間で、後ろの区間の価格が高値（または安値）を更新したのに、MACD のヒストグラムの力が前の区間より、設定した割合以下に弱くなっていたら、ダイバージェンスとみなします。力はデフォルトでは区間全体の面積で比べ、最も長いバーで比べるように変更することもできます。
-3. 確認を待つ：価格が新しい極値で反対方向のフラクタルを作ってからエントリーします（頂分型＝真ん中の足の高値と安値がどちらも左右の足より高い。底分型はその逆）。フラクタルの足がちょうど 2 つ目の区間の極値であり、さらに右側の足が確定して確認される必要があります。確定した足だけを見て、次の足の始値で成行エントリーします。
-4. ストップロス：2 つ目の区間の極値の外側に、小さな ATR の余裕を足して置きます。ストップロスが近すぎる場合は、自動的に最小距離まで広げます。
-5. テイクプロフィット：目標は 2 つの区間の間の中枢に戻ることです。デフォルトは中枢の中間（1 つ目の区間の極値と押しの極値の中間点）で、中枢の反対側の端に変更することもできます。目標までの距離が、設定したストップロスの倍数以上必要で、足りなければ取引しません。価格がすでに目標まで行っている場合も取引しません。
-6. 反対方向のポジションを持っていて、新しいダイバージェンスのシグナルが完全に条件を満たしているときは、まず古いポジションを決済してからドテンします。新しいシグナルが条件を満たさなければ、古いポジションには手を付けません。同じ値動きでは 1 回しか取引せず、EA を再起動したときも取引履歴を調べるので、注文が重複することはありません。
-距離は ATR と実際の高値・安値で計算し、ゴールド、指数、FX、暗号資産 CFD で使えます。</small></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="CPA" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/pa1.html"><span class="tag CPA">纏論＋プライスアクション</span><span class="nm">重要な価格帯での長いヒゲの拒否（ピンバー）<small>足が確定するたびに、確定したばかりの足が「長いヒゲの拒否足（ピンバー）」かどうかを確認します。拒否する方向のヒゲが実体よりはっきり長く（デフォルトは少なくとも 2 倍、調整可能）、反対側のヒゲよりも長く、終値が足の反対側の端の 3 分の 1 以内に収まり、さらに足全体の高値と安値の差が小さすぎないこと（ATR で測定）が条件です。次に、ヒゲが重要な価格帯の付近に触れたことを確認します。重要な価格帯は 2 種類あります。拒否足のある日の前日の高値または安値と、直近で確認済みのスイング高値または安値です。実体全体も重要な価格帯の反対側にある必要があります。たとえば強気の拒否足なら、下ヒゲが重要な価格帯に触れ、始値と終値がどちらも重要な価格帯の上にあることです。最後に、上位の時間足と同じ方向の取引だけを行います。デフォルトでは 4 時間足の指数移動平均線を見て、上位の時間足の終値が移動平均線の上にあるときだけ買い、下にあるときだけ売りです。条件がすべてそろったら、次の足の始値で成行でエントリーします。ストップロスはヒゲの外側に、ATR の余裕を少し足して置き、テイクプロフィットはストップロス距離の固定倍数で、自分で調整できます。一度に保有するのは 1 つだけで、すべてのトレードにストップロスが付きます。デフォルトは 15 分足です。ゴールド、指数、FX、暗号資産 CFD で使えます。距離はすべて ATR と足そのものから換算しているためです。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="CPA" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/pa2.html"><span class="tag CPA">纏論＋プライスアクション</span><span class="nm">移動平均線への押しでの包み足（エンゴルフィング）<small>まず大きなトレンドを見ます。EMA50 が EMA200 の上にあれば買いだけ、下にあれば売りだけを探します。価格が EMA20 の付近まで押してくるのを待ち（包み足とその前の数本のうち 1 本が EMA20 に触れればよく、ATR の距離を少し許容します）、続いてトレンド方向の包み足が出ます。直前の足は反対方向の足で、この足の実体が直前の足の実体を完全に包み込み、かつより大きく、EMA20 のトレンド側で確定している必要があります。条件は足が確定したあとで確認し、次の足の始値で成行でエントリーします。ストップロスは包み足（包まれた足を含む）の安値または高値の外側に、小さな ATR の余裕を足して置き、テイクプロフィットはストップロス距離の固定倍数です（パラメータで調整可能）。一度に保有するのは 1 つだけで、包み足が長すぎてストップロスが遠すぎるシグナルは見送ります。距離はすべて ATR と足の高値・安値で計算し、ゴールド、指数、FX、暗号資産 CFD で使えます。</small></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="CPA" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/pa3.html"><span class="tag CPA">纏論＋プライスアクション</span><span class="nm">インサイドバー・ブレイクアウト<small>1. パターンを探す：まず「親足（マザーバー）」が出て、そのあとに 1～3 本の「インサイドバー」が続きます。インサイドバーとは、高値と安値が親足の範囲を超えていない足のことで、相場が一時的に収縮していることを示します。確定した足だけで判断します。
-2. トレンドを見る：親足の時点で EMA50 を見ます。終値が EMA の上にあり、EMA も上向きなら買いだけ、2 つの条件がどちらも逆なら売りだけで、方向が不明なら取引しません。このフィルターはオフにでき、オフにすると上下の両側に注文を置きます。
-3. ブレイクアウト注文を置く：買いの注文は親足の高値より少し上に、売りの注文は親足の安値より少し下に置きます。外側に足す距離は ATR で計算するので、ゴールド、指数、暗号資産で使えます。親足が小さすぎる、または大きすぎる（ATR と比べて）パターンは見送ります。
-4. ストップロスとテイクプロフィット：ストップロスは親足の反対側の端に置くか、親足の中間点に置くかを選べます（ストップロスは小さくなります）。テイクプロフィットはデフォルトでストップロス距離の 2 倍です。
-5. 取り消すとき：
-- そのあと、足が親足の外側で確定したら（反対方向に出て確定すればブレイクアウトの失敗で、ブレイクアウト方向に出て確定しても注文価格に触れていない場合は同じ扱い）、このパターンは終了し、注文を取り消します。
-- 最後のインサイドバーのあと、設定した本数（デフォルトは 3 本）が過ぎてもブレイクアウトしなければ、同様に取り消します。
-- 両側に注文があるときは、片方が約定したらもう片方を取り消します。
-- 始値の窓開けがテイクプロフィットの価格を一気に飛び越えたときは、追いかけません。
-6. 1 つのパターンでは 1 回だけ取引し、ストップロスやテイクプロフィットのあとは再エントリーしません。EA を再起動したときは、まず既存のポジション、注文、約定履歴を確認するので、注文が重複することはありません。</small></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="CPA" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/pa4.html"><span class="tag CPA">纏論＋プライスアクション</span><span class="nm">だましのブレイクアウトのインサイドバー<small>まず「親足」を探し、そのすぐあとに高値も安値も親足の範囲内にある「インサイドバー」が続きます。その後、設定した本数以内に、ある足がインサイドバーの片側だけを抜けたあと、終値がまた親足の範囲内に戻ってきたら（インサイドバーの範囲内に戻ることを必須にする設定もでき、条件がより厳しくなります）、だましのブレイクアウトと判定します。EA は次の足の始値で、だましの反対方向に成行でエントリーします。上向きのだましなら売り、下向きのだましなら買いです。ストップロスはだましのブレイクアウトとなった足の最高値（または最安値）の外側に、ATR で計算した小さな余裕を足して置きます。テイクプロフィットは親足の反対側の端を目標にしますが、ストップロス距離の最小倍数と最大倍数の間に制限されます（倍数は調整可能）。親足の幅が小さすぎる場合は取引しません。また EMA の順張りフィルターをオンにして、移動平均線の方向に沿ったシグナルだけを取引することもできます。確定した足だけで判断し、一度に保有するのは 1 つだけで、EA を再起動したあとは約定履歴を調べるので、同じシグナルを 2 回取引することはありません。距離はすべて ATR と足の高値・安値で計算し、ゴールド、指数、FX、暗号資産 CFD で使えます。</small></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="CPA" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/y5.html"><span class="tag CPA">纏論＋プライスアクション</span><span class="nm">チャン理論（纏論）の完全な構造（筆、線分、中枢、3 種類の売買ポイント）<small>足が確定するたびに、EA が新しい足を加えて、チャン理論の構造を 1 段階ずつ整理し、チャートに描きます。
-・足の包含処理：1 本の足が別の足に完全に包まれたときは、合併します。上昇中は「高値のうち高いほう」、下落中は「安値のうち低いほう」を取ります。
-・合併した足から、頂の分型と底の分型を探します。頂と底は交互に出る必要があり、その間に独立した足が少なくとも 1 本あり、終点がその筆の中で最も高い（低い）場所であって初めて、つながって 1 つの「筆」になります。最新の筆でさらに高い頂や低い底が出たら、終点がそれに合わせて延びます。
-・線分：特徴序列を使って線分がどこで終わるかを判断し、ギャップがある場合とない場合を分けて処理します。線分はチャートに描いて見せるだけで、注文には影響しません。
-・中枢：連続する 3 本の筆が重なる区間で、上限 ZG と下限 ZD があります。その後の筆がこの区間に触れていれば、すべて中枢の延長とみなします。
-・売買ポイント（設定で 1 種類を選んで注文します。ほかの種類も同じようにチャートに表示されます）：
-　第 3 種の買い／売り：中枢が残っているときに、最新の筆が中枢を離れ、押しの安値が上限より下に戻らなかった場合（売りは逆）。
-　第 1 種の買い／売り：最新の筆が中枢の新しい安値（新しい高値）を付けたものの、この筆の MACD の面積が、中枢に入った筆より小さく、勢いが弱まっている場合（ダイバージェンス）。
-　第 2 種の買い／売り：第 1 種の買いの後、最初の押しで、安値が第 1 種の買いの安値を割らなかった場合（売りは逆）。
-　トレンドのダイバージェンスによる第 1 種の買い／売り：第 1 種と同じですが、その前に同じ方向で重ならない中枢が 2 つ出ている必要があります。
-・シグナルは確定したばかりの足に出て、次の価格で成行エントリーします。ストップロスは構造ポイントの外側に ATR の余裕を少し加えて置き、近すぎる場合は最小の距離まで広げます。テイクプロフィットはストップロス幅の固定倍率（デフォルトは 2 倍）で、自分で調整できます。
-・一度に持つのは 1 ポジションだけで、同じ方向への買い増しはしません。反対方向の同じ種類のシグナルが出たときは、決済して反転（ドテン）するかどうかを選べます。注文をオフにして、構造だけをチャートに描いて見ることもできます。
-すべての距離は ATR と実際に出た高値・安値から計算し、固定の価格は使わないので、ゴールド、株価指数、FX、暗号資産の CFD のすべてで使えます。</small></span><span class="tf">M30</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="REV" data-m="XAUUSD NAS100 US500 DAX NIKKEI BTC ETH"><a class="row" href="s/e5.html"><span class="tag REV">反転と平均回帰</span><span class="nm">RSI(2) 平均回帰<small>足が確定するたびに確認します。終値が 200 移動平均線の上にあり、2 期間の RSI が極端に低く落ちた（デフォルトは 5 未満）場合、大きなトレンドは上向きだが短期的に深く下げたことを意味するので、次の足の始値で買います。売りはその鏡像で、デフォルトではオフです。エントリーと同時に、ATR の倍数の保護ストップロスを置きます。終値が 5 移動平均線の上に戻ったら決済し（RSI が 70 以上に回復したら決済するように変更することもできます）、設定した本数を超えて保有した場合も決済します。決済に失敗したときは自動的に再試行します。</small></span><span class="tf">D1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="REV" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY"><a class="row" href="s/e8.html"><span class="tag REV">反転と平均回帰</span><span class="nm">ボリンジャーバンド・タッチの平均回帰<small>足が確定するたびに確認します。終値が下のバンドの外に出たら買い、上のバンドの外に出たら売りです（ヒゲがバンドに触れたら有効とするよう変更したり、RSI フィルターを加えたりすることもできます）。ストップロスは「シグナルの足の高値・安値」と「バンド」のうち、より外側の方に置き、そこからさらに ATR の距離だけ外側に置きます。デフォルトでは、価格がミドルバンドに戻ったときに決済します（エントリー時に、その時点のミドルバンドにテイクプロフィットを置き、その後に足が終値でミドルバンドを越えたときも決済します）。固定倍数のテイクプロフィットに変更することもでき、長く保有してもミドルバンドに戻らない場合は自動的に決済します。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="REV" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e9.html"><span class="tag REV">反転と平均回帰</span><span class="nm">クラシック・ピボットポイント R1/S1 の反発またはブレイクアウト<small>毎日、前日の高値、安値、終値から、中心の PP と上下 2 本のライン R1、S1 を計算します。デフォルトの反発モードでは、足が確定したあと、S1 に触れて陽線で線の上に戻れば買い、R1 に触れて陰線で線の下に戻れば売りです。ストップロスは線に触れた足の極値の外側に置き、目標は中心の PP への戻りです。ブレイクアウトモードに変更することもでき、終値で R1 を抜けたら買い、S1 を割り込んだら売りです（デフォルトでは、出来高が直近 20 本の平均より大きいことを要求）。目標は次のライン R2／S2 で、ストップロスはブレイクされたラインの反対側に置きます。一度に保有するのは 1 つだけで、同じ方向では 1 日最大 1 回エントリーします。デフォルトではニューヨーク時間 16:45 に、まだ決済されていないポジションを決済し、その時間帯にレートがなければ、日付が変わったあとの最初のレートで前日に持ち越したポジションを決済します。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="REV" data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a class="row" href="s/e10.html"><span class="tag REV">反転と平均回帰</span><span class="nm">カマリラ・ピボットの反発とブレイクアウト<small>毎日、前日の最高値、最安値、終値から、上下 4 本のライン（内側の H3／L3、外側の H4／L4）を計算します。足が確定したとき、価格が H3 に触れて下に戻れば売り、L3 に触れて上に戻れば買いで、ストップロスは H4／L4 の外側に置き、テイクプロフィットは中心線（前日の終値）に置きます。終値がちょうど H4 の上に出たら買い、ちょうど L4 を割り込んだら売りで、ストップロスは H3／L3 に戻して置き、テイクプロフィットはストップロス距離の固定倍数です。別の流派のやり方に変更することもでき、H4／L4 を極端な位置とみなして、触れて戻ったら反対方向に入り、ストップロスはその足の高値または安値の外側に置き、テイクプロフィットは中心線への戻りとします。一度に保有するのは 1 つだけで、毎日の取引回数に上限があり（再起動しても同じように数えます）、デフォルトではニューヨークの日付切り替えの前にポジションを決済します。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="REV" data-m="XAUUSD XAGUSD DAX EURUSD GBPUSD"><a class="row" href="s/e12.html"><span class="tag REV">反転と平均回帰</span><span class="nm">アジアレンジのロンドンでのだましのブレイクアウト後の逆張り<small>まず、ロンドン時間の午前 0 時から 8 時まで（アジア時間）の最高値と最安値を記録します。ロンドン寄り付き後、ある足がレンジの外で確定し、次の足がまたレンジの中で確定したら、だましのブレイクアウトとみなして反対方向に取引します。デフォルトではレンジの中間点に注文を置き、価格が中間点に戻って初めてエントリーします（価格がすでに中間点を越えていれば、そのまま成行でエントリー）。また、戻ったらすぐ成行でエントリーするように変更することもできます。ストップロスはだましのブレイクアウトの値動きの最高値（または最安値）の外側に置き、テイクプロフィットはストップロス距離の固定倍数です。ロンドンの午後の設定した時刻までに決済されていなければすべて決済し、約定していない注文も取り消します。</small></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="REV" data-m="EURUSD GBPUSD"><a class="row" href="s/m4.html"><span class="tag REV">反転と平均回帰</span><span class="nm">ロンドン 4 時のフィキシング後の反転<small>ロンドン 16:00 の FX フィキシングの後、フィキシング前の 35 分間の動きと逆方向に取引します。ストップロスはその区間の最高値（安値）の外側に置き、テイクプロフィットはストップロスの 1 倍で、17:30 までに決済されなければ手仕舞いします。</small></span><span class="tf">M1（ボラティリティは H1 の ATR を使用）</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="REV" data-m="WTI"><a class="row" href="s/m5.html"><span class="tag REV">反転と平均回帰</span><span class="nm">原油在庫の発表後の逆張り（戻り狙い）<small>毎週水曜日のニューヨーク 10:30 に、米国が原油在庫（EIA）を発表します。発表後 30 分で価格が大きく動いた場合（ATR の 2 倍超）、11:00 に反対方向でエントリーし、その動きの半分が戻ることを狙います。ストップロスは飛び出した最高値（安値）の外側に置き、14:30 の清算前に決済します。</small></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="REV" data-m="BTC"><a class="row" href="s/m6.html"><span class="tag REV">反転と平均回帰</span><span class="nm">ビットコインの週末ギャップの埋め戻し<small>ビットコインが週末に 0.5% を超えて動いたら、日曜日のニューヨーク 18:00 に反対方向でエントリーし、目標は金曜日のニューヨーク 17:00 の価格に戻ることです。ストップロスはギャップの大きさと同じで、遅くとも水曜日のニューヨーク 17:00 には決済します。</small></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SCP" data-m="XAUUSD NAS100 US500"><a class="row" href="s/x4.html"><span class="tag SCP">スキャルピング</span><span class="nm">ニューヨーク寄り付き VWAP 押しのスキャルピング<small>- 方向：ニューヨーク 09:30 の寄り付きから VWAP を計算し直します（ティックの出来高がなければ、寄り付き後の平均価格で代用します）。09:35 の時点で、終値が基準線の上にあり、かつ 5 分足の EMA9 &gt; EMA21 なら買いだけ、逆なら売りだけで、2 つが一致しなければその日は取引しません。
-- 押し：1～5 分足の値幅が基準線または EMA20 の許容ゾーン（0.1 倍 ATR）に触れていて、終値がなお基準線の正しい側にあること。
-- エントリー：押しの足の外側にブレイクアウト注文を置き、足 1 本の間だけ残します。
-- ストップロス：押しの足の外側にさらに 0.3 倍 ATR を足し、最低 1 倍 ATR。
-- テイクプロフィット：1.5R または寄り付き後の高値（安値）のうち、近い方。高値（安値）まで 1R に満たなければ取引しません。これはオフにできます。
-- 時間：09:35～11:00 にエントリーし、11:30 にすべて決済します。
-- 1 日の制限：最大 3 回、2 回負けたら停止し、口座の履歴から数えます。
-- スプレッドのチェック：スプレッドがストップロスの 0.15 倍より大きい、またはストップロスがスプレッドの 3 倍に満たない場合は取引しません。
-- ニュース：米ドル関連の重要ニュースの前後 10 分間はエントリーしません。バックテストでは機能しません。</small></span><span class="tf">M1</span><span class="go" aria-hidden="true"></span></a></li>
-      <li data-g="SCP" data-m="XAUUSD EURUSD GBPUSD"><a class="row" href="s/x5.html"><span class="tag SCP">スキャルピング</span><span class="nm">ロンドン寄り付きのレンジ・ブレイクアウトのモメンタム・スキャルピング<small>要約：アジアのレンジ → ロンドン寄り付き後の最初の終値でのブレイクアウト → モメンタムが十分に強ければ次の足の始値でエントリー、1 日最大 1 回。
-
-1. アジアのレンジ：ロンドン時間 00:00～07:00 の最高値と最安値。レンジの高さが日足 ATR(14) の 0.5～1.5 倍の間にあるときだけ取引します。
-2. シグナルを探す：ロンドン 07:00～09:30 の間に、その日最初にレンジを 0.1 倍 ATR 超えて確定する足を探します。ここでの ATR は、その足が確定した時点の値を使います。
-3. モメンタムの条件：この足の実体が全体の長さの 60% 以上で、全体の長さが 1 倍 ATR 以上、実体の方向がブレイクアウトの方向と一致していること。最初のブレイクアウトの足のモメンタムが足りなければ、その日は取引しません。
-4. エントリー：シグナルの足の次の足が始まったらすぐに成行でエントリーし、逃した場合は追いません。
-5. ストップロス：1.5 倍 ATR とレンジの中間点のうち、エントリー価格に近い方。
-6. 決済：デフォルトは固定 1.5R のテイクプロフィットで、「1R で建値に移し、その後は 1 倍 ATR で追従」を選ぶこともできます。ロンドン 12:00 にすべて決済します。
-7. 注文を止める条件：スプレッドが 0.25 倍 ATR を超えたら取引せず、ストップロスがスプレッドの 3 倍に満たない場合も取引しません。約定履歴を調べるので、EA を再起動してもその日は再びエントリーしません。</small></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
-    </ul>
-    <p class="note">これらは売買手法を自動化するツールであり、利益を保証するものではなく、元本をすべて失う可能性もあります。どの手法にも苦手な相場があります。たとえばトレンド戦略はレンジ相場で小さな損失が続き、反転戦略は一方向に大きく動く相場で損切りが続きます。購読後は、まずデモ口座でしばらく動かしてから、どの手法をどれくらいのロット数で使うか決めることをおすすめします。</p>
+    <figure class="chart">
+      <svg viewBox="0 0 520 330" role="img" aria-labelledby="chartCap"><line x1="0" x2="520" y1="14.0" y2="14.0" class="gl" stroke-width="1"/><line x1="0" x2="520" y1="89.5" y2="89.5" class="gl" stroke-width="1"/><line x1="0" x2="520" y1="165.0" y2="165.0" class="gl" stroke-width="1"/><line x1="0" x2="520" y1="240.5" y2="240.5" class="gl" stroke-width="1"/><line x1="0" x2="520" y1="316.0" y2="316.0" class="gl" stroke-width="1"/><rect class="lvl box" style="animation-delay:.2s" x="55.6" y="184.2" width="205.4" height="82.1" rx="4"/><g class="cdl" style="animation-delay:0.00s"><line x1="15.7" x2="15.7" y1="220.2" y2="247.5" class="d" stroke-width="1.4"/><rect class="d" x="12.3" y="227.2" width="6.8" height="15.5" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.04s"><line x1="27.1" x2="27.1" y1="229.3" y2="257.7" class="d" stroke-width="1.4"/><rect class="d" x="23.7" y="242.7" width="6.8" height="8.7" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.09s"><line x1="38.5" x2="38.5" y1="235.1" y2="258.7" class="u" stroke-width="1.4"/><rect class="u" x="35.1" y="242.4" width="6.8" height="9.0" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.14s"><line x1="49.9" x2="49.9" y1="239.0" y2="254.9" class="d" stroke-width="1.4"/><rect class="d" x="46.5" y="242.4" width="6.8" height="1.5" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.18s"><line x1="61.4" x2="61.4" y1="237.9" y2="258.3" class="d" stroke-width="1.4"/><rect class="d" x="57.9" y="243.8" width="6.8" height="5.3" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.22s"><line x1="72.8" x2="72.8" y1="225.4" y2="250.5" class="u" stroke-width="1.4"/><rect class="u" x="69.3" y="231.3" width="6.8" height="17.8" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.27s"><line x1="84.2" x2="84.2" y1="219.9" y2="247.8" class="d" stroke-width="1.4"/><rect class="d" x="80.8" y="231.3" width="6.8" height="7.3" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.32s"><line x1="95.6" x2="95.6" y1="225.5" y2="242.3" class="u" stroke-width="1.4"/><rect class="u" x="92.2" y="232.9" width="6.8" height="5.7" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.36s"><line x1="107.0" x2="107.0" y1="220.6" y2="237.1" class="d" stroke-width="1.4"/><rect class="d" x="103.6" y="232.9" width="6.8" height="3.9" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.40s"><line x1="118.4" x2="118.4" y1="227.9" y2="254.1" class="d" stroke-width="1.4"/><rect class="d" x="115.0" y="236.9" width="6.8" height="6.1" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.45s"><line x1="129.8" x2="129.8" y1="237.0" y2="266.3" class="d" stroke-width="1.4"/><rect class="d" x="126.4" y="243.0" width="6.8" height="9.6" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.49s"><line x1="141.2" x2="141.2" y1="241.5" y2="262.0" class="u" stroke-width="1.4"/><rect class="u" x="137.8" y="243.0" width="6.8" height="9.6" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.54s"><line x1="152.6" x2="152.6" y1="218.2" y2="257.0" class="u" stroke-width="1.4"/><rect class="u" x="149.2" y="223.2" width="6.8" height="19.8" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.58s"><line x1="164.1" x2="164.1" y1="212.1" y2="252.1" class="d" stroke-width="1.4"/><rect class="d" x="160.6" y="223.2" width="6.8" height="16.3" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.63s"><line x1="175.5" x2="175.5" y1="216.8" y2="242.1" class="u" stroke-width="1.4"/><rect class="u" x="172.0" y="221.3" width="6.8" height="18.3" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.67s"><line x1="186.9" x2="186.9" y1="199.3" y2="232.6" class="u" stroke-width="1.4"/><rect class="u" x="183.5" y="214.0" width="6.8" height="7.2" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.72s"><line x1="198.3" x2="198.3" y1="190.7" y2="220.7" class="u" stroke-width="1.4"/><rect class="u" x="194.9" y="203.1" width="6.8" height="10.9" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.77s"><line x1="209.7" x2="209.7" y1="193.6" y2="219.5" class="d" stroke-width="1.4"/><rect class="d" x="206.3" y="203.1" width="6.8" height="16.0" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.81s"><line x1="221.1" x2="221.1" y1="195.0" y2="224.6" class="u" stroke-width="1.4"/><rect class="u" x="217.7" y="207.9" width="6.8" height="11.2" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.85s"><line x1="232.5" x2="232.5" y1="203.0" y2="218.3" class="u" stroke-width="1.4"/><rect class="u" x="229.1" y="203.0" width="6.8" height="4.9" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.90s"><line x1="243.9" x2="243.9" y1="189.0" y2="213.6" class="u" stroke-width="1.4"/><rect class="u" x="240.5" y="197.5" width="6.8" height="5.6" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.94s"><line x1="255.4" x2="255.4" y1="184.2" y2="214.3" class="d" stroke-width="1.4"/><rect class="d" x="251.9" y="197.5" width="6.8" height="10.1" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:0.99s"><line x1="266.8" x2="266.8" y1="164.6" y2="214.2" class="u" stroke-width="1.4"/><rect class="u" x="263.3" y="180.0" width="6.8" height="27.5" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.03s"><line x1="278.2" x2="278.2" y1="147.3" y2="183.5" class="u" stroke-width="1.4"/><rect class="u" x="274.8" y="155.2" width="6.8" height="24.8" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.08s"><line x1="289.6" x2="289.6" y1="154.4" y2="169.8" class="d" stroke-width="1.4"/><rect class="d" x="286.2" y="155.2" width="6.8" height="1.7" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.13s"><line x1="301.0" x2="301.0" y1="151.5" y2="165.8" class="d" stroke-width="1.4"/><rect class="d" x="297.6" y="156.9" width="6.8" height="1.5" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.17s"><line x1="312.4" x2="312.4" y1="144.0" y2="158.9" class="u" stroke-width="1.4"/><rect class="u" x="309.0" y="151.3" width="6.8" height="5.9" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.21s"><line x1="323.8" x2="323.8" y1="142.6" y2="160.2" class="u" stroke-width="1.4"/><rect class="u" x="320.4" y="145.3" width="6.8" height="6.0" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.26s"><line x1="335.2" x2="335.2" y1="121.0" y2="146.9" class="u" stroke-width="1.4"/><rect class="u" x="331.8" y="135.4" width="6.8" height="10.0" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.30s"><line x1="346.6" x2="346.6" y1="100.0" y2="147.4" class="u" stroke-width="1.4"/><rect class="u" x="343.2" y="115.4" width="6.8" height="20.0" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.35s"><line x1="358.1" x2="358.1" y1="99.4" y2="128.8" class="u" stroke-width="1.4"/><rect class="u" x="354.6" y="105.1" width="6.8" height="10.3" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.40s"><line x1="369.5" x2="369.5" y1="85.1" y2="109.8" class="u" stroke-width="1.4"/><rect class="u" x="366.0" y="92.9" width="6.8" height="12.2" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.44s"><line x1="380.9" x2="380.9" y1="79.4" y2="107.8" class="u" stroke-width="1.4"/><rect class="u" x="377.5" y="83.3" width="6.8" height="9.6" rx="1" stroke-width="1.2"/></g><g class="cdl" style="animation-delay:1.48s"><line x1="392.3" x2="392.3" y1="58.8" y2="85.6" class="u" stroke-width="1.4"/><rect class="u" x="388.9" y="72.9" width="6.8" height="10.4" rx="1" stroke-width="1.2"/></g><g class="lvl" style="animation-delay:1.68s"><line x1="55.6" x2="516" y1="181.1" y2="181.1" class="ent" stroke-width="1.6" stroke-dasharray="5 4"/><text x="514" y="174.1" text-anchor="end" font-size="13" class="t-ent" font-weight="600">ブレイクアウト注文</text></g><g class="lvl" style="animation-delay:1.93s"><line x1="55.6" x2="516" y1="269.4" y2="269.4" class="stp" stroke-width="1.6"/><text x="514" y="286.4" text-anchor="end" font-size="13" class="t-stp" font-weight="600">ストップロス</text></g><g class="lvl" style="animation-delay:2.18s"><line x1="55.6" x2="516" y1="39.9" y2="39.9" class="tgt" stroke-width="1.6" stroke-dasharray="5 4"/><text x="514" y="32.9" text-anchor="end" font-size="13" class="t-tgt" font-weight="600">テイクプロフィット</text></g><text class="lvl t-rng" style="animation-delay:.3s" x="61.4" y="286.4" font-size="12">レンジ</text></svg>
+      <figcaption id="chartCap">イメージ図：レンジ形成後にブレイクアウトの待機注文が約定し、損切りはレンジの下に置きます。価格が逆行して、そのまま損切りに達することもあります。説明用に描いた図で、実際の相場ではありません。</figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="pricing" class="band">
+<section id="library" class="band mist" aria-labelledby="h-lib">
   <div class="wrap">
-    <h2>プラン</h2>
-    <p class="lead" style="margin-bottom:18px">毎月自動更新で、いつでも解約できます。1 つのライセンスキーで、デモ口座とリアル口座の両方で使えます。</p>
-    <div class="launch">オープン記念：決済時に LAUNCH50 を入力すると、初月が 50% オフ</div>
+    <h2 id="h-lib">戦略ライブラリ</h2>
+    <p class="lead">どの手法にも解説ページがあります。どう入ってどう出るのか、どの銘柄に向くのか、どんなときに負けやすいのか。</p>
+    <div class="lib-tools" id="libTools">
+      <div class="chips-row" id="filters" role="group" aria-label="戦略ライブラリ">
+        <button type="button" data-g="all" aria-pressed="true">すべて<span class="num">54</span></button>
+        <button type="button" data-g="GOLD" aria-pressed="false">ゴールド厳選<span class="num">5</span></button>
+        <button type="button" data-g="BRK" aria-pressed="false">ブレイクアウト<span class="num">8</span></button>
+        <button type="button" data-g="TRD" aria-pressed="false">トレンドフォロー<span class="num">11</span></button>
+        <button type="button" data-g="SMC" aria-pressed="false">SMC 流動性<span class="num">13</span></button>
+        <button type="button" data-g="CPA" aria-pressed="false">纏論＋プライスアクション<span class="num">7</span></button>
+        <button type="button" data-g="REV" aria-pressed="false">反転と平均回帰<span class="num">8</span></button>
+        <button type="button" data-g="SCP" aria-pressed="false">スキャルピング<span class="num">2</span></button>
+      </div>
+      <div class="tools-row">
+        <label for="mkt">銘柄別</label>
+        <select class="lang" id="mkt"><option value="all">すべての銘柄</option><option value="XAUUSD">ゴールド</option><option value="XAGUSD">シルバー</option><option value="NAS100">ナスダック100</option><option value="US500">S&amp;P500</option><option value="DAX">ドイツDAX</option><option value="NIKKEI">日経225</option><option value="EURUSD">ユーロ/ドル</option><option value="GBPUSD">ポンド/ドル</option><option value="USDJPY">ドル/円</option><option value="WTI">WTI原油</option><option value="BTC">ビットコイン</option><option value="ETH">イーサリアム</option></select>
+        <span class="count" id="libCount" aria-live="polite" data-tpl="{n} 件を表示">54 件を表示</span>
+        <p class="note">各戦略が想定している銘柄で分けたものです。その銘柄で必ず利益が出るという意味ではありません。</p>
+      </div>
+    </div>
+    <div id="lib">
+    <section class="cat" data-g="GOLD" aria-labelledby="cat-GOLD">
+      <div class="cat-head">
+        <h3 id="cat-GOLD">ゴールド厳選</h3><span class="num">5</span>
+        <p>ゴールド専用に作ったロボットで、XAUUSD で動かします。</p>
+        <a class="pack-link" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=T9cFir4HZT8jfZikiOkgaA%3D%3D">カテゴリまるごと 月額 US$99</a>
+      </div>
+      <ul class="rows">
+        <li data-m="XAUUSD"><a href="s/g1.html"><span class="code">G1</span><span class="txt"><span class="nm">前日・前週・前月の高値安値ブレイクアウト（ゴールド）<span class="st checking">バックテストの数字を確認中</span></span><span class="ld">前日、前週、前月の高値と安値にブレイクアウト注文を置き、価格が抜けたら追随してエントリーします。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD"><a href="s/g2.html"><span class="code">G2</span><span class="txt"><span class="nm">15分メインシグナル（ゴールド）</span><span class="ld">15分足で大きな方向に沿ったブレイクアウトのシグナルです。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD"><a href="s/g3.html"><span class="code">G3</span><span class="txt"><span class="nm">5 つのモジュール（ゴールド）<span class="st checking">バックテストの数字を確認中</span></span><span class="ld">5 つの短期ルール（ブレイクアウト、トレンド、押し目）を同時に動かします。</span></span><span class="tf">M1～M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD"><a href="s/g4.html"><span class="code">G4</span><span class="txt"><span class="nm">15 のモジュール（ゴールド）<span class="st checking">バックテストの数字を確認中</span></span><span class="ld">15 のルールを一緒に動かします。</span></span><span class="tf">M1～M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD"><a href="s/m1.html"><span class="code">M1</span><span class="txt"><span class="nm">ゴールドのアジア時間の買い<span class="st weak">当社テストでは成績不良</span></span><span class="ld">ニューヨークの夜 7 時（東京の寄り付き付近）にゴールドを買い、ストップロスは日足 ATR の 0.4 倍…</span></span><span class="tf">M1（ストップロスは日足 ATR を使用）</span><span class="go" aria-hidden="true"></span></a></li>
+      </ul>
+      <button type="button" class="more" hidden>このカテゴリをすべて見る（5 件）</button>
+    </section>
+    <section class="cat" data-g="BRK" aria-labelledby="cat-BRK">
+      <div class="cat-head">
+        <h3 id="cat-BRK">ブレイクアウト</h3><span class="num">8</span>
+        <p>価格がレンジや前回の高値・安値を抜けたときに追随します。</p>
+        <a class="pack-link" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=TRP4SOG4A51pYD6tVRtbwA%3D%3D">カテゴリまるごと 月額 US$99</a>
+      </div>
+      <ul class="rows">
+        <li data-m="XAUUSD XAGUSD NAS100 US500"><a href="s/e1.html"><span class="code">E1</span><span class="txt"><span class="nm">オープニングレンジ・ブレイクアウト<span class="st checking">バックテストの数字を確認中</span></span><span class="ld">寄り付き後、一定時間（15 分、30 分または 60 分、デフォルトはニューヨーク 09:30 の始値）を観察し…</span></span><span class="tf">M1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500"><a href="s/e2.html"><span class="code">E2</span><span class="txt"><span class="nm">寄り付き最初のローソク足の方向ブレイクアウト</span><span class="ld">毎日、寄り付き後の最初の 5 分足が確定したときに方向を見ます。</span></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e3.html"><span class="code">E3</span><span class="txt"><span class="nm">ドンチャン・チャネル・ブレイクアウト</span><span class="ld">価格が直近 N 本の最高値を上抜けたら買い、直近 N 本の最安値を下抜けたら売りです。</span></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e7.html"><span class="code">E7</span><span class="txt"><span class="nm">ボリンジャーバンド・スクイーズ後のブレイクアウト</span><span class="ld">まずボリンジャーバンドがとても狭くなるのを待ちます。</span></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD EURUSD GBPUSD"><a href="s/e11.html"><span class="code">E11</span><span class="txt"><span class="nm">ロンドン寄り付きでのアジアレンジ・ブレイクアウト</span><span class="ld">アジア時間が終わるとき（デフォルトはロンドン時間 07:00）に、アジア時間の最高値と最安値を取り…</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e13.html"><span class="code">E13</span><span class="txt"><span class="nm">NR7 狭いレンジの日のブレイクアウト</span><span class="ld">前日が終わったあと、その日の高値と安値の幅が直近 7 日で最も狭い日だった場合…</span></span><span class="tf">D1 シグナル</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e14.html"><span class="code">E14</span><span class="txt"><span class="nm">一目均衡表の雲ブレイクアウト</span><span class="ld">足が確定するたびに確認します。</span></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="NAS100 US500"><a href="s/m2.html"><span class="code">M2</span><span class="txt"><span class="nm">ナスダックのノイズバンド・モメンタム</span><span class="ld">ニューヨーク 10:00 から 15:30 まで、毎正時と 30 分に 1 回ずつ確認します。</span></span><span class="tf">M1（30 分ごとに確認）</span><span class="go" aria-hidden="true"></span></a></li>
+      </ul>
+      <button type="button" class="more" hidden>このカテゴリをすべて見る（8 件）</button>
+    </section>
+    <section class="cat" data-g="TRD" aria-labelledby="cat-TRD">
+      <div class="cat-head">
+        <h3 id="cat-TRD">トレンドフォロー</h3><span class="num">11</span>
+        <p>すでに出ているトレンドの方向に入ります。もみ合いでは小さな損失が続きやすくなります。</p>
+        <a class="pack-link" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D">カテゴリまるごと 月額 US$99</a>
+      </div>
+      <ul class="rows">
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e4.html"><span class="code">E4</span><span class="txt"><span class="nm">移動平均線クロス</span><span class="ld">速い移動平均線が下から上へ遅い移動平均線を抜けたら買い、上から下へ抜けたら売りです。</span></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e6.html"><span class="code">E6</span><span class="txt"><span class="nm">MACD シグナル線クロス＋トレンドフィルター</span><span class="ld">足が確定するたびに、MACD ラインがシグナルラインを抜けたかどうかを確認します。</span></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e15.html"><span class="code">E15</span><span class="txt"><span class="nm">スーパートレンド・トレンドフォロー</span><span class="ld">ロボットが ATR を使って自分でスーパートレンドの線を描きます。</span></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/c8.html"><span class="code">C8</span><span class="txt"><span class="nm">パラボリック SAR トレンド</span><span class="ld">4 時間足が確定するたびにパラボリック SAR を確認します。</span></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/a5.html"><span class="code">A5</span><span class="txt"><span class="nm">62～79% の深い押し・戻りでのエントリー</span><span class="ld">足が確定するたびに確認します。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/pb1.html"><span class="code">PB1</span><span class="txt"><span class="nm">移動平均線への押し目</span><span class="ld">2 本の指数移動平均線（デフォルトは EMA20 と EMA50）でトレンドを判断します。</span></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/pb2.html"><span class="code">PB2</span><span class="txt"><span class="nm">3 本の押し</span><span class="ld">まずトレンドが十分に強いことを確認します。</span></span><span class="tf">M30</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/x2.html"><span class="code">X2</span><span class="txt"><span class="nm">トレンドの押しでの移動平均線＋ローソク足の確認<span class="st untested">バックテスト未実施</span></span><span class="ld">方向を決める：1 時間足の EMA50、EMA200 と、直近に確定した 1 時間足を見ます。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/x3.html"><span class="code">X3</span><span class="txt"><span class="nm">フィボナッチ押し・戻りの継続<span class="st untested">バックテスト未実施</span></span><span class="ld">1 時間足で、確認済みのスイング高値（左右各 3 本）を探します。</span></span><span class="tf">H1／M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD NAS100 EURUSD GBPUSD"><a href="s/y4.html"><span class="code">Y4</span><span class="txt"><span class="nm">15 分足のサポート・レジスタンスの押し目指値<span class="st weak">当社テストでは成績不良</span></span><span class="ld">「その日の方向に沿った押し」だけを取引し、レンジで方向がないときは取引しません。</span></span><span class="tf">M15／M5／H1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="US500"><a href="s/m3.html"><span class="code">M3</span><span class="txt"><span class="nm">S&amp;P 500 の引け際のモメンタム<span class="st weak">当社テストでは成績不良</span></span><span class="ld">ニューヨーク 15:30 に、「前日の終値から今日の午前 10:00 まで」の上げ下げの方向に沿ってエントリーし…</span></span><span class="tf">M1（ストップロスは M30 の ATR を使用）</span><span class="go" aria-hidden="true"></span></a></li>
+      </ul>
+      <button type="button" class="more" hidden>このカテゴリをすべて見る（11 件）</button>
+    </section>
+    <section class="cat" data-g="SMC" aria-labelledby="cat-SMC">
+      <div class="cat-head">
+        <h3 id="cat-SMC">SMC 流動性</h3><span class="num">13</span>
+        <p>価格が前回の高値・安値を掃き、構造が転換したあとの押し戻りで入ります。</p>
+        <a class="pack-link" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D">カテゴリまるごと 月額 US$99</a>
+      </div>
+      <ul class="rows">
+        <li data-m="XAUUSD XAGUSD NAS100 US500 EURUSD GBPUSD USDJPY WTI"><a href="s/a1.html"><span class="code">A1</span><span class="txt"><span class="nm">ニューヨーク午前の窓（FVG）への戻り</span><span class="ld">ニューヨーク時間 10:00～11:00（03:00～04:00 または 14:00～15:00 に変更可能）の間に…</span></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX EURUSD GBPUSD USDJPY WTI"><a href="s/a2.html"><span class="code">A2</span><span class="txt"><span class="nm">前日高値・安値の掃き取り → 市場構造の転換 → ギャップへの戻り</span><span class="ld">ロンドンまたはニューヨークの時間帯に、価格がまず前日または直近の一定期間の高値か安値を突き刺し（流動性スイープ）…</span></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD DAX EURUSD GBPUSD"><a href="s/a3.html"><span class="code">A3</span><span class="txt"><span class="nm">アジアレンジのスイープ後の順張り<span class="st checking">バックテストの数字を確認中</span></span><span class="ld">まずアジア時間（ニューヨーク時間の夜 8 時から深夜 0 時）の最高値、最安値と…</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX EURUSD GBPUSD"><a href="s/a4.html"><span class="code">A4</span><span class="txt"><span class="nm">日中の 3 段階（蓄積 → 操作 → 分配）<span class="st checking">バックテストの数字を確認中</span></span><span class="ld">蓄積：毎日ニューヨーク時間 00:00 からロンドン寄り付き前（デフォルトは 03:00）までの最高値と最安値を記録し…</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/a6.html"><span class="code">A6</span><span class="txt"><span class="nm">20 日だましのブレイクアウト反転<span class="st untested">バックテスト未実施</span></span><span class="ld">直近 20 本の最高値と最安値を探します。</span></span><span class="tf">D1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/b1.html"><span class="code">B1</span><span class="txt"><span class="nm">市場構造のブレイク＋オーダーブロックへの戻り</span><span class="ld">プログラムがスイングの高値・安値で市場構造を描きます。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/b2.html"><span class="code">B2</span><span class="txt"><span class="nm">3 本足のギャップ（FVG）への戻り</span><span class="ld">足が確定するたびに、直近の確定した 3 本を確認します。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/b3.html"><span class="code">B3</span><span class="txt"><span class="nm">前日高値・安値のスイープ反転</span><span class="ld">プログラムが前日の高値と安値、および直近のほぼ同じ高さの 2 つの高値（イコールハイ）または同じ高さの 2…</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500"><a href="s/c1.html"><span class="code">C1</span><span class="txt"><span class="nm">流動性スイープ＋市場構造の確認<span class="st checking">バックテストの数字を確認中</span></span><span class="ld">毎日まず、アジア時間（ニューヨーク時間 20:00～00:00）とロンドン時間（ニューヨーク時間…</span></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD NAS100 US500"><a href="s/x1.html"><span class="code">X1</span><span class="txt"><span class="nm">重要な価格帯のスイープ＋反転ギャップ（IFVG）の確認<span class="st untested">バックテスト未実施</span></span><span class="ld">ニューヨーク時間 09:30～11:00 にだけエントリーし、1 日最大 2 回で、11:30 にすべて決済します。</span></span><span class="tf">M1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="NAS100 US500"><a href="s/y1.html"><span class="code">Y1</span><span class="txt"><span class="nm">セッションの高値・安値スイープ＋構造の確認<span class="st weak">当社テストでは成績不良</span></span><span class="ld">まず今日見る高値と安値に印を付けます。</span></span><span class="tf">M1（M5、H1、H4も参照）</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="NAS100 US500 XAUUSD EURUSD GBPUSD"><a href="s/y2.html"><span class="code">Y2</span><span class="txt"><span class="nm">ニューヨーク 10 時の時間帯ギャップ＋スイープ後の変位ギャップ<span class="st weak">当社テストでは成績不良</span></span><span class="ld">最初に流動性のラインを何本か描きます。</span></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="NAS100 US500"><a href="s/y3.html"><span class="code">Y3</span><span class="txt"><span class="nm">指数の流動性スイープからの反転<span class="st untested">バックテスト未実施</span></span><span class="ld">ニューヨークの寄り付き後の 30 分間だけでエントリーを探し、1 日最大 1 回で…</span></span><span class="tf">M1</span><span class="go" aria-hidden="true"></span></a></li>
+      </ul>
+      <button type="button" class="more" hidden>このカテゴリをすべて見る（13 件）</button>
+    </section>
+    <section class="cat" data-g="CPA" aria-labelledby="cat-CPA">
+      <div class="cat-head">
+        <h3 id="cat-CPA">纏論＋プライスアクション</h3><span class="num">7</span>
+        <p>纏論の中枢とダイバージェンス、ローソク足のパターン。</p>
+        <a class="pack-link" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=HtDMhZvM3CxyhV6MheMW7Q%3D%3D">カテゴリまるごと 月額 US$99</a>
+      </div>
+      <ul class="rows">
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/ch1.html"><span class="code">CH1</span><span class="txt"><span class="nm">纏論（チャン理論）の中枢ブレイクアウト<span class="st untested">バックテスト未実施</span></span><span class="ld">足が確定するたびに、EA は直近の確定した足を使って値動きを整理し直します。</span></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/ch2.html"><span class="code">CH2</span><span class="txt"><span class="nm">纏論（チャン理論）のダイバージェンス転換</span><span class="ld">これは纏論の簡略版で、「同じ方向に 2 回押して、2 回目はもう力が尽きている」転換点を捉えるためのものです。</span></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/pa1.html"><span class="code">PA1</span><span class="txt"><span class="nm">重要な価格帯での長いヒゲの拒否（ピンバー）</span><span class="ld">足が確定するたびに、確定したばかりの足が「長いヒゲの拒否足（ピンバー）」かどうかを確認します。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/pa2.html"><span class="code">PA2</span><span class="txt"><span class="nm">移動平均線への押しでの包み足（エンゴルフィング）</span><span class="ld">まず大きなトレンドを見ます。</span></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/pa3.html"><span class="code">PA3</span><span class="txt"><span class="nm">インサイドバー・ブレイクアウト</span><span class="ld">パターンを探す：まず「親足（マザーバー）」が出て、そのあとに 1～3 本の「インサイドバー」が続きます。</span></span><span class="tf">H4</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/pa4.html"><span class="code">PA4</span><span class="txt"><span class="nm">だましのブレイクアウトのインサイドバー</span><span class="ld">まず「親足」を探し、そのすぐあとに高値も安値も親足の範囲内にある「インサイドバー」が続きます。</span></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/y5.html"><span class="code">Y5</span><span class="txt"><span class="nm">チャン理論（纏論）の完全な構造（筆、線分、中枢、3 種類の売買ポイント）<span class="st weak">当社テストでは成績不良</span></span><span class="ld">足が確定するたびに、EA が新しい足を加えて、チャン理論の構造を 1 段階ずつ整理し、チャートに描きます。</span></span><span class="tf">M30</span><span class="go" aria-hidden="true"></span></a></li>
+      </ul>
+      <button type="button" class="more" hidden>このカテゴリをすべて見る（7 件）</button>
+    </section>
+    <section class="cat" data-g="REV" aria-labelledby="cat-REV">
+      <div class="cat-head">
+        <h3 id="cat-REV">反転と平均回帰</h3><span class="num">8</span>
+        <p>価格が離れすぎたとき、平均付近への戻りを待ちます。一方向の強い動きでは損切りが続きます。</p>
+        <a class="pack-link" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=4hZKqMxSakG9Erb2riSL6w%3D%3D">カテゴリまるごと 月額 US$99</a>
+      </div>
+      <ul class="rows">
+        <li data-m="XAUUSD NAS100 US500 DAX NIKKEI BTC ETH"><a href="s/e5.html"><span class="code">E5</span><span class="txt"><span class="nm">RSI(2) 平均回帰</span><span class="ld">足が確定するたびに確認します。</span></span><span class="tf">D1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY"><a href="s/e8.html"><span class="code">E8</span><span class="txt"><span class="nm">ボリンジャーバンド・タッチの平均回帰</span><span class="ld">足が確定するたびに確認します。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e9.html"><span class="code">E9</span><span class="txt"><span class="nm">クラシック・ピボットポイント R1/S1 の反発またはブレイクアウト</span><span class="ld">毎日、前日の高値、安値、終値から、中心の PP と上下 2 本のライン R1、S1 を計算します。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD NAS100 US500 DAX NIKKEI EURUSD GBPUSD USDJPY WTI BTC ETH"><a href="s/e10.html"><span class="code">E10</span><span class="txt"><span class="nm">カマリラ・ピボットの反発とブレイクアウト</span><span class="ld">毎日、前日の最高値、最安値、終値から、上下 4 本のライン（内側の H3／L3、外側の H4／L4）を計算します。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD XAGUSD DAX EURUSD GBPUSD"><a href="s/e12.html"><span class="code">E12</span><span class="txt"><span class="nm">アジアレンジのロンドンでのだましのブレイクアウト後の逆張り<span class="st checking">バックテストの数字を確認中</span></span><span class="ld">まず、ロンドン時間の午前 0 時から 8 時まで（アジア時間）の最高値と最安値を記録します。</span></span><span class="tf">M15</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="EURUSD GBPUSD"><a href="s/m4.html"><span class="code">M4</span><span class="txt"><span class="nm">ロンドン 4 時のフィキシング後の反転<span class="st weak">当社テストでは成績不良</span></span><span class="ld">ロンドン 16:00 の FX フィキシングの後、フィキシング前の 35 分間の動きと逆方向に取引します。</span></span><span class="tf">M1（ボラティリティは H1 の ATR を使用）</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="WTI"><a href="s/m5.html"><span class="code">M5</span><span class="txt"><span class="nm">原油在庫の発表後の逆張り（戻り狙い）<span class="st weak">当社テストでは成績不良</span></span><span class="ld">毎週水曜日のニューヨーク 10:30 に、米国が原油在庫（EIA）を発表します。</span></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="BTC"><a href="s/m6.html"><span class="code">M6</span><span class="txt"><span class="nm">ビットコインの週末ギャップの埋め戻し<span class="st weak">当社テストでは成績不良</span></span><span class="ld">ビットコインが週末に 0.5% を超えて動いたら、日曜日のニューヨーク 18:00 に反対方向でエントリーし…</span></span><span class="tf">H1</span><span class="go" aria-hidden="true"></span></a></li>
+      </ul>
+      <button type="button" class="more" hidden>このカテゴリをすべて見る（8 件）</button>
+    </section>
+    <section class="cat" data-g="SCP" aria-labelledby="cat-SCP">
+      <div class="cat-head">
+        <h3 id="cat-SCP">スキャルピング</h3><span class="num">2</span>
+        <p>取引開始時間帯の短期売買。取引回数が多く、保有時間は短めです。</p>
+        <a class="pack-link" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=Qpd0xJLHlc8sim867SgPYQ%3D%3D">カテゴリまるごと 月額 US$99</a>
+      </div>
+      <ul class="rows">
+        <li data-m="XAUUSD NAS100 US500"><a href="s/x4.html"><span class="code">X4</span><span class="txt"><span class="nm">ニューヨーク寄り付き VWAP 押しのスキャルピング<span class="st weak">当社テストでは成績不良</span></span><span class="ld">方向：ニューヨーク 09:30 の寄り付きから VWAP を計算し直します（ティックの出来高がなければ…</span></span><span class="tf">M1</span><span class="go" aria-hidden="true"></span></a></li>
+        <li data-m="XAUUSD EURUSD GBPUSD"><a href="s/x5.html"><span class="code">X5</span><span class="txt"><span class="nm">ロンドン寄り付きのレンジ・ブレイクアウトのモメンタム・スキャルピング<span class="st untested">バックテスト未実施</span></span><span class="ld">要約：アジアのレンジ → ロンドン寄り付き後の最初の終値でのブレイクアウト →…</span></span><span class="tf">M5</span><span class="go" aria-hidden="true"></span></a></li>
+      </ul>
+      <button type="button" class="more" hidden>このカテゴリをすべて見る（2 件）</button>
+    </section>
+    </div>
+    <div class="empty" id="libEmpty" hidden><span>このカテゴリと銘柄に合う戦略はありません。</span><button type="button" class="cta ghost sm" id="libReset">すべての戦略を見る</button></div>
+    <p class="lib-note">これらは売買手法を自動化するツールであり、利益を保証するものではなく、元本をすべて失う可能性もあります。どの手法にも苦手な相場があります。たとえばトレンド戦略はレンジ相場で小さな損失が続き、反転戦略は一方向に大きく動く相場で損切りが続きます。購読後は、まずデモ口座でしばらく動かしてから、どの手法をどれくらいのロット数で使うか決めることをおすすめします。</p>
+  </div>
+</section>
+
+<section id="pricing" class="band" aria-labelledby="h-pricing">
+  <div class="wrap">
+    <h2 id="h-pricing">プラン</h2>
+    <p class="lead">月払いまたは年払いで、Gumroad でいつでも解約できます。1 つのライセンスキーで、デモ口座でもリアル口座でも使えます。</p>
+    <div class="offer"><span class="launch">オープン記念：当サイトの「購読」ボタンから月払いプランに申し込むと、最初の 1 か月が 50% オフ（クーポンコード LAUNCH50 が自動で適用され、決済ページに割引額が表示されます）。</span><p class="plan-status">新しい製品です。ユーザーレビューも実口座での実績もまだありません。まずデモ口座でご自身でお試しください。</p></div>
     <div class="plans">
       <div class="plan">
         <h3>単一戦略</h3>
         <div class="price">US$49<small>／月</small></div>
-        <p>ライブラリから 1 つ選んで使います。使いたい手法がすでに決まっている方向けです。</p>
-        <ul><li>ライセンスキー自動発行</li><li>複数の銘柄で使える</li><li>トレード日誌付き</li></ul>
-        <a class="cta" href="https://fupanren.gumroad.com/l/single">単一戦略を購読</a>
+        <p class="yearly">年払い US$490（10 か月分の料金）<br><a href="https://fupanren.gumroad.com/l/single?recurrence=yearly">年払いにする</a></p>
+        <p class="desc">ライブラリから 1 つ選んで使います。使いたい手法がすでに決まっている方向けです。</p>
+        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>54 種から 1 つを選択</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>ライセンスキー自動発行</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>トレード日誌付き</span></li></ul>
+        <a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50">単一戦略を購読</a>
       </div>
       <div class="plan hot">
-        <span class="badge">一番人気</span>
         <h3>カテゴリパック</h3>
         <div class="price">US$99<small>／月</small></div>
-        <p>カテゴリを 1 つ選ぶと、その中のすべてが使えます。たとえば SMC 流動性すべて、ブレイクアウトすべて。</p>
-        <ul id="packList"><li>ゴールド厳選 (5)</li><li>ブレイクアウト (8)</li><li>トレンドフォロー (11)</li><li>SMC 流動性 (13)</li><li>纏論＋プライスアクション (7)</li><li>反転と平均回帰 (8)</li><li>スキャルピング (2)</li></ul>
-        <a class="cta" href="https://fupanren.gumroad.com/l/pack">カテゴリパックを購読</a>
+        <p class="yearly">年払い US$990（10 か月分の料金）<br><a href="https://fupanren.gumroad.com/l/pack?recurrence=yearly">年払いにする</a></p>
+        <p class="desc">カテゴリを 1 つ選ぶと、その中の戦略をすべて使えます。下のカテゴリを押すと、そのまま決済ページに進みます。</p>
+        <ul class="packs"><li><a href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=T9cFir4HZT8jfZikiOkgaA%3D%3D"><span>ゴールド厳選</span><span class="num">5</span></a></li><li><a href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=TRP4SOG4A51pYD6tVRtbwA%3D%3D"><span>ブレイクアウト</span><span class="num">8</span></a></li><li><a href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D"><span>トレンドフォロー</span><span class="num">11</span></a></li><li><a href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D"><span>SMC 流動性</span><span class="num">13</span></a></li><li><a href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=HtDMhZvM3CxyhV6MheMW7Q%3D%3D"><span>纏論＋プライスアクション</span><span class="num">7</span></a></li><li><a href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=4hZKqMxSakG9Erb2riSL6w%3D%3D"><span>反転と平均回帰</span><span class="num">8</span></a></li><li><a href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=Qpd0xJLHlc8sim867SgPYQ%3D%3D"><span>スキャルピング</span><span class="num">2</span></a></li></ul>
+        <a class="cta" href="https://fupanren.gumroad.com/l/pack/LAUNCH50">カテゴリパックを購読</a>
       </div>
       <div class="plan">
         <h3>全戦略</h3>
         <div class="price">US$199<small>／月</small></div>
-        <p>すべての手法が使え、今後追加されるものも含まれます。</p>
-        <ul><li>今後追加される戦略</li><li>ライセンスキー自動発行</li><li>トレード日誌付き</li></ul>
-        <a class="cta" href="https://fupanren.gumroad.com/l/full">すべてを購読</a>
+        <p class="yearly">年払い US$1,990（10 か月分の料金）<br><a href="https://fupanren.gumroad.com/l/full?option=C-NiBt0ZHz5b6YX7JIa0GQ%3D%3D&amp;recurrence=yearly">年払いにする</a></p>
+        <p class="desc">すべての手法が使え、今後追加されるものも含まれます。</p>
+        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>54 種すべて</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>今後追加される戦略</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>ライセンスキー自動発行</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>トレード日誌付き</span></li></ul>
+        <a class="cta" href="https://fupanren.gumroad.com/l/full/LAUNCH50?option=C-NiBt0ZHz5b6YX7JIa0GQ%3D%3D">すべてを購読</a>
       </div>
     </div>
-    <p class="small" style="margin-top:16px">年払いは 10 か月分の料金で、2 か月分がおトク</p>
-  </div>
-</section>
-
-<section class="band navy">
-  <div class="wrap">
-    <h2>お支払い後はすべて自動</h2>
-    <div class="auto">
-      <div><h3>ライセンスキーを自動発行</h3><p>お支払いが完了すると、領収書にライセンスキーが記載されます。ロボットに貼り付ければ、デモ口座でもリアル口座でも使えます。</p></div>
-      <div><h3>購読状況を自動で確認</h3><p>ロボットが定期的にオンラインで購読状況を確認します。解約しても、その期間の終わりまでは使え、突然止まることはありません。</p></div>
-      <div><h3>すでに持っているポジションは放置されません</h3><p>購読が終わると、新規の注文を出さなくなるだけです。すでに保有中のポジションは、決済されるまで通常どおり管理されます。</p></div>
-      <div><h3>複数の銘柄で使える</h3><p>ストップロスとテイクプロフィットは銘柄ごとの値動きの大きさから計算されるので、ゴールド、指数、FX、暗号資産のどれでも使えます。</p></div>
+    <div class="pre">
+      <h3>購読の前にご確認ください</h3>
+      <ul>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12.5" rx="1.5"/><path d="M8.5 20.5h7M12 16.5v4"/></svg><span>Windows パソコン版の MetaTrader 5 でのみ動作します。MT4 には対応しておらず、スマートフォンアプリではロボットを動かせません。</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20.5V16h-4.5"/></svg><span>ロボットの稼働中は、パソコンまたは VPS を常に起動し、インターネットに接続しておく必要があります。</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4M16 7l2.5 2.5M14 9l2 2"/></svg><span>1 つのライセンスキーで、すべてのデモ口座と、決済時に入力したリアル口座（MT5）1 つで使えます。</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.8"/><path d="M3 10h18M7 15h4"/></svg><span>無料体験はありません。デモ口座でも購読が必要です。</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5M9.5 12.5h6M9.5 16h6"/></svg><span>デジタル商品のため、お支払い後すぐにライセンスキーが発行され、発行後は法律で定められた場合を除き返金できません。いつでも解約でき、支払い済みの期間が終わるまで使えます。</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg><span>これはソフトウェアツールです。利益は保証されず、元本をすべて失う可能性があります。</span></li>
+      </ul>
+      <p><a href="terms.html">利用規約とリスク開示</a></p>
     </div>
   </div>
 </section>
 
-<section id="start" class="band mist">
+<section id="start" class="band mist" aria-labelledby="h-start">
   <div class="wrap">
-    <h2>はじめかた</h2>
+    <h2 id="h-start">はじめかた</h2>
     <p class="lead">購読するとすぐにライセンスキーとダウンロードリンクが届きます。まずデモ口座で慣れてから、リアル口座に移ることをおすすめします。</p>
     <ol class="steps">
-      <li>プランを選んで購読し、決済時に MT5 の口座番号を入力します。</li>
-      <li>お支払い後、領収書ページからロボットをダウンロードし、MT5 の Experts フォルダに入れます。</li>
+      <li>プランを選んで Gumroad で決済し、ロボットを動かす MT5 リアル口座の番号を入力します。</li>
+      <li>お支払い後、領収書のページからロボットをダウンロードし、MT5 の MQL5\Experts フォルダに入れます。</li>
       <li>領収書のライセンスキーをロボットの設定に貼り付け、まずデモ口座で慣れます。</li>
       <li>順調に動くようになったらリアル口座に切り替え、付属のトレード日誌で実際の結果を確認します。</li>
     </ol>
-    <p style="margin:32px 0 0"><a class="cta" href="#pricing">プランを見る</a><a class="cta ghost" id="guideLink" href="guide.html">インストールガイド</a></p>
+    <div class="after">
+      <h3>お支払い後、ライセンスキーを自動発行</h3>
+      <div class="after-grid">
+        <div><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4M16 7l2.5 2.5M14 9l2 2"/></svg></span><b>ライセンスキーを自動発行</b><p>お支払いが完了すると、領収書にライセンスキーが記載されます。ロボットに貼り付ければ、デモ口座でもリアル口座でも使えます。</p></div>
+        <div><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20.5V16h-4.5"/></svg></span><b>購読状況を自動で確認</b><p>ロボットが定期的に購読状況を確認します。解約しても、その期間の終わりまで使えます。72 時間を超えてインターネットに接続できない場合は新規注文を一時停止し、再接続後に自動で再開します。</p></div>
+        <div><span class="ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg></span><b>すでに持っているポジションは放置されません</b><p>購読が終わると、新規の注文を出さなくなるだけです。すでに保有中のポジションは、決済されるまで通常どおり管理されます。</p></div>
+      </div>
+    </div>
+    <div class="btns start-btns"><a class="cta" href="#pricing">プラン</a><a class="cta ghost" href="guide.html">インストールガイド</a></div>
   </div>
 </section>
 
-<section class="band navy">
+<section class="band navy on-dark" aria-labelledby="h-journal">
   <div class="wrap journal">
     <div>
-      <h2>付属：トレード日誌</h2>
-      <p>すべてのトレードを自動で記録します。建値決済や小さな利益は勝ちに数えず、実際にテイクプロフィットに到達したトレードだけを勝ちとして数え、さらに平均 R、最長連敗、最大ドローダウンも表示します。どの手法が自分に合うかは、自分の記録で判断してください。データはご自身のパソコンにのみ保存されます。</p>
+      <h2 id="h-journal">付属：トレード日誌</h2>
+      <p class="slogan">テイクプロフィットに到達<small>して初めて勝ちです。これが私たちの勝率の数え方です。</small></p>
+      <p>トレード日誌（TradeMirror）は、決済したすべての取引を記録ファイルに書き出し、付属のレポートページで利確到達率、平均 R、最長連敗、最大ドローダウンを表示します。建値決済や小さな利益は勝ちに数えません。データはご自身のパソコンにだけ残ります。</p>
       <a class="cta gold" href="#pricing">プランを見る</a>
     </div>
-    <div class="big"><span style="display:inline;font-size:inherit;color:inherit;margin:0;letter-spacing:inherit">テイクプロフィットに到達</span><span>して初めて勝ちです。これが私たちの勝率の数え方です。</span></div>
+    <figure class="mock">
+      <table>
+        <thead><tr><th>決済日時</th><th>銘柄</th><th>結果</th><th>R</th></tr></thead>
+        <tbody>
+          <tr><td class="num">2026-11-03 21:40</td><td class="num">XAUUSD</td><td><span class="res tp"><i></i>利確に到達</span></td><td class="num">+2.0R</td></tr>
+          <tr><td class="num">2026-11-04 16:05</td><td class="num">NAS100</td><td><span class="res be"><i></i>建値で決済</span></td><td class="num">0.0R</td></tr>
+          <tr><td class="num">2026-11-05 22:30</td><td class="num">XAUUSD</td><td><span class="res sl"><i></i>損切り</span></td><td class="num">−1.0R</td></tr>
+          <tr><td class="num">2026-11-06 15:15</td><td class="num">US500</td><td><span class="res sm"><i></i>小さな利益で決済</span></td><td class="num">+0.3R</td></tr>
+        </tbody>
+      </table>
+      <div class="rule"><span>利確到達率 = 利確に到達した取引数 ÷ すべての取引数</span><b>この例では：1 ÷ 4 = 25%</b></div>
+      <figcaption>イメージ：レポートページの利確到達率の数え方（サンプルデータ）</figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="faq" class="band faq">
+<section id="faq" class="band" aria-labelledby="h-faq">
   <div class="wrap faq-wrap">
-    <h2>よくある質問</h2>
-    <div id="faqList">
+    <div class="faq-side">
+      <h2 id="h-faq">よくある質問</h2>
+      <div class="contact">
+        <h3>ほかにご質問は？</h3>
+        <p>メールでご連絡ください。MT5 口座の変更、ライセンス、返金のお問い合わせには Gumroad の領収書を添えてください。</p>
+        <a class="cta ghost sm" href="mailto:fupanrensheng@gmail.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.8"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg>fupanrensheng@gmail.com</a>
+      </div>
+    </div>
+    <div class="qa">
       <details><summary>利益は保証されますか？</summary><p>保証されません。これらは売買手法を自動化するツールで、今後損失が出ることもあり、元本をすべて失う可能性もあります。失っても困らない資金だけを使い、購読後はまずデモ口座で慣れてください。</p></details>
       <details><summary>投資助言や運用代行ですか？</summary><p>いいえ。これはソフトウェアです。どの手法を使うか、何ロットにするか、どのブローカーを使うかは、ご自身で決めます。個別の売買の助言は一切行いません。</p></details>
       <details><summary>何が必要ですか？</summary><p>MT5 のパソコン版（Windows）、ブローカーの口座、常時起動しておくパソコンまたは VPS が必要です。スマートフォンは閲覧のみで、ロボットは動かせません。</p></details>
       <details><summary>ライセンスキーはどうやって受け取りますか？</summary><p>お支払い後、領収書と購入ページに記載されます。初めて使う前に（デモ口座・リアル口座とも）、MT5 の「ツール → オプション → エキスパートアドバイザ」で https://api.gumroad.com への接続を許可してください。</p></details>
       <details><summary>複数を同時に動かせますか？</summary><p>できます。それぞれ別のチャートに載せれば、各自の識別番号で動きます。たくさん動かすほど、同時に保有するポジションが増える可能性があり、リスクも大きくなります。</p></details>
       <details><summary>解約や期限切れになるとどうなりますか？</summary><p>解約しても、その期間の終わりまでは使えます。購読が終わるとロボットは新規の注文を出さなくなりますが、すでに保有中のポジションは決済されるまで通常どおり管理されます。</p></details>
-      <details><summary>返金はできますか？</summary><p>デジタル商品のため、ライセンスキー発行後の返金はできません。二重請求やシステムエラーの場合は全額返金します。購読の前に、各戦略の説明ページをよくご確認ください。</p></details>
+      <details><summary>返金はできますか？</summary><p>デジタル商品のため、お支払い後すぐにライセンスキーが発行され、発行後は法律で定められた場合を除き返金できません。二重請求やシステムエラーは全額返金します。購読前に各戦略の解説ページをよくお読みください。</p></details>
+      <details><summary>無料体験はありますか？</summary><p>ありません。デモ口座でもライセンスキーが必要なため、先に購読が必要です。月払いはいつでも解約でき、支払い済みの期間が終わるまで使えます。ライセンスキー発行後の返金はできません。</p></details>
+      <details><summary>決済時に入力する MT5 の口座番号はどれですか？</summary><p>ロボットを動かすリアル口座 1 つの番号（MT5 のログインに使う数字）を入力します。同じライセンスキーがどのデモ口座でも使えます。ライセンスキーが使えるリアル口座はその 1 つだけで、変更したい場合はメールでご連絡ください。</p></details>
+      <details><summary>単一戦略やカテゴリパックは、どこで選びますか？</summary><p>Gumroad の商品ページで選びます。各オプションの末尾にコード（例：[G1]、[SMC]）があり、当サイトのコードと同じです。戦略ページの「この戦略を購読」ボタンや、プラン欄のカテゴリから進むと、あらかじめ選択されます。支払い前に決済ページをもう一度ご確認ください。</p></details>
+      <details><summary>ロボットは外部にどんなデータを送りますか？</summary><p>購読確認のために api.gumroad.com に接続するだけで、送信するのはライセンスキーと商品 ID のみです。取引履歴、残高、パスワードは送信しません。トレード日誌は、ご自身で Telegram 通知をオンにした場合だけ、ご自身の Telegram にメッセージを送ります。</p></details>
+      <details><summary>価格はどの通貨ですか？</summary><p>米ドル建てで、Gumroad が代金を受け取ります。お住まいの地域により、決済時に Gumroad が税金を加算する場合があります。</p></details>
+      <details><summary>解約の方法は？</summary><p>Gumroad の購読管理ページで解約します（お支払いの領収書にリンクがあり、gumroad.com にログインしても見つかります）。解約後もその期間の終わりまで使え、その後ロボットは新規注文を出さず、保有中の取引は決済まで管理を続けます。</p></details>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
+<footer class="site">
   <div class="wrap">
-    <div class="brand"><i aria-hidden="true"></i>復盤人生</div>
-    <span>FuPan Life｜ソフトウェアツールであり、投資助言でも運用代行でもありません。取引には元本をすべて失うリスクがあり、損益はご自身の責任となります。</span> <a href="../terms.html">利用規約とリスク開示</a>
+    <div class="cols">
+      <div class="about">
+        <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b><small lang="en">FuPan Life</small></div>
+        <p>FuPan Life｜ソフトウェアツールであり、投資助言でも運用代行でもありません。取引には元本をすべて失うリスクがあり、損益はご自身の責任となります。</p>
+      </div>
+      <nav aria-labelledby="ft-site">
+        <h2 id="ft-site">サイト</h2>
+        <ul><li><a href="#library">戦略ライブラリ</a></li><li><a href="#pricing">プラン</a></li><li><a href="#start">はじめ方</a></li><li><a href="#faq">よくある質問</a></li><li><a href="guide.html">インストールガイド</a></li><li><a href="terms.html">利用規約とリスク開示</a></li></ul>
+      </nav>
+      <div>
+        <h2>お問い合わせ</h2>
+        <p><a href="mailto:fupanrensheng@gmail.com">fupanrensheng@gmail.com</a></p>
+        <h2 class="mt">言語</h2><div class="langs"><a href="../?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../zh-hans/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../en/" lang="en" hreflang="en" data-lang="en">English</a><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="./" lang="ja" hreflang="ja" data-lang="ja" aria-current="true">日本語</a></div>
+      </div>
+    </div>
+    <p class="copy">© 2026 復盤人生 FuPan Life</p>
   </div>
 </footer>
 </body>

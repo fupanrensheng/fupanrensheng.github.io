@@ -5,156 +5,213 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>移動平均線クロス｜FuPan Life</title>
-<meta name="description" content="速い移動平均線が下から上へ遅い移動平均線を抜けたら買い、上から下へ抜けたら売りです。ストップロスは ATR の固定倍数に置き、デフォルトでは反対のクロスが出るまで待って決済し、ドテンします。">
-<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("ja","zh-Hant","en",{"zh-Hant":"../../s/e4.html","zh-Hans":"../../zh-hans/s/e4.html","en":"../../en/s/e4.html","ko":"../../ko/s/e4.html","ja":"e4.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0b3256">
+<title>移動平均線クロス｜MT5 EA 戦略解説｜FuPan Life</title>
+<meta name="description" content="速い移動平均線が下から上へ遅い移動平均線を抜けたら買い、上から下へ抜けたら売りです。（MT5 EA、利益保証なし）">
+<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("ja","zh-Hant","en",{"zh-Hant":"../../s/e4.html","zh-Hans":"../../zh-hans/s/e4.html","en":"../../en/s/e4.html","ko":"../../ko/s/e4.html","ja":"e4.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
+<link rel="canonical" href="https://fupanrensheng.github.io/ja/s/e4.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/e4.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://fupanrensheng.github.io/zh-hans/s/e4.html">
+<link rel="alternate" hreflang="en" href="https://fupanrensheng.github.io/en/s/e4.html">
+<link rel="alternate" hreflang="ko" href="https://fupanrensheng.github.io/ko/s/e4.html">
+<link rel="alternate" hreflang="ja" href="https://fupanrensheng.github.io/ja/s/e4.html">
+<link rel="alternate" hreflang="x-default" href="https://fupanrensheng.github.io/s/e4.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FuPan Life 復盤人生">
+<meta property="og:title" content="移動平均線クロス｜MT5 EA 戦略解説｜FuPan Life">
+<meta property="og:description" content="速い移動平均線が下から上へ遅い移動平均線を抜けたら買い、上から下へ抜けたら売りです。（MT5 EA、利益保証なし）">
+<meta property="og:url" content="https://fupanrensheng.github.io/ja/s/e4.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css">
-<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap"></noscript>
+<link rel="stylesheet" href="../../assets/site.css?v=ed71d4dc">
+<script src="../../assets/site.js?v=c20e1b0c" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"戦略ライブラリ","item":"https://fupanrensheng.github.io/ja/"},{"@type":"ListItem","position":2,"name":"移動平均線クロス","item":"https://fupanrensheng.github.io/ja/s/e4.html"}]}</script>
 </head>
-<body>
-<div class="bar">
-  <div class="wrap">
-    <a class="brand" href="../" id="homeLink"><i aria-hidden="true"></i>復盤人生</a>
-    <nav>
-      <a href="../#library" class="keep" id="libLink">戦略ライブラリ</a>
-      <a href="../#pricing" id="priceLink">プラン</a>
-      <select class="lang" id="lang" aria-label="Language">
-        <option value="zh-Hant" data-href="../../s/e4.html">繁體中文</option>
-        <option value="zh-Hans" data-href="../../zh-hans/s/e4.html">简体中文</option>
-        <option value="en" data-href="../../en/s/e4.html">English</option>
-        <option value="ko" data-href="../../ko/s/e4.html">한국어</option>
-        <option value="ja" data-href="e4.html" selected>日本語</option>
-      </select>
+<body class="has-buybar">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="bar" id="top">
+  <div class="wrap bar-in">
+    <a class="brand" href="../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b><small lang="en">FuPan Life</small></a>
+    <nav class="nav" aria-label="メニュー">
+      <a href="../#library">戦略ライブラリ</a>
+      <a href="../#pricing">プラン</a>
+      <a href="../#start">はじめ方</a>
+      <a href="../#faq">よくある質問</a>
+      <a href="../guide.html">インストールガイド</a>
     </nav>
-  </div>
-</div>
-
-<main id="app">
-<div class="wrap crumb"><a href="../#library">戦略ライブラリ</a><span>/</span>トレンドフォロー<span>/</span>移動平均線クロス</div>
-<header class="sp-hero">
-  <div class="wrap">
-    <div>
-      <span class="tag TRD">トレンドフォロー</span>
-      <h1>移動平均線クロス</h1>
-      <p class="lead">速い移動平均線が下から上へ遅い移動平均線を抜けたら買い、上から下へ抜けたら売りです。</p>
-      <div class="facts">
-        <div><b>H4</b><span>時間足</span></div>
-        <div><b>すべての取引に損切りを設定</b><span>注文時にあらかじめ設定されます</span></div>
-        <div><b>デモ・リアル口座どちらでも使える</b><span>同じライセンスキー</span></div>
-      </div>
-      <div class="chips" aria-label="向いている銘柄"><span>ゴールド</span><span>シルバー</span><span>ナスダック100</span><span>S&amp;P500</span><span>ドイツDAX</span><span>日経225</span><span>ユーロ/ドル</span><span>ポンド/ドル</span><span>ドル/円</span><span>WTI原油</span><span>ビットコイン</span><span>イーサリアム</span></div>
-      <a class="cta" href="https://fupanren.gumroad.com/l/single">この戦略を購読</a><a class="cta ghost" href="../#pricing">すべてのプランを見る</a>
-      <p class="buy-note">単独の戦略は月額 US$49。この戦略はカテゴリーパックと全戦略プランにも含まれます。</p>
+    <div class="bar-end">
+      <select class="lang" id="lang" aria-label="言語"><option value="zh-Hant" data-href="../../s/e4.html" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="../../zh-hans/s/e4.html" lang="zh-Hans">简体中文</option><option value="en" data-href="../../en/s/e4.html" lang="en">English</option><option value="ko" data-href="../../ko/s/e4.html" lang="ko">한국어</option><option value="ja" data-href="e4.html" lang="ja" selected>日本語</option></select>
+      <a class="cta sm" href="../#pricing">プラン</a>
+      <details class="menu">
+        <summary aria-label="メニュー"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></summary>
+        <div class="menu-panel">
+          <nav aria-label="メニュー"><a href="../#library">戦略ライブラリ</a><a href="../#pricing">プラン</a><a href="../#start">はじめ方</a><a href="../#faq">よくある質問</a><a href="../guide.html">インストールガイド</a></nav>
+          <div class="langs" aria-label="言語" role="group"><a href="../../s/e4.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../zh-hans/s/e4.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../en/s/e4.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../../ko/s/e4.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="e4.html" lang="ja" hreflang="ja" data-lang="ja" aria-current="true">日本語</a></div>
+        </div>
+      </details>
     </div>
-    <aside class="perf-card" aria-labelledby="pcT">
+  </div>
+</header>
+<main id="main">
+<nav class="wrap crumb" aria-label="Breadcrumb"><ol>
+  <li><a href="../#library">戦略ライブラリ</a></li>
+  <li>トレンドフォロー</li>
+  <li><span aria-current="page">移動平均線クロス</span></li>
+</ol></nav>
+<section class="sp-hero" aria-labelledby="h-name">
+  <div class="wrap sp-hero-in">
+    <div>
+      <div class="sp-tags"><span class="code" title="コード">E4</span><a class="tag" href="../#library">トレンドフォロー</a></div>
+      <h1 id="h-name">移動平均線クロス</h1>
+      <p class="intro">速い移動平均線が下から上へ遅い移動平均線を抜けたら買い、上から下へ抜けたら売りです。</p>
+      <dl class="facts"><div><dt>時間足</dt><dd>H4</dd></div><div><dt>窓開けやスリッページで、実際の損失が大きくなることがあります</dt><dd>すべての注文に損切り価格を付けます</dd></div><div><dt>どちらもライセンスキーが必要</dt><dd>デモ・リアル口座どちらでも使える</dd></div></dl>
+      <p class="fits"><b>向いている銘柄</b><span>ゴールド</span><span>シルバー</span><span>ナスダック100</span><span>S&amp;P500</span><span>ドイツDAX</span><span>日経225</span><span>ユーロ/ドル</span><span>ポンド/ドル</span><span>ドル/円</span><span>WTI原油</span><span>ビットコイン</span><span>イーサリアム</span></p>
+      <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=YOQiWRbuR_Yq6DThRISWBQ%3D%3D">この戦略を購読</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D">「トレンドフォロー」カテゴリをまるごと購読</a></div>
+      <ul class="buy-notes">
+        <li>Gumroad の決済ページに進み、「均線交叉 [E4]」があらかじめ選択されています。単一戦略は月額 US$49。</li>
+        <li class="launch-note">オープン記念：月払いの最初の 1 か月が 50% オフ（自動で適用）。</li>
+        <li>無料体験はありません。デモ口座でも購読が必要です。 <a href="../#pricing">すべてのプランを見る</a></li>
+      </ul>
+    </div>
+    <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">成績</h2>
-      <div class="kpis"><div><b>47.2%</b><span>利確到達率</span></div><div><b>US$100.07</b><span>1 回あたりの平均</span></div><div><b>6.9%</b><span>最大ドローダウン</span></div></div>
-       <p class="meta">テスト期間：2023.01–2026.11　テスト銘柄：アップル（AAPL）<br>ほかに 2 銘柄のテスト結果あり（下記）<br>データの出典：運営者による独自バックテスト（過去データによるシミュレーションで、実口座の取引記録ではありません）</p>
-       <p class="meta warn">選別したバックテスト結果です。過去の成績は将来を示すものではなく、利益を保証するものでもありません。</p>
+      <div class="kpis"><div><b>47.9%</b><span>利確到達率</span></div><div><b>US$175.24</b><span>1 回あたりの平均</span></div><div><b>10.1%</b><span>最大ドローダウン</span></div></div>
+      <p class="meta">テスト銘柄：ナスダック100<br>テスト期間：2023.01–2026.11<br>ほかに 1 銘柄のテスト結果あり（下記）<br>データの出典：運営者による独自バックテスト（過去データによるシミュレーションで、実口座の取引記録ではありません）</p>
+      <p class="meta warn">選別したバックテスト結果です。過去の成績は将来を示すものではなく、利益を保証するものでもありません。</p>
       <p class="meta"><a href="#perf">すべての数字を見る</a></p>
     </aside>
   </div>
-</header>
+</section>
+<div class="subnav" aria-label="移動平均線クロス">
+  <div class="wrap subnav-in">
+    <a class="jump" href="#perf">成績</a>
+    <a class="jump" href="#how">この戦略について</a>
+    <a class="jump" href="#settings">調整できる設定</a>
+    <span class="price-note">US$49／月</span>
+    <a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=YOQiWRbuR_Yq6DThRISWBQ%3D%3D">この戦略を購読</a>
+  </div>
+</div>
 
-<section class="band mist" id="perf">
+<section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
-    <h2>成績</h2>
+    <h2 id="h-perf">成績</h2>
     <p class="lead">利確到達率は、実際に利確に到達した取引だけを数えます。建値決済や小さな利益は勝ちに含めません。</p>
-    <p class="perf-period">テスト期間：2023.01–2026.11</p>
-    <div class="ptable-wrap"><table class="ptable perf-table"><thead><tr><th>テスト銘柄</th><th>取引回数</th><th>利確到達率</th><th>1 回あたりの平均</th><th>リターン</th><th>最大ドローダウン</th><th>最長連敗</th><th>プロフィットファクター</th></tr></thead><tbody>
-      <tr><td>アップル（AAPL）</td><td>204</td><td>47.2%</td><td>US$100.07</td><td>+204.2%</td><td>6.9%</td><td>9</td><td>2.28</td></tr>
-      <tr><td>ナスダック100</td><td>234</td><td>47.9%</td><td>US$175.24</td><td>+410.1%</td><td>10.1%</td><td>5</td><td>2.95</td></tr>
-      <tr><td>シルバー</td><td>265</td><td>42.5%</td><td>US$149.14</td><td>+395.2%</td><td>10.3%</td><td>8</td><td>2.19</td></tr>
-    </tbody></table></div>
+    <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
+      <caption id="perfCap">テスト期間：2023.01–2026.11</caption>
+      <thead><tr><th scope="col">テスト銘柄</th><th scope="col">取引回数</th><th scope="col">利確到達率</th><th scope="col">1 回あたりの平均</th><th scope="col">リターン</th><th scope="col">最大ドローダウン</th><th scope="col">最長連敗</th><th scope="col">プロフィットファクター</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">ナスダック100</th><td data-label="取引回数">234</td><td data-label="利確到達率">47.9%</td><td data-label="1 回あたりの平均">US$175.24</td><td data-label="リターン">+410.1%</td><td data-label="最大ドローダウン">10.1%</td><td data-label="最長連敗">5</td><td data-label="プロフィットファクター">2.95</td></tr>
+      <tr><th scope="row">シルバー</th><td data-label="取引回数">265</td><td data-label="利確到達率">42.5%</td><td data-label="1 回あたりの平均">US$149.14</td><td data-label="リターン">+395.2%</td><td data-label="最大ドローダウン">10.3%</td><td data-label="最長連敗">8</td><td data-label="プロフィットファクター">2.19</td></tr>
+      </tbody>
+    </table></div>
     <p class="fine">データの出典：運営者による独自バックテスト（過去データによるシミュレーションで、実口座の取引記録ではありません）<br>各手法とも、運営者が選んだ成績の良いテスト銘柄だけを掲載しています。掲載していない銘柄は、結果が大きく劣る場合があります。リターンは初期資金 10,000 米ドルで計算しています。</p>
     <div class="risk-box" role="note">
-      <h3>リスクに関する注意事項</h3>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>リスクに関する注意事項</h3>
       <p>上記の数値は過去データによるバックテストのシミュレーションで、実口座の取引記録ではありません。また、運営者が複数のテスト銘柄から良い結果を選んで掲載しているため、実際の成績より良く見える可能性があります。</p>
       <p>過去の成績は将来の結果を示すものではありません。本サイトおよびすべての自動売買ロボットは、利益を保証するものでも、損失が出ないことを保証するものでもありません。FX、CFD、暗号資産などのレバレッジ商品はリスクが非常に高く、元本のすべてを失う可能性があります。</p>
       <p>実際の取引はスリッページ、スプレッド、手数料、スワップ、ブローカーの価格提示や約定速度の影響を受けるため、結果がバックテストと大きく異なることがあります。</p>
       <p>本サイトの内容は取引手法の説明を目的としたもので、投資助言や特定の方への売買推奨ではありません。失っても問題のない資金だけで取引し、必要に応じて資格のある専門家にご相談ください。</p>
-      <p><a href="../../terms.html">詳しくは「利用規約・リスク開示」をご覧ください</a></p>
+      <p><a href="../terms.html">詳しくは「利用規約・リスク開示」をご覧ください</a></p>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="how" aria-labelledby="h-how">
   <div class="wrap">
-    <h2>この戦略について</h2>
-    <div class="explain" style="margin-top:28px">
-      <h3>仕組み</h3><p>速い移動平均線が下から上へ遅い移動平均線を抜けたら買い、上から下へ抜けたら売りです。ストップロスは ATR の固定倍数に置き、デフォルトでは反対のクロスが出るまで待って決済し、ドテンします。</p>
+    <h2 id="h-how">この戦略について</h2>
+    <div class="explain">
+      <h3>仕組み</h3><div class="body"><p>速い移動平均線が下から上へ遅い移動平均線を抜けたら買い、上から下へ抜けたら売りです。ストップロスは ATR の固定倍数に置き、デフォルトでは反対のクロスが出るまで待って決済し、ドテンします。</p></div>
       
       
-      <h3>負けやすい場面</h3><p>レンジでは移動平均線が行ったり来たりしてクロスし、小さな損失が連続しやすくなります。反転のときはクロスを待って決済するため、利益の一部が戻されます。</p>
-      <h3>ファイル</h3><p><code>TM_S_E4_MACross.ex5</code></p>
+      <h3 id="risk-text">負けやすい場面</h3><div class="body"><p>レンジでは移動平均線が行ったり来たりしてクロスし、小さな損失が連続しやすくなります。反転のときはクロスを待って決済するため、利益の一部が戻されます。</p></div>
+      <h3>ファイル</h3><div class="body"><p><code>TM_S_E4_MACross.ex5</code></p></div>
     </div>
   </div>
 </section>
 
-<section class="band mist">
+<section class="band mist" id="settings" aria-labelledby="h-rec">
   <div class="wrap">
-    <h2>推奨設定</h2>
-    <p class="lead">始める前にこれらの項目を確認し、購読後はしばらくデモ口座で動かしてください。</p>
-    <div class="rec">
-      <div><span>適用するチャートの時間足</span><b>H4</b></div>
-      <div><span>推奨の開始資金</span><b class="empty">未提供</b></div>
-      <div><span>推奨レバレッジ</span><b class="empty">未提供</b></div>
-      <div><span>口座タイプ</span><b class="empty">未提供</b></div>
-    </div>
-    <div class="h2-row"><h2 style="font-size:24px">調整できる設定</h2><a href="../guide.html">インストールガイド</a></div>
-    <p class="lead" style="margin-bottom:20px">チャートに適用したあと、「入力」タブでこれらの設定を変更できます。変更しない場合は初期値が使われます。 設定の説明は現在、中国語のみです。</p>
-    <table class="ptable"><thead><tr><th>設定名</th><th>初期値</th><th>説明</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">④ 策略參數</td></tr>
-      <tr><td><code>InpTF</code></td><td>PERIOD_H4</td><td>訊號週期</td></tr>
-      <tr><td><code>InpFast</code></td><td>10</td><td>快線（SMA）</td></tr>
-      <tr><td><code>InpSlow</code></td><td>30</td><td>慢線（SMA）</td></tr>
-      <tr><td><code>InpSlAtr</code></td><td>2.0</td><td>停損 = ATR(14) 的幾倍</td></tr>
-      <tr><td><code>InpTpR</code></td><td>0.0</td><td>停利 = 停損的幾倍（0 = 不設，等反向交叉）</td></tr>
-      <tr><td><code>InpReverse</code></td><td>true</td><td>反向交叉時平倉並反手</td></tr>
-    </tbody></table>
-    <details class="core"><summary>すべてのロボットに共通の設定（ロット数、リスク、時間）</summary><table class="ptable"><thead><tr><th>設定名</th><th>初期値</th><th>説明</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手數（下面的風險 % 是 0 時用）</td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每筆最多賠淨值幾 %（0 = 用固定手數）</td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手數上限</td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>當天虧損達淨值幾 % 就停止開新單（0 = 不限）</td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>點差超過幾點就不進場（0 = 不限）</td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>週五收盤前平倉（加密貨幣週末有開盤可關掉）</td></tr>
-      <tr><td class="g" colspan="3">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自動處理夏令時間（建議開著；關掉就用下面的固定時差）</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</td></tr>
-      <tr><td><code>InpMagic</code></td><td>TM_MAGIC_DEFAULT</td><td>識別碼（同一帳戶多支策略要不同）</td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允許滑價（點）</td></tr>
-    </tbody></table></details>
+    <h2 id="h-rec">始める前に</h2>
+    <p class="lead">購読後、まずデモ口座でしばらく動かし、慣れてからロット数を決めてください。</p>
+    <dl class="rec">
+      <div><dt>適用するチャートの時間足</dt><dd>H4</dd></div>
+      <div><dt>初期設定の注文量</dt><dd>1 回あたり 0.01 ロット</dd></div>
+      <div><dt>向いている銘柄</dt><dd>ゴールド、シルバー、ナスダック100、S&amp;P500、ドイツDAX、日経225、ユーロ/ドル、ポンド/ドル、ドル/円、WTI原油、ビットコイン、イーサリアム</dd></div>
+    </dl>
+    <div class="h2-row"><h2 id="h-params">調整できる設定</h2><a href="../guide.html">インストールガイド</a></div>
+    <p class="lead">チャートに適用したあと、「入力」タブでこれらの設定を変更できます。変更しない場合は初期値が使われます。 MT5 の「パラメータ（Inputs）」タブでは設定の説明が中国語（繁体字）で表示されます。下の表はその翻訳です。</p>
+    <div class="table-scroll"><table class="data params" aria-label="調整できる設定"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">設定名</th><th scope="col">初期値</th><th scope="col">説明</th></tr></thead><tbody>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
+      <tr><td><code>InpTF</code></td><td>PERIOD_H4</td><td><span lang="zh-Hant">訊號週期</span></td></tr>
+      <tr><td><code>InpFast</code></td><td>10</td><td><span lang="zh-Hant">快線（SMA）</span></td></tr>
+      <tr><td><code>InpSlow</code></td><td>30</td><td><span lang="zh-Hant">慢線（SMA）</span></td></tr>
+      <tr><td><code>InpSlAtr</code></td><td>2.0</td><td><span lang="zh-Hant">停損 = ATR(14) 的幾倍</span></td></tr>
+      <tr><td><code>InpTpR</code></td><td>0.0</td><td><span lang="zh-Hant">停利 = 停損的幾倍（0 = 不設，等反向交叉）</span></td></tr>
+      <tr><td><code>InpReverse</code></td><td>true</td><td><span lang="zh-Hant">反向交叉時平倉並反手</span></td></tr>
+    </tbody></table></div>
+    <details class="core"><summary>すべてのロボットに共通の設定（ロット数、リスク、時間）</summary><div class="table-scroll"><table class="data params" aria-label="すべてのロボットに共通の設定（ロット数、リスク、時間）"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">設定名</th><th scope="col">初期値</th><th scope="col">説明</th></tr></thead><tbody>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
+      <tr><td><code>InpMagic</code></td><td>自動（ロボットごとに異なる）</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+    </tbody></table></div></details>
   </div>
 </section>
 
-
-
-<section class="band"><div class="wrap"><div class="h2-row"><h2>同じカテゴリーの他の戦略</h2><a href="../#library">戦略ライブラリに戻る</a></div>
-  <ul class="related" style="margin-top:24px">
-    <li><a href="e6.html"><span class="tag TRD">トレンドフォロー</span><b>MACD シグナル線クロス＋トレンドフィルター</b><span class="tf">H1</span></a></li>
-    <li><a href="e15.html"><span class="tag TRD">トレンドフォロー</span><b>スーパートレンド・トレンドフォロー</b><span class="tf">H4</span></a></li>
-    <li><a href="c8.html"><span class="tag TRD">トレンドフォロー</span><b>パラボリック SAR トレンド</b><span class="tf">H4</span></a></li>
+<section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同じカテゴリのほかの戦略</h2><a href="../#library">戦略ライブラリに戻る</a></div>
+  <ul class="neighbors">
+    <li><a href="e6.html"><span class="code">E6</span><b>MACD シグナル線クロス＋トレンドフィルター</b><span class="tf">H1</span></a></li>
+    <li><a href="m3.html"><span class="code">M3</span><b>S&amp;P 500 の引け際のモメンタム</b><span class="tf">M1（ストップロスは M30 の ATR を使用）</span></a></li>
+    <li><a href="e15.html"><span class="code">E15</span><b>スーパートレンド・トレンドフォロー</b><span class="tf">H4</span></a></li>
   </ul></div></section>
 
-<section class="band navy cta-band">
+<section class="band mist" aria-labelledby="h-close">
   <div class="wrap">
-    <div><h2>購読後は、まずデモ口座で慣れましょう</h2><p>1 つのライセンスキーで、デモ口座とリアル口座の両方で使えます。順調に動くようになったらリアル口座へ移ってください。</p></div>
-    <div><a class="cta gold" href="../#pricing">プラン</a></div>
+    <div class="closing on-dark">
+      <div><h2 id="h-close">まずデモ口座でお試しください</h2><p>ライセンスキーはデモ口座でも使えます。しばらくデモで動かしてから、リアル口座に移るかどうかとロット数を決めてください。</p></div>
+      <div class="btns"><a class="cta gold" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=YOQiWRbuR_Yq6DThRISWBQ%3D%3D">この戦略を購読</a><a class="cta ghost" href="../#pricing">すべてのプランを見る</a></div>
+    </div>
   </div>
 </section>
 </main>
-
-<footer>
+<div class="buybar" id="buybar"><div><b>移動平均線クロス</b><span>US$49／月</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=YOQiWRbuR_Yq6DThRISWBQ%3D%3D">この戦略を購読</a></div>
+<footer class="site">
   <div class="wrap">
-    <div class="brand"><i aria-hidden="true"></i>復盤人生</div>
-    <span>FuPan Life｜ソフトウェアツールであり、投資助言でも運用代行でもありません。取引には元本をすべて失うリスクがあり、損益はご自身の責任となります。</span> <a href="../../terms.html">利用規約とリスク開示</a>
+    <div class="cols">
+      <div class="about">
+        <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b><small lang="en">FuPan Life</small></div>
+        <p>FuPan Life｜ソフトウェアツールであり、投資助言でも運用代行でもありません。取引には元本をすべて失うリスクがあり、損益はご自身の責任となります。</p>
+      </div>
+      <nav aria-labelledby="ft-site">
+        <h2 id="ft-site">サイト</h2>
+        <ul><li><a href="../#library">戦略ライブラリ</a></li><li><a href="../#pricing">プラン</a></li><li><a href="../#start">はじめ方</a></li><li><a href="../#faq">よくある質問</a></li><li><a href="../guide.html">インストールガイド</a></li><li><a href="../terms.html">利用規約とリスク開示</a></li></ul>
+      </nav>
+      <div>
+        <h2>お問い合わせ</h2>
+        <p><a href="mailto:fupanrensheng@gmail.com">fupanrensheng@gmail.com</a></p>
+        <h2 class="mt">言語</h2><div class="langs"><a href="../../s/e4.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../zh-hans/s/e4.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../en/s/e4.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../../ko/s/e4.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="e4.html" lang="ja" hreflang="ja" data-lang="ja" aria-current="true">日本語</a></div>
+      </div>
+    </div>
+    <p class="copy">© 2026 復盤人生 FuPan Life</p>
   </div>
 </footer>
 </body>

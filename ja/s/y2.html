@@ -5,198 +5,233 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>ニューヨーク 10 時の時間帯ギャップ＋スイープ後の変位ギャップ｜FuPan Life</title>
-<meta name="description" content="最初に流動性のラインを何本か描きます。前営業日の高値と安値、アジア時間の高値と安値、ロンドン時間の高値と安値です。足がまだ触れられていない高値を超える（または安値を割る）と「スイープ」とみなします。モードは 2 つあり、設定でどちらかを選びます。
-モード 1「ニューヨーク 10 時の時間帯ギャップ」（デフォルト）：ニューヨーク 08:30 から、直近でどちら側がスイープされたかを見ます。下側がスイープされたら買いだけ、上側がスイープされたら売りだけを探します。10:00～11:00 の間に、スイープ後に最初に出る同方向の 3 本足のギャップ（3 本とも時間帯の中で確定済み）を探し、ギャップの手前側（ギャップの半分に変更可）に指値注文を置きます。ストップロスはその 3 本の最安値または最高値に置きます。毎日、最初のギャップだけを見て、11:00 までに約定しなければ注文を取り消します。
-モード 2「スイープ＋構造転換＋変位ギャップ」：ニューヨーク 08:30～11:00（ロンドン 02:00～05:00 を追加可）で、まずスイープを待ちます。スイープ後も同じ方向に進み続けたら極値を更新し、ストップロスはこの極値に置きます。その後、数本の足のうちに、スイープ前の直近の短期の転換点を終値で突破する必要があり（構造転換）、その急な動きの中から、最新でまだ触れられていない同方向のギャップに指値注文を置きます。時間帯ごとに最大 1 回で、時間帯が終わるまでに約定しなければ注文を取り消します。
-テイクプロフィットは 2 つのモードで共通です。方向上で最も近い、まだ触れられていない、ストップロス幅の 1 倍以上離れた流動性ライン（今日のニューヨーク 00:00 以降の最高値・最安値も含む）で、十分に遠い目標が見つからなければ取引しません。固定倍率のテイクプロフィットに変更することもできます。約定する前に価格がテイクプロフィットに先に届いた場合は、注文を取り消します。ニューヨーク 16:00 または営業日が変わるまでに決済されなければ手仕舞いし、持ち越しはしません。確定した足だけを使い、一度に持つのは 1 ポジションで、すべての取引にストップロスが付きます。EA を再起動すると、自分の出した注文を引き継ぎ、元のルールどおりに取り消します。チャートには流動性ライン、スイープの矢印、構造転換のライン、ギャップの枠、エントリー・ストップロス・テイクプロフィットのラインが描かれます。">
-<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("ja","zh-Hant","en",{"zh-Hant":"../../s/y2.html","zh-Hans":"../../zh-hans/s/y2.html","en":"../../en/s/y2.html","ko":"../../ko/s/y2.html","ja":"y2.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0b3256">
+<title>ニューヨーク 10 時の時間帯ギャップ＋スイープ後の変位ギャップ｜MT5 EA 戦略解説｜FuPan Life</title>
+<meta name="description" content="最初に流動性のラインを何本か描きます。（MT5 EA、利益保証なし）">
+<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("ja","zh-Hant","en",{"zh-Hant":"../../s/y2.html","zh-Hans":"../../zh-hans/s/y2.html","en":"../../en/s/y2.html","ko":"../../ko/s/y2.html","ja":"y2.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
+<link rel="canonical" href="https://fupanrensheng.github.io/ja/s/y2.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/y2.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://fupanrensheng.github.io/zh-hans/s/y2.html">
+<link rel="alternate" hreflang="en" href="https://fupanrensheng.github.io/en/s/y2.html">
+<link rel="alternate" hreflang="ko" href="https://fupanrensheng.github.io/ko/s/y2.html">
+<link rel="alternate" hreflang="ja" href="https://fupanrensheng.github.io/ja/s/y2.html">
+<link rel="alternate" hreflang="x-default" href="https://fupanrensheng.github.io/s/y2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FuPan Life 復盤人生">
+<meta property="og:title" content="ニューヨーク 10 時の時間帯ギャップ＋スイープ後の変位ギャップ｜MT5 EA 戦略解説｜FuPan Life">
+<meta property="og:description" content="最初に流動性のラインを何本か描きます。（MT5 EA、利益保証なし）">
+<meta property="og:url" content="https://fupanrensheng.github.io/ja/s/y2.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-ja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css">
-<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap"></noscript>
+<link rel="stylesheet" href="../../assets/site.css?v=ed71d4dc">
+<script src="../../assets/site.js?v=c20e1b0c" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"戦略ライブラリ","item":"https://fupanrensheng.github.io/ja/"},{"@type":"ListItem","position":2,"name":"ニューヨーク 10 時の時間帯ギャップ＋スイープ後の変位ギャップ","item":"https://fupanrensheng.github.io/ja/s/y2.html"}]}</script>
 </head>
-<body>
-<div class="bar">
-  <div class="wrap">
-    <a class="brand" href="../" id="homeLink"><i aria-hidden="true"></i>復盤人生</a>
-    <nav>
-      <a href="../#library" class="keep" id="libLink">戦略ライブラリ</a>
-      <a href="../#pricing" id="priceLink">プラン</a>
-      <select class="lang" id="lang" aria-label="Language">
-        <option value="zh-Hant" data-href="../../s/y2.html">繁體中文</option>
-        <option value="zh-Hans" data-href="../../zh-hans/s/y2.html">简体中文</option>
-        <option value="en" data-href="../../en/s/y2.html">English</option>
-        <option value="ko" data-href="../../ko/s/y2.html">한국어</option>
-        <option value="ja" data-href="y2.html" selected>日本語</option>
-      </select>
+<body class="has-buybar">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="bar" id="top">
+  <div class="wrap bar-in">
+    <a class="brand" href="../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b><small lang="en">FuPan Life</small></a>
+    <nav class="nav" aria-label="メニュー">
+      <a href="../#library">戦略ライブラリ</a>
+      <a href="../#pricing">プラン</a>
+      <a href="../#start">はじめ方</a>
+      <a href="../#faq">よくある質問</a>
+      <a href="../guide.html">インストールガイド</a>
     </nav>
+    <div class="bar-end">
+      <select class="lang" id="lang" aria-label="言語"><option value="zh-Hant" data-href="../../s/y2.html" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="../../zh-hans/s/y2.html" lang="zh-Hans">简体中文</option><option value="en" data-href="../../en/s/y2.html" lang="en">English</option><option value="ko" data-href="../../ko/s/y2.html" lang="ko">한국어</option><option value="ja" data-href="y2.html" lang="ja" selected>日本語</option></select>
+      <a class="cta sm" href="../#pricing">プラン</a>
+      <details class="menu">
+        <summary aria-label="メニュー"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></summary>
+        <div class="menu-panel">
+          <nav aria-label="メニュー"><a href="../#library">戦略ライブラリ</a><a href="../#pricing">プラン</a><a href="../#start">はじめ方</a><a href="../#faq">よくある質問</a><a href="../guide.html">インストールガイド</a></nav>
+          <div class="langs" aria-label="言語" role="group"><a href="../../s/y2.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../zh-hans/s/y2.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../en/s/y2.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../../ko/s/y2.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="y2.html" lang="ja" hreflang="ja" data-lang="ja" aria-current="true">日本語</a></div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="main">
+<nav class="wrap crumb" aria-label="Breadcrumb"><ol>
+  <li><a href="../#library">戦略ライブラリ</a></li>
+  <li>SMC 流動性</li>
+  <li><span aria-current="page">ニューヨーク 10 時の時間帯ギャップ＋スイープ後の変位ギャップ</span></li>
+</ol></nav>
+<section class="sp-hero" aria-labelledby="h-name">
+  <div class="wrap sp-hero-in">
+    <div>
+      <div class="sp-tags"><span class="code" title="コード">Y2</span><a class="tag" href="../#library">SMC 流動性</a><span class="st weak">当社テストでは成績不良</span></div>
+      <h1 id="h-name">ニューヨーク 10 時の時間帯ギャップ＋スイープ後の変位ギャップ</h1>
+      <p class="intro">最初に流動性のラインを何本か描きます。</p>
+      <dl class="facts"><div><dt>時間足</dt><dd>M5</dd></div><div><dt>窓開けやスリッページで、実際の損失が大きくなることがあります</dt><dd>すべての注文に損切り価格を付けます</dd></div><div><dt>どちらもライセンスキーが必要</dt><dd>デモ・リアル口座どちらでも使える</dd></div></dl>
+      <p class="fits"><b>向いている銘柄</b><span>ナスダック100</span><span>S&amp;P500</span><span>ゴールド</span><span>ユーロ/ドル</span><span>ポンド/ドル</span></p>
+      <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=RljuQBTrm4l7M1t2AUEISQ%3D%3D">この戦略を購読</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D">「SMC 流動性」カテゴリをまるごと購読</a></div>
+      <ul class="buy-notes">
+        <li>Gumroad の決済ページに進み、「紐約 10 點時段缺口＋掃單位移缺口 [Y2]」があらかじめ選択されています。単一戦略は月額 US$49。</li>
+        <li class="launch-note">オープン記念：月払いの最初の 1 か月が 50% オフ（自動で適用）。</li>
+        <li>無料体験はありません。デモ口座でも購読が必要です。 <a href="../#pricing">すべてのプランを見る</a></li>
+      </ul>
+    </div>
+    <aside class="status-card" aria-labelledby="pcT">
+      <h2 id="pcT">成績</h2>
+      <p><span class="st weak">当社テストでは成績不良</span></p>
+      <p>当社のテスト結果が良くなかった（損失、または自社基準に届かなかった）ため、数字は掲載していません。詳しくは下の「負けやすい場面」をご覧ください。</p>
+      <a href="#risk-text">負けやすい場面</a>
+    </aside>
+  </div>
+</section>
+<div class="subnav" aria-label="ニューヨーク 10 時の時間帯ギャップ＋スイープ後の変位ギャップ">
+  <div class="wrap subnav-in">
+    <a class="jump" href="#perf">成績</a>
+    <a class="jump" href="#how">この戦略について</a>
+    <a class="jump" href="#settings">調整できる設定</a>
+    <span class="price-note">US$49／月</span>
+    <a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=RljuQBTrm4l7M1t2AUEISQ%3D%3D">この戦略を購読</a>
   </div>
 </div>
 
-<main id="app">
-<div class="wrap crumb"><a href="../#library">戦略ライブラリ</a><span>/</span>SMC 流動性<span>/</span>ニューヨーク 10 時の時間帯ギャップ＋スイープ後の変位ギャップ</div>
-<header class="sp-hero">
+<section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
-    <div>
-      <span class="tag SMC">SMC 流動性</span>
-      <h1>ニューヨーク 10 時の時間帯ギャップ＋スイープ後の変位ギャップ</h1>
-      <p class="lead">最初に流動性のラインを何本か描きます。</p>
-      <div class="facts">
-        <div><b>M5</b><span>時間足</span></div>
-        <div><b>すべての取引に損切りを設定</b><span>注文時にあらかじめ設定されます</span></div>
-        <div><b>デモ・リアル口座どちらでも使える</b><span>同じライセンスキー</span></div>
-      </div>
-      <div class="chips" aria-label="向いている銘柄"><span>ナスダック100</span><span>S&amp;P500</span><span>ゴールド</span><span>ユーロ/ドル</span><span>ポンド/ドル</span></div>
-      <a class="cta" href="https://fupanren.gumroad.com/l/single">この戦略を購読</a><a class="cta ghost" href="../#pricing">すべてのプランを見る</a>
-      <p class="buy-note">単独の戦略は月額 US$49。この戦略はカテゴリーパックと全戦略プランにも含まれます。</p>
-    </div>
-    <aside class="perf-card" aria-labelledby="pcT">
-      <h2 id="pcT">成績</h2>
-      <div class="kpis"><div><b>58.2%</b><span>利確到達率</span></div><div><b>US$37.70</b><span>1 回あたりの平均</span></div><div><b>6.3%</b><span>最大ドローダウン</span></div></div>
-       <p class="meta">テスト期間：2023.01–2026.11　テスト銘柄：アップル（AAPL）<br>ほかに 4 銘柄のテスト結果あり（下記）<br>データの出典：運営者による独自バックテスト（過去データによるシミュレーションで、実口座の取引記録ではありません）</p>
-       <p class="meta warn">選別したバックテスト結果です。過去の成績は将来を示すものではなく、利益を保証するものでもありません。</p>
-      <p class="meta"><a href="#perf">すべての数字を見る</a></p>
-    </aside>
-  </div>
-</header>
-
-<section class="band mist" id="perf">
-  <div class="wrap">
-    <h2>成績</h2>
-    <p class="lead">利確到達率は、実際に利確に到達した取引だけを数えます。建値決済や小さな利益は勝ちに含めません。</p>
-    <p class="perf-period">テスト期間：2023.01–2026.11</p>
-    <div class="ptable-wrap"><table class="ptable perf-table"><thead><tr><th>テスト銘柄</th><th>取引回数</th><th>利確到達率</th><th>1 回あたりの平均</th><th>リターン</th><th>最大ドローダウン</th><th>最長連敗</th><th>プロフィットファクター</th></tr></thead><tbody>
-      <tr><td>アップル（AAPL）</td><td>869</td><td>58.2%</td><td>US$37.70</td><td>+327.6%</td><td>6.3%</td><td>5</td><td>3.25</td></tr>
-      <tr><td>シルバー</td><td>1,254</td><td>57.4%</td><td>US$30.53</td><td>+382.8%</td><td>7.1%</td><td>7</td><td>3.11</td></tr>
-      <tr><td>S&amp;P500</td><td>1,169</td><td>60.3%</td><td>US$33.83</td><td>+395.5%</td><td>4.8%</td><td>7</td><td>2.57</td></tr>
-      <tr><td>ナスダック100</td><td>1,249</td><td>53.2%</td><td>US$34.87</td><td>+435.5%</td><td>7.6%</td><td>7</td><td>3.30</td></tr>
-      <tr><td>ゴールド</td><td>1,239</td><td>56.9%</td><td>US$29.34</td><td>+363.5%</td><td>5.8%</td><td>4</td><td>3.37</td></tr>
-    </tbody></table></div>
-    <p class="fine">データの出典：運営者による独自バックテスト（過去データによるシミュレーションで、実口座の取引記録ではありません）<br>各手法とも、運営者が選んだ成績の良いテスト銘柄だけを掲載しています。掲載していない銘柄は、結果が大きく劣る場合があります。リターンは初期資金 10,000 米ドルで計算しています。</p>
+    <h2 id="h-perf">成績</h2>
+    <div class="status-card"><p><span class="st weak">当社テストでは成績不良</span></p><p>当社のテスト結果が良くなかった（損失、または自社基準に届かなかった）ため、数字は掲載していません。詳しくは下の「負けやすい場面」をご覧ください。</p></div>
     <div class="risk-box" role="note">
-      <h3>リスクに関する注意事項</h3>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>リスクに関する注意事項</h3>
       <p>上記の数値は過去データによるバックテストのシミュレーションで、実口座の取引記録ではありません。また、運営者が複数のテスト銘柄から良い結果を選んで掲載しているため、実際の成績より良く見える可能性があります。</p>
       <p>過去の成績は将来の結果を示すものではありません。本サイトおよびすべての自動売買ロボットは、利益を保証するものでも、損失が出ないことを保証するものでもありません。FX、CFD、暗号資産などのレバレッジ商品はリスクが非常に高く、元本のすべてを失う可能性があります。</p>
       <p>実際の取引はスリッページ、スプレッド、手数料、スワップ、ブローカーの価格提示や約定速度の影響を受けるため、結果がバックテストと大きく異なることがあります。</p>
       <p>本サイトの内容は取引手法の説明を目的としたもので、投資助言や特定の方への売買推奨ではありません。失っても問題のない資金だけで取引し、必要に応じて資格のある専門家にご相談ください。</p>
-      <p><a href="../../terms.html">詳しくは「利用規約・リスク開示」をご覧ください</a></p>
+      <p><a href="../terms.html">詳しくは「利用規約・リスク開示」をご覧ください</a></p>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="how" aria-labelledby="h-how">
   <div class="wrap">
-    <h2>この戦略について</h2>
-    <div class="explain" style="margin-top:28px">
-      <h3>仕組み</h3><p>最初に流動性のラインを何本か描きます。前営業日の高値と安値、アジア時間の高値と安値、ロンドン時間の高値と安値です。足がまだ触れられていない高値を超える（または安値を割る）と「スイープ」とみなします。モードは 2 つあり、設定でどちらかを選びます。
-モード 1「ニューヨーク 10 時の時間帯ギャップ」（デフォルト）：ニューヨーク 08:30 から、直近でどちら側がスイープされたかを見ます。下側がスイープされたら買いだけ、上側がスイープされたら売りだけを探します。10:00～11:00 の間に、スイープ後に最初に出る同方向の 3 本足のギャップ（3 本とも時間帯の中で確定済み）を探し、ギャップの手前側（ギャップの半分に変更可）に指値注文を置きます。ストップロスはその 3 本の最安値または最高値に置きます。毎日、最初のギャップだけを見て、11:00 までに約定しなければ注文を取り消します。
-モード 2「スイープ＋構造転換＋変位ギャップ」：ニューヨーク 08:30～11:00（ロンドン 02:00～05:00 を追加可）で、まずスイープを待ちます。スイープ後も同じ方向に進み続けたら極値を更新し、ストップロスはこの極値に置きます。その後、数本の足のうちに、スイープ前の直近の短期の転換点を終値で突破する必要があり（構造転換）、その急な動きの中から、最新でまだ触れられていない同方向のギャップに指値注文を置きます。時間帯ごとに最大 1 回で、時間帯が終わるまでに約定しなければ注文を取り消します。
-テイクプロフィットは 2 つのモードで共通です。方向上で最も近い、まだ触れられていない、ストップロス幅の 1 倍以上離れた流動性ライン（今日のニューヨーク 00:00 以降の最高値・最安値も含む）で、十分に遠い目標が見つからなければ取引しません。固定倍率のテイクプロフィットに変更することもできます。約定する前に価格がテイクプロフィットに先に届いた場合は、注文を取り消します。ニューヨーク 16:00 または営業日が変わるまでに決済されなければ手仕舞いし、持ち越しはしません。確定した足だけを使い、一度に持つのは 1 ポジションで、すべての取引にストップロスが付きます。EA を再起動すると、自分の出した注文を引き継ぎ、元のルールどおりに取り消します。チャートには流動性ライン、スイープの矢印、構造転換のライン、ギャップの枠、エントリー・ストップロス・テイクプロフィットのラインが描かれます。</p>
-      <h3>向いている対象</h3><p>ニューヨークの午前に値動きが大きくなる銘柄向けに設計しています。ナスダック、S&amp;P などの米国株価指数 CFD とゴールドです。FX や暗号資産の CFD にも当てはめられますが、時間帯は自分で調整する必要があります。デフォルトは 5 分足です。</p>
-      <h3>取引頻度</h3><p>少ない：モード 1 は 1 日最大 1 回、モード 2 は時間帯ごとに最大 1 回。先にスイープが起き、次にギャップが出て、さらに価格がギャップまで戻らないと約定しないので、取引のない日が多く、注文を置いても約定しないこともよくあります。</p>
-      <h3>負けやすい場面</h3><p>1. 私たち自身の過去のテスト結果は良くありません。米国株価指数ではほとんどの設定がマイナスで、ゴールドでの結果も小さく、期間を変えると符号が変わります。言い換えると、今のところ安定した優位は見えていません。まずデモ口座でテストし、いきなり本番口座で使わないでください。
-2. テイクプロフィットに届く割合はとても低く、ほとんどの取引はストップロスで終わるか、16:00 の時間切れで決済されます。連続でストップロスになる状態が長く続くことがあり、資金も気持ちも耐えられる必要があります。
-3. 価格がギャップに戻るのを指値で待ちますが、戻らずにそのまま離れていき、注文が取り消されて無駄に待つことがよくあります。
-4. ロングとショートの成績が大きく違うことが多く、銘柄や期間が変わるとどちらが良いかも変わります。
-5. これは「流動性、スイープ、ギャップ」のような、よく使われるチャートの見方を固定のルールにした近似版です。方向は直近でどちら側がスイープされたかだけを見て、日足や週足の大きな方向は見ません。流動性も固定の数本のラインだけを使い、チャートを見る人が使うほかの目標は数えていません。変位の強さも測らず、ギャップがあれば成立とみなします。そのため、シグナルは多くなりますが、質にはばらつきがあります。
-6. ニュースフィルターはありません。08:30 や 10:00 の指標発表がこの時間帯の中にあることが多く、急騰や急落でストップロスに掛かりやすくなります。
-7. 時間帯はすべてニューヨーク時間なので、プラットフォームとニューヨークの時差を設定で正しく指定する必要があります。米国と欧州のサマータイムがずれる数週間は、時間帯が 1 時間ずれることがあります（自動サマータイムのオプションをオンにできます）。
-8. ストップロスはギャップやスイープの極値に合わせて置かれるため、値動きの大きい日はストップロスが広くなります。ロット数は「1 回あたりのリスク %」で調整することをおすすめします。スプレッドやスリッページは結果を悪くします。
-あくまでツールであり、利益を保証するものではありません。</p>
-      <h3>ファイル</h3><p><code>TM_S_Y2_NYWindowFVG.ex5</code></p>
+    <h2 id="h-how">この戦略について</h2>
+    <div class="explain">
+      <h3>仕組み</h3><div class="body"><p>最初に流動性のラインを何本か描きます。前営業日の高値と安値、アジア時間の高値と安値、ロンドン時間の高値と安値です。足がまだ触れられていない高値を超える（または安値を割る）と「スイープ」とみなします。モードは 2 つあり、設定でどちらかを選びます。</p>
+<p>モード 1「ニューヨーク 10 時の時間帯ギャップ」（デフォルト）：ニューヨーク 08:30 から、直近でどちら側がスイープされたかを見ます。下側がスイープされたら買いだけ、上側がスイープされたら売りだけを探します。10:00～11:00 の間に、スイープ後に最初に出る同方向の 3 本足のギャップ（3 本とも時間帯の中で確定済み）を探し、ギャップの手前側（ギャップの半分に変更可）に指値注文を置きます。ストップロスはその 3 本の最安値または最高値に置きます。毎日、最初のギャップだけを見て、11:00 までに約定しなければ注文を取り消します。</p>
+<p>モード 2「スイープ＋構造転換＋変位ギャップ」：ニューヨーク 08:30～11:00（ロンドン 02:00～05:00 を追加可）で、まずスイープを待ちます。スイープ後も同じ方向に進み続けたら極値を更新し、ストップロスはこの極値に置きます。その後、数本の足のうちに、スイープ前の直近の短期の転換点を終値で突破する必要があり（構造転換）、その急な動きの中から、最新でまだ触れられていない同方向のギャップに指値注文を置きます。時間帯ごとに最大 1 回で、時間帯が終わるまでに約定しなければ注文を取り消します。</p>
+<p>テイクプロフィットは 2 つのモードで共通です。方向上で最も近い、まだ触れられていない、ストップロス幅の 1 倍以上離れた流動性ライン（今日のニューヨーク 00:00 以降の最高値・最安値も含む）で、十分に遠い目標が見つからなければ取引しません。固定倍率のテイクプロフィットに変更することもできます。約定する前に価格がテイクプロフィットに先に届いた場合は、注文を取り消します。ニューヨーク 16:00 または営業日が変わるまでに決済されなければ手仕舞いし、持ち越しはしません。確定した足だけを使い、一度に持つのは 1 ポジションで、すべての取引にストップロスが付きます。EA を再起動すると、自分の出した注文を引き継ぎ、元のルールどおりに取り消します。チャートには流動性ライン、スイープの矢印、構造転換のライン、ギャップの枠、エントリー・ストップロス・テイクプロフィットのラインが描かれます。</p></div>
+      <h3>向いている対象</h3><div class="body"><p>ニューヨークの午前に値動きが大きくなる銘柄向けに設計しています。ナスダック、S&amp;P などの米国株価指数 CFD とゴールドです。FX や暗号資産の CFD にも当てはめられますが、時間帯は自分で調整する必要があります。デフォルトは 5 分足です。</p></div>
+      <h3>取引頻度</h3><div class="body"><p>少ない：モード 1 は 1 日最大 1 回、モード 2 は時間帯ごとに最大 1 回。先にスイープが起き、次にギャップが出て、さらに価格がギャップまで戻らないと約定しないので、取引のない日が多く、注文を置いても約定しないこともよくあります。</p></div>
+      <h3 id="risk-text">負けやすい場面</h3><div class="body"><ol><li>私たち自身の過去のテスト結果は良くありません。米国株価指数ではほとんどの設定がマイナスで、ゴールドでの結果も小さく、期間を変えると符号が変わります。言い換えると、今のところ安定した優位は見えていません。まずデモ口座でテストし、いきなり本番口座で使わないでください。</li><li>テイクプロフィットに届く割合はとても低く、ほとんどの取引はストップロスで終わるか、16:00 の時間切れで決済されます。連続でストップロスになる状態が長く続くことがあり、資金も気持ちも耐えられる必要があります。</li><li>価格がギャップに戻るのを指値で待ちますが、戻らずにそのまま離れていき、注文が取り消されて無駄に待つことがよくあります。</li><li>ロングとショートの成績が大きく違うことが多く、銘柄や期間が変わるとどちらが良いかも変わります。</li><li>これは「流動性、スイープ、ギャップ」のような、よく使われるチャートの見方を固定のルールにした近似版です。方向は直近でどちら側がスイープされたかだけを見て、日足や週足の大きな方向は見ません。流動性も固定の数本のラインだけを使い、チャートを見る人が使うほかの目標は数えていません。変位の強さも測らず、ギャップがあれば成立とみなします。そのため、シグナルは多くなりますが、質にはばらつきがあります。</li><li>ニュースフィルターはありません。08:30 や 10:00 の指標発表がこの時間帯の中にあることが多く、急騰や急落でストップロスに掛かりやすくなります。</li><li>時間帯はすべてニューヨーク時間なので、プラットフォームとニューヨークの時差を設定で正しく指定する必要があります。米国と欧州のサマータイムがずれる数週間は、時間帯が 1 時間ずれることがあります（自動サマータイムのオプションをオンにできます）。</li><li>ストップロスはギャップやスイープの極値に合わせて置かれるため、値動きの大きい日はストップロスが広くなります。ロット数は「1 回あたりのリスク %」で調整することをおすすめします。スプレッドやスリッページは結果を悪くします。</li></ol>
+<p>あくまでツールであり、利益を保証するものではありません。</p></div>
+      <h3>ファイル</h3><div class="body"><p><code>TM_S_Y2_NYWindowFVG.ex5</code></p></div>
     </div>
   </div>
 </section>
 
-<section class="band mist">
+<section class="band mist" id="settings" aria-labelledby="h-rec">
   <div class="wrap">
-    <h2>推奨設定</h2>
-    <p class="lead">始める前にこれらの項目を確認し、購読後はしばらくデモ口座で動かしてください。</p>
-    <div class="rec">
-      <div><span>適用するチャートの時間足</span><b>M5</b></div>
-      <div><span>推奨の開始資金</span><b class="empty">未提供</b></div>
-      <div><span>推奨レバレッジ</span><b class="empty">未提供</b></div>
-      <div><span>口座タイプ</span><b class="empty">未提供</b></div>
-    </div>
-    <div class="h2-row"><h2 style="font-size:24px">調整できる設定</h2><a href="../guide.html">インストールガイド</a></div>
-    <p class="lead" style="margin-bottom:20px">チャートに適用したあと、「入力」タブでこれらの設定を変更できます。変更しない場合は初期値が使われます。 設定の説明は現在、中国語のみです。</p>
-    <table class="ptable"><thead><tr><th>設定名</th><th>初期値</th><th>説明</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">④ 模式</td></tr>
-      <tr><td><code>InpModel</code></td><td>Y2_MODEL_WINDOW</td><td>用哪個模式</td></tr>
-      <tr><td><code>InpTargetMode</code></td><td>Y2_TGT_POOL</td><td>停利方式</td></tr>
-      <tr><td><code>InpFixedRR</code></td><td>2.0</td><td>固定倍數（停利方式＝固定倍數時用）</td></tr>
-      <tr><td><code>InpMinPoolRR</code></td><td>1.0</td><td>流動性目標最少要離進場幾倍風險（不夠遠就不做）</td></tr>
-      <tr><td><code>InpEntryMode</code></td><td>Y2_ENTRY_NEAR</td><td>掛單價位</td></tr>
-      <tr><td><code>InpSignalTF</code></td><td>PERIOD_M5</td><td>訊號用的 K 棒週期（預設 5 分）</td></tr>
-      <tr><td class="g" colspan="3">⑤ 時間（全部用紐約時間，HHMM 寫法；平台時差在「③ 其他」）</td></tr>
-      <tr><td><code>InpDayStart</code></td><td>1800</td><td>交易日從幾點開始（紐約 18:00）</td></tr>
-      <tr><td><code>InpAsiaStart</code></td><td>2000</td><td>亞洲區間 開始</td></tr>
-      <tr><td><code>InpAsiaEnd</code></td><td>2400</td><td>亞洲區間 結束（2400 = 半夜 12 點）</td></tr>
-      <tr><td><code>InpLondonStart</code></td><td>200</td><td>倫敦區間 開始</td></tr>
-      <tr><td><code>InpLondonEnd</code></td><td>500</td><td>倫敦區間 結束</td></tr>
-      <tr><td><code>InpExitTime</code></td><td>1600</td><td>還沒出場的單，幾點強制平倉（最晚到美股收盤前 5 分鐘）</td></tr>
-      <tr><td class="g" colspan="3">⑥ 模式 1：紐約 10 點時段缺口</td></tr>
-      <tr><td><code>InpWinSweepStart</code></td><td>830</td><td>從幾點開始算「掃單」</td></tr>
-      <tr><td><code>InpWinStart</code></td><td>1000</td><td>時段 開始</td></tr>
-      <tr><td><code>InpWinEnd</code></td><td>1100</td><td>時段 結束（沒成交就撤單）</td></tr>
-      <tr><td><code>InpWinMinFrameATR</code></td><td>1.0</td><td>最小空間：目標距離至少幾倍 ATR（0 = 不檢查）</td></tr>
-      <tr><td><code>InpATRPeriod</code></td><td>14</td><td>ATR 根數（簡單平均）</td></tr>
-      <tr><td class="g" colspan="3">⑦ 模式 2：掃單＋位移缺口</td></tr>
-      <tr><td><code>InpSessNYStart</code></td><td>830</td><td>紐約時段 開始</td></tr>
-      <tr><td><code>InpSessNYEnd</code></td><td>1100</td><td>紐約時段 結束（沒成交就撤單）</td></tr>
-      <tr><td><code>InpUseLondonSess</code></td><td>false</td><td>也做倫敦時段</td></tr>
-      <tr><td><code>InpSessLonStart</code></td><td>200</td><td>倫敦時段 開始</td></tr>
-      <tr><td><code>InpSessLonEnd</code></td><td>500</td><td>倫敦時段 結束</td></tr>
-      <tr><td><code>InpMaxShiftBars</code></td><td>12</td><td>掃完後最多等幾根 K 棒出現結構轉換</td></tr>
-      <tr><td><code>InpFVGWaitBars</code></td><td>3</td><td>結構轉換後最多再等幾根 K 棒出現缺口</td></tr>
-      <tr><td><code>InpSwingLookback</code></td><td>60</td><td>往回找短線高低點最多幾根</td></tr>
-      <tr><td class="g" colspan="3">⑧ 畫圖</td></tr>
-      <tr><td><code>InpDraw</code></td><td>true</td><td>在圖上畫流動性、缺口、進出場線</td></tr>
-      <tr><td><code>InpReplayBars</code></td><td>600</td><td>啟動時往回重播幾根 K 棒（只畫圖不下單）</td></tr>
-      <tr><td><code>InpShowPanel</code></td><td>true</td><td>左上角狀態顯示流動性與目前設定</td></tr>
-    </tbody></table>
-    <details class="core"><summary>すべてのロボットに共通の設定（ロット数、リスク、時間）</summary><table class="ptable"><thead><tr><th>設定名</th><th>初期値</th><th>説明</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手數（下面的風險 % 是 0 時用）</td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每筆最多賠淨值幾 %（0 = 用固定手數）</td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手數上限</td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>當天虧損達淨值幾 % 就停止開新單（0 = 不限）</td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>點差超過幾點就不進場（0 = 不限）</td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>週五收盤前平倉（加密貨幣週末有開盤可關掉）</td></tr>
-      <tr><td class="g" colspan="3">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自動處理夏令時間（建議開著；關掉就用下面的固定時差）</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</td></tr>
-      <tr><td><code>InpMagic</code></td><td>TM_MAGIC_DEFAULT</td><td>識別碼（同一帳戶多支策略要不同）</td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允許滑價（點）</td></tr>
-    </tbody></table></details>
+    <h2 id="h-rec">始める前に</h2>
+    <p class="lead">購読後、まずデモ口座でしばらく動かし、慣れてからロット数を決めてください。</p>
+    <dl class="rec">
+      <div><dt>適用するチャートの時間足</dt><dd>M5</dd></div>
+      <div><dt>初期設定の注文量</dt><dd>1 回あたり 0.01 ロット</dd></div>
+      <div><dt>向いている銘柄</dt><dd>ナスダック100、S&amp;P500、ゴールド、ユーロ/ドル、ポンド/ドル</dd></div>
+    </dl>
+    <div class="h2-row"><h2 id="h-params">調整できる設定</h2><a href="../guide.html">インストールガイド</a></div>
+    <p class="lead">チャートに適用したあと、「入力」タブでこれらの設定を変更できます。変更しない場合は初期値が使われます。 MT5 の「パラメータ（Inputs）」タブでは設定の説明が中国語（繁体字）で表示されます。下の表はその翻訳です。</p>
+    <div class="table-scroll"><table class="data params" aria-label="調整できる設定"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">設定名</th><th scope="col">初期値</th><th scope="col">説明</th></tr></thead><tbody>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 模式</td></tr>
+      <tr><td><code>InpModel</code></td><td>Y2_MODEL_WINDOW</td><td><span lang="zh-Hant">用哪個模式</span></td></tr>
+      <tr><td><code>InpTargetMode</code></td><td>Y2_TGT_POOL</td><td><span lang="zh-Hant">停利方式</span></td></tr>
+      <tr><td><code>InpFixedRR</code></td><td>2.0</td><td><span lang="zh-Hant">固定倍數（停利方式＝固定倍數時用）</span></td></tr>
+      <tr><td><code>InpMinPoolRR</code></td><td>1.0</td><td><span lang="zh-Hant">流動性目標最少要離進場幾倍風險（不夠遠就不做）</span></td></tr>
+      <tr><td><code>InpEntryMode</code></td><td>Y2_ENTRY_NEAR</td><td><span lang="zh-Hant">掛單價位</span></td></tr>
+      <tr><td><code>InpSignalTF</code></td><td>PERIOD_M5</td><td><span lang="zh-Hant">訊號用的 K 棒週期（預設 5 分）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑤ 時間（全部用紐約時間，HHMM 寫法；平台時差在「③ 其他」）</td></tr>
+      <tr><td><code>InpDayStart</code></td><td>1800</td><td><span lang="zh-Hant">交易日從幾點開始（紐約 18:00）</span></td></tr>
+      <tr><td><code>InpAsiaStart</code></td><td>2000</td><td><span lang="zh-Hant">亞洲區間 開始</span></td></tr>
+      <tr><td><code>InpAsiaEnd</code></td><td>2400</td><td><span lang="zh-Hant">亞洲區間 結束（2400 = 半夜 12 點）</span></td></tr>
+      <tr><td><code>InpLondonStart</code></td><td>200</td><td><span lang="zh-Hant">倫敦區間 開始</span></td></tr>
+      <tr><td><code>InpLondonEnd</code></td><td>500</td><td><span lang="zh-Hant">倫敦區間 結束</span></td></tr>
+      <tr><td><code>InpExitTime</code></td><td>1600</td><td><span lang="zh-Hant">還沒出場的單，幾點強制平倉（最晚到美股收盤前 5 分鐘）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑥ 模式 1：紐約 10 點時段缺口</td></tr>
+      <tr><td><code>InpWinSweepStart</code></td><td>830</td><td><span lang="zh-Hant">從幾點開始算「掃單」</span></td></tr>
+      <tr><td><code>InpWinStart</code></td><td>1000</td><td><span lang="zh-Hant">時段 開始</span></td></tr>
+      <tr><td><code>InpWinEnd</code></td><td>1100</td><td><span lang="zh-Hant">時段 結束（沒成交就撤單）</span></td></tr>
+      <tr><td><code>InpWinMinFrameATR</code></td><td>1.0</td><td><span lang="zh-Hant">最小空間：目標距離至少幾倍 ATR（0 = 不檢查）</span></td></tr>
+      <tr><td><code>InpATRPeriod</code></td><td>14</td><td><span lang="zh-Hant">ATR 根數（簡單平均）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑦ 模式 2：掃單＋位移缺口</td></tr>
+      <tr><td><code>InpSessNYStart</code></td><td>830</td><td><span lang="zh-Hant">紐約時段 開始</span></td></tr>
+      <tr><td><code>InpSessNYEnd</code></td><td>1100</td><td><span lang="zh-Hant">紐約時段 結束（沒成交就撤單）</span></td></tr>
+      <tr><td><code>InpUseLondonSess</code></td><td>false</td><td><span lang="zh-Hant">也做倫敦時段</span></td></tr>
+      <tr><td><code>InpSessLonStart</code></td><td>200</td><td><span lang="zh-Hant">倫敦時段 開始</span></td></tr>
+      <tr><td><code>InpSessLonEnd</code></td><td>500</td><td><span lang="zh-Hant">倫敦時段 結束</span></td></tr>
+      <tr><td><code>InpMaxShiftBars</code></td><td>12</td><td><span lang="zh-Hant">掃完後最多等幾根 K 棒出現結構轉換</span></td></tr>
+      <tr><td><code>InpFVGWaitBars</code></td><td>3</td><td><span lang="zh-Hant">結構轉換後最多再等幾根 K 棒出現缺口</span></td></tr>
+      <tr><td><code>InpSwingLookback</code></td><td>60</td><td><span lang="zh-Hant">往回找短線高低點最多幾根</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑧ 畫圖</td></tr>
+      <tr><td><code>InpDraw</code></td><td>true</td><td><span lang="zh-Hant">在圖上畫流動性、缺口、進出場線</span></td></tr>
+      <tr><td><code>InpReplayBars</code></td><td>600</td><td><span lang="zh-Hant">啟動時往回重播幾根 K 棒（只畫圖不下單）</span></td></tr>
+      <tr><td><code>InpShowPanel</code></td><td>true</td><td><span lang="zh-Hant">左上角狀態顯示流動性與目前設定</span></td></tr>
+    </tbody></table></div>
+    <details class="core"><summary>すべてのロボットに共通の設定（ロット数、リスク、時間）</summary><div class="table-scroll"><table class="data params" aria-label="すべてのロボットに共通の設定（ロット数、リスク、時間）"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">設定名</th><th scope="col">初期値</th><th scope="col">説明</th></tr></thead><tbody>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
+      <tr><td><code>InpMagic</code></td><td>自動（ロボットごとに異なる）</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+    </tbody></table></div></details>
   </div>
 </section>
 
-
-
-<section class="band"><div class="wrap"><div class="h2-row"><h2>同じカテゴリーの他の戦略</h2><a href="../#library">戦略ライブラリに戻る</a></div>
-  <ul class="related" style="margin-top:24px">
-    <li><a href="a1.html"><span class="tag SMC">SMC 流動性</span><b>ニューヨーク午前の窓（FVG）への戻り</b><span class="tf">M5</span></a></li>
-    <li><a href="a2.html"><span class="tag SMC">SMC 流動性</span><b>前日高値・安値の掃き取り → 市場構造の転換 → ギャップへの戻り</b><span class="tf">M5</span></a></li>
-    <li><a href="a3.html"><span class="tag SMC">SMC 流動性</span><b>アジアレンジのスイープ後の順張り</b><span class="tf">M15</span></a></li>
+<section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同じカテゴリのほかの戦略</h2><a href="../#library">戦略ライブラリに戻る</a></div>
+  <ul class="neighbors">
+    <li><a href="y3.html"><span class="code">Y3</span><b>指数の流動性スイープからの反転</b><span class="tf">M1</span></a></li>
+    <li><a href="y1.html"><span class="code">Y1</span><b>セッションの高値・安値スイープ＋構造の確認</b><span class="tf">M1（M5、H1、H4も参照）</span></a></li>
+    <li><a href="a1.html"><span class="code">A1</span><b>ニューヨーク午前の窓（FVG）への戻り</b><span class="tf">M5</span></a></li>
   </ul></div></section>
 
-<section class="band navy cta-band">
+<section class="band mist" aria-labelledby="h-close">
   <div class="wrap">
-    <div><h2>購読後は、まずデモ口座で慣れましょう</h2><p>1 つのライセンスキーで、デモ口座とリアル口座の両方で使えます。順調に動くようになったらリアル口座へ移ってください。</p></div>
-    <div><a class="cta gold" href="../#pricing">プラン</a></div>
+    <div class="closing on-dark">
+      <div><h2 id="h-close">まずデモ口座でお試しください</h2><p>ライセンスキーはデモ口座でも使えます。しばらくデモで動かしてから、リアル口座に移るかどうかとロット数を決めてください。</p></div>
+      <div class="btns"><a class="cta gold" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=RljuQBTrm4l7M1t2AUEISQ%3D%3D">この戦略を購読</a><a class="cta ghost" href="../#pricing">すべてのプランを見る</a></div>
+    </div>
   </div>
 </section>
 </main>
-
-<footer>
+<div class="buybar" id="buybar"><div><b>ニューヨーク 10 時の時間帯ギャップ＋スイープ後の変位ギャップ</b><span>US$49／月</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=RljuQBTrm4l7M1t2AUEISQ%3D%3D">この戦略を購読</a></div>
+<footer class="site">
   <div class="wrap">
-    <div class="brand"><i aria-hidden="true"></i>復盤人生</div>
-    <span>FuPan Life｜ソフトウェアツールであり、投資助言でも運用代行でもありません。取引には元本をすべて失うリスクがあり、損益はご自身の責任となります。</span> <a href="../../terms.html">利用規約とリスク開示</a>
+    <div class="cols">
+      <div class="about">
+        <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b><small lang="en">FuPan Life</small></div>
+        <p>FuPan Life｜ソフトウェアツールであり、投資助言でも運用代行でもありません。取引には元本をすべて失うリスクがあり、損益はご自身の責任となります。</p>
+      </div>
+      <nav aria-labelledby="ft-site">
+        <h2 id="ft-site">サイト</h2>
+        <ul><li><a href="../#library">戦略ライブラリ</a></li><li><a href="../#pricing">プラン</a></li><li><a href="../#start">はじめ方</a></li><li><a href="../#faq">よくある質問</a></li><li><a href="../guide.html">インストールガイド</a></li><li><a href="../terms.html">利用規約とリスク開示</a></li></ul>
+      </nav>
+      <div>
+        <h2>お問い合わせ</h2>
+        <p><a href="mailto:fupanrensheng@gmail.com">fupanrensheng@gmail.com</a></p>
+        <h2 class="mt">言語</h2><div class="langs"><a href="../../s/y2.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../zh-hans/s/y2.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../en/s/y2.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../../ko/s/y2.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="y2.html" lang="ja" hreflang="ja" data-lang="ja" aria-current="true">日本語</a></div>
+      </div>
+    </div>
+    <p class="copy">© 2026 復盤人生 FuPan Life</p>
   </div>
 </footer>
 </body>

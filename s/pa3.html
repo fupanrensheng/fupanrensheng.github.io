@@ -5,93 +5,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>內包線突破｜復盤人生</title>
-<meta name="description" content="1. 找型態：先出現一根「母 K」，後面跟著 1～3 根「內包線」。內包線就是高點和低點都沒有超出母 K 的 K 棒，代表行情暫時收縮。只用已經收盤的 K 棒判斷。
-2. 看趨勢：在母 K 那根看 EMA50。收盤在 EMA 之上、EMA 也在往上，就只做多；兩個條件都反過來，就只做空；方向不明就不做。這個過濾可以關掉，關掉後上下兩邊都會掛單。
-3. 掛突破單：做多的掛單放在母 K 高點再往上一點，做空的放在母 K 低點再往下一點。往外加的距離用 ATR 算，所以黃金、指數、加密貨幣都能用。母 K 太小或太大（拿 ATR 比）的型態會跳過。
-4. 停損和停利：停損可以選放在母 K 的另一端，或放在母 K 的中點（停損比較小）。停利預設是停損距離的 2 倍。
-5. 什麼時候取消：
-- 之後只要有 K 棒收盤在母 K 外面（反方向收出去算突破失敗；往突破方向收出去但沒碰到掛單價也一樣），這組型態就結束，取消掛單。
-- 最後一根內包線之後，過了設定的根數（預設 3 根）還沒突破，也取消。
-- 兩邊都有掛單時，一邊成交就取消另一邊。
-- 開盤跳空直接越過停利價時，不追價。
-6. 一組型態只做一次，停損或停利之後不會再進場。EA 重新啟動時會先檢查現有的持倉、掛單和成交紀錄，不會重複下單。">
-<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"pa3.html","zh-Hans":"../zh-hans/s/pa3.html","en":"../en/s/pa3.html","ko":"../ko/s/pa3.html","ja":"../ja/s/pa3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0b3256">
+<title>內包線突破｜MT5 EA 策略說明｜復盤人生</title>
+<meta name="description" content="找型態：先出現一根「母 K」，後面跟著 1～3 根「內包線」。（MT5 EA，不保證獲利）">
+<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"pa3.html","zh-Hans":"../zh-hans/s/pa3.html","en":"../en/s/pa3.html","ko":"../ko/s/pa3.html","ja":"../ja/s/pa3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
+<link rel="canonical" href="https://fupanrensheng.github.io/s/pa3.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/pa3.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://fupanrensheng.github.io/zh-hans/s/pa3.html">
+<link rel="alternate" hreflang="en" href="https://fupanrensheng.github.io/en/s/pa3.html">
+<link rel="alternate" hreflang="ko" href="https://fupanrensheng.github.io/ko/s/pa3.html">
+<link rel="alternate" hreflang="ja" href="https://fupanrensheng.github.io/ja/s/pa3.html">
+<link rel="alternate" hreflang="x-default" href="https://fupanrensheng.github.io/s/pa3.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="復盤人生">
+<meta property="og:title" content="內包線突破｜MT5 EA 策略說明｜復盤人生">
+<meta property="og:description" content="找型態：先出現一根「母 K」，後面跟著 1～3 根「內包線」。（MT5 EA，不保證獲利）">
+<meta property="og:url" content="https://fupanrensheng.github.io/s/pa3.html">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap"></noscript>
+<link rel="stylesheet" href="../assets/site.css?v=ed71d4dc">
+<script src="../assets/site.js?v=c20e1b0c" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"策略庫","item":"https://fupanrensheng.github.io/"},{"@type":"ListItem","position":2,"name":"內包線突破","item":"https://fupanrensheng.github.io/s/pa3.html"}]}</script>
 </head>
-<body>
-<div class="bar">
-  <div class="wrap">
-    <a class="brand" href="../" id="homeLink"><i aria-hidden="true"></i>復盤人生</a>
-    <nav>
-      <a href="../#library" class="keep" id="libLink">策略庫</a>
-      <a href="../#pricing" id="priceLink">方案</a>
-      <select class="lang" id="lang" aria-label="Language">
-        <option value="zh-Hant" data-href="pa3.html" selected>繁體中文</option>
-        <option value="zh-Hans" data-href="../zh-hans/s/pa3.html">简体中文</option>
-        <option value="en" data-href="../en/s/pa3.html">English</option>
-        <option value="ko" data-href="../ko/s/pa3.html">한국어</option>
-        <option value="ja" data-href="../ja/s/pa3.html">日本語</option>
-      </select>
+<body class="has-buybar">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="bar" id="top">
+  <div class="wrap bar-in">
+    <a class="brand" href="../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b></a>
+    <nav class="nav" aria-label="選單">
+      <a href="../#library">策略庫</a>
+      <a href="../#pricing">方案</a>
+      <a href="../#start">怎麼開始</a>
+      <a href="../#faq">常見問題</a>
+      <a href="../guide.html">安裝手冊</a>
     </nav>
-  </div>
-</div>
-
-<main id="app">
-<div class="wrap crumb"><a href="../#library">策略庫</a><span>/</span>纏論＋價格行為<span>/</span>內包線突破</div>
-<header class="sp-hero">
-  <div class="wrap">
-    <div>
-      <span class="tag CPA">纏論＋價格行為</span>
-      <h1>內包線突破</h1>
-      <p class="lead">1. 找型態：先出現一根「母 K」，後面跟著 1～3 根「內包線」。內包線就是高點和低點都沒有超出母 K 的 K 棒，代表行情暫時收縮。只用已經收盤的 K 棒判斷。
-2. 看趨勢：在母 K 那根看 EMA50。收盤在 EMA 之上、EMA 也在往上，就只做多；兩個條件都反過來，就只做空；方向不明就不做。這個過濾可以關掉，關掉後上下兩邊都會掛單。
-3. 掛突破單：做多的掛單放在母 K 高點再往上一點，做空的放在母 K 低點再往下一點。往外加的距離用 ATR 算，所以黃金、指數、加密貨幣都能用。母 K 太小或太大（拿 ATR 比）的型態會跳過。
-4. 停損和停利：停損可以選放在母 K 的另一端，或放在母 K 的中點（停損比較小）。停利預設是停損距離的 2 倍。
-5. 什麼時候取消：
-- 之後只要有 K 棒收盤在母 K 外面（反方向收出去算突破失敗；往突破方向收出去但沒碰到掛單價也一樣），這組型態就結束，取消掛單。
-- 最後一根內包線之後，過了設定的根數（預設 3 根）還沒突破，也取消。
-- 兩邊都有掛單時，一邊成交就取消另一邊。
-- 開盤跳空直接越過停利價時，不追價。
-6. 一組型態只做一次，停損或停利之後不會再進場。EA 重新啟動時會先檢查現有的持倉、掛單和成交紀錄，不會重複下單。</p>
-      <div class="facts">
-        <div><b>H4</b><span>時框</span></div>
-        <div><b>每筆都帶停損</b><span>下單時就設好</span></div>
-        <div><b>模擬、真實帳戶都能用</b><span>同一組授權碼</span></div>
-      </div>
-      <div class="chips" aria-label="適合的商品"><span>黃金</span><span>白銀</span><span>那斯達克</span><span>標普</span><span>德國 DAX</span><span>日經</span><span>歐元</span><span>英鎊</span><span>日圓</span><span>原油</span><span>比特幣</span><span>以太幣</span></div>
-      <a class="cta" href="https://fupanren.gumroad.com/l/single">訂閱這一種</a><a class="cta ghost" href="../#pricing">看全部方案</a>
-      <p class="buy-note">單一策略 US$49／月。這支也包含在分類包和全部策略方案裡。</p>
+    <div class="bar-end">
+      <select class="lang" id="lang" aria-label="語言"><option value="zh-Hant" data-href="pa3.html" lang="zh-Hant" selected>繁體中文</option><option value="zh-Hans" data-href="../zh-hans/s/pa3.html" lang="zh-Hans">简体中文</option><option value="en" data-href="../en/s/pa3.html" lang="en">English</option><option value="ko" data-href="../ko/s/pa3.html" lang="ko">한국어</option><option value="ja" data-href="../ja/s/pa3.html" lang="ja">日本語</option></select>
+      <a class="cta sm" href="../#pricing">方案</a>
+      <details class="menu">
+        <summary aria-label="選單"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>選單</span></summary>
+        <div class="menu-panel">
+          <nav aria-label="選單"><a href="../#library">策略庫</a><a href="../#pricing">方案</a><a href="../#start">怎麼開始</a><a href="../#faq">常見問題</a><a href="../guide.html">安裝手冊</a></nav>
+          <div class="langs" aria-label="語言" role="group"><a href="pa3.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant" aria-current="true">繁體中文</a><a href="../zh-hans/s/pa3.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../en/s/pa3.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../ko/s/pa3.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="../ja/s/pa3.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
+        </div>
+      </details>
     </div>
-    <aside class="perf-card" aria-labelledby="pcT">
+  </div>
+</header>
+<main id="main">
+<nav class="wrap crumb" aria-label="Breadcrumb"><ol>
+  <li><a href="../#library">策略庫</a></li>
+  <li>纏論＋價格行為</li>
+  <li><span aria-current="page">內包線突破</span></li>
+</ol></nav>
+<section class="sp-hero" aria-labelledby="h-name">
+  <div class="wrap sp-hero-in">
+    <div>
+      <div class="sp-tags"><span class="code" title="代號">PA3</span><a class="tag" href="../#library">纏論＋價格行為</a></div>
+      <h1 id="h-name">內包線突破</h1>
+      <p class="intro">找型態：先出現一根「母 K」，後面跟著 1～3 根「內包線」。</p>
+      <dl class="facts"><div><dt>時框</dt><dd>H4</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
+      <p class="fits"><b>適合的商品</b><span>黃金</span><span>白銀</span><span>那斯達克</span><span>標普</span><span>德國 DAX</span><span>日經</span><span>歐元</span><span>英鎊</span><span>日圓</span><span>原油</span><span>比特幣</span><span>以太幣</span></p>
+      <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=LhiGyQkjcOKBwvh8OPnVfw%3D%3D">訂閱這一種</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=HtDMhZvM3CxyhV6MheMW7Q%3D%3D">訂閱整個「纏論＋價格行為」分類</a></div>
+      <ul class="buy-notes">
+        <li>會到 Gumroad 結帳，已經幫你選好「內包線突破 [PA3]」。單一策略 US$49／月。</li>
+        <li class="launch-note">開幕優惠：月繳第一個月 5 折，優惠碼會自動套用。</li>
+        <li>沒有免費試用；模擬帳戶也要先訂閱。 <a href="../#pricing">看全部方案</a></li>
+      </ul>
+    </div>
+    <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">績效</h2>
-      <div class="kpis"><div><b>48.6%</b><span>停利勝率</span></div><div><b>US$123.21</b><span>平均每筆</span></div><div><b>5.9%</b><span>最大回撤</span></div></div>
-       <p class="meta">回測期間：2021.01–2026.11　測試商品：蘋果（AAPL）<br>另有 3 個測試商品，見下方<br>數據來源：營運者自行回測（用歷史資料模擬，不是真實帳戶的交易紀錄）</p>
-       <p class="meta warn">挑選後的回測結果。過去績效不代表未來，也不保證獲利。</p>
+      <div class="kpis"><div><b>50.3%</b><span>停利勝率</span></div><div><b>US$114.16</b><span>平均每筆</span></div><div><b>4.5%</b><span>最大回撤</span></div></div>
+      <p class="meta">測試商品：標普<br>回測期間：2021.01–2026.11<br>另有 1 個測試商品，見下方<br>數據來源：營運者自行回測（用歷史資料模擬，不是真實帳戶的交易紀錄）</p>
+      <p class="meta warn">挑選後的回測結果。過去績效不代表未來，也不保證獲利。</p>
       <p class="meta"><a href="#perf">看完整數字</a></p>
     </aside>
   </div>
-</header>
+</section>
+<div class="subnav" aria-label="內包線突破">
+  <div class="wrap subnav-in">
+    <a class="jump" href="#perf">績效</a>
+    <a class="jump" href="#how">這是什麼</a>
+    <a class="jump" href="#settings">可以調整的設定</a>
+    <span class="price-note">US$49／月</span>
+    <a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=LhiGyQkjcOKBwvh8OPnVfw%3D%3D">訂閱這一種</a>
+  </div>
+</div>
 
-<section class="band mist" id="perf">
+<section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
-    <h2>績效</h2>
+    <h2 id="h-perf">績效</h2>
     <p class="lead">停利勝率只算真正打到停利的單，保本、小賺都不算贏。</p>
-    <p class="perf-period">回測期間：2021.01–2026.11</p>
-    <div class="ptable-wrap"><table class="ptable perf-table"><thead><tr><th>測試商品</th><th>交易筆數</th><th>停利勝率</th><th>平均每筆</th><th>報酬率</th><th>最大回撤</th><th>最長連虧</th><th>獲利因子</th></tr></thead><tbody>
-      <tr><td>蘋果（AAPL）</td><td>212</td><td>48.6%</td><td>US$123.21</td><td>+261.2%</td><td>5.9%</td><td>5</td><td>3.03</td></tr>
-      <tr><td>納指 ETF（QQQ）</td><td>220</td><td>48.9%</td><td>US$115.99</td><td>+255.2%</td><td>7.6%</td><td>4</td><td>2.86</td></tr>
-      <tr><td>標普</td><td>249</td><td>50.3%</td><td>US$114.16</td><td>+284.3%</td><td>4.5%</td><td>6</td><td>2.79</td></tr>
-      <tr><td>比特幣</td><td>318</td><td>45.6%</td><td>US$190.61</td><td>+606.1%</td><td>7.9%</td><td>5</td><td>2.59</td></tr>
-    </tbody></table></div>
+    <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
+      <caption id="perfCap">回測期間：2021.01–2026.11</caption>
+      <thead><tr><th scope="col">測試商品</th><th scope="col">交易筆數</th><th scope="col">停利勝率</th><th scope="col">平均每筆</th><th scope="col">報酬率</th><th scope="col">最大回撤</th><th scope="col">最長連虧</th><th scope="col">獲利因子</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">標普</th><td data-label="交易筆數">249</td><td data-label="停利勝率">50.3%</td><td data-label="平均每筆">US$114.16</td><td data-label="報酬率">+284.3%</td><td data-label="最大回撤">4.5%</td><td data-label="最長連虧">6</td><td data-label="獲利因子">2.79</td></tr>
+      <tr><th scope="row">比特幣</th><td data-label="交易筆數">318</td><td data-label="停利勝率">45.6%</td><td data-label="平均每筆">US$190.61</td><td data-label="報酬率">+606.1%</td><td data-label="最大回撤">7.9%</td><td data-label="最長連虧">5</td><td data-label="獲利因子">2.59</td></tr>
+      </tbody>
+    </table></div>
     <p class="fine">數據來源：營運者自行回測（用歷史資料模擬，不是真實帳戶的交易紀錄）<br>每種方法只列出營運者挑選過、表現較好的測試商品；沒有列出的商品，結果可能明顯較差。報酬率以初始資金 10,000 美元計算。</p>
     <div class="risk-box" role="note">
-      <h3>風險聲明</h3>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>風險聲明</h3>
       <p>以上數字是用歷史資料做的回測模擬，不是真實帳戶的交易紀錄，而且是營運者從多個測試商品中挑出的較好結果，可能高估實際表現。</p>
       <p>過去的績效不代表未來的結果。本網站和所有交易機器人都不保證獲利，也不保證不會虧損。外匯、差價合約（CFD）、加密貨幣等槓桿商品風險很高，你可能虧損全部本金。</p>
       <p>實際交易會受到滑價、點差、手續費、隔夜利息、券商報價和成交速度影響，結果可能和回測差很多。</p>
@@ -101,98 +126,97 @@
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="how" aria-labelledby="h-how">
   <div class="wrap">
-    <h2>這是什麼</h2>
-    <div class="explain" style="margin-top:28px">
-      <h3>怎麼做</h3><p>1. 找型態：先出現一根「母 K」，後面跟著 1～3 根「內包線」。內包線就是高點和低點都沒有超出母 K 的 K 棒，代表行情暫時收縮。只用已經收盤的 K 棒判斷。
-2. 看趨勢：在母 K 那根看 EMA50。收盤在 EMA 之上、EMA 也在往上，就只做多；兩個條件都反過來，就只做空；方向不明就不做。這個過濾可以關掉，關掉後上下兩邊都會掛單。
-3. 掛突破單：做多的掛單放在母 K 高點再往上一點，做空的放在母 K 低點再往下一點。往外加的距離用 ATR 算，所以黃金、指數、加密貨幣都能用。母 K 太小或太大（拿 ATR 比）的型態會跳過。
-4. 停損和停利：停損可以選放在母 K 的另一端，或放在母 K 的中點（停損比較小）。停利預設是停損距離的 2 倍。
-5. 什麼時候取消：
-- 之後只要有 K 棒收盤在母 K 外面（反方向收出去算突破失敗；往突破方向收出去但沒碰到掛單價也一樣），這組型態就結束，取消掛單。
-- 最後一根內包線之後，過了設定的根數（預設 3 根）還沒突破，也取消。
-- 兩邊都有掛單時，一邊成交就取消另一邊。
-- 開盤跳空直接越過停利價時，不追價。
-6. 一組型態只做一次，停損或停利之後不會再進場。EA 重新啟動時會先檢查現有的持倉、掛單和成交紀錄，不會重複下單。</p>
-      <h3>適合</h3><p>喜歡在波段裡等行情收縮後再突破的人。適合 4 小時圖或日線的黃金、美股指數（如 NAS100）、主要外匯和 BTCUSD 這類有方向感的商品。</p>
-      <h3>交易頻率</h3><p>偏低。要先出現內包線型態、符合趨勢方向、母 K 大小也合格才會掛單，每個商品大約一週幾次掛單機會。掛了不一定成交。</p>
-      <h3>會吃虧的時候</h3><p>- 假突破常見：價格剛突破母 K 就掉回來，會直接打到停損。盤整行情裡可能連續好幾筆都這樣。
-- 停損放在母 K 另一端時，母 K 如果很長，每筆的停損金額就大。建議用「每筆風險 %」來控制手數。
-- 停損放在母 K 中點時，停損比較小，但更容易被正常的波動掃出場。
-- 開盤跳空，或是重大消息造成價格急跳時，突破單可能直接用市價成交，成交價比掛單價差。停損也可能因為滑價，賠得比原本設定的多。
-- 趨勢過濾用的是均線，趨勢剛轉向的時候會比較慢反應，可能還在做舊的方向。
-- 4 小時圖的單常會留過夜，要付隔夜利息（庫存費），週末也可能跳空。
-- 不同券商的 K 棒切法和時區不一樣，同一個商品看到的型態可能不同。
-- 這只是工具，不保證獲利。請先用模擬帳戶試跑，確定自己懂它在做什麼再用真錢。</p>
-      <h3>檔案</h3><p><code>TM_S_PA3_InsideBarBreak.ex5</code></p>
+    <h2 id="h-how">這是什麼</h2>
+    <div class="explain">
+      <h3>怎麼做</h3><div class="body"><ol><li>找型態：先出現一根「母 K」，後面跟著 1～3 根「內包線」。內包線就是高點和低點都沒有超出母 K 的 K 棒，代表行情暫時收縮。只用已經收盤的 K 棒判斷。</li><li>看趨勢：在母 K 那根看 EMA50。收盤在 EMA 之上、EMA 也在往上，就只做多；兩個條件都反過來，就只做空；方向不明就不做。這個過濾可以關掉，關掉後上下兩邊都會掛單。</li><li>掛突破單：做多的掛單放在母 K 高點再往上一點，做空的放在母 K 低點再往下一點。往外加的距離用 ATR 算，所以黃金、指數、加密貨幣都能用。母 K 太小或太大（拿 ATR 比）的型態會跳過。</li><li>停損和停利：停損可以選放在母 K 的另一端，或放在母 K 的中點（停損比較小）。停利預設是停損距離的 2 倍。</li><li>什麼時候取消：</li></ol>
+<ul><li>之後只要有 K 棒收盤在母 K 外面（反方向收出去算突破失敗；往突破方向收出去但沒碰到掛單價也一樣），這組型態就結束，取消掛單。</li><li>最後一根內包線之後，過了設定的根數（預設 3 根）還沒突破，也取消。</li><li>兩邊都有掛單時，一邊成交就取消另一邊。</li><li>開盤跳空直接越過停利價時，不追價。</li></ul>
+<ol start="6"><li>一組型態只做一次，停損或停利之後不會再進場。EA 重新啟動時會先檢查現有的持倉、掛單和成交紀錄，不會重複下單。</li></ol></div>
+      <h3>適合</h3><div class="body"><p>喜歡在波段裡等行情收縮後再突破的人。適合 4 小時圖或日線的黃金、美股指數（如 NAS100）、主要外匯和 BTCUSD 這類有方向感的商品。</p></div>
+      <h3>交易頻率</h3><div class="body"><p>偏低。要先出現內包線型態、符合趨勢方向、母 K 大小也合格才會掛單，每個商品大約一週幾次掛單機會。掛了不一定成交。</p></div>
+      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><ul><li>假突破常見：價格剛突破母 K 就掉回來，會直接打到停損。盤整行情裡可能連續好幾筆都這樣。</li><li>停損放在母 K 另一端時，母 K 如果很長，每筆的停損金額就大。建議用「每筆風險 %」來控制手數。</li><li>停損放在母 K 中點時，停損比較小，但更容易被正常的波動掃出場。</li><li>開盤跳空，或是重大消息造成價格急跳時，突破單可能直接用市價成交，成交價比掛單價差。停損也可能因為滑價，賠得比原本設定的多。</li><li>趨勢過濾用的是均線，趨勢剛轉向的時候會比較慢反應，可能還在做舊的方向。</li><li>4 小時圖的單常會留過夜，要付隔夜利息（庫存費），週末也可能跳空。</li><li>不同券商的 K 棒切法和時區不一樣，同一個商品看到的型態可能不同。</li><li>這只是工具，不保證獲利。請先用模擬帳戶試跑，確定自己懂它在做什麼再用真錢。</li></ul></div>
+      <h3>檔案</h3><div class="body"><p><code>TM_S_PA3_InsideBarBreak.ex5</code></p></div>
     </div>
   </div>
 </section>
 
-<section class="band mist">
+<section class="band mist" id="settings" aria-labelledby="h-rec">
   <div class="wrap">
-    <h2>建議設定</h2>
-    <p class="lead">開始之前先看這幾項，訂閱後先用模擬帳戶跑一段時間。</p>
-    <div class="rec">
-      <div><span>掛在哪個時框的圖上</span><b>H4</b></div>
-      <div><span>建議起始資金</span><b class="empty">尚未提供</b></div>
-      <div><span>建議槓桿</span><b class="empty">尚未提供</b></div>
-      <div><span>帳戶類型</span><b class="empty">尚未提供</b></div>
-    </div>
-    <div class="h2-row"><h2 style="font-size:24px">可以調整的設定</h2><a href="../guide.html">安裝手冊</a></div>
-    <p class="lead" style="margin-bottom:20px">掛上圖後在「輸入」分頁可以改這些設定，不改就用預設值。</p>
-    <table class="ptable"><thead><tr><th>設定名稱</th><th>預設值</th><th>說明</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">④ 策略參數</td></tr>
-      <tr><td><code>InpTF</code></td><td>PERIOD_H4</td><td>訊號週期</td></tr>
-      <tr><td><code>InpMaxInside</code></td><td>3</td><td>母 K 之後最多幾根內包線</td></tr>
-      <tr><td><code>InpExpireBars</code></td><td>3</td><td>最後一根內包線之後幾根 K 沒突破就取消</td></tr>
-      <tr><td><code>InpStopMode</code></td><td>PA3_SL_FAR</td><td>停損位置</td></tr>
-      <tr><td><code>InpTpR</code></td><td>2.0</td><td>停利 = 停損的幾倍</td></tr>
-      <tr><td><code>InpTrendEMA</code></td><td>50</td><td>趨勢 EMA 週期（0 = 不過濾，上下兩邊都掛）</td></tr>
-      <tr><td><code>InpMinMotherAtr</code></td><td>0.5</td><td>母 K 幅度至少 ATR(14) 的幾倍</td></tr>
-      <tr><td><code>InpMaxMotherAtr</code></td><td>3.0</td><td>母 K 幅度最多 ATR(14) 的幾倍（0 = 不限）</td></tr>
-      <tr><td><code>InpBufAtr</code></td><td>0.05</td><td>突破點與停損再往外加 ATR(14) 的幾倍</td></tr>
-    </tbody></table>
-    <details class="core"><summary>每支機器人都有的共同設定（手數、風險、時間）</summary><table class="ptable"><thead><tr><th>設定名稱</th><th>預設值</th><th>說明</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手數（下面的風險 % 是 0 時用）</td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每筆最多賠淨值幾 %（0 = 用固定手數）</td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手數上限</td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>當天虧損達淨值幾 % 就停止開新單（0 = 不限）</td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>點差超過幾點就不進場（0 = 不限）</td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>週五收盤前平倉（加密貨幣週末有開盤可關掉）</td></tr>
-      <tr><td class="g" colspan="3">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自動處理夏令時間（建議開著；關掉就用下面的固定時差）</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</td></tr>
-      <tr><td><code>InpMagic</code></td><td>TM_MAGIC_DEFAULT</td><td>識別碼（同一帳戶多支策略要不同）</td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允許滑價（點）</td></tr>
-    </tbody></table></details>
+    <h2 id="h-rec">開始之前</h2>
+    <p class="lead">訂閱後先在模擬帳戶跑一段時間，熟悉了再決定用多少手數。</p>
+    <dl class="rec">
+      <div><dt>掛在哪個時框的圖上</dt><dd>H4</dd></div>
+      <div><dt>預設下單量</dt><dd>每筆 0.01 手</dd></div>
+      <div><dt>適合的商品</dt><dd>黃金、白銀、那斯達克、標普、德國 DAX、日經、歐元、英鎊、日圓、原油、比特幣、以太幣</dd></div>
+    </dl>
+    <div class="h2-row"><h2 id="h-params">可以調整的設定</h2><a href="../guide.html">安裝手冊</a></div>
+    <p class="lead">掛上圖後在「輸入」分頁可以改這些設定，不改就用預設值。</p>
+    <div class="table-scroll"><table class="data params" aria-label="可以調整的設定"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">設定名稱</th><th scope="col">預設值</th><th scope="col">說明</th></tr></thead><tbody>
+      <tr class="grp"><td class="g" colspan="3">④ 策略參數</td></tr>
+      <tr><td><code>InpTF</code></td><td>PERIOD_H4</td><td><span>訊號週期</span></td></tr>
+      <tr><td><code>InpMaxInside</code></td><td>3</td><td><span>母 K 之後最多幾根內包線</span></td></tr>
+      <tr><td><code>InpExpireBars</code></td><td>3</td><td><span>最後一根內包線之後幾根 K 沒突破就取消</span></td></tr>
+      <tr><td><code>InpStopMode</code></td><td>PA3_SL_FAR</td><td><span>停損位置</span></td></tr>
+      <tr><td><code>InpTpR</code></td><td>2.0</td><td><span>停利 = 停損的幾倍</span></td></tr>
+      <tr><td><code>InpTrendEMA</code></td><td>50</td><td><span>趨勢 EMA 週期（0 = 不過濾，上下兩邊都掛）</span></td></tr>
+      <tr><td><code>InpMinMotherAtr</code></td><td>0.5</td><td><span>母 K 幅度至少 ATR(14) 的幾倍</span></td></tr>
+      <tr><td><code>InpMaxMotherAtr</code></td><td>3.0</td><td><span>母 K 幅度最多 ATR(14) 的幾倍（0 = 不限）</span></td></tr>
+      <tr><td><code>InpBufAtr</code></td><td>0.05</td><td><span>突破點與停損再往外加 ATR(14) 的幾倍</span></td></tr>
+    </tbody></table></div>
+    <details class="core"><summary>每支機器人都有的共同設定（手數、風險、時間）</summary><div class="table-scroll"><table class="data params" aria-label="每支機器人都有的共同設定（手數、風險、時間）"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">設定名稱</th><th scope="col">預設值</th><th scope="col">說明</th></tr></thead><tbody>
+      <tr class="grp"><td class="g" colspan="3">② 風險</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td><span>固定手數（下面的風險 % 是 0 時用）</span></td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span>每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span>手數上限</span></td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span>當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span>點差超過幾點就不進場（0 = 不限）</span></td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span>週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 其他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span>自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span>固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span>券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
+      <tr><td><code>InpMagic</code></td><td>自動（每支不同）</td><td><span>識別碼（同一帳戶多支策略要不同）</span></td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span>允許滑價（點）</span></td></tr>
+    </tbody></table></div></details>
   </div>
 </section>
 
-
-
-<section class="band"><div class="wrap"><div class="h2-row"><h2>同分類的其他策略</h2><a href="../#library">回策略庫</a></div>
-  <ul class="related" style="margin-top:24px">
-    <li><a href="ch1.html"><span class="tag CPA">纏論＋價格行為</span><b>纏論中樞突破</b><span class="tf">H1</span></a></li>
-    <li><a href="ch2.html"><span class="tag CPA">纏論＋價格行為</span><b>纏論背馳轉折</b><span class="tf">H1</span></a></li>
-    <li><a href="pa1.html"><span class="tag CPA">纏論＋價格行為</span><b>關鍵位長影線拒絕</b><span class="tf">M15</span></a></li>
+<section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同分類的其他策略</h2><a href="../#library">回策略庫</a></div>
+  <ul class="neighbors">
+    <li><a href="pa4.html"><span class="code">PA4</span><b>假突破內包線</b><span class="tf">H1</span></a></li>
+    <li><a href="pa2.html"><span class="code">PA2</span><b>均線回調吞噬</b><span class="tf">H1</span></a></li>
+    <li><a href="y5.html"><span class="code">Y5</span><b>完整纏論結構（筆、線段、中樞、三類買賣點）</b><span class="tf">M30</span></a></li>
   </ul></div></section>
 
-<section class="band navy cta-band">
+<section class="band mist" aria-labelledby="h-close">
   <div class="wrap">
-    <div><h2>訂閱後先在模擬帳戶熟悉</h2><p>一組授權碼，模擬帳戶和真實帳戶都能用。跑順了再上真實帳戶。</p></div>
-    <div><a class="cta gold" href="../#pricing">方案</a></div>
+    <div class="closing on-dark">
+      <div><h2 id="h-close">先在模擬帳戶試</h2><p>訂閱後拿到授權碼，先掛在模擬帳戶跑一段時間，熟悉了再決定要不要上真實帳戶、用多少手數。</p></div>
+      <div class="btns"><a class="cta gold" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=LhiGyQkjcOKBwvh8OPnVfw%3D%3D">訂閱這一種</a><a class="cta ghost" href="../#pricing">看全部方案</a></div>
+    </div>
   </div>
 </section>
 </main>
-
-<footer>
+<div class="buybar" id="buybar"><div><b>內包線突破</b><span>US$49／月</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=LhiGyQkjcOKBwvh8OPnVfw%3D%3D">訂閱這一種</a></div>
+<footer class="site">
   <div class="wrap">
-    <div class="brand"><i aria-hidden="true"></i>復盤人生</div>
-    <span>復盤人生｜軟體工具，不是投資建議、不是代操。交易有虧損全部本金的風險，盈虧自負。</span> <a href="../terms.html">使用條款與風險聲明</a>
+    <div class="cols">
+      <div class="about">
+        <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b></div>
+        <p>復盤人生｜軟體工具，不是投資建議、不是代操。交易有虧損全部本金的風險，盈虧自負。</p>
+      </div>
+      <nav aria-labelledby="ft-site">
+        <h2 id="ft-site">網站</h2>
+        <ul><li><a href="../#library">策略庫</a></li><li><a href="../#pricing">方案</a></li><li><a href="../#start">怎麼開始</a></li><li><a href="../#faq">常見問題</a></li><li><a href="../guide.html">安裝手冊</a></li><li><a href="../terms.html">使用條款與風險聲明</a></li></ul>
+      </nav>
+      <div>
+        <h2>聯絡</h2>
+        <p><a href="mailto:fupanrensheng@gmail.com">fupanrensheng@gmail.com</a></p>
+        <h2 class="mt">語言</h2><div class="langs"><a href="pa3.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant" aria-current="true">繁體中文</a><a href="../zh-hans/s/pa3.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../en/s/pa3.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../ko/s/pa3.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="../ja/s/pa3.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
+      </div>
+    </div>
+    <p class="copy">© 2026 復盤人生</p>
   </div>
 </footer>
 </body>

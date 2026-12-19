@@ -5,160 +5,216 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>False Breakout Inside Bar｜FuPan Life</title>
-<meta name="description" content="It first finds a &#39;mother bar&#39;, followed immediately by an &#39;inside bar&#39; whose high and low are both within the mother bar&#39;s range. Afterwards, within a set number of bars, if a bar breaks out of only one side of the inside bar but closes back inside the mother bar&#39;s range (it can also be set to require closing back inside the inside bar&#39;s range, which is stricter), it is judged a false breakout. At the next bar&#39;s open the EA enters at market opposite to the false breakout: an upward false breakout is a sell and a downward false breakout is a buy. The stop-loss goes beyond the high (or low) of the false-breakout bar plus a small buffer calculated from ATR. The take-profit targets the other end of the mother bar, but is limited between a minimum and maximum multiple of the stop distance (the multiples are adjustable). If the mother bar range is too small it does not trade; you can also turn on the EMA trend filter to only take signals in the direction of the moving average. It only uses closed bars, holds one trade at a time, and after a restart the EA checks the trade history, so the same signal is not traded a second time. All distances are calculated from ATR and bar highs and lows, so gold, indices, forex and crypto CFDs can all be used.">
-<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../../s/pa4.html","zh-Hans":"../../zh-hans/s/pa4.html","en":"pa4.html","ko":"../../ko/s/pa4.html","ja":"../../ja/s/pa4.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#0b3256">
+<title>False Breakout Inside Bar – MT5 EA | FuPan Life</title>
+<meta name="description" content="It first finds a &#39;mother bar&#39;, followed immediately by an &#39;inside bar&#39; whose high and low are both within the mother bar&#39;s range. MT5 EA. No profit guarantee.">
+<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../../s/pa4.html","zh-Hans":"../../zh-hans/s/pa4.html","en":"pa4.html","ko":"../../ko/s/pa4.html","ja":"../../ja/s/pa4.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
+<link rel="canonical" href="https://fupanrensheng.github.io/en/s/pa4.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/pa4.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://fupanrensheng.github.io/zh-hans/s/pa4.html">
+<link rel="alternate" hreflang="en" href="https://fupanrensheng.github.io/en/s/pa4.html">
+<link rel="alternate" hreflang="ko" href="https://fupanrensheng.github.io/ko/s/pa4.html">
+<link rel="alternate" hreflang="ja" href="https://fupanrensheng.github.io/ja/s/pa4.html">
+<link rel="alternate" hreflang="x-default" href="https://fupanrensheng.github.io/s/pa4.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FuPan Life 復盤人生">
+<meta property="og:title" content="False Breakout Inside Bar – MT5 EA | FuPan Life">
+<meta property="og:description" content="It first finds a &#39;mother bar&#39;, followed immediately by an &#39;inside bar&#39; whose high and low are both within the mother bar&#39;s range. MT5 EA. No profit guarantee.">
+<meta property="og:url" content="https://fupanrensheng.github.io/en/s/pa4.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css">
-<script src="../../assets/site.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="../../assets/site.css?v=ed71d4dc">
+<script src="../../assets/site.js?v=c20e1b0c" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strategy Library","item":"https://fupanrensheng.github.io/en/"},{"@type":"ListItem","position":2,"name":"False Breakout Inside Bar","item":"https://fupanrensheng.github.io/en/s/pa4.html"}]}</script>
 </head>
-<body>
-<div class="bar">
-  <div class="wrap">
-    <a class="brand" href="../" id="homeLink"><i aria-hidden="true"></i>復盤人生</a>
-    <nav>
-      <a href="../#library" class="keep" id="libLink">Strategy Library</a>
-      <a href="../#pricing" id="priceLink">Plans</a>
-      <select class="lang" id="lang" aria-label="Language">
-        <option value="zh-Hant" data-href="../../s/pa4.html">繁體中文</option>
-        <option value="zh-Hans" data-href="../../zh-hans/s/pa4.html">简体中文</option>
-        <option value="en" data-href="pa4.html" selected>English</option>
-        <option value="ko" data-href="../../ko/s/pa4.html">한국어</option>
-        <option value="ja" data-href="../../ja/s/pa4.html">日本語</option>
-      </select>
+<body class="has-buybar">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="bar" id="top">
+  <div class="wrap bar-in">
+    <a class="brand" href="../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b><small lang="en">FuPan Life</small></a>
+    <nav class="nav" aria-label="Menu">
+      <a href="../#library">Strategy Library</a>
+      <a href="../#pricing">Plans</a>
+      <a href="../#start">How to Start</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../guide.html">Install guide</a>
     </nav>
-  </div>
-</div>
-
-<main id="app">
-<div class="wrap crumb"><a href="../#library">Strategy Library</a><span>/</span>Chan Theory + Price Action<span>/</span>False Breakout Inside Bar</div>
-<header class="sp-hero">
-  <div class="wrap">
-    <div>
-      <span class="tag CPA">Chan Theory + Price Action</span>
-      <h1>False Breakout Inside Bar</h1>
-      <p class="lead">It first finds a &#39;mother bar&#39;, followed immediately by an &#39;inside bar&#39; whose high and low are both within the mother bar&#39;s range.</p>
-      <div class="facts">
-        <div><b>H1</b><span>Timeframe</span></div>
-        <div><b>Every trade has a stop loss</b><span>Set when the order is placed</span></div>
-        <div><b>Works on demo and live accounts</b><span>Same license key</span></div>
-      </div>
-      <div class="chips" aria-label="Suitable markets"><span>Gold</span><span>Silver</span><span>Nasdaq 100</span><span>S&amp;P 500</span><span>Germany 40 (DAX)</span><span>Nikkei 225</span><span>EUR/USD</span><span>GBP/USD</span><span>USD/JPY</span><span>WTI Crude Oil</span><span>Bitcoin</span><span>Ethereum</span></div>
-      <a class="cta" href="https://fupanren.gumroad.com/l/single">Subscribe to this one</a><a class="cta ghost" href="../#pricing">See all plans</a>
-      <p class="buy-note">US$49 per month for a single strategy. This one is also included in the category bundles and the all-strategies plan.</p>
+    <div class="bar-end">
+      <select class="lang" id="lang" aria-label="Language"><option value="zh-Hant" data-href="../../s/pa4.html" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="../../zh-hans/s/pa4.html" lang="zh-Hans">简体中文</option><option value="en" data-href="pa4.html" lang="en" selected>English</option><option value="ko" data-href="../../ko/s/pa4.html" lang="ko">한국어</option><option value="ja" data-href="../../ja/s/pa4.html" lang="ja">日本語</option></select>
+      <a class="cta sm" href="../#pricing">Plans</a>
+      <details class="menu">
+        <summary aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></summary>
+        <div class="menu-panel">
+          <nav aria-label="Menu"><a href="../#library">Strategy Library</a><a href="../#pricing">Plans</a><a href="../#start">How to Start</a><a href="../#faq">FAQ</a><a href="../guide.html">Install guide</a></nav>
+          <div class="langs" aria-label="Language" role="group"><a href="../../s/pa4.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../zh-hans/s/pa4.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="pa4.html" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="../../ko/s/pa4.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="../../ja/s/pa4.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
+        </div>
+      </details>
     </div>
-    <aside class="perf-card" aria-labelledby="pcT">
+  </div>
+</header>
+<main id="main">
+<nav class="wrap crumb" aria-label="Breadcrumb"><ol>
+  <li><a href="../#library">Strategy Library</a></li>
+  <li>Chan Theory + Price Action</li>
+  <li><span aria-current="page">False Breakout Inside Bar</span></li>
+</ol></nav>
+<section class="sp-hero" aria-labelledby="h-name">
+  <div class="wrap sp-hero-in">
+    <div>
+      <div class="sp-tags"><span class="code" title="Code">PA4</span><a class="tag" href="../#library">Chan Theory + Price Action</a></div>
+      <h1 id="h-name">False Breakout Inside Bar</h1>
+      <p class="intro">It first finds a &#39;mother bar&#39;, followed immediately by an &#39;inside bar&#39; whose high and low are both within the mother bar&#39;s range.</p>
+      <dl class="facts"><div><dt>Timeframe</dt><dd>H1</dd></div><div><dt>Gaps and slippage can make the actual loss larger</dt><dd>Every order is sent with a stop-loss price</dd></div><div><dt>Both need a license key</dt><dd>Works on demo and live accounts</dd></div></dl>
+      <p class="fits"><b>Suitable markets</b><span>Gold</span><span>Silver</span><span>Nasdaq 100</span><span>S&amp;P 500</span><span>Germany 40 (DAX)</span><span>Nikkei 225</span><span>EUR/USD</span><span>GBP/USD</span><span>USD/JPY</span><span>WTI Crude Oil</span><span>Bitcoin</span><span>Ethereum</span></p>
+      <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=_mqWHhPVvFi86D6qbRDb5w%3D%3D">Subscribe to this one</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=HtDMhZvM3CxyhV6MheMW7Q%3D%3D">Subscribe to the whole Chan Theory + Price Action category</a></div>
+      <ul class="buy-notes">
+        <li>Opens the Gumroad checkout with &quot;假突破內包線 [PA4]&quot; already selected. Single strategy: US$49/month.</li>
+        <li class="launch-note">Launch offer: 50% off the first month of a monthly plan, applied automatically.</li>
+        <li>There is no free trial; demo accounts need a subscription too. <a href="../#pricing">See all plans</a></li>
+      </ul>
+    </div>
+    <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">Performance</h2>
       <div class="kpis"><div><b>52.2%</b><span>Take-profit hit rate</span></div><div><b>US$65.46</b><span>Average per trade</span></div><div><b>7.0%</b><span>Max drawdown</span></div></div>
-       <p class="meta">Backtest period：2021.01–2026.11　Market tested：Nasdaq 100<br>4 more test markets below<br>Data source：Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)</p>
-       <p class="meta warn">Selected backtest results. Past performance does not indicate future results, and profit is not guaranteed.</p>
+      <p class="meta">Market tested: Nasdaq 100<br>Backtest period: Jan 2021 – Nov 2026<br>2 more test markets below<br>Data source: Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)</p>
+      <p class="meta warn">Selected backtest results. Past performance does not indicate future results, and profit is not guaranteed.</p>
       <p class="meta"><a href="#perf">See the full numbers</a></p>
     </aside>
   </div>
-</header>
+</section>
+<div class="subnav" aria-label="False Breakout Inside Bar">
+  <div class="wrap subnav-in">
+    <a class="jump" href="#perf">Performance</a>
+    <a class="jump" href="#how">What it is</a>
+    <a class="jump" href="#settings">Adjustable parameters</a>
+    <span class="price-note">US$49/month</span>
+    <a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=_mqWHhPVvFi86D6qbRDb5w%3D%3D">Subscribe to this one</a>
+  </div>
+</div>
 
-<section class="band mist" id="perf">
+<section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
-    <h2>Performance</h2>
+    <h2 id="h-perf">Performance</h2>
     <p class="lead">The take-profit hit rate counts only trades that actually hit the take-profit. Break-even exits and small gains do not count as wins.</p>
-    <p class="perf-period">Backtest period：2021.01–2026.11</p>
-    <div class="ptable-wrap"><table class="ptable perf-table"><thead><tr><th>Market tested</th><th>Number of trades</th><th>Take-profit hit rate</th><th>Average per trade</th><th>Return</th><th>Max drawdown</th><th>Longest losing streak</th><th>Profit factor</th></tr></thead><tbody>
-      <tr><td>Nasdaq 100</td><td>585</td><td>52.2%</td><td>US$65.46</td><td>+382.9%</td><td>7.0%</td><td>7</td><td>3.07</td></tr>
-      <tr><td>Silver</td><td>523</td><td>49.8%</td><td>US$72.02</td><td>+376.7%</td><td>8.9%</td><td>5</td><td>2.52</td></tr>
-      <tr><td>Nasdaq-100 ETF (QQQ)</td><td>528</td><td>54.4%</td><td>US$57.18</td><td>+301.9%</td><td>7.6%</td><td>6</td><td>3.49</td></tr>
-      <tr><td>Apple (AAPL)</td><td>428</td><td>55.1%</td><td>US$78.49</td><td>+336.0%</td><td>5.2%</td><td>6</td><td>2.49</td></tr>
-      <tr><td>Gold</td><td>598</td><td>57.4%</td><td>US$77.84</td><td>+465.5%</td><td>5.5%</td><td>5</td><td>3.36</td></tr>
-    </tbody></table></div>
-    <p class="fine">Data source：Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)<br>For each method, only the test markets the operator selected as the better performers are listed. Markets not listed may have performed noticeably worse. Returns are based on a starting balance of US$10,000.</p>
+    <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
+      <caption id="perfCap">Backtest period: Jan 2021 – Nov 2026</caption>
+      <thead><tr><th scope="col">Market tested</th><th scope="col">Number of trades</th><th scope="col">Take-profit hit rate</th><th scope="col">Average per trade</th><th scope="col">Return</th><th scope="col">Max drawdown</th><th scope="col">Longest losing streak</th><th scope="col">Profit factor</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Nasdaq 100</th><td data-label="Number of trades">585</td><td data-label="Take-profit hit rate">52.2%</td><td data-label="Average per trade">US$65.46</td><td data-label="Return">+382.9%</td><td data-label="Max drawdown">7.0%</td><td data-label="Longest losing streak">7</td><td data-label="Profit factor">3.07</td></tr>
+      <tr><th scope="row">Silver</th><td data-label="Number of trades">523</td><td data-label="Take-profit hit rate">49.8%</td><td data-label="Average per trade">US$72.02</td><td data-label="Return">+376.7%</td><td data-label="Max drawdown">8.9%</td><td data-label="Longest losing streak">5</td><td data-label="Profit factor">2.52</td></tr>
+      <tr><th scope="row">Gold</th><td data-label="Number of trades">598</td><td data-label="Take-profit hit rate">57.4%</td><td data-label="Average per trade">US$77.84</td><td data-label="Return">+465.5%</td><td data-label="Max drawdown">5.5%</td><td data-label="Longest losing streak">5</td><td data-label="Profit factor">3.36</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">Data source: Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)<br>For each method, only the test markets the operator selected as the better performers are listed. Markets not listed may have performed noticeably worse. Returns are based on a starting balance of US$10,000.</p>
     <div class="risk-box" role="note">
-      <h3>Risk disclosure</h3>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>Risk disclosure</h3>
       <p>The figures above come from backtests on historical data, not from a live trading account, and they are the better results the operator selected from several test markets. They may overstate real performance.</p>
       <p>Past performance does not indicate future results. Neither this website nor any of the trading robots guarantees a profit or protects you from losses. Leveraged products such as forex, CFDs and cryptocurrencies carry a high level of risk, and you can lose all of your capital.</p>
       <p>Live trading is affected by slippage, spreads, commissions, swap fees, broker pricing and execution speed, so real results can differ greatly from a backtest.</p>
       <p>Content on this website explains trading methods only. It is not investment advice or a personal recommendation to buy or sell anything. Trade only with money you can afford to lose, and consult a qualified professional if you need advice.</p>
-      <p><a href="../../terms.html">Read the full Terms of Use and Risk Disclosure</a></p>
+      <p><a href="../terms.html">Read the full Terms of Use and Risk Disclosure</a></p>
     </div>
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="how" aria-labelledby="h-how">
   <div class="wrap">
-    <h2>What it is</h2>
-    <div class="explain" style="margin-top:28px">
-      <h3>How it works</h3><p>It first finds a &#39;mother bar&#39;, followed immediately by an &#39;inside bar&#39; whose high and low are both within the mother bar&#39;s range. Afterwards, within a set number of bars, if a bar breaks out of only one side of the inside bar but closes back inside the mother bar&#39;s range (it can also be set to require closing back inside the inside bar&#39;s range, which is stricter), it is judged a false breakout. At the next bar&#39;s open the EA enters at market opposite to the false breakout: an upward false breakout is a sell and a downward false breakout is a buy. The stop-loss goes beyond the high (or low) of the false-breakout bar plus a small buffer calculated from ATR. The take-profit targets the other end of the mother bar, but is limited between a minimum and maximum multiple of the stop distance (the multiples are adjustable). If the mother bar range is too small it does not trade; you can also turn on the EMA trend filter to only take signals in the direction of the moving average. It only uses closed bars, holds one trade at a time, and after a restart the EA checks the trade history, so the same signal is not traded a second time. All distances are calculated from ATR and bar highs and lows, so gold, indices, forex and crypto CFDs can all be used.</p>
-      <h3>Suits</h3><p>Swing short-term traders who like reading candlestick patterns and are willing to hold a trade for several hours to a day or two; H1 and H4 both work.</p>
-      <h3>Trade frequency</h3><p>Fairly few; it needs the mother bar, the inside bar and a one-sided false breakout to hold at the same time, roughly a few times a week per instrument, depending on volatility.</p>
-      <h3>When it loses</h3><p>After a false breakout the market may really go in the original direction and hit the stop-loss repeatedly. When the false-breakout bar is very long the stop-loss distance grows with it, so please use &#39;risk % per trade&#39; to control lot size. Entry is at market, so on a gap or wider spread the actual fill and stop-loss distance differ from expectations. There is no built-in news filter, so back-and-forth sweeps are easy around major data releases. When there is no direction in a range the signal quality gets worse, and you may consider turning on the EMA trend filter. If a signal is skipped because the spread is too large or a risk-control limit, it is not made up later. Past pattern performance does not represent the future; please get familiar with it on a demo account first. It is only a tool and does not guarantee profit.</p>
-      <h3>File</h3><p><code>TM_S_PA4_Fakey.ex5</code></p>
+    <h2 id="h-how">What it is</h2>
+    <div class="explain">
+      <h3>How it works</h3><div class="body"><p>It first finds a &#39;mother bar&#39;, followed immediately by an &#39;inside bar&#39; whose high and low are both within the mother bar&#39;s range. Afterwards, within a set number of bars, if a bar breaks out of only one side of the inside bar but closes back inside the mother bar&#39;s range (it can also be set to require closing back inside the inside bar&#39;s range, which is stricter), it is judged a false breakout. At the next bar&#39;s open the EA enters at market opposite to the false breakout: an upward false breakout is a sell and a downward false breakout is a buy. The stop-loss goes beyond the high (or low) of the false-breakout bar plus a small buffer calculated from ATR. The take-profit targets the other end of the mother bar, but is limited between a minimum and maximum multiple of the stop distance (the multiples are adjustable). If the mother bar range is too small it does not trade; you can also turn on the EMA trend filter to only take signals in the direction of the moving average. It only uses closed bars, holds one trade at a time, and after a restart the EA checks the trade history, so the same signal is not traded a second time. All distances are calculated from ATR and bar highs and lows, so gold, indices, forex and crypto CFDs can all be used.</p></div>
+      <h3>Suits</h3><div class="body"><p>Swing short-term traders who like reading candlestick patterns and are willing to hold a trade for several hours to a day or two; H1 and H4 both work.</p></div>
+      <h3>Trade frequency</h3><div class="body"><p>Fairly few; it needs the mother bar, the inside bar and a one-sided false breakout to hold at the same time, roughly a few times a week per instrument, depending on volatility.</p></div>
+      <h3 id="risk-text">When it loses</h3><div class="body"><p>After a false breakout the market may really go in the original direction and hit the stop-loss repeatedly. When the false-breakout bar is very long the stop-loss distance grows with it, so please use &#39;risk % per trade&#39; to control lot size. Entry is at market, so on a gap or wider spread the actual fill and stop-loss distance differ from expectations. There is no built-in news filter, so back-and-forth sweeps are easy around major data releases. When there is no direction in a range the signal quality gets worse, and you may consider turning on the EMA trend filter. If a signal is skipped because the spread is too large or a risk-control limit, it is not made up later. Past pattern performance does not represent the future; please get familiar with it on a demo account first. It is only a tool and does not guarantee profit.</p></div>
+      <h3>File</h3><div class="body"><p><code>TM_S_PA4_Fakey.ex5</code></p></div>
     </div>
   </div>
 </section>
 
-<section class="band mist">
+<section class="band mist" id="settings" aria-labelledby="h-rec">
   <div class="wrap">
-    <h2>Recommended settings</h2>
-    <p class="lead">Check these items before you start. After subscribing, run it on a demo account for a while first.</p>
-    <div class="rec">
-      <div><span>Chart timeframe to attach it to</span><b>H1</b></div>
-      <div><span>Recommended starting capital</span><b class="empty">Not provided yet</b></div>
-      <div><span>Recommended leverage</span><b class="empty">Not provided yet</b></div>
-      <div><span>Account type</span><b class="empty">Not provided yet</b></div>
-    </div>
-    <div class="h2-row"><h2 style="font-size:24px">Adjustable parameters</h2><a href="../guide.html">Setup guide</a></div>
-    <p class="lead" style="margin-bottom:20px">After attaching it to a chart, you can change these on the Inputs tab. If you change nothing, the defaults apply. Parameter descriptions are only available in Chinese for now.</p>
-    <table class="ptable"><thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">④ 策略參數</td></tr>
-      <tr><td><code>InpTF</code></td><td>PERIOD_H1</td><td>訊號週期</td></tr>
-      <tr><td><code>InpBreakBars</code></td><td>1</td><td>內包線之後幾根內出現假突破（1 = 緊接下一根，最多 3）</td></tr>
-      <tr><td><code>InpCloseInside</code></td><td>false</td><td>假突破 K 要收回內包線範圍內（false = 收回母 K 內即可）</td></tr>
-      <tr><td><code>InpMinMotherAtr</code></td><td>0.5</td><td>母 K 幅度至少 ATR(14) 的幾倍（太小的母 K 不做）</td></tr>
-      <tr><td><code>InpSlBufAtr</code></td><td>0.1</td><td>停損放假突破極值外再加 ATR(14) 的幾倍</td></tr>
-      <tr><td><code>InpTpMinR</code></td><td>1.0</td><td>停利最少 = 停損的幾倍</td></tr>
-      <tr><td><code>InpTpMaxR</code></td><td>2.0</td><td>停利最多 = 停損的幾倍（中間以母 K 另一端為目標）</td></tr>
-      <tr><td><code>InpTrendEma</code></td><td>0</td><td>順勢過濾：EMA 週期（多單收盤要在 EMA 上；0 = 不過濾）</td></tr>
-    </tbody></table>
-    <details class="core"><summary>Common settings every robot has (lot size, risk, time)</summary><table class="ptable"><thead><tr><th>Parameter</th><th>Default</th><th>Description</th></tr></thead><tbody>
-      <tr><td class="g" colspan="3">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手數（下面的風險 % 是 0 時用）</td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每筆最多賠淨值幾 %（0 = 用固定手數）</td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手數上限</td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>當天虧損達淨值幾 % 就停止開新單（0 = 不限）</td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>點差超過幾點就不進場（0 = 不限）</td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>週五收盤前平倉（加密貨幣週末有開盤可關掉）</td></tr>
-      <tr><td class="g" colspan="3">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自動處理夏令時間（建議開著；關掉就用下面的固定時差）</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</td></tr>
-      <tr><td><code>InpMagic</code></td><td>TM_MAGIC_DEFAULT</td><td>識別碼（同一帳戶多支策略要不同）</td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允許滑價（點）</td></tr>
-    </tbody></table></details>
+    <h2 id="h-rec">Before you start</h2>
+    <p class="lead">After subscribing, run it on a demo account for a while, then decide on your position size.</p>
+    <dl class="rec">
+      <div><dt>Chart timeframe to attach it to</dt><dd>H1</dd></div>
+      <div><dt>Default position size</dt><dd>0.01 lot per trade</dd></div>
+      <div><dt>Suitable instruments</dt><dd>Gold, Silver, Nasdaq 100, S&amp;P 500, Germany 40 (DAX), Nikkei 225, EUR/USD, GBP/USD, USD/JPY, WTI Crude Oil, Bitcoin, Ethereum</dd></div>
+    </dl>
+    <div class="h2-row"><h2 id="h-params">Adjustable parameters</h2><a href="../guide.html">Setup guide</a></div>
+    <p class="lead">After attaching it to a chart, you can change these on the Inputs tab. If you change nothing, the defaults apply. In MT5&#39;s Inputs tab these settings are described in Traditional Chinese; the table below translates them.</p>
+    <div class="table-scroll"><table class="data params" aria-label="Adjustable parameters"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
+      <tr><td><code>InpTF</code></td><td>PERIOD_H1</td><td><span lang="zh-Hant">訊號週期</span></td></tr>
+      <tr><td><code>InpBreakBars</code></td><td>1</td><td><span lang="zh-Hant">內包線之後幾根內出現假突破（1 = 緊接下一根，最多 3）</span></td></tr>
+      <tr><td><code>InpCloseInside</code></td><td>false</td><td><span lang="zh-Hant">假突破 K 要收回內包線範圍內（false = 收回母 K 內即可）</span></td></tr>
+      <tr><td><code>InpMinMotherAtr</code></td><td>0.5</td><td><span lang="zh-Hant">母 K 幅度至少 ATR(14) 的幾倍（太小的母 K 不做）</span></td></tr>
+      <tr><td><code>InpSlBufAtr</code></td><td>0.1</td><td><span lang="zh-Hant">停損放假突破極值外再加 ATR(14) 的幾倍</span></td></tr>
+      <tr><td><code>InpTpMinR</code></td><td>1.0</td><td><span lang="zh-Hant">停利最少 = 停損的幾倍</span></td></tr>
+      <tr><td><code>InpTpMaxR</code></td><td>2.0</td><td><span lang="zh-Hant">停利最多 = 停損的幾倍（中間以母 K 另一端為目標）</span></td></tr>
+      <tr><td><code>InpTrendEma</code></td><td>0</td><td><span lang="zh-Hant">順勢過濾：EMA 週期（多單收盤要在 EMA 上；0 = 不過濾）</span></td></tr>
+    </tbody></table></div>
+    <details class="core"><summary>Common settings every robot has (lot size, risk, time)</summary><div class="table-scroll"><table class="data params" aria-label="Common settings every robot has (lot size, risk, time)"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
+      <tr><td><code>InpMagic</code></td><td>Automatic (different for each robot)</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+    </tbody></table></div></details>
   </div>
 </section>
 
-
-
-<section class="band"><div class="wrap"><div class="h2-row"><h2>Other strategies in this category</h2><a href="../#library">Back to the strategy library</a></div>
-  <ul class="related" style="margin-top:24px">
-    <li><a href="ch1.html"><span class="tag CPA">Chan Theory + Price Action</span><b>Chan Theory Pivot Breakout</b><span class="tf">H1</span></a></li>
-    <li><a href="ch2.html"><span class="tag CPA">Chan Theory + Price Action</span><b>Chan Theory Divergence Reversal</b><span class="tf">H1</span></a></li>
-    <li><a href="pa1.html"><span class="tag CPA">Chan Theory + Price Action</span><b>Long-Wick Rejection at Key Level</b><span class="tf">M15</span></a></li>
+<section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">Other strategies in this category</h2><a href="../#library">Back to the strategy library</a></div>
+  <ul class="neighbors">
+    <li><a href="y5.html"><span class="code">Y5</span><b>Full Chan Theory Structure (Strokes, Segments, Pivots, Three Types of Buy/Sell Points)</b><span class="tf">M30</span></a></li>
+    <li><a href="pa3.html"><span class="code">PA3</span><b>Inside Bar Breakout</b><span class="tf">H4</span></a></li>
+    <li><a href="ch1.html"><span class="code">CH1</span><b>Chan Theory Pivot Breakout</b><span class="tf">H1</span></a></li>
   </ul></div></section>
 
-<section class="band navy cta-band">
+<section class="band mist" aria-labelledby="h-close">
   <div class="wrap">
-    <div><h2>After subscribing, get familiar on a demo account first</h2><p>One license key works on both demo and live accounts. Move to a live account once it runs smoothly.</p></div>
-    <div><a class="cta gold" href="../#pricing">Plans</a></div>
+    <div class="closing on-dark">
+      <div><h2 id="h-close">Try it on a demo account first</h2><p>Your license key also works on demo accounts. Run the robot there for a while, then decide whether to go live and with what position size.</p></div>
+      <div class="btns"><a class="cta gold" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=_mqWHhPVvFi86D6qbRDb5w%3D%3D">Subscribe to this one</a><a class="cta ghost" href="../#pricing">See all plans</a></div>
+    </div>
   </div>
 </section>
 </main>
-
-<footer>
+<div class="buybar" id="buybar"><div><b>False Breakout Inside Bar</b><span>US$49/month</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=_mqWHhPVvFi86D6qbRDb5w%3D%3D">Subscribe to this one</a></div>
+<footer class="site">
   <div class="wrap">
-    <div class="brand"><i aria-hidden="true"></i>復盤人生</div>
-    <span>FuPan Life | A software tool, not investment advice and not managed trading. Trading carries the risk of losing all of your capital, and you are responsible for your own gains and losses.</span> <a href="../../terms.html">Terms of Use and Risk Disclosure</a>
+    <div class="cols">
+      <div class="about">
+        <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>復盤人生</b><small lang="en">FuPan Life</small></div>
+        <p>FuPan Life | A software tool, not investment advice and not managed trading. Trading carries the risk of losing all of your capital, and you are responsible for your own gains and losses.</p>
+      </div>
+      <nav aria-labelledby="ft-site">
+        <h2 id="ft-site">Site</h2>
+        <ul><li><a href="../#library">Strategy Library</a></li><li><a href="../#pricing">Plans</a></li><li><a href="../#start">How to Start</a></li><li><a href="../#faq">FAQ</a></li><li><a href="../guide.html">Install guide</a></li><li><a href="../terms.html">Terms of Use and Risk Disclosure</a></li></ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <p><a href="mailto:fupanrensheng@gmail.com">fupanrensheng@gmail.com</a></p>
+        <h2 class="mt">Language</h2><div class="langs"><a href="../../s/pa4.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../zh-hans/s/pa4.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="pa4.html" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="../../ko/s/pa4.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="../../ja/s/pa4.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
+      </div>
+    </div>
+    <p class="copy">© 2026 復盤人生 FuPan Life</p>
   </div>
 </footer>
 </body>
