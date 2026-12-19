@@ -58,15 +58,17 @@ function docTitle(p, title) {
   return title + (p.lang === 'en' || p.lang === 'ko' ? ' | ' : '｜') + brand;
 }
 
-function docPage(p, content, problems) {
+function docPage(p, content, problems, options = {}) {
   const filled = fillPlaceholders(p, content.trim(), problems);
-  const { html, toc } = withAnchors(filled);
+  const anchored = withAnchors(filled), toc = anchored.toc;
+  let n = 0;
+  const html = anchored.html.replace(/<table>([\s\S]*?)<\/table>/g, (all, inner) => `<div class="table-scroll" role="region" tabindex="0" aria-label="${esc(titleOf(content))} ${++n}"><table>${inner}</table></div>`);
   const items = toc.map(x => `<li><a href="#${x.id}">${esc(x.text)}</a></li>`).join('');
-  const tocBlock = toc.length > 2 ? `<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">${esc(p.t('doc_toc'))}</h2><ol>${items}</ol></nav>` : '<div></div>';
+  const tocBlock = toc.length > 2 ? `<nav class="toc" aria-labelledby="toc-h"><p class="toc-h" id="toc-h">${esc(p.t('doc_toc'))}</p><ol>${items}</ol></nav>` : '<div></div>';
   const tocMobile = toc.length > 2 ? `<details class="toc-m"><summary>${esc(p.t('doc_toc'))}</summary><ol>${items}</ol></details>` : '';
   return sitePage(p, {
     title: docTitle(p, titleOf(content)),
-    description: descriptionOf(content),
+    description: options.description || descriptionOf(content),
     ogTitle: titleOf(content),
     ogType: 'article',
     content: `<div class="wrap doc-layout">
@@ -81,6 +83,6 @@ ${html}
 }
 
 const guide = (p, content, problems) => docPage(p, content, problems);
-const terms = (p, content, problems) => docPage(p, content, problems);
+const terms = (p, content, problems) => docPage(p, content, problems, { description: p.t('terms_desc') });
 
 module.exports = { guide, terms, titleOf };

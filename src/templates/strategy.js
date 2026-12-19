@@ -1,5 +1,5 @@
 'use strict';
-const { esc, lines, icon, richText, fmt } = require('./html');
+const { esc, lines, icon, richText, fmt, shortText } = require('./html');
 const { sitePage } = require('./layout');
 
 /*
@@ -33,10 +33,26 @@ function periodText(p, period) {
 
 // ---- Hero ----
 
+// The library on the home page, filtered to this strategy's category.
+const categoryUrl = (p, s) => p.url.home() + '?cat=' + encodeURIComponent(s.group) + '#library';
+
+// Published rows ordered like the strategy's suitable markets (its main market first).
+function byFit(p, s, rows) {
+  const fit = p.fit(s.code) || [];
+  return rows.slice().sort((a, b) => fit.indexOf(a.m) - fit.indexOf(b.m));
+}
+
+// A text that contains the strategy's Chinese name: on other-language pages the name is marked as Traditional Chinese.
+function withZhName(p, text, vars) {
+  const parts = String(text).split('{name}');
+  const name = p.lang === 'zh-Hant' ? esc(vars.name) : `<span lang="zh-Hant">${esc(vars.name)}</span>`;
+  return parts.map(part => esc(fmt(part, vars))).join(name);
+}
+
 function breadcrumb(p, s) {
-  return `<nav class="wrap crumb" aria-label="Breadcrumb"><ol>
+  return `<nav class="wrap crumb" aria-label="${esc(p.t('crumb_label'))}"><ol>
   <li><a href="${esc(p.url.home())}#library">${esc(p.t('nav_library'))}</a></li>
-  <li>${esc(p.t('group_' + s.group))}</li>
+  <li><a href="${esc(categoryUrl(p, s))}">${esc(p.t('group_' + s.group))}</a></li>
   <li><span aria-current="page">${esc(s.name)}</span></li>
 </ol></nav>`;
 }
@@ -56,7 +72,7 @@ const kpi = (value, label) => `<div><b>${esc(value)}</b><span>${esc(label)}</spa
 // The navy card with three numbers (first published row), or the status card when nothing is published.
 function perfCard(p, s, P, perf) {
   if (perf.state === 'published') {
-    const R0 = perf.rows[0], c = p.colon;
+    const R0 = byFit(p, s, perf.rows)[0], c = p.colon;
     return `<aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">${esc(p.t('sp_perf'))}</h2>
       <div class="kpis">${kpi(R0.tpwin, p.t('sp_perf_tpwin'))}${kpi(R0.avg, p.t('sp_perf_avg'))}${kpi(R0.dd, p.t('sp_perf_dd'))}</div>
@@ -79,20 +95,20 @@ function hero(p, s, P, perf) {
     [s.tf, p.t('sp_tf')],
     [p.t('sp_stop'), p.t('sp_stop_sub')],
     [p.t('sp_demo'), p.t('sp_demo_sub')],
-  ].map(([value, label]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`);
+  ].map(([value, label]) => `<li><b>${esc(value)}</b><span>${esc(label)}</span></li>`);
   const group = p.t('group_' + s.group);
-  const notes = [p.tf('sp_buy_note', { name: p.zhName(s.code), code: s.code, price: p.price('single') })];
+  const buyNote = withZhName(p, p.t('sp_buy_note'), { name: p.zhName(s.code), code: s.code, price: p.price('single') });
   return `<section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
-      <div class="sp-tags"><span class="code" title="${esc(p.t('sp_code'))}">${esc(s.code)}</span><a class="tag" href="${esc(p.url.home())}#library">${esc(group)}</a>${perf.state !== 'published' ? `<span class="st ${esc(perf.state)}">${esc(p.t('st_' + perf.state))}</span>` : ''}</div>
+      <div class="sp-tags"><span class="code" title="${esc(p.t('sp_code'))}">${esc(s.code)}</span><a class="tag" href="${esc(categoryUrl(p, s))}">${esc(group)}</a>${perf.state !== 'published' ? `<span class="st ${esc(perf.state)}">${esc(p.t('st_' + perf.state))}</span>` : ''}</div>
       <h1 id="h-name">${esc(s.name)}</h1>
       <p class="intro">${esc(p.lead(s))}</p>
-      <dl class="facts">${facts.join('')}</dl>
+      <ul class="facts">${facts.join('')}</ul>
       ${marketChips(p, s)}
       <div class="btns" id="heroBuy"><a class="cta" href="${esc(buyUrl)}">${esc(p.t('lib_subscribe'))}</a><a class="cta ghost" href="${esc(p.buy('pack', s.group))}">${esc(p.tf('sp_pack_btn', { group }))}</a></div>
       <ul class="buy-notes">
-        <li>${esc(notes[0])}</li>
+        <li>${buyNote}</li>
         ${p.config.LAUNCH_CODE ? `<li class="launch-note">${esc(p.t('sp_launch'))}</li>` : ''}
         <li>${esc(p.t('pre_4'))} <a href="${esc(p.url.home())}#pricing">${esc(p.t('sp_try'))}</a></li>
       </ul>
@@ -104,7 +120,7 @@ function hero(p, s, P, perf) {
 
 // The bar under the hero: jump links + subscribe (desktop). Phones get the buy bar at the bottom instead.
 function subnav(p, s) {
-  return `<div class="subnav" aria-label="${esc(s.name)}">
+  return `<nav class="subnav" aria-label="${esc(s.name)}">
   <div class="wrap subnav-in">
     <a class="jump" href="#perf">${esc(p.t('sp_perf'))}</a>
     <a class="jump" href="#how">${esc(p.t('sp_what'))}</a>
@@ -112,7 +128,7 @@ function subnav(p, s) {
     <span class="price-note">${esc(p.price('single'))}${esc(p.t('per_month'))}</span>
     <a class="cta sm" href="${esc(p.buy('single', s.code))}">${esc(p.t('lib_subscribe'))}</a>
   </div>
-</div>`;
+</nav>`;
 }
 
 // ---- Performance section ----
@@ -130,8 +146,11 @@ ${lines(body, 6)}
 }
 
 // The risk statement, shown in every state, with the link to the terms.
-function riskBox(p) {
-  const paragraphs = (p.pt('risk') || []).map(x => `<p>${esc(x)}</p>`);
+function riskBox(p, perf) {
+  // The first paragraph talks about "the figures above"; without published figures it is replaced.
+  const risk = (p.pt('risk') || []).slice();
+  if (perf.state !== 'published' && risk.length) risk[0] = p.t('risk_nofig');
+  const paragraphs = risk.map(x => `<p>${esc(x)}</p>`);
   return `<div class="risk-box" role="note">
       <h3>${icon('alert')}${esc(p.pt('risk_title'))}</h3>
 ${lines(paragraphs, 6)}
@@ -139,17 +158,17 @@ ${lines(paragraphs, 6)}
     </div>`;
 }
 
-function perfSection(p, P, perf) {
+function perfSection(p, s, P, perf) {
   const body = perf.state === 'published'
     ? `<p class="lead">${esc(p.t('sp_tpwin_note'))}</p>
-    ${perfTable(p, P, perf.rows)}
+    ${perfTable(p, P, byFit(p, s, perf.rows))}
     <p class="fine">${esc(p.t('sp_perf_source'))}${esc(p.colon)}${esc(p.pt('source'))}<br>${esc(p.pt('picked'))}</p>`
-    : `<div class="status-card"><p><span class="st ${esc(perf.state)}">${esc(p.t('st_' + perf.state))}</span></p><p>${esc(p.t('st_' + perf.state + '_d'))}</p></div>`;
+    : `<p class="lead"><span class="st ${esc(perf.state)}">${esc(p.t('st_' + perf.state))}</span> ${esc(p.t('sp_perf_pending'))}</p>`;
   return `<section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf">${esc(p.t('sp_perf'))}</h2>
     ${body}
-    ${riskBox(p)}
+    ${riskBox(p, perf)}
   </div>
 </section>`;
 }
@@ -275,7 +294,10 @@ function buyBar(p, s) {
 function strategy(p, s) {
   const P = p.perf(s.code);
   const perf = p.perfOf(s.code);
-  const description = p.lead(s) + p.t('sp_desc_suffix');
+  const suffix = p.t('sp_desc_suffix');
+  const description = shortText(p.lead(s), 155 - suffix.length) + suffix;
+  const longTitle = s.name + p.t('sp_title_suffix');
+  const title = longTitle.length > 65 ? s.name + p.t('sp_title_suffix_short') : longTitle;
   const jsonLd = [{
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -284,7 +306,7 @@ function strategy(p, s) {
     ],
   }];
   return sitePage(p, {
-    title: s.name + p.t('sp_title_suffix'),
+    title,
     description,
     ogType: 'article',
     jsonLd,
@@ -293,7 +315,7 @@ function strategy(p, s) {
 ${hero(p, s, P, perf)}
 ${subnav(p, s)}
 
-${perfSection(p, P, perf)}
+${perfSection(p, s, P, perf)}
 
 ${explain(p, s)}
 

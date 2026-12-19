@@ -22,6 +22,7 @@ function hero(p) {
     </div>
     <figure class="chart">
       <svg viewBox="0 0 520 330" role="img" aria-labelledby="chartCap">${chart}</svg>
+      <ul class="legend" aria-label="${esc(p.t('chart_legend'))}"><li class="l-tgt">${esc(p.t('chart_target'))}</li><li class="l-ent">${esc(p.t('chart_entry'))}</li><li class="l-stp">${esc(p.t('chart_stop'))}</li><li class="l-rng">${esc(p.t('chart_range'))}</li></ul>
       <figcaption id="chartCap">${esc(p.t('chart_caption'))}</figcaption>
     </figure>
   </div>
@@ -37,7 +38,7 @@ function filters(p) {
     .concat(p.groups.map(group => button(group.id, p.t('group_' + group.id), group.count, false)));
   const options = [`<option value="all">${esc(p.t('filter_market_all'))}</option>`]
     .concat(p.markets.map(market => `<option value="${esc(market.id)}">${esc(p.marketLabel(market))}</option>`));
-  return `<div class="lib-tools" id="libTools">
+  return `<div class="lib-tools" id="libTools" hidden>
       <div class="chips-row" id="filters" role="group" aria-label="${esc(p.t('lib_title'))}">
 ${lines(buttons, 8)}
       </div>
@@ -45,9 +46,9 @@ ${lines(buttons, 8)}
         <label for="mkt">${esc(p.t('filter_market'))}</label>
         <select class="lang" id="mkt">${options.join('')}</select>
         <span class="count" id="libCount" aria-live="polite" data-tpl="${esc(p.t('lib_count'))}">${esc(p.tf('lib_count', { n: p.strategies.length }))}</span>
-        <p class="note">${esc(p.t('filter_market_note'))}</p>
       </div>
-    </div>`;
+    </div>
+    <p class="tools-note">${esc(p.t('filter_market_note'))}</p>`;
 }
 
 const STATUS_CLASS = { untested: 'untested', weak: 'weak', checking: 'checking' };
@@ -160,11 +161,11 @@ ${lines(after, 8)}
 
 function journal(p) {
   const rows = [
-    ['2026-11-03 21:40', 'XAUUSD', 'tp', p.t('jr_tp'), '+2.0R'],
-    ['2026-11-04 16:05', 'NAS100', 'be', p.t('jr_be'), '0.0R'],
-    ['2026-11-05 22:30', 'XAUUSD', 'sl', p.t('jr_sl'), '−1.0R'],
-    ['2026-11-06 15:15', 'US500', 'sm', p.t('jr_small'), '+0.3R'],
-  ].map(([time, sym, cls, text, r]) => `<tr><td class="num">${esc(time)}</td><td class="num">${esc(sym)}</td><td><span class="res ${cls}"><i></i>${esc(text)}</span></td><td class="num">${esc(r)}</td></tr>`);
+    ['11-03 21:40', 'XAUUSD', 'tp', p.t('jr_tp'), '+2.0R'],
+    ['11-04 16:05', 'NAS100', 'be', p.t('jr_be'), '0.0R'],
+    ['11-05 22:30', 'XAUUSD', 'sl', p.t('jr_sl'), '−1.0R'],
+    ['11-06 15:15', 'US500', 'sm', p.t('jr_small'), '+0.3R'],
+  ].map(([time, sym, cls, text, r]) => `<tr><td class="num when">${time.split(' ').map(x => `<span>${esc(x)}</span>`).join(' ')}</td><td class="num">${esc(sym)}</td><td><span class="res ${cls}"><i></i>${esc(text)}</span></td><td class="num">${esc(r)}</td></tr>`);
   return `<section class="band navy on-dark" aria-labelledby="h-journal">
   <div class="wrap journal">
     <div>
@@ -175,7 +176,7 @@ function journal(p) {
     </div>
     <figure class="mock">
       <table>
-        <thead><tr><th>${esc(p.t('jr_c_time'))}</th><th>${esc(p.t('jr_c_sym'))}</th><th>${esc(p.t('jr_c_res'))}</th><th>R</th></tr></thead>
+        <thead><tr><th scope="col">${esc(p.t('jr_c_time'))}</th><th scope="col">${esc(p.t('jr_c_sym'))}</th><th scope="col">${esc(p.t('jr_c_res'))}</th><th scope="col">R</th></tr></thead>
         <tbody>
 ${lines(rows, 10)}
         </tbody>
@@ -217,14 +218,9 @@ function home(p, pack) {
   const n = faqCount(pack);
   const faqData = [];
   for (let i = 1; i <= n; i++) faqData.push({ '@type': 'Question', name: p.t(`faq_${i}_q`), acceptedAnswer: { '@type': 'Answer', text: p.t(`faq_${i}_a`) } });
-  const offers = ['single', 'pack', 'all'].map(id => ({
-    '@type': 'Offer', name: p.t('plan_' + id), price: String(p.config.PRICES[id]), priceCurrency: 'USD',
-    url: p.config.GUMROAD[id], availability: 'https://schema.org/InStock',
-  }));
   const jsonLd = [
     { '@context': 'https://schema.org', '@type': 'Organization', name: p.brand.mark, alternateName: 'FuPan Life', url: p.abs(''), logo: p.abs('assets/icons/icon-512.png'), email: p.config.CONTACT_EMAIL },
     { '@context': 'https://schema.org', '@type': 'WebSite', name: p.brand.latin || p.brand.mark, url: p.abs(p.sitePath), inLanguage: p.lang },
-    { '@context': 'https://schema.org', '@type': 'Product', name: p.t('og_title'), description: p.t('meta_desc'), brand: { '@type': 'Brand', name: 'FuPan Life' }, offers },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqData },
   ];
   return sitePage(p, {

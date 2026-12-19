@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b3256">
 <title>指数流动性扫单反转｜MT5 EA 策略说明｜复盘人生</title>
 <meta name="description" content="纽约开盘半小时内，扫单腿碰到高周期缺口后出现反转缺口确认，就市价进场，中午前平仓。（MT5 EA，不保证盈利）">
-<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/y3.html","zh-Hans":"y3.html","en":"../../en/s/y3.html","ko":"../../ko/s/y3.html","ja":"../../ja/s/y3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
+<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|google|inspectiontool|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|daum|naver|baidu|yandex|duckduck|applebot|lighthouse|pagespeed|headless/i.test(navigator.userAgent)) return;if (document.referrer && document.referrer.indexOf(location.protocol + "//" + location.host + "/") === 0) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/y3.html","zh-Hans":"y3.html","en":"../../en/s/y3.html","ko":"../../ko/s/y3.html","ja":"../../ja/s/y3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/zh-hans/s/y3.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/y3.html">
 <link rel="alternate" hreflang="zh-Hans" href="https://fupanrensheng.github.io/zh-hans/s/y3.html">
@@ -33,15 +33,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap"></noscript>
-<link rel="stylesheet" href="../../assets/site.css?v=ed71d4dc">
-<script src="../../assets/site.js?v=c20e1b0c" defer></script>
+<link rel="stylesheet" href="../../assets/site.css?v=cee1f3d6">
+<script src="../../assets/site.js?v=dbe903ea" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"策略库","item":"https://fupanrensheng.github.io/zh-hans/"},{"@type":"ListItem","position":2,"name":"指数流动性扫单反转","item":"https://fupanrensheng.github.io/zh-hans/s/y3.html"}]}</script>
 </head>
 <body class="has-buybar">
 <a class="skip" href="#main">跳到主要内容</a>
 <header class="bar" id="top">
   <div class="wrap bar-in">
-    <a class="brand" href="../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>复盘人生</b></a>
+    <a class="brand" href="../"><svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>复盘人生</b></a>
     <nav class="nav" aria-label="菜单">
       <a href="../#library">策略库</a>
       <a href="../#pricing">方案</a>
@@ -50,10 +50,10 @@
       <a href="../guide.html">安装手册</a>
     </nav>
     <div class="bar-end">
-      <select class="lang" id="lang" aria-label="语言"><option value="zh-Hant" data-href="../../s/y3.html" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="y3.html" lang="zh-Hans" selected>简体中文</option><option value="en" data-href="../../en/s/y3.html" lang="en">English</option><option value="ko" data-href="../../ko/s/y3.html" lang="ko">한국어</option><option value="ja" data-href="../../ja/s/y3.html" lang="ja">日本語</option></select>
+      <select class="lang" id="lang" hidden aria-label="语言"><option value="zh-Hant" data-href="../../s/y3.html" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="y3.html" lang="zh-Hans" selected>简体中文</option><option value="en" data-href="../../en/s/y3.html" lang="en">English</option><option value="ko" data-href="../../ko/s/y3.html" lang="ko">한국어</option><option value="ja" data-href="../../ja/s/y3.html" lang="ja">日本語</option></select>
       <a class="cta sm" href="../#pricing">方案</a>
       <details class="menu">
-        <summary aria-label="菜单"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>菜单</span></summary>
+        <summary aria-label="菜单"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>菜单</span></summary>
         <div class="menu-panel">
           <nav aria-label="菜单"><a href="../#library">策略库</a><a href="../#pricing">方案</a><a href="../#start">怎么开始</a><a href="../#faq">常见问题</a><a href="../guide.html">安装手册</a></nav>
           <div class="langs" aria-label="语言" role="group"><a href="../../s/y3.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="y3.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans" aria-current="true">简体中文</a><a href="../../en/s/y3.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../../ko/s/y3.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="../../ja/s/y3.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
@@ -63,22 +63,22 @@
   </div>
 </header>
 <main id="main">
-<nav class="wrap crumb" aria-label="Breadcrumb"><ol>
+<nav class="wrap crumb" aria-label="当前位置"><ol>
   <li><a href="../#library">策略库</a></li>
-  <li>SMC 流动性</li>
+  <li><a href="../?cat=SMC#library">SMC 流动性</a></li>
   <li><span aria-current="page">指数流动性扫单反转</span></li>
 </ol></nav>
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
-      <div class="sp-tags"><span class="code" title="代号">Y3</span><a class="tag" href="../#library">SMC 流动性</a><span class="st untested">尚未回测</span></div>
+      <div class="sp-tags"><span class="code" title="代号">Y3</span><a class="tag" href="../?cat=SMC#library">SMC 流动性</a><span class="st untested">尚未回测</span></div>
       <h1 id="h-name">指数流动性扫单反转</h1>
       <p class="intro">纽约开盘半小时内，扫单腿碰到高周期缺口后出现反转缺口确认，就市价进场，中午前平仓。</p>
-      <dl class="facts"><div><dt>周期</dt><dd>M1</dd></div><div><dt>跳空或滑点时，实际亏损可能超过止损</dt><dd>每笔下单都附止损价</dd></div><div><dt>都需要授权码</dt><dd>模拟、真实账户都能用</dd></div></dl>
+      <ul class="facts"><li><b>M1</b><span>周期</span></li><li><b>每笔下单都附止损价</b><span>跳空或滑点时，实际亏损可能超过止损</span></li><li><b>模拟、真实账户都能用</b><span>都需要授权码</span></li></ul>
       <p class="fits"><b>适合的品种</b><span>纳斯达克</span><span>标普</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=dzNpbqNTFeS3wwlox-a0Ag%3D%3D">订阅这一种</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D">订阅整个“SMC 流动性”分类</a></div>
       <ul class="buy-notes">
-        <li>会到 Gumroad 结账，已经帮你选好「指數流動性掃單反轉 [Y3]」。单一策略 US$49／月。</li>
+        <li>会到 Gumroad 结账，已经帮你选好“<span lang="zh-Hant">指數流動性掃單反轉</span> [Y3]”。单一策略 US$49／月。</li>
         <li class="launch-note">开业优惠：月付第一个月 5 折，优惠码会自动套用。</li>
         <li>没有免费试用；模拟账户也要先订阅。 <a href="../#pricing">看全部方案</a></li>
       </ul>
@@ -91,7 +91,7 @@
     </aside>
   </div>
 </section>
-<div class="subnav" aria-label="指数流动性扫单反转">
+<nav class="subnav" aria-label="指数流动性扫单反转">
   <div class="wrap subnav-in">
     <a class="jump" href="#perf">绩效</a>
     <a class="jump" href="#how">这是什么</a>
@@ -99,15 +99,15 @@
     <span class="price-note">US$49／月</span>
     <a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=dzNpbqNTFeS3wwlox-a0Ag%3D%3D">订阅这一种</a>
   </div>
-</div>
+</nav>
 
 <section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf">绩效</h2>
-    <div class="status-card"><p><span class="st untested">尚未回测</span></p><p>这个策略还没有做过回测，所以这里没有数字。目前知道的情况写在下面“会吃亏的时候”。</p></div>
+    <p class="lead"><span class="st untested">尚未回测</span> 尚未公布回测数字。</p>
     <div class="risk-box" role="note">
-      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>风险声明</h3>
-      <p>以上数字是用历史数据做的回测模拟，不是真实账户的交易记录，而且是运营者从多个测试品种中挑出的较好结果，可能高估实际表现。</p>
+      <h3><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>风险声明</h3>
+      <p>这个策略没有公布回测数字。任何回测都只是用历史数据模拟，不是真实账户的交易记录。</p>
       <p>过去的业绩不代表未来的结果。本网站和所有交易机器人都不保证盈利，也不保证不会亏损。外汇、差价合约（CFD）、加密货币等杠杆品种风险很高，你可能亏掉全部本金。</p>
       <p>实际交易会受到滑点、点差、手续费、隔夜利息、券商报价和成交速度影响，结果可能和回测差很多。</p>
       <p>本网站内容只用来说明交易方法，不是投资建议，也不是针对任何人的买卖建议。请只用你能承受损失的资金交易，需要时先咨询合格的专业人士。</p>
@@ -124,7 +124,7 @@
 <ol><li>定方向：看 1 小时和 4 小时最近发生的缺口事件。新的多方缺口出现就只做多，新的空方缺口出现就只做空；缺口被收盘穿过，方向就反过来。没有方向的日子不做。</li><li>扫单腿：开盘后价格常常先往反方向冲一段，把一边的止损单扫掉。EA 在最近一段 1 分钟 K 线里找“先到最高点、之后跌到最低点”这一段（做空完全相反），最低点要出现在纽约开盘之后。</li><li>关键位：这个最低点要碰到 5 分钟、15 分钟、1 小时或 4 小时还没被收盘穿过的缺口，没碰到就不做。</li><li>反转确认：在这段下跌里，从 5 分钟往 1 分钟依序找反向缺口，用周期最高的那一个。等那个周期的 K 线第一次收盘站回缺口另一边，就在下一根开盘时市价进场。</li><li>止损放在最低点那根 K 线的实体外（可以改成影线外）；止损太小或太大都跳过。止盈默认和止损一样远，也可以改成看附近还没被碰到的缺口或前高前低。</li><li>图上会画出关键位、扫单腿、反转缺口和进场、止损、止盈线。每笔都带止损。</li></ol></div>
       <h3>适合</h3><div class="body"><p>纳斯达克 NAS100、标普 US500 等美股指数差价合约；适合点差小、纽约开盘波动大的账户。平台和纽约的时差要先在通用设置里调对。</p></div>
       <h3>交易频率</h3><div class="body"><p>每天最多 1 笔，只在纽约开盘后半小时内进场；方向不明、没碰到关键位或没有反转确认的日子都不做，很多天会没有单。</p></div>
-      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><ol><li>这个策略是照公开说明整理成程序的近似版本，还没有完整的回测记录可以参考。原本的做法有很多“看图挑单”的部分，例如结构干不干净、是不是垂直急杀、止损旁边有没有容易被扫的小低点，这些写不进程序，所以 EA 会做很多有经验的人会跳过的单。</li><li>定方向只看最新一个高周期缺口事件，盘整、来回洗的日子方向会一直翻，容易做错边。</li><li>止盈默认和止损差不多远，赚亏接近一比一，胜率不够高就会慢慢亏；点差和手续费在这种短止损上占比很大，成本高的券商很难打平。</li><li>止损放在 1 分钟 K 线上，开盘时滑点、点差突然放大都会让实际亏损比预期大。纽约开盘前后常有经济数据公布，那几天价格会乱跳。</li><li>差价合约的报价、时间和点差跟期货不完全一样，同一天在不同券商可能出现不同信号。券商没有跟着美国夏令时切换的话，一年有几周时间会差一小时。</li><li>一天只做一笔、没有保本也没有分批出场，连续止损的时候只能等，请先用模拟账户确认自己承受得住。</li></ol></div>
+      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><ol><li>这个策略是照公开说明整理成程序的近似版本，还没有完整的回测记录可以参考。原本的做法有很多“看图挑单”的部分，例如结构干不干净、是不是垂直急杀、止损旁边有没有容易被扫的小低点，这些写不进程序，所以 EA 会做很多有经验的人会跳过的单。</li><li>定方向只看最新一个高周期缺口事件，盘整、来回洗的日子方向会一直翻，容易做错边。</li><li>止盈默认和止损差不多远，赚亏接近一比一，胜率不够高就会慢慢亏；点差和手续费在这种短止损上占比很大，成本高的经纪商很难打平。</li><li>止损放在 1 分钟 K 线上，开盘时滑点、点差突然放大都会让实际亏损比预期大。纽约开盘前后常有经济数据公布，那几天价格会乱跳。</li><li>差价合约的报价、时间和点差跟期货不完全一样，同一天在不同经纪商可能出现不同信号。经纪商没有跟着美国夏令时切换的话，一年有几周时间会差一小时。</li><li>一天只做一笔、没有保本也没有分批出场，连续止损的时候只能等，请先用模拟账户确认自己承受得住。</li></ol></div>
       <h3>文件</h3><div class="body"><p><code>TM_S_Y3_IndexSweepReversal.ex5</code></p></div>
     </div>
   </div>
@@ -209,7 +209,7 @@
   <div class="wrap">
     <div class="cols">
       <div class="about">
-        <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>复盘人生</b></div>
+        <div class="brand"><svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>复盘人生</b></div>
         <p>复盘人生｜软件工具，不是投资建议、不是代客操盘。交易有亏损全部本金的风险，盈亏自负。</p>
       </div>
       <nav aria-labelledby="ft-site">

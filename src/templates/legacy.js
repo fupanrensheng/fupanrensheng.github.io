@@ -17,11 +17,21 @@ const { notFound } = require('./strategy');
  * - A known code (upper or lower case) goes to that strategy's page: in the language of ?lang= when it is valid,
  *   otherwise to the default-language page, which then picks the visitor's language itself.
  * - ?lang=<default language> is kept in the address, so the default-language page knows the visitor asked for it.
- * - An unknown or missing code does nothing: the page shows its "not found" message.
+ * - An unknown code marks the page (class "unknown" on <html>, which shows the "not found" message) and asks search
+ *   engines not to index it. Without a code the page simply lists every strategy.
+ * Without JavaScript (and for link-preview bots) the page is a plain list of all strategies with links.
  */
 function forwardOldStrategyAddress(codes, urls, def) {
   var query = new URLSearchParams(location.search), code = String(query.get("c") || "").trim().toLowerCase(), lang = query.get("lang"), root = document.documentElement, rest;
-  if (codes.indexOf(code) < 0) return;
+  var meta;
+  if (codes.indexOf(code) < 0) {
+    if (code) {
+      root.className += " unknown";
+      meta = document.createElement("meta"); meta.name = "robots"; meta.content = "noindex";
+      document.head.appendChild(meta);
+    }
+    return;
+  }
   if (!Object.prototype.hasOwnProperty.call(urls, lang)) lang = "";
   if (lang !== def) query.delete("lang");
   query.delete("c");
@@ -39,11 +49,17 @@ function strategyRedirect(p, pEn) {
   const codes = p.strategies.map(s => s.code.toLowerCase());
   const urls = {};
   for (const lang of p.config.LANGS) urls[lang.key] = p.url.strategy('{code}', lang.key);
+  const list = p.strategies.map(st => `<li><a href="${esc(p.url.strategy(st.code))}"><span class="code">${esc(st.code)}</span><span class="txt"><span class="nm">${esc(st.name)}</span></span><span class="tf">${esc(st.tf)}</span><span class="go" aria-hidden="true"></span></a></li>`);
   return sitePage(p, {
-    title: p.t('nf_title') + '｜' + p.brand.mark,
-    noindex: true,
+    title: p.t('nav_library') + '｜' + p.brand.mark,
+    description: p.t('meta_desc'),
     inlineScript: `(${inlineSource(forwardOldStrategyAddress)})(${json(codes)},${json(urls)},${json(p.config.DEFAULT_LANG)})`,
-    content: notFound(p, pEn),
+    content: `<div class="nf-only">${notFound(p, pEn)}</div>
+<section class="band"><div class="wrap">
+  <h1>${esc(p.t('nav_library'))}</h1>
+  <p class="lead">${esc(p.t('strategies_moved'))} <span lang="${esc(pEn.lang)}">${esc(pEn.t('strategies_moved'))}</span></p>
+  <ul class="rows">${list.join('')}</ul>
+</div></section>`,
   });
 }
 

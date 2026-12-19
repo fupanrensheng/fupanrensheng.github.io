@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b3256">
 <title>安装手册｜复盘人生</title>
 <meta name="description" content="这份手册教你把“复盘人生”的 MT5 交易机器人装进 MetaTrader 5，并说明订阅与授权码、模拟账户、风险设置、交易日志和常见问题。不需要懂编程，按顺序一步一步做就行。">
-<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../guide.html","zh-Hans":"guide.html","en":"../en/guide.html","ko":"../ko/guide.html","ja":"../ja/guide.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
+<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|google|inspectiontool|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|daum|naver|baidu|yandex|duckduck|applebot|lighthouse|pagespeed|headless/i.test(navigator.userAgent)) return;if (document.referrer && document.referrer.indexOf(location.protocol + "//" + location.host + "/") === 0) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../guide.html","zh-Hans":"guide.html","en":"../en/guide.html","ko":"../ko/guide.html","ja":"../ja/guide.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/zh-hans/guide.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/guide.html">
 <link rel="alternate" hreflang="zh-Hans" href="https://fupanrensheng.github.io/zh-hans/guide.html">
@@ -33,14 +33,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap"></noscript>
-<link rel="stylesheet" href="../assets/site.css?v=ed71d4dc">
-<script src="../assets/site.js?v=c20e1b0c" defer></script>
+<link rel="stylesheet" href="../assets/site.css?v=cee1f3d6">
+<script src="../assets/site.js?v=dbe903ea" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
 <header class="bar" id="top">
   <div class="wrap bar-in">
-    <a class="brand" href="./"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>复盘人生</b></a>
+    <a class="brand" href="./"><svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>复盘人生</b></a>
     <nav class="nav" aria-label="菜单">
       <a href="./#library">策略库</a>
       <a href="./#pricing">方案</a>
@@ -49,10 +49,10 @@
       <a href="guide.html">安装手册</a>
     </nav>
     <div class="bar-end">
-      <select class="lang" id="lang" aria-label="语言"><option value="zh-Hant" data-href="../guide.html" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="guide.html" lang="zh-Hans" selected>简体中文</option><option value="en" data-href="../en/guide.html" lang="en">English</option><option value="ko" data-href="../ko/guide.html" lang="ko">한국어</option><option value="ja" data-href="../ja/guide.html" lang="ja">日本語</option></select>
+      <select class="lang" id="lang" hidden aria-label="语言"><option value="zh-Hant" data-href="../guide.html" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="guide.html" lang="zh-Hans" selected>简体中文</option><option value="en" data-href="../en/guide.html" lang="en">English</option><option value="ko" data-href="../ko/guide.html" lang="ko">한국어</option><option value="ja" data-href="../ja/guide.html" lang="ja">日本語</option></select>
       <a class="cta sm" href="./#pricing">方案</a>
       <details class="menu">
-        <summary aria-label="菜单"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>菜单</span></summary>
+        <summary aria-label="菜单"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>菜单</span></summary>
         <div class="menu-panel">
           <nav aria-label="菜单"><a href="./#library">策略库</a><a href="./#pricing">方案</a><a href="./#start">怎么开始</a><a href="./#faq">常见问题</a><a href="guide.html">安装手册</a></nav>
           <div class="langs" aria-label="语言" role="group"><a href="../guide.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="guide.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans" aria-current="true">简体中文</a><a href="../en/guide.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../ko/guide.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="../ja/guide.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
@@ -63,7 +63,7 @@
 </header>
 <main id="main">
 <div class="wrap doc-layout">
-<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">目录</h2><ol><li><a href="#s1">1. 开始前准备</a></li><li><a href="#s2">2. 订阅与获取授权码</a></li><li><a href="#s3">3. 下载并放进 MT5</a></li><li><a href="#s4">4. 允许 WebRequest（只做一次）</a></li><li><a href="#s5">5. 挂上图表并确认授权</a></li><li><a href="#s6">6. 先在模拟账户运行</a></li><li><a href="#s7">7. 风险设置</a></li><li><a href="#s8">8. 同时运行多个</a></li><li><a href="#s9">9. 交易日志（附送）</a></li><li><a href="#s10">10. 订阅、到期与更换账号</a></li><li><a href="#s11">11. 常见问题</a></li><li><a href="#s12">12. 风险声明与联系方式</a></li></ol></nav>
+<nav class="toc" aria-labelledby="toc-h"><p class="toc-h" id="toc-h">目录</p><ol><li><a href="#s1">1. 开始前准备</a></li><li><a href="#s2">2. 订阅与获取授权码</a></li><li><a href="#s3">3. 下载并放进 MT5</a></li><li><a href="#s4">4. 允许 WebRequest（只做一次）</a></li><li><a href="#s5">5. 挂上图表并确认授权</a></li><li><a href="#s6">6. 先在模拟账户运行</a></li><li><a href="#s7">7. 风险设置</a></li><li><a href="#s8">8. 同时运行多个</a></li><li><a href="#s9">9. 交易日志（附送）</a></li><li><a href="#s10">10. 订阅、到期与更换账号</a></li><li><a href="#s11">11. 常见问题</a></li><li><a href="#s12">12. 风险声明与联系方式</a></li></ol></nav>
 <article class="doc">
 <details class="toc-m"><summary>目录</summary><ol><li><a href="#s1">1. 开始前准备</a></li><li><a href="#s2">2. 订阅与获取授权码</a></li><li><a href="#s3">3. 下载并放进 MT5</a></li><li><a href="#s4">4. 允许 WebRequest（只做一次）</a></li><li><a href="#s5">5. 挂上图表并确认授权</a></li><li><a href="#s6">6. 先在模拟账户运行</a></li><li><a href="#s7">7. 风险设置</a></li><li><a href="#s8">8. 同时运行多个</a></li><li><a href="#s9">9. 交易日志（附送）</a></li><li><a href="#s10">10. 订阅、到期与更换账号</a></li><li><a href="#s11">11. 常见问题</a></li><li><a href="#s12">12. 风险声明与联系方式</a></li></ol></details>
 <h1>安装手册</h1>
@@ -78,11 +78,11 @@
 <li>本产品是 MT5 机器人（.ex5 文件），<b>只支持 MetaTrader 5（MT5）Windows 电脑版</b>，不支持 MT4。</li>
 <li>手机版 MT5 只能“看”，<b>不能运行机器人</b>。</li>
 </ul>
-<h3>券商账户</h3>
+<h3>经纪商账户</h3>
 <ul>
-<li>你需要一个 MT5 券商账户（模拟或真实都可以）。</li>
-<li>黄金、美股指数、外汇、加密货币差价合约都可以挂，但<b>要看你的券商有没有提供对应的品种</b>。</li>
-<li>选哪家券商、开什么账户，由你自己决定。</li>
+<li>你需要一个 MT5 经纪商账户（模拟或真实都可以）。</li>
+<li>黄金、美股指数、外汇、加密货币差价合约都可以挂，但<b>要看你的经纪商有没有提供对应的品种</b>。</li>
+<li>选哪家经纪商、开什么账户，由你自己决定。</li>
 </ul>
 <h3>电脑要一直开着</h3>
 <ul>
@@ -92,14 +92,14 @@
 
 <h2 id="s2">2. 订阅与获取授权码</h2>
 <h3>选方案</h3>
-<table>
+<div class="table-scroll" role="region" tabindex="0" aria-label="安装手册 1"><table>
 <thead><tr><th scope="col">方案</th><th scope="col">可以用的机器人</th><th scope="col">月付</th><th scope="col">年付</th></tr></thead>
 <tbody>
 <tr><td>单一策略</td><td>你结账时选的一种策略</td><td>US$49／月</td><td>US$490／年</td></tr>
 <tr><td>分类包</td><td>你结账时选的一个分类，整类都能用</td><td>US$99／月</td><td>US$990／年</td></tr>
 <tr><td>全部策略</td><td>全部策略，包括之后新上架的</td><td>US$199／月</td><td>US$1,990／年</td></tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li>年付等于付 10 个月的价格。</li>
 <li>开业优惠：从<a href="./#pricing">方案页</a>的按钮订阅<b>月付</b>方案，会自动套用优惠码 LAUNCH50，第一个月 5 折。Gumroad 结账页上没有填写优惠码的地方，所以请从网站的按钮进入。</li>
@@ -186,7 +186,7 @@
 </ul>
 <aside class="note"><p>机器人挂上后，不代表马上就会下单。它要等到满足条件才会进场，可能很久都没有单，这是正常的。</p></aside>
 <h3>授权提示对照表</h3>
-<table>
+<div class="table-scroll" role="region" tabindex="0" aria-label="安装手册 2"><table>
 <thead><tr><th scope="col">看到的提示（繁体中文原文）</th><th scope="col">意思与处理方法</th></tr></thead>
 <tbody>
 <tr><td>授權有效（Gumroad 訂閱中）</td><td>授权码已通过，订阅有效。不用做任何事。</td></tr>
@@ -203,7 +203,7 @@
 <tr><td>這筆訂單已退款或有付款爭議，授權停用</td><td>这笔订单已退款或有付款争议，授权已停用：不再开新单，已开的单照常管理到出场。有疑问请发邮件给我们。</td></tr>
 <tr><td>線上授權還沒開通，請聯絡賣家</td><td>是我们这边的设置问题，请发邮件给我们。</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h2 id="s6">6. 先在模拟账户运行</h2>
 <ul>
@@ -216,7 +216,7 @@
 <h2 id="s7">7. 风险设置</h2>
 <p>机器人“输入”页有这些设置，用真实资金之前请先看懂。下表是“2_策略庫”里 50 个机器人共同的设置；“1_黃金機器人”里的四个不一样，请看表格下面的说明。每个策略另外还有自己的设置，写在<a href="./#library">策略库</a>各策略说明页的“可以调整的设置”里。</p>
 <aside class="warn"><p>限制每日亏损（“當天虧損達淨值幾 %”）、限制点差（“點差超過幾點就不進場”）、周五收盘前平仓（“週五收盤前平倉”）这三项，<b>默认都是关闭的</b>（0 或 false）。不改设置的话，机器人不会因为当天亏损或点差太大而停手，也不会在周末前平仓。要用哪一项，请自己在“输入”页打开。</p></aside>
-<table>
+<div class="table-scroll" role="region" tabindex="0" aria-label="安装手册 3"><table>
 <thead><tr><th scope="col">MT5 上显示的文字（繁体中文）</th><th scope="col">作用</th><th scope="col">默认值</th></tr></thead>
 <tbody>
 <tr><td>固定手數（下面的風險 % 是 0 時用）<br><code>InpLots</code></td><td>每笔固定下这个手数。</td><td>0.01 手</td></tr>
@@ -226,18 +226,18 @@
 <tr><td>點差超過幾點就不進場（0 = 不限）<br><code>InpMaxSpreadPts</code></td><td>点差大于这个点数时不开单。</td><td>0（不限）</td></tr>
 <tr><td>週五收盤前平倉（加密貨幣週末有開盤可關掉）<br><code>InpCloseFriday</code></td><td>打开后，纽约时间周五 15:30 起不再进场，16:45 起平掉持仓、取消挂单。加密货币周末也有行情，可以关掉。</td><td>false（关闭）</td></tr>
 <tr><td>自動處理夏令時間（建議開著；關掉就用下面的固定時差）<br><code>InpAutoDST</code></td><td>自动处理美国和欧洲的夏令时，<b>不用自己算时差</b>。</td><td>true（开着）</td></tr>
-<tr><td>固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）<br><code>InpServerMinusNY</code></td><td>只有关掉自动夏令时，或在策略测试器里回测时，才会用这个数字。</td><td>7（多数券商）</td></tr>
-<tr><td>券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換<br><code>InpBrokerDST</code></td><td>一般不用改。券商切换夏令时的方式很特别时才调整。</td><td>0（自动判断）</td></tr>
+<tr><td>固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）<br><code>InpServerMinusNY</code></td><td>只有关掉自动夏令时，或在策略测试器里回测时，才会用这个数字。</td><td>7（多数经纪商）</td></tr>
+<tr><td>经纪商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換<br><code>InpBrokerDST</code></td><td>一般不用改。经纪商切换夏令时的方式很特别时才调整。</td><td>0（自动判断）</td></tr>
 <tr><td>識別碼（同一帳戶多支策略要不同）<br><code>InpMagic</code></td><td>识别码：让机器人分得出哪些单是自己的。</td><td>每个不同</td></tr>
 <tr><td>允許滑價（點）<br><code>InpSlippagePts</code></td><td>下单时可以接受的价格偏差（滑点）。</td><td>30 点</td></tr>
 </tbody>
-</table>
-<aside class="note"><p>不确定自己的券商平台时间比纽约快几个小时？请向券商确认，或对照 MT5“市场报价”（Market Watch，Ctrl+M）窗口里的时间与纽约时间。</p></aside>
+</table></div>
+<aside class="note"><p>不确定自己的经纪商平台时间比纽约快几个小时？请向经纪商确认，或对照 MT5“市场报价”（Market Watch，Ctrl+M）窗口里的时间与纽约时间。</p></aside>
 <aside class="warn">
 <p><b>“1_黃金機器人”里的四个机器人</b>（前高前低突破、15 分主信号、五个模块、十五个模块）设置和上表不同：</p>
 <ul>
 <li>“前高前低突破”默认每笔最多亏损账户净值的 1%（手数上限 0.05 手），另外单日（按 UTC+8 计，即北京时间）亏损 5% 就停到第二天。其他三个默认每笔 0.01 手。</li>
-<li>没有自动夏令时：请确认“伺服器時間 − 紐約時間”这一项（默认 7）符合你的券商。</li>
+<li>没有自动夏令时：请确认“伺服器時間 − 紐約時間”这一项（默认 7）符合你的经纪商。</li>
 <li>没有“週五收盤前平倉”（周五收盘前平仓）。</li>
 <li>点差上限以美元计（“點差超過幾美元…”），默认 0.35 美元，是开着的。</li>
 <li>“五个模块”和“十五个模块”的默认识别码相同（20261206），不要在同一个账户同时挂这两个；确实要一起挂，请把其中一个的识别码改成相差 100 以上的数字。</li>
@@ -292,7 +292,7 @@
 <li>“算法交易”按钮是不是绿色的播放图标（▶）？</li>
 <li>图表右上角有没有机器人的名字和小图标？</li>
 <li>图表左上角是不是写着“授權有效”？如果不是，请对照第 5 章的授权提示对照表。</li>
-<li>图表的品种和周期对不对？券商有没有开市（例如周末休市）？</li>
+<li>图表的品种和周期对不对？经纪商有没有开市（例如周末休市）？</li>
 <li>如果你打开了点差或每日亏损的限制，是不是被拦住了？</li>
 </ol>
 <p>都正常的话，可能只是还没出现满足条件的信号，可能很久都没有单。</p>
@@ -325,7 +325,7 @@
 <h3>开户要多少钱？</h3>
 <p>我们不提供金额建议，这需要你自己决定。多数机器人默认每笔 0.01 手；“前高前低突破（黄金）”默认每笔最多亏损账户净值的 1%（手数上限 0.05 手）。请只用你输得起的钱，订阅后先用模拟账户熟悉。</p>
 <h3>时区怎么设置？</h3>
-<p>“2_策略庫”里的机器人默认会自动处理时差和夏令时（“自動處理夏令時間”这一项默认开着），一般不用改。自动模式是拿你电脑的时钟来比对，请在 Windows 打开“自动设置时间”。如果你的券商切换夏令时的方式很特别，可以改“券商換夏令的規則”（1 跟美国、2 跟欧洲、3 不切换）。在策略测试器里回测时，机器人用“固定時差”那一项：填券商平台时间比纽约快几个小时（多数是 7）。“1_黃金機器人”里的四个机器人没有自动夏令时，请看第 7 章。</p>
+<p>“2_策略庫”里的机器人默认会自动处理时差和夏令时（“自動處理夏令時間”这一项默认开着），一般不用改。自动模式是拿你电脑的时钟来比对，请在 Windows 打开“自动设置时间”。如果你的经纪商切换夏令时的方式很特别，可以改“经纪商換夏令的規則”（1 跟美国、2 跟欧洲、3 不切换）。在策略测试器里回测时，机器人用“固定時差”那一项：填经纪商平台时间比纽约快几个小时（多数是 7）。“1_黃金機器人”里的四个机器人没有自动夏令时，请看第 7 章。</p>
 <h3>可以自己回测吗？</h3>
 <p>可以。在 MT5 的“策略测试”（Strategy Tester，Ctrl+R）里回测，不需要授权码，也不需要 WebRequest。回测是用过去的数据模拟，不代表未来的结果。</p>
 <h3>新策略或新版本怎么获取？</h3>
@@ -357,7 +357,7 @@
   <div class="wrap">
     <div class="cols">
       <div class="about">
-        <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>复盘人生</b></div>
+        <div class="brand"><svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>复盘人生</b></div>
         <p>复盘人生｜软件工具，不是投资建议、不是代客操盘。交易有亏损全部本金的风险，盈亏自负。</p>
       </div>
       <nav aria-labelledby="ft-site">

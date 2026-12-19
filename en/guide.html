@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b3256">
 <title>FuPan Life Install Guide</title>
 <meta name="description" content="This guide shows you how to install FuPan Life&#39;s MT5 trading robots in MetaTrader 5. It also explains subscriptions and license keys, demo accounts,…">
-<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../guide.html","zh-Hans":"../zh-hans/guide.html","en":"guide.html","ko":"../ko/guide.html","ja":"../ja/guide.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
+<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|google|inspectiontool|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|daum|naver|baidu|yandex|duckduck|applebot|lighthouse|pagespeed|headless/i.test(navigator.userAgent)) return;if (document.referrer && document.referrer.indexOf(location.protocol + "//" + location.host + "/") === 0) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../guide.html","zh-Hans":"../zh-hans/guide.html","en":"guide.html","ko":"../ko/guide.html","ja":"../ja/guide.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/en/guide.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/guide.html">
 <link rel="alternate" hreflang="zh-Hans" href="https://fupanrensheng.github.io/zh-hans/guide.html">
@@ -33,28 +33,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;display=swap"></noscript>
-<link rel="stylesheet" href="../assets/site.css?v=ed71d4dc">
-<script src="../assets/site.js?v=c20e1b0c" defer></script>
+<link rel="stylesheet" href="../assets/site.css?v=cee1f3d6">
+<script src="../assets/site.js?v=dbe903ea" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="bar" id="top">
   <div class="wrap bar-in">
-    <a class="brand" href="./"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b lang="zh-Hant">復盤人生</b><small lang="en">FuPan Life</small></a>
+    <a class="brand" href="./"><svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b lang="zh-Hant">復盤人生</b><small lang="en">FuPan Life</small></a>
     <nav class="nav" aria-label="Menu">
-      <a href="./#library">Strategy Library</a>
+      <a href="./#library">Strategy library</a>
       <a href="./#pricing">Plans</a>
-      <a href="./#start">How to Start</a>
+      <a href="./#start">How to start</a>
       <a href="./#faq">FAQ</a>
       <a href="guide.html">Install guide</a>
     </nav>
     <div class="bar-end">
-      <select class="lang" id="lang" aria-label="Language"><option value="zh-Hant" data-href="../guide.html" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="../zh-hans/guide.html" lang="zh-Hans">简体中文</option><option value="en" data-href="guide.html" lang="en" selected>English</option><option value="ko" data-href="../ko/guide.html" lang="ko">한국어</option><option value="ja" data-href="../ja/guide.html" lang="ja">日本語</option></select>
+      <select class="lang" id="lang" hidden aria-label="Language"><option value="zh-Hant" data-href="../guide.html" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="../zh-hans/guide.html" lang="zh-Hans">简体中文</option><option value="en" data-href="guide.html" lang="en" selected>English</option><option value="ko" data-href="../ko/guide.html" lang="ko">한국어</option><option value="ja" data-href="../ja/guide.html" lang="ja">日本語</option></select>
       <a class="cta sm" href="./#pricing">Plans</a>
       <details class="menu">
-        <summary aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></summary>
+        <summary aria-label="Menu"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></summary>
         <div class="menu-panel">
-          <nav aria-label="Menu"><a href="./#library">Strategy Library</a><a href="./#pricing">Plans</a><a href="./#start">How to Start</a><a href="./#faq">FAQ</a><a href="guide.html">Install guide</a></nav>
+          <nav aria-label="Menu"><a href="./#library">Strategy library</a><a href="./#pricing">Plans</a><a href="./#start">How to start</a><a href="./#faq">FAQ</a><a href="guide.html">Install guide</a></nav>
           <div class="langs" aria-label="Language" role="group"><a href="../guide.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../zh-hans/guide.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="guide.html" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="../ko/guide.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="../ja/guide.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
         </div>
       </details>
@@ -63,7 +63,7 @@
 </header>
 <main id="main">
 <div class="wrap doc-layout">
-<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">Contents</h2><ol><li><a href="#s1">1. Before You Start</a></li><li><a href="#s2">2. Subscribe and Get Your License Key</a></li><li><a href="#s3">3. Download and Copy into MT5</a></li><li><a href="#s4">4. Allow WebRequest (Once Only)</a></li><li><a href="#s5">5. Attach to a Chart and Check the License</a></li><li><a href="#s6">6. Start on a Demo Account</a></li><li><a href="#s7">7. Risk Settings</a></li><li><a href="#s8">8. Run Several Robots at Once</a></li><li><a href="#s9">9. Trade Journal (Included)</a></li><li><a href="#s10">10. Subscription, Expiry and Changing Accounts</a></li><li><a href="#s11">11. FAQ</a></li><li><a href="#s12">12. Risk Disclosure and Contact</a></li></ol></nav>
+<nav class="toc" aria-labelledby="toc-h"><p class="toc-h" id="toc-h">Contents</p><ol><li><a href="#s1">1. Before You Start</a></li><li><a href="#s2">2. Subscribe and Get Your License Key</a></li><li><a href="#s3">3. Download and Copy into MT5</a></li><li><a href="#s4">4. Allow WebRequest (Once Only)</a></li><li><a href="#s5">5. Attach to a Chart and Check the License</a></li><li><a href="#s6">6. Start on a Demo Account</a></li><li><a href="#s7">7. Risk Settings</a></li><li><a href="#s8">8. Run Several Robots at Once</a></li><li><a href="#s9">9. Trade Journal (Included)</a></li><li><a href="#s10">10. Subscription, Expiry and Changing Accounts</a></li><li><a href="#s11">11. FAQ</a></li><li><a href="#s12">12. Risk Disclosure and Contact</a></li></ol></nav>
 <article class="doc">
 <details class="toc-m"><summary>Contents</summary><ol><li><a href="#s1">1. Before You Start</a></li><li><a href="#s2">2. Subscribe and Get Your License Key</a></li><li><a href="#s3">3. Download and Copy into MT5</a></li><li><a href="#s4">4. Allow WebRequest (Once Only)</a></li><li><a href="#s5">5. Attach to a Chart and Check the License</a></li><li><a href="#s6">6. Start on a Demo Account</a></li><li><a href="#s7">7. Risk Settings</a></li><li><a href="#s8">8. Run Several Robots at Once</a></li><li><a href="#s9">9. Trade Journal (Included)</a></li><li><a href="#s10">10. Subscription, Expiry and Changing Accounts</a></li><li><a href="#s11">11. FAQ</a></li><li><a href="#s12">12. Risk Disclosure and Contact</a></li></ol></details>
 <h1>FuPan Life Install Guide</h1>
@@ -92,14 +92,14 @@
 
 <h2 id="s2">2. Subscribe and Get Your License Key</h2>
 <h3>Choose a plan</h3>
-<table>
+<div class="table-scroll" role="region" tabindex="0" aria-label="FuPan Life Install Guide 1"><table>
 <thead><tr><th scope="col">Plan</th><th scope="col">Robots you can use</th><th scope="col">Monthly</th><th scope="col">Yearly</th></tr></thead>
 <tbody>
 <tr><td>Single Strategy</td><td>The one strategy you choose at checkout</td><td>US$49/month</td><td>US$490/year</td></tr>
 <tr><td>Category Pack</td><td>The one category you choose at checkout, with every robot in it</td><td>US$99/month</td><td>US$990/year</td></tr>
 <tr><td>All Strategies</td><td>Every strategy, including ones added later</td><td>US$199/month</td><td>US$1,990/year</td></tr>
 </tbody>
-</table>
+</table></div>
 <ul>
 <li>A yearly plan costs the price of 10 months.</li>
 <li>Launch offer: subscribe to a <b>monthly</b> plan with the buttons on the <a href="./#pricing">plans page</a> and the code LAUNCH50 is applied automatically, giving you 50% off the first month. The Gumroad checkout page has no field for entering a code, so please start from the buttons on this site.</li>
@@ -186,7 +186,7 @@
 </ul>
 <aside class="note"><p>Being attached does not mean it will trade right away. The robot only enters when its conditions are met, and it may go a long time without opening a trade. This is normal.</p></aside>
 <h3>License messages</h3>
-<table>
+<div class="table-scroll" role="region" tabindex="0" aria-label="FuPan Life Install Guide 2"><table>
 <thead><tr><th scope="col">Message shown (in Chinese)</th><th scope="col">What it means and what to do</th></tr></thead>
 <tbody>
 <tr><td>授權有效（Gumroad 訂閱中）</td><td><b>License valid (Gumroad subscription active).</b> Your key has been accepted and your subscription is active. Nothing to do.</td></tr>
@@ -203,7 +203,7 @@
 <tr><td>這筆訂單已退款或有付款爭議，授權停用</td><td><b>This order was refunded or its payment is disputed; license disabled.</b> No new trades are opened; trades already open are still managed until they exit. If you have questions, please email us.</td></tr>
 <tr><td>線上授權還沒開通，請聯絡賣家</td><td><b>Online licensing is not activated yet, please contact the seller.</b> This is a setup problem on our side. Please email us.</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h2 id="s6">6. Start on a Demo Account</h2>
 <ul>
@@ -216,7 +216,7 @@
 <h2 id="s7">7. Risk Settings</h2>
 <p>The robot's <b>Inputs</b> tab has these settings. Please understand them before using real money. The table below shows the settings shared by the 50 robots in the 2_策略庫 folder; the four robots in 1_黃金機器人 are different (see the box below the table). Each strategy also has its own settings, listed under "Adjustable parameters" on its page in the <a href="./#library">Strategy Library</a>.</p>
 <aside class="warn"><p>The daily loss limit (當天虧損達淨值幾 %), the spread limit (點差超過幾點就不進場) and the Friday close-out (週五收盤前平倉) are all <b>off by default</b> (0 or false). Unless you change them, the robot will not stop because of a losing day or a wide spread, and it will not close positions before the weekend. To use any of them, turn it on yourself on the Inputs tab.</p></aside>
-<table>
+<div class="table-scroll" role="region" tabindex="0" aria-label="FuPan Life Install Guide 3"><table>
 <thead><tr><th scope="col">Shown in MT5</th><th scope="col">What it does</th><th scope="col">Default</th></tr></thead>
 <tbody>
 <tr><td>固定手數（下面的風險 % 是 0 時用）<br><code>InpLots</code></td><td><b>Fixed lot size (used when the risk % below is 0).</b> Every trade uses this lot size.</td><td>0.01 lot</td></tr>
@@ -231,7 +231,7 @@
 <tr><td>識別碼（同一帳戶多支策略要不同）<br><code>InpMagic</code></td><td><b>Magic number (must be different for each strategy on the same account).</b> Lets the robot tell which trades are its own.</td><td>Different for each robot</td></tr>
 <tr><td>允許滑價（點）<br><code>InpSlippagePts</code></td><td><b>Allowed slippage (points).</b> How far the fill price may differ from the requested price when an order is placed.</td><td>30 points</td></tr>
 </tbody>
-</table>
+</table></div>
 <aside class="note"><p>Not sure how many hours your broker's platform time is ahead of New York? Ask your broker, or compare the time shown in MT5's <b>Market Watch</b> window with New York time.</p></aside>
 <aside class="warn">
 <p><b>The four robots in 1_黃金機器人</b> (Previous High/Low Breakout, 15-Minute Main Signal, Five Modules, Fifteen Modules) have different settings from the table above:</p>
@@ -348,7 +348,7 @@
 <li><b>Please do not post your full license key anywhere public.</b></li>
 </ul>
 <p><a href="./#pricing">See the plans</a> · <a href="./#library">Strategy Library</a> · <a href="./#faq">FAQ on the website</a></p>
-<div class="doc-foot"><a class="cta" href="./#pricing">Plans</a><a class="cta ghost" href="./#library">Strategy Library</a></div>
+<div class="doc-foot"><a class="cta" href="./#pricing">Plans</a><a class="cta ghost" href="./#library">Strategy library</a></div>
 </article>
 </div>
 </main>
@@ -357,12 +357,12 @@
   <div class="wrap">
     <div class="cols">
       <div class="about">
-        <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b lang="zh-Hant">復盤人生</b><small lang="en">FuPan Life</small></div>
+        <div class="brand"><svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b lang="zh-Hant">復盤人生</b><small lang="en">FuPan Life</small></div>
         <p>FuPan Life | A software tool, not investment advice and not managed trading. Trading carries the risk of losing all of your capital, and you are responsible for your own gains and losses.</p>
       </div>
       <nav aria-labelledby="ft-site">
         <h2 id="ft-site">Site</h2>
-        <ul><li><a href="./#library">Strategy Library</a></li><li><a href="./#pricing">Plans</a></li><li><a href="./#start">How to Start</a></li><li><a href="./#faq">FAQ</a></li><li><a href="guide.html">Install guide</a></li><li><a href="terms.html">Terms of Use and Risk Disclosure</a></li></ul>
+        <ul><li><a href="./#library">Strategy library</a></li><li><a href="./#pricing">Plans</a></li><li><a href="./#start">How to start</a></li><li><a href="./#faq">FAQ</a></li><li><a href="guide.html">Install guide</a></li><li><a href="terms.html">Terms of Use and Risk Disclosure</a></li></ul>
       </nav>
       <div>
         <h2>Contact</h2>

@@ -40,7 +40,8 @@ function chooseLanguage(here, def, fallback, urls, zones) {
     return fallback;
   }
   if (!has(urls, want)) {
-    if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;
+    if (here !== def || /bot|crawler|spider|crawling|google|inspectiontool|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|daum|naver|baidu|yandex|duckduck|applebot|lighthouse|pagespeed|headless/i.test(navigator.userAgent)) return;
+    if (document.referrer && document.referrer.indexOf(location.protocol + "//" + location.host + "/") === 0) return;
     want = detect();
   }
   if (want === here || !has(urls, want)) return;

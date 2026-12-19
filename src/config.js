@@ -89,9 +89,10 @@ module.exports = {
    */
   SHOW_PERF: true,
   PERF_RULES: {
-    UNTESTED: ['A6', 'CH1', 'X1', 'X2', 'X3', 'X5', 'Y3'],
-    WEAK: ['X4', 'Y1', 'Y2', 'Y4', 'Y5', 'M1', 'M3', 'M4', 'M5', 'M6'],
-    CHECKING: ['G1', 'G3', 'G4'],
+    UNTESTED: ['A6', 'CH1', 'X1', 'X2', 'X3', 'X4', 'X5', 'Y3'],
+    WEAK: ['Y1', 'Y2', 'Y4', 'Y5', 'M1', 'M3', 'M4', 'M5', 'M6'],
+    // G1, G2, B3, C8, CH2: 交易筆數和策略說明裡的「交易頻率」差很多；G3、G4：和使用條款裡的回撤例子對不上。
+    CHECKING: ['G1', 'G2', 'G3', 'G4', 'B3', 'C8', 'CH2'],
     TRADE_CAPS: { E1: ['day', 1], A1: ['day', 1], A3: ['day', 1], A4: ['day', 1], C1: ['day', 1], E12: ['day', 1], X5: ['day', 1], Y2: ['day', 1], Y3: ['day', 1], Y4: ['day', 1], M6: ['week', 1] },
   },
 

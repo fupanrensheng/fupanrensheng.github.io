@@ -27,7 +27,7 @@ function languageSelect(p) {
   if (!p.alternates) return '';
   const options = p.config.LANGS.map(lang =>
     `<option value="${esc(lang.key)}" data-href="${esc(p.alternates[lang.key])}" lang="${esc(lang.key)}"${lang.key === p.lang ? ' selected' : ''}>${esc(lang.name)}</option>`);
-  return `<select class="lang" id="lang" aria-label="${esc(p.t('lang_label'))}">${options.join('')}</select>`;
+  return `<select class="lang" id="lang" hidden aria-label="${esc(p.t('lang_label'))}">${options.join('')}</select>`;
 }
 
 // Plain links to the other languages (phone menu, footer). Each link says ?lang= so the choice is respected.

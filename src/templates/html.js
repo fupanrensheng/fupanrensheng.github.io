@@ -86,9 +86,9 @@ const ICONS = {
   chart: '<path d="M4 20V4M4 20h16"/><path d="M8 15v-4M12 15V8M16 15v-6"/>',
   doc: '<path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5M9.5 12.5h6M9.5 16h6"/>',
 };
-const icon = (name, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
+const icon = (name, cls) => `<svg class="ico${cls ? ' ' + cls : ''}" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`;
 
 // The brand mark: a navy tile with a champagne candle (the same drawing as assets/favicon.svg).
-const MARK = '<svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg>';
+const MARK = '<svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg>';
 
 module.exports = { esc, json, inlineSource, lines, fmt, richText, shortText, icon, MARK };

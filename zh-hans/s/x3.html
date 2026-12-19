@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b3256">
 <title>斐波那契回调延续｜MT5 EA 策略说明｜复盘人生</title>
 <meta name="description" content="1 小时图急涨（急跌）后在 50% 回调位挂限价单顺势进场，止损在 78.6% 或起点外。（MT5 EA，不保证盈利）">
-<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/x3.html","zh-Hans":"x3.html","en":"../../en/s/x3.html","ko":"../../ko/s/x3.html","ja":"../../ja/s/x3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
+<script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|google|inspectiontool|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|daum|naver|baidu|yandex|duckduck|applebot|lighthouse|pagespeed|headless/i.test(navigator.userAgent)) return;if (document.referrer && document.referrer.indexOf(location.protocol + "//" + location.host + "/") === 0) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/x3.html","zh-Hans":"x3.html","en":"../../en/s/x3.html","ko":"../../ko/s/x3.html","ja":"../../ja/s/x3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/zh-hans/s/x3.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/x3.html">
 <link rel="alternate" hreflang="zh-Hans" href="https://fupanrensheng.github.io/zh-hans/s/x3.html">
@@ -33,15 +33,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap"></noscript>
-<link rel="stylesheet" href="../../assets/site.css?v=ed71d4dc">
-<script src="../../assets/site.js?v=c20e1b0c" defer></script>
+<link rel="stylesheet" href="../../assets/site.css?v=cee1f3d6">
+<script src="../../assets/site.js?v=dbe903ea" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"策略库","item":"https://fupanrensheng.github.io/zh-hans/"},{"@type":"ListItem","position":2,"name":"斐波那契回调延续","item":"https://fupanrensheng.github.io/zh-hans/s/x3.html"}]}</script>
 </head>
 <body class="has-buybar">
 <a class="skip" href="#main">跳到主要内容</a>
 <header class="bar" id="top">
   <div class="wrap bar-in">
-    <a class="brand" href="../"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>复盘人生</b></a>
+    <a class="brand" href="../"><svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>复盘人生</b></a>
     <nav class="nav" aria-label="菜单">
       <a href="../#library">策略库</a>
       <a href="../#pricing">方案</a>
@@ -50,10 +50,10 @@
       <a href="../guide.html">安装手册</a>
     </nav>
     <div class="bar-end">
-      <select class="lang" id="lang" aria-label="语言"><option value="zh-Hant" data-href="../../s/x3.html" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="x3.html" lang="zh-Hans" selected>简体中文</option><option value="en" data-href="../../en/s/x3.html" lang="en">English</option><option value="ko" data-href="../../ko/s/x3.html" lang="ko">한국어</option><option value="ja" data-href="../../ja/s/x3.html" lang="ja">日本語</option></select>
+      <select class="lang" id="lang" hidden aria-label="语言"><option value="zh-Hant" data-href="../../s/x3.html" lang="zh-Hant">繁體中文</option><option value="zh-Hans" data-href="x3.html" lang="zh-Hans" selected>简体中文</option><option value="en" data-href="../../en/s/x3.html" lang="en">English</option><option value="ko" data-href="../../ko/s/x3.html" lang="ko">한국어</option><option value="ja" data-href="../../ja/s/x3.html" lang="ja">日本語</option></select>
       <a class="cta sm" href="../#pricing">方案</a>
       <details class="menu">
-        <summary aria-label="菜单"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>菜单</span></summary>
+        <summary aria-label="菜单"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>菜单</span></summary>
         <div class="menu-panel">
           <nav aria-label="菜单"><a href="../#library">策略库</a><a href="../#pricing">方案</a><a href="../#start">怎么开始</a><a href="../#faq">常见问题</a><a href="../guide.html">安装手册</a></nav>
           <div class="langs" aria-label="语言" role="group"><a href="../../s/x3.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="x3.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans" aria-current="true">简体中文</a><a href="../../en/s/x3.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../../ko/s/x3.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="../../ja/s/x3.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
@@ -63,22 +63,22 @@
   </div>
 </header>
 <main id="main">
-<nav class="wrap crumb" aria-label="Breadcrumb"><ol>
+<nav class="wrap crumb" aria-label="当前位置"><ol>
   <li><a href="../#library">策略库</a></li>
-  <li>趋势跟随</li>
+  <li><a href="../?cat=TRD#library">趋势跟随</a></li>
   <li><span aria-current="page">斐波那契回调延续</span></li>
 </ol></nav>
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
-      <div class="sp-tags"><span class="code" title="代号">X3</span><a class="tag" href="../#library">趋势跟随</a><span class="st untested">尚未回测</span></div>
+      <div class="sp-tags"><span class="code" title="代号">X3</span><a class="tag" href="../?cat=TRD#library">趋势跟随</a><span class="st untested">尚未回测</span></div>
       <h1 id="h-name">斐波那契回调延续</h1>
       <p class="intro">1 小时图急涨（急跌）后在 50% 回调位挂限价单顺势进场，止损在 78.6% 或起点外。</p>
-      <dl class="facts"><div><dt>周期</dt><dd>H1／M15</dd></div><div><dt>跳空或滑点时，实际亏损可能超过止损</dt><dd>每笔下单都附止损价</dd></div><div><dt>都需要授权码</dt><dd>模拟、真实账户都能用</dd></div></dl>
+      <ul class="facts"><li><b>H1／M15</b><span>周期</span></li><li><b>每笔下单都附止损价</b><span>跳空或滑点时，实际亏损可能超过止损</span></li><li><b>模拟、真实账户都能用</b><span>都需要授权码</span></li></ul>
       <p class="fits"><b>适合的品种</b><span>黄金</span><span>白银</span><span>纳斯达克</span><span>标普</span><span>德国 DAX</span><span>日经</span><span>欧元</span><span>英镑</span><span>日元</span><span>原油</span><span>比特币</span><span>以太币</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=CLc9l7Mct9hSFMqwwaJfGg%3D%3D">订阅这一种</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D">订阅整个“趋势跟随”分类</a></div>
       <ul class="buy-notes">
-        <li>会到 Gumroad 结账，已经帮你选好「斐波那契回調延續 [X3]」。单一策略 US$49／月。</li>
+        <li>会到 Gumroad 结账，已经帮你选好“<span lang="zh-Hant">斐波那契回調延續</span> [X3]”。单一策略 US$49／月。</li>
         <li class="launch-note">开业优惠：月付第一个月 5 折，优惠码会自动套用。</li>
         <li>没有免费试用；模拟账户也要先订阅。 <a href="../#pricing">看全部方案</a></li>
       </ul>
@@ -91,7 +91,7 @@
     </aside>
   </div>
 </section>
-<div class="subnav" aria-label="斐波那契回调延续">
+<nav class="subnav" aria-label="斐波那契回调延续">
   <div class="wrap subnav-in">
     <a class="jump" href="#perf">绩效</a>
     <a class="jump" href="#how">这是什么</a>
@@ -99,15 +99,15 @@
     <span class="price-note">US$49／月</span>
     <a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=CLc9l7Mct9hSFMqwwaJfGg%3D%3D">订阅这一种</a>
   </div>
-</div>
+</nav>
 
 <section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf">绩效</h2>
-    <div class="status-card"><p><span class="st untested">尚未回测</span></p><p>这个策略还没有做过回测，所以这里没有数字。目前知道的情况写在下面“会吃亏的时候”。</p></div>
+    <p class="lead"><span class="st untested">尚未回测</span> 尚未公布回测数字。</p>
     <div class="risk-box" role="note">
-      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>风险声明</h3>
-      <p>以上数字是用历史数据做的回测模拟，不是真实账户的交易记录，而且是运营者从多个测试品种中挑出的较好结果，可能高估实际表现。</p>
+      <h3><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>风险声明</h3>
+      <p>这个策略没有公布回测数字。任何回测都只是用历史数据模拟，不是真实账户的交易记录。</p>
       <p>过去的业绩不代表未来的结果。本网站和所有交易机器人都不保证盈利，也不保证不会亏损。外汇、差价合约（CFD）、加密货币等杠杆品种风险很高，你可能亏掉全部本金。</p>
       <p>实际交易会受到滑点、点差、手续费、隔夜利息、券商报价和成交速度影响，结果可能和回测差很多。</p>
       <p>本网站内容只用来说明交易方法，不是投资建议，也不是针对任何人的买卖建议。请只用你能承受损失的资金交易，需要时先咨询合格的专业人士。</p>
@@ -128,12 +128,12 @@
 <ul><li>还没回到 50% 就先创新高。用 15 分钟的收盘 K 线检查，挂单版和严格版都会取消。</li><li>摆动点确认后 24 根 1 小时 K 线还没进场。</li><li>严格版还没等到确认，价格就已经到止损位置。</li></ul>
 <p>趋势过滤：1 小时 EMA50 在 EMA200 之上才做多，之下才做空，可以关掉。空单完全相反。如果多空同时成立，取比较新的那段；两段同时确认就不做。</p>
 <p>其他保护：</p>
-<ul><li>只用已收盘的 K 线。每根 15 分钟 K 线只处理一次，数据还没准备好会在同一根 K 线重试。</li><li>一次只有一笔。有持仓时会取消所有挂单。</li><li>同一段急走只做一次，用券商的下单记录（从摆动点确认那一刻算起）检查，EA 重开也不会重复下单。</li><li>止损小于当前点差 3 倍就跳过。可以另外设最低盈亏比，默认不检查。</li></ul>
+<ul><li>只用已收盘的 K 线。每根 15 分钟 K 线只处理一次，数据还没准备好会在同一根 K 线重试。</li><li>一次只有一笔。有持仓时会取消所有挂单。</li><li>同一段急走只做一次，用经纪商的下单记录（从摆动点确认那一刻算起）检查，EA 重开也不会重复下单。</li><li>止损小于当前点差 3 倍就跳过。可以另外设最低盈亏比，默认不检查。</li></ul>
 <p>因为一次只持有一笔，公开做法里“成交后再加仓”这一步没有做。</p></div>
       <h3>适合</h3><div class="body"><p>有明显趋势、常走出急涨急跌再回调的品种，例如黄金、指数、主要外汇。适合想等回调、不想追价的人。</p></div>
       <h3>交易频率</h3><div class="body"><p>低：需要够大的急走、新高、趋势过滤三个条件同时成立，同一段急走只做一次。估计每个品种每周 0～几笔，尚未回测确认。</p></div>
       <h3 id="risk-text">会吃亏的时候</h3><div class="body"><p>还没做过任何回测，效果未知。</p>
-<ol><li>这是逆势接回调的挂单：在 50% 进场、止损在 78.6% 外，大约要承受 0.29 倍急走长度加上 0.2 倍 ATR。目标设在高点时，盈亏比大约 1.5:1 不到一点。严格版进场价比较高，盈亏比会更差，甚至可能接近 1:1。</li><li>挂单版和严格版的成交笔数与结果会差很多，请两种都先在模拟账户试过。</li><li>起点用的是“高点之前最近的摆动低点”。急涨途中如果出现小的摆动低点，这段会被算短，可能达不到 3 倍 ATR 而被跳过。</li><li>如果券商不接受指定挂单到期，会改成不到期，由 EA 自己取消。这时从下单时间算满 24 根才取消，比正常的取消时间（从摆动点确认起算）稍晚。</li><li>挂单版“先创新高就取消”是从挂单价和止盈反推高点。如果挂单还在的时候改了“进场回调位置”“止盈目标”或“延伸比例”，判断会不准。</li><li>最大点差是通用设置里的参数，默认 0，也就是不限点差。这个策略只另外挡掉止损小于 3 倍点差的单。</li><li>回调中途如果创新高，就会改用新的摆动高点，但要等右边 3 根 1 小时 K 线收盘确认，所以会比较晚出现新信号。</li></ol></div>
+<ol><li>这是逆势接回调的挂单：在 50% 进场、止损在 78.6% 外，大约要承受 0.29 倍急走长度加上 0.2 倍 ATR。目标设在高点时，盈亏比大约 1.5:1 不到一点。严格版进场价比较高，盈亏比会更差，甚至可能接近 1:1。</li><li>挂单版和严格版的成交笔数与结果会差很多，请两种都先在模拟账户试过。</li><li>起点用的是“高点之前最近的摆动低点”。急涨途中如果出现小的摆动低点，这段会被算短，可能达不到 3 倍 ATR 而被跳过。</li><li>如果经纪商不接受指定挂单到期，会改成不到期，由 EA 自己取消。这时从下单时间算满 24 根才取消，比正常的取消时间（从摆动点确认起算）稍晚。</li><li>挂单版“先创新高就取消”是从挂单价和止盈反推高点。如果挂单还在的时候改了“进场回调位置”“止盈目标”或“延伸比例”，判断会不准。</li><li>最大点差是通用设置里的参数，默认 0，也就是不限点差。这个策略只另外挡掉止损小于 3 倍点差的单。</li><li>回调中途如果创新高，就会改用新的摆动高点，但要等右边 3 根 1 小时 K 线收盘确认，所以会比较晚出现新信号。</li></ol></div>
       <h3>文件</h3><div class="body"><p><code>TM_S_X3_FibPullback.ex5</code></p></div>
     </div>
   </div>
@@ -207,7 +207,7 @@
   <div class="wrap">
     <div class="cols">
       <div class="about">
-        <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>复盘人生</b></div>
+        <div class="brand"><svg class="mark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5" fill="#0b3256"/><rect x="11" y="4.5" width="2" height="15" fill="#e2c897"/><rect x="7.5" y="8.5" width="9" height="7" rx="1" fill="#b48c50"/></svg><b>复盘人生</b></div>
         <p>复盘人生｜软件工具，不是投资建议、不是代客操盘。交易有亏损全部本金的风险，盈亏自负。</p>
       </div>
       <nav aria-labelledby="ft-site">

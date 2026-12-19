@@ -16,18 +16,25 @@
   function remember(lang) { try { localStorage.setItem("lang", lang); return true; } catch (e) { return false; } }
 
   /* ---- 1. Language ---- */
-  var langSelect = doc.getElementById("lang");
+  var langSelect = doc.getElementById("lang"), keyed = false;
+  function openLanguage() {
+    var option = langSelect.options[langSelect.selectedIndex];
+    var url = option && option.getAttribute("data-href"), query = new URLSearchParams(location.search), rest;
+    if (!url || option.value === root.lang) return;
+    query.delete("lang");
+    if (!remember(option.value)) query.set("lang", option.value);   /* no storage: say it in the address instead */
+    rest = query.toString();
+    location.href = url + (rest ? "?" + rest : "") + location.hash;
+  }
   if (langSelect) {
-    langSelect.addEventListener("change", function () {
-      var option = langSelect.options[langSelect.selectedIndex];
-      var url = option.getAttribute("data-href"), query = new URLSearchParams(location.search), rest;
-      if (!url) return;
-      query.delete("lang");
-      if (!remember(option.value)) query.set("lang", option.value);   /* no storage: say it in the address instead */
-      rest = query.toString();
-      location.href = url + (rest ? "?" + rest : "") + location.hash;
+    langSelect.hidden = false;
+    langSelect.addEventListener("keydown", function (event) {
+      if (/^(Arrow|Home|End|Page)/.test(event.key)) keyed = true;
+      if (event.key === "Enter") { keyed = false; openLanguage(); }
     });
-    addEventListener("pageshow", function () { langSelect.value = root.lang; });
+    langSelect.addEventListener("change", function () { if (!keyed) openLanguage(); });
+    langSelect.addEventListener("blur", function () { if (keyed) { keyed = false; openLanguage(); } });
+    addEventListener("pageshow", function () { langSelect.value = root.lang; keyed = false; });
   }
   doc.addEventListener("click", function (event) {
     var link = event.target.closest && event.target.closest("a[data-lang]");
@@ -61,6 +68,8 @@
         if (!row.hidden) visibleInCat++;
       }
       cat.hidden = visibleInCat === 0;
+      var headNum = cat.querySelector(".cat-head .num");
+      if (headNum) headNum.textContent = perGroup[g];
       shown += visibleInCat;
     }
     /* the counts on the category buttons follow the instrument filter */
@@ -94,6 +103,7 @@
     for (i = 0; i < buttons.length; i++) buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-g") === group ? "true" : "false");
   }
   if (lib && filters) {
+    if (tools) tools.hidden = false;                  /* the filters only work with JavaScript, so they appear only then */
     var start = new URLSearchParams(location.search);
     press(start.get("cat") || "all");
     if (market && start.get("mkt")) { market.value = start.get("mkt"); if (market.selectedIndex < 0) market.value = "all"; }
@@ -119,7 +129,7 @@
       var sentinel = doc.createElement("div");
       sentinel.setAttribute("aria-hidden", "true");
       tools.parentNode.insertBefore(sentinel, tools);
-      new IntersectionObserver(function (entries) { tools.classList.toggle("stuck", !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0); }, { rootMargin: "-65px 0px 0px 0px" }).observe(sentinel);
+      new IntersectionObserver(function (entries) { var e = entries[0]; tools.classList.toggle("stuck", !e.isIntersecting && e.rootBounds && e.boundingClientRect.top < e.rootBounds.top); }, { rootMargin: "-65px 0px 0px 0px" }).observe(sentinel);
     }
   }
 
@@ -151,6 +161,19 @@
   if (buybar && heroBuy && "IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) { buybar.classList.toggle("away", entries[0].isIntersecting); }).observe(heroBuy);
   }
+
+  /* Scrollable table wrappers are focusable regions; when a table fits (or is shown as cards on phones) they are not. */
+  function tableRegions() {
+    var boxes = doc.querySelectorAll(".table-scroll"), i, box;
+    for (i = 0; i < boxes.length; i++) {
+      box = boxes[i];
+      if (!box.hasAttribute("data-label")) box.setAttribute("data-label", box.getAttribute("aria-label") || "");
+      if (box.scrollWidth > box.clientWidth + 1) { box.setAttribute("tabindex", "0"); box.setAttribute("role", "region"); }
+      else { box.removeAttribute("tabindex"); box.removeAttribute("role"); }
+    }
+  }
+  tableRegions();
+  addEventListener("resize", function () { requestAnimationFrame(tableRegions); });
 
   /* ---- 5. Table of contents ---- */
   var toc = doc.querySelector(".toc");
