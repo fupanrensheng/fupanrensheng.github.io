@@ -7,7 +7,7 @@ const { esc, icon, MARK } = require('./html');
  */
 
 // The brand lockup: the mark, the Chinese name, and the Latin name on pages in other languages.
-const brandHtml = p => `${MARK}<b>${esc(p.brand.mark)}</b>${p.brand.latin ? `<small lang="en">${esc(p.brand.latin)}</small>` : ''}`;
+const brandHtml = p => `${MARK}<b${p.lang === 'zh-Hant' || p.lang === 'zh-Hans' ? '' : ' lang="zh-Hant"'}>${esc(p.brand.mark)}</b>${p.brand.latin ? `<small lang="en">${esc(p.brand.latin)}</small>` : ''}`;
 
 // The main navigation links (same on every page; they point to the home page sections of this language).
 function navItems(p) {

@@ -51,6 +51,13 @@ function withAnchors(content) {
   return { html, toc };
 }
 
+// The tab title: the document title, plus the brand when the title does not already name it.
+function docTitle(p, title) {
+  const brand = p.brand.latin || p.brand.mark;
+  if (title.includes(brand) || title.includes(p.brand.mark)) return title;
+  return title + (p.lang === 'en' || p.lang === 'ko' ? ' | ' : '｜') + brand;
+}
+
 function docPage(p, content, problems) {
   const filled = fillPlaceholders(p, content.trim(), problems);
   const { html, toc } = withAnchors(filled);
@@ -58,7 +65,7 @@ function docPage(p, content, problems) {
   const tocBlock = toc.length > 2 ? `<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">${esc(p.t('doc_toc'))}</h2><ol>${items}</ol></nav>` : '<div></div>';
   const tocMobile = toc.length > 2 ? `<details class="toc-m"><summary>${esc(p.t('doc_toc'))}</summary><ol>${items}</ol></details>` : '';
   return sitePage(p, {
-    title: titleOf(content) + '｜' + (p.brand.latin || p.brand.mark),
+    title: docTitle(p, titleOf(content)),
     description: descriptionOf(content),
     ogTitle: titleOf(content),
     ogType: 'article',
