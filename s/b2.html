@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
-<title>三根K缺口回踩｜MT5 EA 策略說明｜復盤人生</title>
-<meta name="description" content="每根K棒收盤後，檢查最近三根已收盤的K：第1根和第3根影線沒有重疊，中間就是一個缺口。（MT5 EA，不保證獲利）">
+<title>三根 K 缺口回踩｜MT5 EA 策略說明｜復盤人生</title>
+<meta name="description" content="三根 K 的第 1 根和第 3 根影線不重疊形成缺口時，在缺口邊緣掛限價單，順著缺口方向等回踩。（MT5 EA，不保證獲利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"b2.html","zh-Hans":"../zh-hans/s/b2.html","en":"../en/s/b2.html","ko":"../ko/s/b2.html","ja":"../ja/s/b2.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/s/b2.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/b2.html">
@@ -18,8 +18,8 @@
 <link rel="alternate" hreflang="x-default" href="https://fupanrensheng.github.io/s/b2.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="復盤人生">
-<meta property="og:title" content="三根K缺口回踩｜MT5 EA 策略說明｜復盤人生">
-<meta property="og:description" content="每根K棒收盤後，檢查最近三根已收盤的K：第1根和第3根影線沒有重疊，中間就是一個缺口。（MT5 EA，不保證獲利）">
+<meta property="og:title" content="三根 K 缺口回踩｜MT5 EA 策略說明｜復盤人生">
+<meta property="og:description" content="三根 K 的第 1 根和第 3 根影線不重疊形成缺口時，在缺口邊緣掛限價單，順著缺口方向等回踩。（MT5 EA，不保證獲利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/s/b2.html">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
@@ -35,7 +35,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap"></noscript>
 <link rel="stylesheet" href="../assets/site.css?v=ed71d4dc">
 <script src="../assets/site.js?v=c20e1b0c" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"策略庫","item":"https://fupanrensheng.github.io/"},{"@type":"ListItem","position":2,"name":"三根K缺口回踩","item":"https://fupanrensheng.github.io/s/b2.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"策略庫","item":"https://fupanrensheng.github.io/"},{"@type":"ListItem","position":2,"name":"三根 K 缺口回踩","item":"https://fupanrensheng.github.io/s/b2.html"}]}</script>
 </head>
 <body class="has-buybar">
 <a class="skip" href="#main">跳到主要內容</a>
@@ -66,19 +66,19 @@
 <nav class="wrap crumb" aria-label="Breadcrumb"><ol>
   <li><a href="../#library">策略庫</a></li>
   <li>SMC 流動性</li>
-  <li><span aria-current="page">三根K缺口回踩</span></li>
+  <li><span aria-current="page">三根 K 缺口回踩</span></li>
 </ol></nav>
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
       <div class="sp-tags"><span class="code" title="代號">B2</span><a class="tag" href="../#library">SMC 流動性</a></div>
-      <h1 id="h-name">三根K缺口回踩</h1>
-      <p class="intro">每根K棒收盤後，檢查最近三根已收盤的K：第1根和第3根影線沒有重疊，中間就是一個缺口。</p>
-      <dl class="facts"><div><dt>時框</dt><dd>M15</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
+      <h1 id="h-name">三根 K 缺口回踩</h1>
+      <p class="intro">三根 K 的第 1 根和第 3 根影線不重疊形成缺口時，在缺口邊緣掛限價單，順著缺口方向等回踩。</p>
+      <dl class="facts"><div><dt>週期</dt><dd>M15</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
       <p class="fits"><b>適合的商品</b><span>黃金</span><span>白銀</span><span>那斯達克</span><span>標普</span><span>德國 DAX</span><span>日經</span><span>歐元</span><span>英鎊</span><span>日圓</span><span>原油</span><span>比特幣</span><span>以太幣</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=7gvs5ajWs9HZISdEOpagMw%3D%3D">訂閱這一種</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D">訂閱整個「SMC 流動性」分類</a></div>
       <ul class="buy-notes">
-        <li>會到 Gumroad 結帳，已經幫你選好「三根K缺口回踩 [B2]」。單一策略 US$49／月。</li>
+        <li>會到 Gumroad 結帳，已經幫你選好「三根 K 缺口回踩 [B2]」。單一策略 US$49／月。</li>
         <li class="launch-note">開幕優惠：月繳第一個月 5 折，優惠碼會自動套用。</li>
         <li>沒有免費試用；模擬帳戶也要先訂閱。 <a href="../#pricing">看全部方案</a></li>
       </ul>
@@ -92,7 +92,7 @@
     </aside>
   </div>
 </section>
-<div class="subnav" aria-label="三根K缺口回踩">
+<div class="subnav" aria-label="三根 K 缺口回踩">
   <div class="wrap subnav-in">
     <a class="jump" href="#perf">績效</a>
     <a class="jump" href="#how">這是什麼</a>
@@ -130,7 +130,7 @@
   <div class="wrap">
     <h2 id="h-how">這是什麼</h2>
     <div class="explain">
-      <h3>怎麼做</h3><div class="body"><p>每根K棒收盤後，檢查最近三根已收盤的K：第1根和第3根影線沒有重疊，中間就是一個缺口。缺口寬度要夠大，才會在缺口邊緣或一半的位置掛限價單，順著缺口方向等價格回來。停損放在第1根K外再多留一點距離，停利是停損距離的固定倍數（也可以不設停利）。掛單過了設定的K棒數還沒成交就自動取消；出現新缺口時，舊掛單會換成新的。另一種做法：缺口被反方向收盤穿越後，價格回踩這個缺口時反方向進場，停損放在缺口另一側外。</p></div>
+      <h3>怎麼做</h3><div class="body"><p>每根 K 棒收盤後，檢查最近三根已收盤的 K：第 1 根和第 3 根影線沒有重疊，中間就是一個缺口。缺口寬度要夠大，才會在缺口邊緣或一半的位置掛限價單，順著缺口方向等價格回來。停損放在第 1 根 K 外再多留一點距離，停利是停損距離的固定倍數（也可以不設停利）。掛單過了設定的 K 棒數還沒成交就自動取消；出現新缺口時，舊掛單會換成新的。另一種做法：缺口被反方向收盤穿越後，價格回踩這個缺口時反方向進場，停損放在缺口另一側外。</p></div>
       <h3>適合</h3><div class="body"><p>任何商品都能套用（黃金、指數差價合約、外匯、加密貨幣差價合約），停損和缺口大小都用 ATR 換算；預設 15 分鐘，可改 1～15 分鐘，沒有時段限制，整天都會運作。</p></div>
       <h3>交易頻率</h3><div class="body"><p>預設 15 分鐘週期約一天幾筆（缺口夠寬才掛單，而且一次只做一單）</p></div>
       <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>價格常常直接穿過缺口不回頭，限價單會在不利的位置成交。盤整或有消息的時候缺口很多，容易連續停損。週期越短下單越多，點差和手續費的影響就越大。跳空時限價單可能成交在比掛單價更差的位置。週末或每日休市後開盤的跳空也會被當成缺口。一次只持有一單，有持倉時出現的新缺口會被略過。週末有開盤的商品（例如加密貨幣）要留意週五平倉設定。</p></div>
@@ -194,7 +194,7 @@
   </div>
 </section>
 </main>
-<div class="buybar" id="buybar"><div><b>三根K缺口回踩</b><span>US$49／月</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=7gvs5ajWs9HZISdEOpagMw%3D%3D">訂閱這一種</a></div>
+<div class="buybar" id="buybar"><div><b>三根 K 缺口回踩</b><span>US$49／月</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=7gvs5ajWs9HZISdEOpagMw%3D%3D">訂閱這一種</a></div>
 <footer class="site">
   <div class="wrap">
     <div class="cols">

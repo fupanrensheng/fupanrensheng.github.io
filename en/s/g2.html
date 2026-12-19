@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>15-Minute Main Signal (Gold) – MT5 EA | FuPan Life</title>
-<meta name="description" content="A breakout signal on the 15-minute chart that follows the bigger direction. MT5 EA. No profit guarantee.">
+<meta name="description" content="Trades 15-minute breakouts only in the direction of the bigger trend, skips the Asian session, and sets a stop-loss and take-profit on every trade. MT5 EA. No profit guarantee.">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../../s/g2.html","zh-Hans":"../../zh-hans/s/g2.html","en":"g2.html","ko":"../../ko/s/g2.html","ja":"../../ja/s/g2.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/en/s/g2.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/g2.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FuPan Life 復盤人生">
 <meta property="og:title" content="15-Minute Main Signal (Gold) – MT5 EA | FuPan Life">
-<meta property="og:description" content="A breakout signal on the 15-minute chart that follows the bigger direction. MT5 EA. No profit guarantee.">
+<meta property="og:description" content="Trades 15-minute breakouts only in the direction of the bigger trend, skips the Asian session, and sets a stop-loss and take-profit on every trade. MT5 EA. No profit guarantee.">
 <meta property="og:url" content="https://fupanrensheng.github.io/en/s/g2.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-en.png">
@@ -73,9 +73,9 @@
     <div>
       <div class="sp-tags"><span class="code" title="Code">G2</span><a class="tag" href="../#library">Gold Picks</a></div>
       <h1 id="h-name">15-Minute Main Signal (Gold)</h1>
-      <p class="intro">A breakout signal on the 15-minute chart that follows the bigger direction.</p>
+      <p class="intro">Trades 15-minute breakouts only in the direction of the bigger trend, skips the Asian session, and sets a stop-loss and take-profit on every trade.</p>
       <dl class="facts"><div><dt>Timeframe</dt><dd>M15</dd></div><div><dt>Gaps and slippage can make the actual loss larger</dt><dd>Every order is sent with a stop-loss price</dd></div><div><dt>Both need a license key</dt><dd>Works on demo and live accounts</dd></div></dl>
-      <p class="fits"><b>Suitable markets</b><span>Gold</span></p>
+      <p class="fits"><b>Suitable instruments</b><span>Gold</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=pbC6QUczmOBtHHQiQb-I8A%3D%3D">Subscribe to this one</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=T9cFir4HZT8jfZikiOkgaA%3D%3D">Subscribe to the whole Gold Picks category</a></div>
       <ul class="buy-notes">
         <li>Opens the Gumroad checkout with &quot;15 分主訊號（黃金） [G2]&quot; already selected. Single strategy: US$49/month.</li>
@@ -86,7 +86,7 @@
     <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">Performance</h2>
       <div class="kpis"><div><b>64.5%</b><span>Take-profit hit rate</span></div><div><b>US$30.21</b><span>Average per trade</span></div><div><b>8.6%</b><span>Max drawdown</span></div></div>
-      <p class="meta">Market tested: Gold<br>Backtest period: Jan 2022 – Nov 2026<br>Data source: Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)</p>
+      <p class="meta">Instrument tested: Gold<br>Backtest period: Jan 2022 – Nov 2026<br>Data source: Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)</p>
       <p class="meta warn">Selected backtest results. Past performance does not indicate future results, and profit is not guaranteed.</p>
       <p class="meta"><a href="#perf">See the full numbers</a></p>
     </aside>
@@ -108,7 +108,7 @@
     <p class="lead">The take-profit hit rate counts only trades that actually hit the take-profit. Break-even exits and small gains do not count as wins.</p>
     <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
       <caption id="perfCap">Backtest period: Jan 2022 – Nov 2026</caption>
-      <thead><tr><th scope="col">Market tested</th><th scope="col">Number of trades</th><th scope="col">Take-profit hit rate</th><th scope="col">Average per trade</th><th scope="col">Return</th><th scope="col">Max drawdown</th><th scope="col">Longest losing streak</th><th scope="col">Profit factor</th></tr></thead>
+      <thead><tr><th scope="col">Instrument tested</th><th scope="col">Number of trades</th><th scope="col">Take-profit hit rate</th><th scope="col">Average per trade</th><th scope="col">Return</th><th scope="col">Max drawdown</th><th scope="col">Longest losing streak</th><th scope="col">Profit factor</th></tr></thead>
       <tbody>
       <tr><th scope="row">Gold</th><td data-label="Number of trades">1,648</td><td data-label="Take-profit hit rate">64.5%</td><td data-label="Average per trade">US$30.21</td><td data-label="Return">+497.9%</td><td data-label="Max drawdown">8.6%</td><td data-label="Longest losing streak">5</td><td data-label="Profit factor">2.77</td></tr>
       </tbody>
@@ -150,23 +150,23 @@
     <div class="h2-row"><h2 id="h-params">Adjustable parameters</h2><a href="../guide.html">Setup guide</a></div>
     <p class="lead">After attaching it to a chart, you can change these on the Inputs tab. If you change nothing, the defaults apply. In MT5&#39;s Inputs tab these settings are described in Traditional Chinese; the table below translates them.</p>
     <div class="table-scroll"><table class="data params" aria-label="Adjustable parameters"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">① 口數</td></tr>
-      <tr><td><code>InpFixedLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定口數（下面的風險 % 設 0 時用這個）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠帳戶淨值幾 %（0 = 用固定口數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>0.50</td><td><span lang="zh-Hant">口數上限（手）</span></td></tr>
-      <tr><td><code>InpRiskUSD</code></td><td>0.0</td><td><span lang="zh-Hant">每筆停損最多賠幾美元（&gt; 0 就用這個算口數，優先於上面兩項；最小口數也超過就跳過）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 規則（和回測相同，一般不用改）</td></tr>
-      <tr><td><code>InpStopAtr</code></td><td>4.0</td><td><span lang="zh-Hant">停損 = 幾倍 15 分 ATR14</span></td></tr>
-      <tr><td><code>InpMinRR</code></td><td>1.5</td><td><span lang="zh-Hant">停利至少是停損的幾倍</span></td></tr>
-      <tr><td><code>InpMaxRR</code></td><td>3.5</td><td><span lang="zh-Hant">關鍵位超過停損的幾倍就不採用</span></td></tr>
-      <tr><td><code>InpBlockAsia</code></td><td>true</td><td><span lang="zh-Hant">紐約 18:00～02:59 不進場（擋亞洲盤）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 保護</td></tr>
-      <tr><td><code>InpMaxSpread</code></td><td>0.35</td><td><span lang="zh-Hant">點差超過幾美元就不進場</span></td></tr>
-      <tr><td><code>InpStopEquity</code></td><td>0.0</td><td><span lang="zh-Hant">淨值低於多少美元就停止進場（0 = 不用）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 其他</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">伺服器時間 − 紐約時間（Pepperstone = 7）</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>20261222</td><td><span lang="zh-Hant">EA 識別碼</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">① Lot size</td></tr>
+      <tr><td><code>InpFixedLots</code></td><td>0.01</td><td>Fixed lot size (used when the risk % below is set to 0)</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>Max loss per trade, % of account equity (0 = use the fixed lot size)</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>0.50</td><td>Maximum lot size (lots)</td></tr>
+      <tr><td><code>InpRiskUSD</code></td><td>0.0</td><td>Max loss per trade at the stop loss, in US$ (&gt; 0 = lot size is calculated from this, overriding the two settings above; skipped if even the minimum lot exceeds it)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">② Rules (same as the backtest; normally leave unchanged)</td></tr>
+      <tr><td><code>InpStopAtr</code></td><td>4.0</td><td>Stop loss = multiple of the 15-minute ATR14</td></tr>
+      <tr><td><code>InpMinRR</code></td><td>1.5</td><td>Take profit must be at least this multiple of the stop loss</td></tr>
+      <tr><td><code>InpMaxRR</code></td><td>3.5</td><td>A key level further away than this multiple of the stop loss is not used</td></tr>
+      <tr><td><code>InpBlockAsia</code></td><td>true</td><td>No entries from 18:00 to 02:59 New York time (blocks the Asian session)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ Protection</td></tr>
+      <tr><td><code>InpMaxSpread</code></td><td>0.35</td><td>No entry if the spread is above this many US$</td></tr>
+      <tr><td><code>InpStopEquity</code></td><td>0.0</td><td>Stop entering when equity falls below this many US$ (0 = off)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ Other</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>Server time − New York time, in hours (Pepperstone = 7)</td></tr>
+      <tr><td><code>InpMagic</code></td><td>20261222</td><td>EA magic number</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>Allowed slippage (points)</td></tr>
     </tbody></table></div>
     
   </div>

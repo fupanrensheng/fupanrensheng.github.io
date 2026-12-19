@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>5 つのモジュール（ゴールド）｜MT5 EA 戦略解説｜FuPan Life</title>
-<meta name="description" content="5 つの短期ルール（ブレイクアウト、トレンド、押し目）を同時に動かします。（MT5 EA、利益保証なし）">
+<meta name="description" content="ブレイクアウト、トレンド、押し目の 5 つの短期ルールを同時に動かし、各トレードにストップロスを付けます。（MT5 EA、利益保証なし）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("ja","zh-Hant","en",{"zh-Hant":"../../s/g3.html","zh-Hans":"../../zh-hans/s/g3.html","en":"../../en/s/g3.html","ko":"../../ko/s/g3.html","ja":"g3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/ja/s/g3.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/g3.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FuPan Life 復盤人生">
 <meta property="og:title" content="5 つのモジュール（ゴールド）｜MT5 EA 戦略解説｜FuPan Life">
-<meta property="og:description" content="5 つの短期ルール（ブレイクアウト、トレンド、押し目）を同時に動かします。（MT5 EA、利益保証なし）">
+<meta property="og:description" content="ブレイクアウト、トレンド、押し目の 5 つの短期ルールを同時に動かし、各トレードにストップロスを付けます。（MT5 EA、利益保証なし）">
 <meta property="og:url" content="https://fupanrensheng.github.io/ja/s/g3.html">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-ja.png">
@@ -45,7 +45,7 @@
     <nav class="nav" aria-label="メニュー">
       <a href="../#library">戦略ライブラリ</a>
       <a href="../#pricing">プラン</a>
-      <a href="../#start">はじめ方</a>
+      <a href="../#start">はじめかた</a>
       <a href="../#faq">よくある質問</a>
       <a href="../guide.html">インストールガイド</a>
     </nav>
@@ -55,7 +55,7 @@
       <details class="menu">
         <summary aria-label="メニュー"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></summary>
         <div class="menu-panel">
-          <nav aria-label="メニュー"><a href="../#library">戦略ライブラリ</a><a href="../#pricing">プラン</a><a href="../#start">はじめ方</a><a href="../#faq">よくある質問</a><a href="../guide.html">インストールガイド</a></nav>
+          <nav aria-label="メニュー"><a href="../#library">戦略ライブラリ</a><a href="../#pricing">プラン</a><a href="../#start">はじめかた</a><a href="../#faq">よくある質問</a><a href="../guide.html">インストールガイド</a></nav>
           <div class="langs" aria-label="言語" role="group"><a href="../../s/g3.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../zh-hans/s/g3.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../en/s/g3.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../../ko/s/g3.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="g3.html" lang="ja" hreflang="ja" data-lang="ja" aria-current="true">日本語</a></div>
         </div>
       </details>
@@ -73,7 +73,7 @@
     <div>
       <div class="sp-tags"><span class="code" title="コード">G3</span><a class="tag" href="../#library">ゴールド厳選</a><span class="st checking">バックテストの数字を確認中</span></div>
       <h1 id="h-name">5 つのモジュール（ゴールド）</h1>
-      <p class="intro">5 つの短期ルール（ブレイクアウト、トレンド、押し目）を同時に動かします。</p>
+      <p class="intro">ブレイクアウト、トレンド、押し目の 5 つの短期ルールを同時に動かし、各トレードにストップロスを付けます。</p>
       <dl class="facts"><div><dt>時間足</dt><dd>M1～M15</dd></div><div><dt>窓開けやスリッページで、実際の損失が大きくなることがあります</dt><dd>すべての注文に損切り価格を付けます</dd></div><div><dt>どちらもライセンスキーが必要</dt><dd>デモ・リアル口座どちらでも使える</dd></div></dl>
       <p class="fits"><b>向いている銘柄</b><span>ゴールド</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=8houyfvop4Jn7vtnrOoudA%3D%3D">この戦略を購読</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=T9cFir4HZT8jfZikiOkgaA%3D%3D">「ゴールド厳選」カテゴリをまるごと購読</a></div>
@@ -123,7 +123,7 @@
       <h3>仕組み</h3><div class="body"><p>5 つの短期ルール（ブレイクアウト、トレンド、押し目）を同時に動かします。すべてのトレードにストップロスとテイクプロフィットが付きます。</p></div>
       <h3>向いている対象</h3><div class="body"><p>ゴールド XAUUSD。</p></div>
       <h3>取引頻度</h3><div class="body"><p>取引が多く、1 日に何回もあります。</p></div>
-      <h3 id="risk-text">負けやすい場面</h3><div class="body"><p>取引が多いためドローダウンが非常に大きくなることがあり、ブローカーのコストが高いと優位性が削られます。</p></div>
+      <h3 id="risk-text">負けやすい場面</h3><div class="body"><p>取引が多いためドローダウンが非常に大きくなることがあり、ブローカーのコストが高いと、その分だけ結果が悪くなります。</p></div>
       <h3>ファイル</h3><div class="body"><p><code>TM_FiveModules.ex5</code></p></div>
     </div>
   </div>
@@ -141,69 +141,69 @@
     <div class="h2-row"><h2 id="h-params">調整できる設定</h2><a href="../guide.html">インストールガイド</a></div>
     <p class="lead">チャートに適用したあと、「入力」タブでこれらの設定を変更できます。変更しない場合は初期値が使われます。 MT5 の「パラメータ（Inputs）」タブでは設定の説明が中国語（繁体字）で表示されます。下の表はその翻訳です。</p>
     <div class="table-scroll"><table class="data params" aria-label="調整できる設定"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">設定名</th><th scope="col">初期値</th><th scope="col">説明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">① 口數</td></tr>
-      <tr><td><code>InpFixedLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定口數（下面的風險 % 設 0 時用這個）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠帳戶淨值幾 %（0 = 用固定口數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>0.50</td><td><span lang="zh-Hant">口數上限（手）</span></td></tr>
-      <tr><td><code>InpRiskUSD</code></td><td>0.0</td><td><span lang="zh-Hant">每筆停損最多賠幾美元（&gt; 0 就用這個算口數，優先於上面兩項；最小口數也超過就跳過）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 模組開關與停損停利（進場價的 %）</td></tr>
-      <tr><td><code>InpA_On</code></td><td>false</td><td><span lang="zh-Hant">A 突破前一日高低點（全天）</span></td></tr>
-      <tr><td><code>InpA_SL</code></td><td>0.10</td><td><span lang="zh-Hant">A 停損 %</span></td></tr>
-      <tr><td><code>InpA_TP</code></td><td>0.50</td><td><span lang="zh-Hant">A 停利 %（回測用過 0.5 和 1.0）</span></td></tr>
-      <tr><td><code>InpB_On</code></td><td>false</td><td><span lang="zh-Hant">B 1 小時收盤創 20 根新高／新低（全天）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpB_SL</code></td><td>0.10</td><td><span lang="zh-Hant">B 停損 %</span></td></tr>
-      <tr><td><code>InpB_TP</code></td><td>1.00</td><td><span lang="zh-Hant">B 停利 %</span></td></tr>
-      <tr><td><code>InpC_On</code></td><td>false</td><td><span lang="zh-Hant">C 15 分 RSI 穿 70／30、順 1 小時（全天）</span></td></tr>
-      <tr><td><code>InpC_SL</code></td><td>0.10</td><td><span lang="zh-Hant">C 停損 %</span></td></tr>
-      <tr><td><code>InpC_TP</code></td><td>1.00</td><td><span lang="zh-Hant">C 停利 %</span></td></tr>
-      <tr><td><code>InpD_On</code></td><td>false</td><td><span lang="zh-Hant">D 15 分 MACD、順 1 小時（台北 21–02）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpD_SL</code></td><td>0.10</td><td><span lang="zh-Hant">D 停損 %</span></td></tr>
-      <tr><td><code>InpD_TP</code></td><td>0.50</td><td><span lang="zh-Hant">D 停利 %</span></td></tr>
-      <tr><td><code>InpE_On</code></td><td>false</td><td><span lang="zh-Hant">E 5 分 MACD、順 1 小時（台北 21–02）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpE_SL</code></td><td>0.20</td><td><span lang="zh-Hant">E 停損 %</span></td></tr>
-      <tr><td><code>InpE_TP</code></td><td>0.40</td><td><span lang="zh-Hant">E 停利 %</span></td></tr>
-      <tr><td><code>InpF_On</code></td><td>false</td><td><span lang="zh-Hant">F 5 分 RSI 回檔、順 1 小時（台北 21–02）</span></td></tr>
-      <tr><td><code>InpF_SL</code></td><td>0.10</td><td><span lang="zh-Hant">F 停損 %</span></td></tr>
-      <tr><td><code>InpF_TP</code></td><td>1.00</td><td><span lang="zh-Hant">F 停利 %</span></td></tr>
-      <tr><td><code>InpG_On</code></td><td>false</td><td><span lang="zh-Hant">G 5 分回踩 EMA20、順 1 小時（台北 21–02）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpG_SL</code></td><td>0.10</td><td><span lang="zh-Hant">G 停損 %</span></td></tr>
-      <tr><td><code>InpG_TP</code></td><td>1.00</td><td><span lang="zh-Hant">G 停利 %</span></td></tr>
-      <tr><td><code>InpH_On</code></td><td>false</td><td><span lang="zh-Hant">H 順勢等回檔 1 小時／5 分（台北 21–02）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpH_SL</code></td><td>0.10</td><td><span lang="zh-Hant">H 停損 %</span></td></tr>
-      <tr><td><code>InpH_TP</code></td><td>1.00</td><td><span lang="zh-Hant">H 停利 %</span></td></tr>
-      <tr><td><code>InpI_On</code></td><td>false</td><td><span lang="zh-Hant">I 順勢等回檔 15 分／5 分（台北 21–02）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpI_SL</code></td><td>0.20</td><td><span lang="zh-Hant">I 停損 %</span></td></tr>
-      <tr><td><code>InpI_TP</code></td><td>0.40</td><td><span lang="zh-Hant">I 停利 %</span></td></tr>
-      <tr><td><code>InpJ_On</code></td><td>false</td><td><span lang="zh-Hant">J 順勢等回檔 5 分／1 分（全天）〔2023-10 以前回測為負；近 3 年只有做多賺〕</span></td></tr>
-      <tr><td><code>InpJ_SL</code></td><td>0.10</td><td><span lang="zh-Hant">J 停損 %</span></td></tr>
-      <tr><td><code>InpJ_TP</code></td><td>1.00</td><td><span lang="zh-Hant">J 停利 %</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">②之二 筆數多、勝率高的五個模組（停損比停利寬）</td></tr>
-      <tr><td><code>InpK_On</code></td><td>true</td><td><span lang="zh-Hant">K 5 分收盤突破前 36 根高低點，不看方向（全天）</span></td></tr>
-      <tr><td><code>InpK_SL</code></td><td>1.00</td><td><span lang="zh-Hant">K 停損 %</span></td></tr>
-      <tr><td><code>InpK_TP</code></td><td>0.50</td><td><span lang="zh-Hant">K 停利 %</span></td></tr>
-      <tr><td><code>InpL_On</code></td><td>true</td><td><span lang="zh-Hant">L 15 分趨勢、每根 1 分 K 都可進（台北 21–02）</span></td></tr>
-      <tr><td><code>InpL_SL</code></td><td>1.00</td><td><span lang="zh-Hant">L 停損 %</span></td></tr>
-      <tr><td><code>InpL_TP</code></td><td>0.50</td><td><span lang="zh-Hant">L 停利 %</span></td></tr>
-      <tr><td><code>InpM_On</code></td><td>true</td><td><span lang="zh-Hant">M 1 小時趨勢、每根 5 分 K 都可進（台北 21–02）</span></td></tr>
-      <tr><td><code>InpM_SL</code></td><td>1.00</td><td><span lang="zh-Hant">M 停損 %</span></td></tr>
-      <tr><td><code>InpM_TP</code></td><td>0.50</td><td><span lang="zh-Hant">M 停利 %</span></td></tr>
-      <tr><td><code>InpN_On</code></td><td>true</td><td><span lang="zh-Hant">N 順勢等回檔 15 分／1 分、回檔 25%（倫敦＋紐約）</span></td></tr>
-      <tr><td><code>InpN_SL</code></td><td>1.00</td><td><span lang="zh-Hant">N 停損 %</span></td></tr>
-      <tr><td><code>InpN_TP</code></td><td>0.50</td><td><span lang="zh-Hant">N 停利 %</span></td></tr>
-      <tr><td><code>InpO_On</code></td><td>true</td><td><span lang="zh-Hant">O 順勢等回檔 15 分／5 分、回檔 38%（台北 21–02）</span></td></tr>
-      <tr><td><code>InpO_SL</code></td><td>0.50</td><td><span lang="zh-Hant">O 停損 %</span></td></tr>
-      <tr><td><code>InpO_TP</code></td><td>0.50</td><td><span lang="zh-Hant">O 停利 %</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 保護</td></tr>
-      <tr><td><code>InpMaxOpen</code></td><td>0</td><td><span lang="zh-Hant">這支 EA 同時最多幾筆（0 = 不限，每個模組各一筆；1 = 全帳戶一次一筆）</span></td></tr>
-      <tr><td><code>InpMaxSpread</code></td><td>0.35</td><td><span lang="zh-Hant">點差超過幾美元就不進場</span></td></tr>
-      <tr><td><code>InpTargetMult</code></td><td>0.0</td><td><span lang="zh-Hant">淨值到「起始淨值」的幾倍就全部平倉並停止（0 = 不用）</span></td></tr>
-      <tr><td><code>InpStartEquity</code></td><td>0.0</td><td><span lang="zh-Hant">起始淨值（0 = 第一次掛上去時自動記下當時的淨值）</span></td></tr>
-      <tr><td><code>InpStopEquity</code></td><td>0.0</td><td><span lang="zh-Hant">淨值低於多少美元就停止進場（0 = 不用）</span></td></tr>
-      <tr><td><code>InpExtraClose</code></td><td>—</td><td><span lang="zh-Hant">假日前要先平倉的時間（伺服器時間，分號隔開），例：2026.12.24 20:30;2026.12.31 20:30</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 其他</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">伺服器時間 − 紐約時間（Pepperstone = 7）</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>20261206</td><td><span lang="zh-Hant">EA 識別碼（每個模組用 識別碼 + 0～14）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">① ロット数</td></tr>
+      <tr><td><code>InpFixedLots</code></td><td>0.01</td><td>固定ロット（下のリスク % が 0 のときに使用）</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>1取引あたりの最大損失（口座の有効証拠金に対する %。0 = 固定ロットを使用）</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>0.50</td><td>ロット数の上限（ロット）</td></tr>
+      <tr><td><code>InpRiskUSD</code></td><td>0.0</td><td>1回の損切りで失ってよい最大額（米ドル）（&gt; 0 ならこの額でロット数を計算し、上の2項目より優先。最小ロットでも超える場合は見送り）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">② モジュールのオン／オフと損切り・利確（エントリー価格に対する %）</td></tr>
+      <tr><td><code>InpA_On</code></td><td>false</td><td>A 前日の高値・安値のブレイク（終日）</td></tr>
+      <tr><td><code>InpA_SL</code></td><td>0.10</td><td>A 損切り %</td></tr>
+      <tr><td><code>InpA_TP</code></td><td>0.50</td><td>A 利確 %（バックテストでは 0.5 と 1.0 を使用）</td></tr>
+      <tr><td><code>InpB_On</code></td><td>false</td><td>B 1時間足の終値が直近20本の高値／安値を更新（終日）〔2023-10 以前のバックテストはマイナス〕</td></tr>
+      <tr><td><code>InpB_SL</code></td><td>0.10</td><td>B 損切り %</td></tr>
+      <tr><td><code>InpB_TP</code></td><td>1.00</td><td>B 利確 %</td></tr>
+      <tr><td><code>InpC_On</code></td><td>false</td><td>C 15分足 RSI が 70／30 をクロス、1時間足の方向に順張り（終日）</td></tr>
+      <tr><td><code>InpC_SL</code></td><td>0.10</td><td>C 損切り %</td></tr>
+      <tr><td><code>InpC_TP</code></td><td>1.00</td><td>C 利確 %</td></tr>
+      <tr><td><code>InpD_On</code></td><td>false</td><td>D 15分足 MACD、1時間足の方向に順張り（台北時間 UTC+8 の 21–02時）〔2023-10 以前のバックテストはマイナス〕</td></tr>
+      <tr><td><code>InpD_SL</code></td><td>0.10</td><td>D 損切り %</td></tr>
+      <tr><td><code>InpD_TP</code></td><td>0.50</td><td>D 利確 %</td></tr>
+      <tr><td><code>InpE_On</code></td><td>false</td><td>E 5分足 MACD、1時間足の方向に順張り（台北時間 UTC+8 の 21–02時）〔2023-10 以前のバックテストはマイナス〕</td></tr>
+      <tr><td><code>InpE_SL</code></td><td>0.20</td><td>E 損切り %</td></tr>
+      <tr><td><code>InpE_TP</code></td><td>0.40</td><td>E 利確 %</td></tr>
+      <tr><td><code>InpF_On</code></td><td>false</td><td>F 5分足 RSI の押し目／戻り、1時間足の方向に順張り（台北時間 UTC+8 の 21–02時）</td></tr>
+      <tr><td><code>InpF_SL</code></td><td>0.10</td><td>F 損切り %</td></tr>
+      <tr><td><code>InpF_TP</code></td><td>1.00</td><td>F 利確 %</td></tr>
+      <tr><td><code>InpG_On</code></td><td>false</td><td>G 5分足で EMA20 まで押し戻し、1時間足の方向に順張り（台北時間 UTC+8 の 21–02時）〔2023-10 以前のバックテストはマイナス〕</td></tr>
+      <tr><td><code>InpG_SL</code></td><td>0.10</td><td>G 損切り %</td></tr>
+      <tr><td><code>InpG_TP</code></td><td>1.00</td><td>G 利確 %</td></tr>
+      <tr><td><code>InpH_On</code></td><td>false</td><td>H 順張りで押し目／戻りを待つ 1時間足／5分足（台北時間 UTC+8 の 21–02時）〔2023-10 以前のバックテストはマイナス〕</td></tr>
+      <tr><td><code>InpH_SL</code></td><td>0.10</td><td>H 損切り %</td></tr>
+      <tr><td><code>InpH_TP</code></td><td>1.00</td><td>H 利確 %</td></tr>
+      <tr><td><code>InpI_On</code></td><td>false</td><td>I 順張りで押し目／戻りを待つ 15分足／5分足（台北時間 UTC+8 の 21–02時）〔2023-10 以前のバックテストはマイナス〕</td></tr>
+      <tr><td><code>InpI_SL</code></td><td>0.20</td><td>I 損切り %</td></tr>
+      <tr><td><code>InpI_TP</code></td><td>0.40</td><td>I 利確 %</td></tr>
+      <tr><td><code>InpJ_On</code></td><td>false</td><td>J 順張りで押し目／戻りを待つ 5分足／1分足（終日）〔2023-10 以前のバックテストはマイナス。直近3年は買いのみプラス〕</td></tr>
+      <tr><td><code>InpJ_SL</code></td><td>0.10</td><td>J 損切り %</td></tr>
+      <tr><td><code>InpJ_TP</code></td><td>1.00</td><td>J 利確 %</td></tr>
+      <tr class="grp"><td class="g" colspan="3">②-2 取引回数が多く勝率の高い5つのモジュール（損切り幅が利確幅より広い）</td></tr>
+      <tr><td><code>InpK_On</code></td><td>true</td><td>K 5分足の終値が直前36本の高値・安値をブレイク、方向は問わない（終日）</td></tr>
+      <tr><td><code>InpK_SL</code></td><td>1.00</td><td>K 損切り %</td></tr>
+      <tr><td><code>InpK_TP</code></td><td>0.50</td><td>K 利確 %</td></tr>
+      <tr><td><code>InpL_On</code></td><td>true</td><td>L 15分足のトレンド、1分足の各バーでエントリー可（台北時間 UTC+8 の 21–02時）</td></tr>
+      <tr><td><code>InpL_SL</code></td><td>1.00</td><td>L 損切り %</td></tr>
+      <tr><td><code>InpL_TP</code></td><td>0.50</td><td>L 利確 %</td></tr>
+      <tr><td><code>InpM_On</code></td><td>true</td><td>M 1時間足のトレンド、5分足の各バーでエントリー可（台北時間 UTC+8 の 21–02時）</td></tr>
+      <tr><td><code>InpM_SL</code></td><td>1.00</td><td>M 損切り %</td></tr>
+      <tr><td><code>InpM_TP</code></td><td>0.50</td><td>M 利確 %</td></tr>
+      <tr><td><code>InpN_On</code></td><td>true</td><td>N 順張りで押し目／戻りを待つ 15分足／1分足、押し戻り 25%（ロンドン＋ニューヨーク時間）</td></tr>
+      <tr><td><code>InpN_SL</code></td><td>1.00</td><td>N 損切り %</td></tr>
+      <tr><td><code>InpN_TP</code></td><td>0.50</td><td>N 利確 %</td></tr>
+      <tr><td><code>InpO_On</code></td><td>true</td><td>O 順張りで押し目／戻りを待つ 15分足／5分足、押し戻り 38%（台北時間 UTC+8 の 21–02時）</td></tr>
+      <tr><td><code>InpO_SL</code></td><td>0.50</td><td>O 損切り %</td></tr>
+      <tr><td><code>InpO_TP</code></td><td>0.50</td><td>O 利確 %</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 保護</td></tr>
+      <tr><td><code>InpMaxOpen</code></td><td>0</td><td>この EA の同時ポジション数の上限（0 = 制限なし、各モジュール1つずつ。1 = 口座全体で一度に1つ）</td></tr>
+      <tr><td><code>InpMaxSpread</code></td><td>0.35</td><td>スプレッドがこの米ドル額を超えたらエントリーしない</td></tr>
+      <tr><td><code>InpTargetMult</code></td><td>0.0</td><td>有効証拠金が「開始時の有効証拠金」のこの倍数に達したら全決済して停止（0 = 使用しない）</td></tr>
+      <tr><td><code>InpStartEquity</code></td><td>0.0</td><td>開始時の有効証拠金（0 = 初めてチャートに設定したときの有効証拠金を自動で記録）</td></tr>
+      <tr><td><code>InpStopEquity</code></td><td>0.0</td><td>有効証拠金がこの米ドル額を下回ったらエントリーを停止（0 = 使用しない）</td></tr>
+      <tr><td><code>InpExtraClose</code></td><td>—</td><td>休日前に先に決済する日時（サーバー時間、セミコロン区切り）。例：2026.12.24 20:30;2026.12.31 20:30</td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ その他</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>サーバー時間 − ニューヨーク時間（Pepperstone = 7）</td></tr>
+      <tr><td><code>InpMagic</code></td><td>20261206</td><td>EA のマジックナンバー（各モジュールはマジックナンバー + 0～14 を使用）</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>許容スリッページ（ポイント）</td></tr>
     </tbody></table></div>
     
   </div>
@@ -212,7 +212,7 @@
 <section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同じカテゴリのほかの戦略</h2><a href="../#library">戦略ライブラリに戻る</a></div>
   <ul class="neighbors">
     <li><a href="g4.html"><span class="code">G4</span><b>15 のモジュール（ゴールド）</b><span class="tf">M1～M15</span></a></li>
-    <li><a href="g2.html"><span class="code">G2</span><b>15分メインシグナル（ゴールド）</b><span class="tf">M15</span></a></li>
+    <li><a href="g2.html"><span class="code">G2</span><b>15 分メインシグナル（ゴールド）</b><span class="tf">M15</span></a></li>
     <li><a href="m1.html"><span class="code">M1</span><b>ゴールドのアジア時間の買い</b><span class="tf">M1（ストップロスは日足 ATR を使用）</span></a></li>
   </ul></div></section>
 
@@ -235,7 +235,7 @@
       </div>
       <nav aria-labelledby="ft-site">
         <h2 id="ft-site">サイト</h2>
-        <ul><li><a href="../#library">戦略ライブラリ</a></li><li><a href="../#pricing">プラン</a></li><li><a href="../#start">はじめ方</a></li><li><a href="../#faq">よくある質問</a></li><li><a href="../guide.html">インストールガイド</a></li><li><a href="../terms.html">利用規約とリスク開示</a></li></ul>
+        <ul><li><a href="../#library">戦略ライブラリ</a></li><li><a href="../#pricing">プラン</a></li><li><a href="../#start">はじめかた</a></li><li><a href="../#faq">よくある質問</a></li><li><a href="../guide.html">インストールガイド</a></li><li><a href="../terms.html">利用規約とリスク開示</a></li></ul>
       </nav>
       <div>
         <h2>お問い合わせ</h2>

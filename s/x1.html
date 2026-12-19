@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>關鍵位掃單＋反轉缺口確認｜MT5 EA 策略說明｜復盤人生</title>
-<meta name="description" content="只在紐約時間 09:30–11:00 進場，每天最多 2 筆，11:30 全部平倉。（MT5 EA，不保證獲利）">
+<meta name="description" content="紐約 09:30–11:00，急走碰到關鍵位後，收盤第一次穿過反轉缺口時市價進場，每天最多 2 筆。（MT5 EA，不保證獲利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"x1.html","zh-Hans":"../zh-hans/s/x1.html","en":"../en/s/x1.html","ko":"../ko/s/x1.html","ja":"../ja/s/x1.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/s/x1.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/x1.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="復盤人生">
 <meta property="og:title" content="關鍵位掃單＋反轉缺口確認｜MT5 EA 策略說明｜復盤人生">
-<meta property="og:description" content="只在紐約時間 09:30–11:00 進場，每天最多 2 筆，11:30 全部平倉。（MT5 EA，不保證獲利）">
+<meta property="og:description" content="紐約 09:30–11:00，急走碰到關鍵位後，收盤第一次穿過反轉缺口時市價進場，每天最多 2 筆。（MT5 EA，不保證獲利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/s/x1.html">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
@@ -73,8 +73,8 @@
     <div>
       <div class="sp-tags"><span class="code" title="代號">X1</span><a class="tag" href="../#library">SMC 流動性</a><span class="st untested">尚未回測</span></div>
       <h1 id="h-name">關鍵位掃單＋反轉缺口確認</h1>
-      <p class="intro">只在紐約時間 09:30–11:00 進場，每天最多 2 筆，11:30 全部平倉。</p>
-      <dl class="facts"><div><dt>時框</dt><dd>M1</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
+      <p class="intro">紐約 09:30–11:00，急走碰到關鍵位後，收盤第一次穿過反轉缺口時市價進場，每天最多 2 筆。</p>
+      <dl class="facts"><div><dt>週期</dt><dd>M1</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
       <p class="fits"><b>適合的商品</b><span>黃金</span><span>那斯達克</span><span>標普</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=J5UScp2N5m-P_gWtU-VdaA%3D%3D">訂閱這一種</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D">訂閱整個「SMC 流動性」分類</a></div>
       <ul class="buy-notes">
@@ -124,7 +124,7 @@
 <ol><li>定方向（預設）：看日線、4 小時、1 小時的缺口，15 分鐘可以在設定裡加進來。每個週期取最近一個已經被測試過的缺口：守住就給缺口方向 +1，被收盤穿過就給 -1。總分 ≥ +2 只做多，≤ -2 只做空，其他不做。也可以改成用 1 小時 EMA200 定方向，這是另一個版本，兩個版本可以分開測。</li><li>急走：往回看 180 根 1 分鐘 K，取最低點，再取最低點之前的最高點。從最高點跌到最低點這一段就是急走。做空時把價格上下翻轉，用同一套邏輯算。</li><li>反轉缺口：在急走裡依 5 分、3 分、2 分、1 分的順序找反向缺口（做多找空方缺口：bar[i] 的高點低於 bar[i-2] 的低點），用週期最高的那一個。同一個週期剛收盤的 K 棒，收盤價穿過缺口上緣，而且是第一次穿過，就在下一根開盤時市價進場。如果穿過發生在更早的 K 棒，就不追。</li><li>關鍵位：急走開始前就已經存在、還沒被補完的位置，而且急走的低點要碰到。三種都可以在設定裡個別開關：3 分到 4 小時的缺口、15 分和 1 小時的前低前高（左右各 2 根）、15 分和 1 小時的長影線拒絕 K（影線至少是實體的 2 倍，而且至少 0.5 倍 ATR）。</li><li>停損：放在急走極值外 0.1 倍 ATR(14)，ATR 用反轉缺口那個週期，至少 1 跳。停利：上方最近、還沒被掃過的 1 小時擺動高點（做空就是下方的擺動低點）。距離不到 1.5 倍停損就不做，超過 3 倍就停在 3 倍。</li><li>防重複：同一段急走只處理一次，每天筆數和這段急走有沒有進場過，都從券商的成交紀錄查，所以 EA 重開也不會重複下單。這支策略不用掛單，如果有殘留的掛單會直接取消。</li></ol></div>
       <h3>適合</h3><div class="body"><p>黃金 XAUUSD、美股指數差價合約（如 NAS100）；點差小、紐約開盤波動大的商品</p></div>
       <h3>交易頻率</h3><div class="body"><p>每天 0～2 筆，只在紐約 09:30–11:00 進場，很多天會因為方向不明或沒碰到關鍵位而不做</p></div>
-      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><ol><li>完全沒有回測過。停損、停利（急走極值外 0.1 倍 ATR、1 小時流動性、1.5～3 倍）是我們補充的規則，不是原始資料的規則。這支只是照文字說明整理出來的近似版本。</li><li>下面幾個定義是我們自己補的，原始說明沒有寫清楚：急走的起點用「最低點之前的最高點」，不是最近的小擺動高點；定方向時每個週期只算最近一個被測試過的缺口；拒絕 K 的條件也是我們定的（影線至少是實體 2 倍、至少 0.5 倍 ATR）。換成別的定義，出來的訊號會不一樣。</li><li>時間換算用的是核心的固定值「平台時間比紐約快 InpServerMinusNY 小時」（預設 7）。券商跟著美國夏令時間切換的話是對的；如果沒有跟著切換，一年會有幾週差 1 小時。</li><li>點差方面，另外加了兩個檢查：停損要至少是目前點差的 3 倍，點差超過 5 分鐘 ATR 的 0.3 倍也不做。1 分鐘的訊號在點差大的券商會常常被跳過。</li><li>反轉缺口如果是在 1 分或 2 分 K 上找到的，停損可能很小，一點滑價就會影響結果。資料不完整時，關鍵位判斷的一小段空檔會被當成沒碰過。</li></ol></div>
+      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><ol><li>完全沒有回測過。停損、停利（急走極值外 0.1 倍 ATR、1 小時流動性、1.5～3 倍）是我們補充的規則，原始的公開說明裡沒有。這支只是照公開的文字說明整理出來的近似版本。</li><li>下面幾個定義是我們自己補的，原始說明沒有寫清楚：急走的起點用「最低點之前的最高點」，不是最近的小擺動高點；定方向時每個週期只算最近一個被測試過的缺口；拒絕 K 的條件也是我們定的（影線至少是實體 2 倍、至少 0.5 倍 ATR）。換成別的定義，出來的訊號會不一樣。</li><li>時間換算用的是共同設定裡的固定值「平台時間比紐約快 InpServerMinusNY 小時」（預設 7）。券商跟著美國夏令時間切換的話是對的；如果沒有跟著切換，一年會有幾週差 1 小時。</li><li>點差方面，另外加了兩個檢查：停損要至少是目前點差的 3 倍，點差超過 5 分鐘 ATR 的 0.3 倍也不做。1 分鐘的訊號在點差大的券商會常常被跳過。</li><li>反轉缺口如果是在 1 分或 2 分 K 上找到的，停損可能很小，一點滑價就會影響結果。資料不完整時，關鍵位判斷的一小段空檔會被當成沒碰過。</li></ol></div>
       <h3>檔案</h3><div class="body"><p><code>TM_S_X1_IFVGSweep.ex5</code></p></div>
     </div>
   </div>

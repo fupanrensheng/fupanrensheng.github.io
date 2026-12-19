@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
-<title>開盤首根K方向突破｜MT5 EA 策略說明｜復盤人生</title>
-<meta name="description" content="每天開盤後的第一根 5 分 K 收盤時看方向：收紅就做多、收黑就做空，十字或這根 K 太小就當天不做。（MT5 EA，不保證獲利）">
+<title>開盤首根 K 方向突破｜MT5 EA 策略說明｜復盤人生</title>
+<meta name="description" content="看開盤第一根 5 分 K 收紅或收黑決定方向，下一根開盤進場，停損放在首根 K 的另一端。（MT5 EA，不保證獲利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"e2.html","zh-Hans":"../zh-hans/s/e2.html","en":"../en/s/e2.html","ko":"../ko/s/e2.html","ja":"../ja/s/e2.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/s/e2.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/e2.html">
@@ -18,8 +18,8 @@
 <link rel="alternate" hreflang="x-default" href="https://fupanrensheng.github.io/s/e2.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="復盤人生">
-<meta property="og:title" content="開盤首根K方向突破｜MT5 EA 策略說明｜復盤人生">
-<meta property="og:description" content="每天開盤後的第一根 5 分 K 收盤時看方向：收紅就做多、收黑就做空，十字或這根 K 太小就當天不做。（MT5 EA，不保證獲利）">
+<meta property="og:title" content="開盤首根 K 方向突破｜MT5 EA 策略說明｜復盤人生">
+<meta property="og:description" content="看開盤第一根 5 分 K 收紅或收黑決定方向，下一根開盤進場，停損放在首根 K 的另一端。（MT5 EA，不保證獲利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/s/e2.html">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
@@ -35,7 +35,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap"></noscript>
 <link rel="stylesheet" href="../assets/site.css?v=ed71d4dc">
 <script src="../assets/site.js?v=c20e1b0c" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"策略庫","item":"https://fupanrensheng.github.io/"},{"@type":"ListItem","position":2,"name":"開盤首根K方向突破","item":"https://fupanrensheng.github.io/s/e2.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"策略庫","item":"https://fupanrensheng.github.io/"},{"@type":"ListItem","position":2,"name":"開盤首根 K 方向突破","item":"https://fupanrensheng.github.io/s/e2.html"}]}</script>
 </head>
 <body class="has-buybar">
 <a class="skip" href="#main">跳到主要內容</a>
@@ -66,19 +66,19 @@
 <nav class="wrap crumb" aria-label="Breadcrumb"><ol>
   <li><a href="../#library">策略庫</a></li>
   <li>突破</li>
-  <li><span aria-current="page">開盤首根K方向突破</span></li>
+  <li><span aria-current="page">開盤首根 K 方向突破</span></li>
 </ol></nav>
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
       <div class="sp-tags"><span class="code" title="代號">E2</span><a class="tag" href="../#library">突破</a></div>
-      <h1 id="h-name">開盤首根K方向突破</h1>
-      <p class="intro">每天開盤後的第一根 5 分 K 收盤時看方向：收紅就做多、收黑就做空，十字或這根 K 太小就當天不做。</p>
-      <dl class="facts"><div><dt>時框</dt><dd>M5</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
+      <h1 id="h-name">開盤首根 K 方向突破</h1>
+      <p class="intro">看開盤第一根 5 分 K 收紅或收黑決定方向，下一根開盤進場，停損放在首根 K 的另一端。</p>
+      <dl class="facts"><div><dt>週期</dt><dd>M5</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
       <p class="fits"><b>適合的商品</b><span>黃金</span><span>白銀</span><span>那斯達克</span><span>標普</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=Este7hzXVAHhyF3eaQTV2w%3D%3D">訂閱這一種</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=TRP4SOG4A51pYD6tVRtbwA%3D%3D">訂閱整個「突破」分類</a></div>
       <ul class="buy-notes">
-        <li>會到 Gumroad 結帳，已經幫你選好「開盤首根K方向突破 [E2]」。單一策略 US$49／月。</li>
+        <li>會到 Gumroad 結帳，已經幫你選好「開盤首根 K 方向突破 [E2]」。單一策略 US$49／月。</li>
         <li class="launch-note">開幕優惠：月繳第一個月 5 折，優惠碼會自動套用。</li>
         <li>沒有免費試用；模擬帳戶也要先訂閱。 <a href="../#pricing">看全部方案</a></li>
       </ul>
@@ -92,7 +92,7 @@
     </aside>
   </div>
 </section>
-<div class="subnav" aria-label="開盤首根K方向突破">
+<div class="subnav" aria-label="開盤首根 K 方向突破">
   <div class="wrap subnav-in">
     <a class="jump" href="#perf">績效</a>
     <a class="jump" href="#how">這是什麼</a>
@@ -134,7 +134,7 @@
       <h3>怎麼做</h3><div class="body"><p>每天開盤後的第一根 5 分 K 收盤時看方向：收紅就做多、收黑就做空，十字或這根 K 太小就當天不做。第二根 K 一開始就市價進場，停損放在第一根 K 的另一端（做多放最低點、做空放最高點）。停利設得很遠（預設風險的 10 倍），沒打到停利或停損的話，到設定的收盤時間就自動平倉，一天最多一筆。</p></div>
       <h3>適合</h3><div class="body"><p>美股指數差價合約（如那斯達克、標普）在紐約開盤 9:30；黃金也可用同一時段；歐股指數可把開盤時間改成歐洲開盤；加密貨幣沒有固定開盤，可自訂一個每天的起始時間使用</p></div>
       <h3>交易頻率</h3><div class="body"><p>一天最多一筆（十字或首根太小的日子不做）</p></div>
-      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>停利很遠，大部分交易會是停損或收盤時小賺小賠出場，常常連續好幾天虧小錢，要靠少數大行情的日子；第一根 K 很長時停損也跟著變寬，用風險 % 下單手數會變小；開盤瞬間點差和滑價較大，對結果影響明顯；開盤時價格已經跑到第一根 K 另一端就當天不做；只在開盤時段做，其他時間不交易；開盤時間要依商品調整（預設是美股 9:30 紐約時間），首根 K 的週期要對得上開盤時間，平台時差設錯就不會下單。</p></div>
+      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>停利很遠，大部分交易會是停損或收盤時小賺小賠出場，常常連續好幾天虧小錢，結果主要看少數大行情的日子；第一根 K 很長時停損也跟著變寬，用風險 % 下單手數會變小；開盤瞬間點差和滑價較大，對結果影響明顯；開盤時價格已經跑到第一根 K 另一端就當天不做；只在開盤時段做，其他時間不交易；開盤時間要依商品調整（預設是美股 9:30 紐約時間），首根 K 的週期要對得上開盤時間，平台時差設錯就不會下單。</p></div>
       <h3>檔案</h3><div class="body"><p><code>TM_S_E2_FirstBarORB.ex5</code></p></div>
     </div>
   </div>
@@ -195,7 +195,7 @@
   </div>
 </section>
 </main>
-<div class="buybar" id="buybar"><div><b>開盤首根K方向突破</b><span>US$49／月</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=Este7hzXVAHhyF3eaQTV2w%3D%3D">訂閱這一種</a></div>
+<div class="buybar" id="buybar"><div><b>開盤首根 K 方向突破</b><span>US$49／月</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=Este7hzXVAHhyF3eaQTV2w%3D%3D">訂閱這一種</a></div>
 <footer class="site">
   <div class="wrap">
     <div class="cols">

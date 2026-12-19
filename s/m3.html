@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
-<title>標普500尾盤動能｜MT5 EA 策略說明｜復盤人生</title>
-<meta name="description" content="紐約 15:30 順著「前一天收盤到今天早上 10:00」的漲跌方向進場，停損 1 倍 30 分鐘 ATR…（MT5 EA，不保證獲利）">
+<title>標普 500 尾盤動能｜MT5 EA 策略說明｜復盤人生</title>
+<meta name="description" content="紐約 15:30 順著前一天收盤到今天 10:00 的漲跌方向進場，16:00 收盤前全部平倉。（MT5 EA，不保證獲利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"m3.html","zh-Hans":"../zh-hans/s/m3.html","en":"../en/s/m3.html","ko":"../ko/s/m3.html","ja":"../ja/s/m3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/s/m3.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/m3.html">
@@ -18,8 +18,8 @@
 <link rel="alternate" hreflang="x-default" href="https://fupanrensheng.github.io/s/m3.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="復盤人生">
-<meta property="og:title" content="標普500尾盤動能｜MT5 EA 策略說明｜復盤人生">
-<meta property="og:description" content="紐約 15:30 順著「前一天收盤到今天早上 10:00」的漲跌方向進場，停損 1 倍 30 分鐘 ATR…（MT5 EA，不保證獲利）">
+<meta property="og:title" content="標普 500 尾盤動能｜MT5 EA 策略說明｜復盤人生">
+<meta property="og:description" content="紐約 15:30 順著前一天收盤到今天 10:00 的漲跌方向進場，16:00 收盤前全部平倉。（MT5 EA，不保證獲利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/s/m3.html">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
@@ -35,7 +35,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap"></noscript>
 <link rel="stylesheet" href="../assets/site.css?v=ed71d4dc">
 <script src="../assets/site.js?v=c20e1b0c" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"策略庫","item":"https://fupanrensheng.github.io/"},{"@type":"ListItem","position":2,"name":"標普500尾盤動能","item":"https://fupanrensheng.github.io/s/m3.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"策略庫","item":"https://fupanrensheng.github.io/"},{"@type":"ListItem","position":2,"name":"標普 500 尾盤動能","item":"https://fupanrensheng.github.io/s/m3.html"}]}</script>
 </head>
 <body class="has-buybar">
 <a class="skip" href="#main">跳到主要內容</a>
@@ -66,19 +66,19 @@
 <nav class="wrap crumb" aria-label="Breadcrumb"><ol>
   <li><a href="../#library">策略庫</a></li>
   <li>趨勢跟隨</li>
-  <li><span aria-current="page">標普500尾盤動能</span></li>
+  <li><span aria-current="page">標普 500 尾盤動能</span></li>
 </ol></nav>
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
       <div class="sp-tags"><span class="code" title="代號">M3</span><a class="tag" href="../#library">趨勢跟隨</a><span class="st weak">自己的測試結果不好</span></div>
-      <h1 id="h-name">標普500尾盤動能</h1>
-      <p class="intro">紐約 15:30 順著「前一天收盤到今天早上 10:00」的漲跌方向進場，停損 1 倍 30 分鐘 ATR…</p>
-      <dl class="facts"><div><dt>時框</dt><dd>M1（停損用 M30 ATR）</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
+      <h1 id="h-name">標普 500 尾盤動能</h1>
+      <p class="intro">紐約 15:30 順著前一天收盤到今天 10:00 的漲跌方向進場，16:00 收盤前全部平倉。</p>
+      <dl class="facts"><div><dt>週期</dt><dd>M1（停損用 M30 ATR）</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
       <p class="fits"><b>適合的商品</b><span>標普</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=oirViQ_HTYibvppSOZ949w%3D%3D">訂閱這一種</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D">訂閱整個「趨勢跟隨」分類</a></div>
       <ul class="buy-notes">
-        <li>會到 Gumroad 結帳，已經幫你選好「標普500尾盤動能 [M3]」。單一策略 US$49／月。</li>
+        <li>會到 Gumroad 結帳，已經幫你選好「標普 500 尾盤動能 [M3]」。單一策略 US$49／月。</li>
         <li class="launch-note">開幕優惠：月繳第一個月 5 折，優惠碼會自動套用。</li>
         <li>沒有免費試用；模擬帳戶也要先訂閱。 <a href="../#pricing">看全部方案</a></li>
       </ul>
@@ -91,7 +91,7 @@
     </aside>
   </div>
 </section>
-<div class="subnav" aria-label="標普500尾盤動能">
+<div class="subnav" aria-label="標普 500 尾盤動能">
   <div class="wrap subnav-in">
     <a class="jump" href="#perf">績效</a>
     <a class="jump" href="#how">這是什麼</a>
@@ -187,7 +187,7 @@
   </div>
 </section>
 </main>
-<div class="buybar" id="buybar"><div><b>標普500尾盤動能</b><span>US$49／月</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=oirViQ_HTYibvppSOZ949w%3D%3D">訂閱這一種</a></div>
+<div class="buybar" id="buybar"><div><b>標普 500 尾盤動能</b><span>US$49／月</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=oirViQ_HTYibvppSOZ949w%3D%3D">訂閱這一種</a></div>
 <footer class="site">
   <div class="wrap">
     <div class="cols">

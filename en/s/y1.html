@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>Session High/Low Sweep + Structure Confirmation – MT5 EA | FuPan Life</title>
-<meta name="description" content="First it marks the highs and lows to watch today: the Asian session, the London session, the previous trading day&#39;s high and low… MT5 EA. No profit guarantee.">
+<meta name="description" content="After 09:30 New York, when a session or prior-day high or low is swept and 5-minute structure breaks, enters on a 1-minute signal after a pullback. MT5 EA. No profit guarantee.">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../../s/y1.html","zh-Hans":"../../zh-hans/s/y1.html","en":"y1.html","ko":"../../ko/s/y1.html","ja":"../../ja/s/y1.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/en/s/y1.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/y1.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FuPan Life 復盤人生">
 <meta property="og:title" content="Session High/Low Sweep + Structure Confirmation – MT5 EA | FuPan Life">
-<meta property="og:description" content="First it marks the highs and lows to watch today: the Asian session, the London session, the previous trading day&#39;s high and low… MT5 EA. No profit guarantee.">
+<meta property="og:description" content="After 09:30 New York, when a session or prior-day high or low is swept and 5-minute structure breaks, enters on a 1-minute signal after a pullback. MT5 EA. No profit guarantee.">
 <meta property="og:url" content="https://fupanrensheng.github.io/en/s/y1.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-en.png">
@@ -73,9 +73,9 @@
     <div>
       <div class="sp-tags"><span class="code" title="Code">Y1</span><a class="tag" href="../#library">SMC Liquidity</a><span class="st weak">Did poorly in our own tests</span></div>
       <h1 id="h-name">Session High/Low Sweep + Structure Confirmation</h1>
-      <p class="intro">First it marks the highs and lows to watch today: the Asian session, the London session, the previous trading day&#39;s high and low…</p>
+      <p class="intro">After 09:30 New York, when a session or prior-day high or low is swept and 5-minute structure breaks, enters on a 1-minute signal after a pullback.</p>
       <dl class="facts"><div><dt>Timeframe</dt><dd>M1 (also looks at M5, H1, H4)</dd></div><div><dt>Gaps and slippage can make the actual loss larger</dt><dd>Every order is sent with a stop-loss price</dd></div><div><dt>Both need a license key</dt><dd>Works on demo and live accounts</dd></div></dl>
-      <p class="fits"><b>Suitable markets</b><span>Nasdaq 100</span><span>S&amp;P 500</span></p>
+      <p class="fits"><b>Suitable instruments</b><span>Nasdaq 100</span><span>S&amp;P 500</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=fYpVGzPKj0WURAlqYBlGEA%3D%3D">Subscribe to this one</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D">Subscribe to the whole SMC Liquidity category</a></div>
       <ul class="buy-notes">
         <li>Opens the Gumroad checkout with &quot;時段高低點掃單＋結構確認 [Y1]&quot; already selected. Single strategy: US$49/month.</li>
@@ -141,46 +141,46 @@
     <div class="h2-row"><h2 id="h-params">Adjustable parameters</h2><a href="../guide.html">Setup guide</a></div>
     <p class="lead">After attaching it to a chart, you can change these on the Inputs tab. If you change nothing, the defaults apply. In MT5&#39;s Inputs tab these settings are described in Traditional Chinese; the table below translates them.</p>
     <div class="table-scroll"><table class="data params" aria-label="Adjustable parameters"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略：基本</td></tr>
-      <tr><td><code>InpMaxTradesPerDay</code></td><td>1</td><td><span lang="zh-Hant">每天最多幾筆</span></td></tr>
-      <tr><td><code>InpPartner</code></td><td>US500</td><td><span lang="zh-Hant">對照指數代號（找不到會自動試常見代號；空白＝不檢查兩個指數同方向）</span></td></tr>
-      <tr><td><code>InpUsePartials</code></td><td>false</td><td><span lang="zh-Hant">分批：一半打第一目標，剩下移到保本、打第二目標</span></td></tr>
-      <tr><td><code>InpUseBias</code></td><td>false</td><td><span lang="zh-Hant">只做跟 1 小時結構趨勢同方向的單</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑤ 時段（紐約時間，HHMM）</td></tr>
-      <tr><td><code>InpAsiaStart</code></td><td>1800</td><td><span lang="zh-Hant">亞洲盤開始（前一天）</span></td></tr>
-      <tr><td><code>InpAsiaEnd</code></td><td>300</td><td><span lang="zh-Hant">亞洲盤結束</span></td></tr>
-      <tr><td><code>InpLondonStart</code></td><td>300</td><td><span lang="zh-Hant">倫敦盤開始</span></td></tr>
-      <tr><td><code>InpLondonEnd</code></td><td>830</td><td><span lang="zh-Hant">倫敦盤結束</span></td></tr>
-      <tr><td><code>InpSweepStart</code></td><td>930</td><td><span lang="zh-Hant">開始找掃單</span></td></tr>
-      <tr><td><code>InpConfirmEnd</code></td><td>1030</td><td><span lang="zh-Hant">5 分確認最晚時間（也是掃單最晚時間）</span></td></tr>
-      <tr><td><code>InpEntryEnd</code></td><td>1100</td><td><span lang="zh-Hant">1 分進場訊號最晚時間</span></td></tr>
-      <tr><td><code>InpFlatTime</code></td><td>1600</td><td><span lang="zh-Hant">強制平倉時間</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑥ 結構參數</td></tr>
-      <tr><td><code>InpPreSweepMin</code></td><td>30</td><td><span lang="zh-Hant">找極值時往掃單前多看幾分鐘</span></td></tr>
-      <tr><td><code>InpSwingSearch5m</code></td><td>48</td><td><span lang="zh-Hant">5 分擺動點往回找幾根</span></td></tr>
-      <tr><td><code>InpFvgSearch5m</code></td><td>12</td><td><span lang="zh-Hant">5 分缺口往回找幾根</span></td></tr>
-      <tr><td><code>InpH1SwingHours</code></td><td>24</td><td><span lang="zh-Hant">1 小時擺動點只看最近幾小時</span></td></tr>
-      <tr><td><code>InpH4SwingDays</code></td><td>7</td><td><span lang="zh-Hant">4 小時擺動點只看最近幾天（日曆天）</span></td></tr>
-      <tr><td><code>InpMinRR</code></td><td>1.0</td><td><span lang="zh-Hant">目標至少要停損的幾倍遠</span></td></tr>
-      <tr><td><code>InpMinStop</code></td><td>0</td><td><span lang="zh-Hant">最小停損距離（價格單位；0＝自動：NAS100 類 4.5、US500 類 1.5、黃金 0.75、其他 3 倍點差）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑦ 畫圖</td></tr>
-      <tr><td><code>InpDraw</code></td><td>true</td><td><span lang="zh-Hant">在圖上畫出位置與步驟</span></td></tr>
-      <tr><td><code>InpCleanOnExit</code></td><td>false</td><td><span lang="zh-Hant">移除 EA 時刪掉畫的物件</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ Strategy: basics</td></tr>
+      <tr><td><code>InpMaxTradesPerDay</code></td><td>1</td><td>Max trades per day</td></tr>
+      <tr><td><code>InpPartner</code></td><td>US500</td><td>Reference index symbol (if not found, common symbols are tried automatically; blank = don&#39;t check that both indices agree)</td></tr>
+      <tr><td><code>InpUsePartials</code></td><td>false</td><td>Partial exits: close half at the first target, move the rest to break-even and aim for the second target</td></tr>
+      <tr><td><code>InpUseBias</code></td><td>false</td><td>Only take trades in the direction of the 1-hour structure trend</td></tr>
+      <tr class="grp"><td class="g" colspan="3">⑤ Sessions (New York time, HHMM)</td></tr>
+      <tr><td><code>InpAsiaStart</code></td><td>1800</td><td>Asian session start (previous day)</td></tr>
+      <tr><td><code>InpAsiaEnd</code></td><td>300</td><td>Asian session end</td></tr>
+      <tr><td><code>InpLondonStart</code></td><td>300</td><td>London session start</td></tr>
+      <tr><td><code>InpLondonEnd</code></td><td>830</td><td>London session end</td></tr>
+      <tr><td><code>InpSweepStart</code></td><td>930</td><td>Start looking for sweeps</td></tr>
+      <tr><td><code>InpConfirmEnd</code></td><td>1030</td><td>Latest time for the 5-min confirmation (also the latest time for the sweep)</td></tr>
+      <tr><td><code>InpEntryEnd</code></td><td>1100</td><td>Latest time for the 1-min entry signal</td></tr>
+      <tr><td><code>InpFlatTime</code></td><td>1600</td><td>Forced close-out time</td></tr>
+      <tr class="grp"><td class="g" colspan="3">⑥ Structure parameters</td></tr>
+      <tr><td><code>InpPreSweepMin</code></td><td>30</td><td>When finding the extreme, look this many extra minutes before the sweep</td></tr>
+      <tr><td><code>InpSwingSearch5m</code></td><td>48</td><td>Bars to look back for 5-min swing points</td></tr>
+      <tr><td><code>InpFvgSearch5m</code></td><td>12</td><td>Bars to look back for 5-min gaps</td></tr>
+      <tr><td><code>InpH1SwingHours</code></td><td>24</td><td>1-hour swing points: only the last N hours</td></tr>
+      <tr><td><code>InpH4SwingDays</code></td><td>7</td><td>4-hour swing points: only the last N days (calendar days)</td></tr>
+      <tr><td><code>InpMinRR</code></td><td>1.0</td><td>Target must be at least this multiple of the stop loss away</td></tr>
+      <tr><td><code>InpMinStop</code></td><td>0</td><td>Minimum stop distance (in price units; 0 = auto: NAS100-type 4.5, US500-type 1.5, gold 0.75, others 3 × spread)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">⑦ Chart drawing</td></tr>
+      <tr><td><code>InpDraw</code></td><td>true</td><td>Draw the levels and steps on the chart</td></tr>
+      <tr><td><code>InpCleanOnExit</code></td><td>false</td><td>Delete the drawn objects when the EA is removed</td></tr>
     </tbody></table></div>
     <details class="core"><summary>Common settings every robot has (lot size, risk, time)</summary><div class="table-scroll"><table class="data params" aria-label="Common settings every robot has (lot size, risk, time)"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>Automatic (different for each robot)</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② Risk</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>Fixed lot size (used when the risk % below is 0)</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>Max loss per trade, % of equity (0 = use the fixed lot size)</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>Maximum lot size</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>Stop opening new trades for the day once the day&#39;s loss reaches this % of equity (0 = no limit)</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>No entry if the spread is above this many points (0 = no limit)</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>Close positions before the Friday close (crypto trades at weekends, so you can turn this off)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ Other</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>Handle daylight saving time automatically (recommended on; when off, the fixed offset below is used)</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>Fixed offset: how many hours the platform time is ahead of New York (used when auto is off, or in the Strategy Tester)</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>Broker&#39;s daylight saving rule: 0 = detect automatically, 1 = follows the US (New York +7 type), 2 = follows Europe, 3 = no change</td></tr>
+      <tr><td><code>InpMagic</code></td><td>Automatic (different for each robot)</td><td>Magic number (must be different for each strategy on the same account)</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>Allowed slippage (points)</td></tr>
     </tbody></table></div></details>
   </div>
 </section>

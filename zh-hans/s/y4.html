@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>15 分钟支撑阻力回调挂单｜MT5 EA 策略说明｜复盘人生</title>
-<meta name="description" content="只做“顺着当天方向的回调”，盘整、没方向的时候不做。（MT5 EA，不保证盈利）">
+<meta name="description" content="顺着当天方向，在推动段 0.5 以下（以上）的新鲜 15 分钟支撑（阻力）挂限价单，当天平仓。（MT5 EA，不保证盈利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/y4.html","zh-Hans":"y4.html","en":"../../en/s/y4.html","ko":"../../ko/s/y4.html","ja":"../../ja/s/y4.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/zh-hans/s/y4.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/y4.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="复盘人生">
 <meta property="og:title" content="15 分钟支撑阻力回调挂单｜MT5 EA 策略说明｜复盘人生">
-<meta property="og:description" content="只做“顺着当天方向的回调”，盘整、没方向的时候不做。（MT5 EA，不保证盈利）">
+<meta property="og:description" content="顺着当天方向，在推动段 0.5 以下（以上）的新鲜 15 分钟支撑（阻力）挂限价单，当天平仓。（MT5 EA，不保证盈利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/zh-hans/s/y4.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hans.png">
@@ -73,7 +73,7 @@
     <div>
       <div class="sp-tags"><span class="code" title="代号">Y4</span><a class="tag" href="../#library">趋势跟随</a><span class="st weak">自己的测试结果不好</span></div>
       <h1 id="h-name">15 分钟支撑阻力回调挂单</h1>
-      <p class="intro">只做“顺着当天方向的回调”，盘整、没方向的时候不做。</p>
+      <p class="intro">顺着当天方向，在推动段 0.5 以下（以上）的新鲜 15 分钟支撑（阻力）挂限价单，当天平仓。</p>
       <dl class="facts"><div><dt>周期</dt><dd>M15／M5／H1</dd></div><div><dt>跳空或滑点时，实际亏损可能超过止损</dt><dd>每笔下单都附止损价</dd></div><div><dt>都需要授权码</dt><dd>模拟、真实账户都能用</dd></div></dl>
       <p class="fits"><b>适合的品种</b><span>黄金</span><span>纳斯达克</span><span>欧元</span><span>英镑</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=jp3m8cnAm4eOL1J_NwL_Ng%3D%3D">订阅这一种</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D">订阅整个“趋势跟随”分类</a></div>
@@ -121,12 +121,12 @@
     <h2 id="h-how">这是什么</h2>
     <div class="explain">
       <h3>怎么做</h3><div class="body"><p>只做“顺着当天方向的回调”，盘整、没方向的时候不做。</p>
-<ol><li>判断当天方向：用 5 分钟图的摆动高低点（左右各 2 根 K 线）。最近两个高点和两个低点都抬高就偏多，都降低就偏空。15 分钟 K 线收盘突破当天之前的最高点也改判偏多，跌破最低点改判偏空。每根 15 分钟 K 线收盘更新一次。</li><li>找推动段、画 0.5：做多时从今天的最高点往前，找最近一个 5 分钟摆动低点，这一段就是推动段，取中间的 0.5。只在 0.5 以下（折价区）找进场位置。做空相反，在 0.5 以上（溢价区）找。</li><li>15 分钟支撑阻力水平：同一天里一根阴线接一根阳线是支撑，阳线接阴线是阻力，价位取第二根 K 线的开盘价（可改成影线极值）。之后有 K 线收盘穿过，支撑阻力角色互换。只被影线碰到就算“不新鲜”。默认只用新鲜的水平，往回找今天加前 3 个交易日。</li><li>挂单：做多选 0.5 以下、推动段低点以上、现价以下的新鲜支撑，有好几条时选最靠近 0.5 的那条，挂限价买单等价格回来，不追价。做空相反。每根 15 分钟 K 线收盘重算，水平或止损变了就换单。</li><li>止损：放在 1 小时图上同方向的支撑阻力水平外（离进场水平 0.5～4 倍 ATR 之间，选最近的一条），再多拉一点 ATR。找不到就放推动段起点外。</li><li>止盈：做多是当天最高点，做空是当天最低点。成交后改成成交前那一刻的当日高低。止盈距离不到止损距离 1 倍就不做。</li><li>时间规则：伦敦开盘前后 15 分钟不挂单。伦敦开盘时，之前成交的单止损移到进场价，已经在亏损那一侧就直接出场。台北半夜 12 点后不开新单，台北凌晨 4 点还没出场就平仓，不留过夜。美国银行假日、每月第一个周五（非农）不做，一天最多 1 笔。</li></ol>
+<ol><li>判断当天方向：用 5 分钟图的摆动高低点（左右各 2 根 K 线）。最近两个高点和两个低点都抬高就偏多，都降低就偏空。15 分钟 K 线收盘突破当天之前的最高点也改判偏多，跌破最低点改判偏空。每根 15 分钟 K 线收盘更新一次。</li><li>找推动段、画 0.5：做多时从今天的最高点往前，找最近一个 5 分钟摆动低点，这一段就是推动段，取中间的 0.5。只在 0.5 以下（折价区）找进场位置。做空相反，在 0.5 以上（溢价区）找。</li><li>15 分钟支撑阻力水平：同一天里一根阴线接一根阳线是支撑，阳线接阴线是阻力，价位取第二根 K 线的开盘价（可改成影线极值）。之后有 K 线收盘穿过，支撑阻力角色互换。只被影线碰到就算“不新鲜”。默认只用新鲜的水平，往回找今天加前 3 个交易日。</li><li>挂单：做多选 0.5 以下、推动段低点以上、现价以下的新鲜支撑，有好几条时选最靠近 0.5 的那条，挂限价买单等价格回来，不追价。做空相反。每根 15 分钟 K 线收盘重算，水平或止损变了就换单。</li><li>止损：放在 1 小时图上同方向的支撑阻力水平外（离进场水平 0.5～4 倍 ATR 之间，选最近的一条），再多拉一点 ATR。找不到就放推动段起点外。</li><li>止盈：做多是当天最高点，做空是当天最低点。成交后改成成交前那一刻的当日高低。止盈距离不到止损距离 1 倍就不做。</li><li>时间规则：伦敦开盘前后 15 分钟不挂单。伦敦开盘时，之前成交的单止损移到进场价，已经在亏损那一侧就直接出场。台北时间（UTC+8，与北京／新加坡时间相同）半夜 12 点后不开新单，凌晨 4 点还没出场就平仓，不留过夜。美国银行假日、每月第一个周五（非农）不做，一天最多 1 笔。</li></ol>
 <p>可以在设置里打开的选项：只用从没被碰过、也没翻转过的水平；要先出现结构转换才挂单；纽约开盘也移到进场价；止损改用 15 分钟水平；每月第一周整周不做。</p>
 <p>图上会画出 15 分钟支撑阻力水平、推动段、0.5、折价／溢价区、挂单价、止损、止盈和伦敦／纽约开盘时间线。只用已收盘的 K 线，每笔都带止损。</p></div>
       <h3>适合</h3><div class="body"><p>黄金 XAUUSD 的日内交易。规则是照黄金写的，也只在黄金上测过。适合想等价格回到关键水平才进场、不想追价，而且能接受很多天没有单、单子当天就平掉的人。上线前一定要先把平台和纽约的时差设对。</p></div>
       <h3>交易频率</h3><div class="body"><p>低到中：一天最多 1 笔。没方向、折价区里没有合格水平、盈亏比不够或遇到不交易日都会跳过，价格没回到挂单价也不会成交。大约一周几笔，有些日子完全没有单。</p></div>
-      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><ul><li>照默认规则跑黄金的历史回测，近几年整体是亏的，最近一年也只是接近打平，没有通过事先定好的验收标准。请把它当成学习和研究的工具，不要期待它会赚钱。</li><li>回测里打到止盈的单不到一半，连续止损可能拖很长，要有心理和资金准备。</li><li>在黄金大涨的那几年，做多的单一直是亏的，结果几乎都靠做空撑住。方向判断不比随机猜多空好，不能当成“做空比较准”的证据。</li><li>成本很敏感：点差、手续费、滑点稍微高一点，结果就明显变差。</li><li>设置里的“严格新鲜”“要先有结构转换”在某些期间看起来比较好，但最近一年也没有比较好，单子也少很多，都还没过验收。</li><li>只测过黄金。同一套规则换到纳斯达克、欧元等品种的类似版本，结果是亏的。</li><li>伦敦开盘时移到进场价的单，之后被打回来只是不赚不亏，不算赢。</li><li>没有新闻日历，重要数据公布前不会自动保护，数据行情可能直接打到止损，或者滑点。</li><li>所有时间（伦敦开盘、台北 0 点和 4 点、交易日）都靠“平台时间比纽约快几小时”换算。设错的话所有时间都会偏掉，美国和欧洲夏令时间错开的那几周也可能差 1 小时。上线前先对一根 K 线的时间。</li><li>限价单离现价太近被券商拒绝时，会改成 EA 自己盯价，到价用市价进场，成交价可能比水平差一点。EA 关掉或断线时，这种盯价单就不会成交。</li><li>水平和止盈是用券商的报价算的，不同券商的 K 线有差别，看到的水平和成交结果也会不一样。</li><li>只是工具，不保证盈利。请先用模拟账户试跑。</li></ul></div>
+      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><ul><li>照默认规则跑黄金的历史回测，近几年整体是亏的，最近一年也只是接近打平，没有通过事先定好的验收标准。请把它当成学习和研究的工具，不要期待它会赚钱。</li><li>回测里打到止盈的单不到一半，连续止损可能拖很长，要有心理和资金准备。</li><li>在黄金大涨的那几年，做多的单一直是亏的，结果几乎都靠做空撑住。方向判断不比随机猜多空好，不能当成“做空比较准”的证据。</li><li>成本很敏感：点差、手续费、滑点稍微高一点，结果就明显变差。</li><li>设置里的“严格新鲜”“要先有结构转换”在某些期间看起来比较好，但最近一年也没有比较好，单子也少很多，都还没过验收。</li><li>只测过黄金。同一套规则换到纳斯达克、欧元等品种的类似版本，结果是亏的。</li><li>伦敦开盘时移到进场价的单，之后被打回来只是不赚不亏，不算赢。</li><li>没有新闻日历，重要数据公布前不会自动保护，数据行情可能直接打到止损，或者滑点。</li><li>所有时间（伦敦开盘、台北时间 UTC+8 的 0 点和 4 点、交易日）都靠“平台时间比纽约快几小时”换算。设错的话所有时间都会偏掉，美国和欧洲夏令时错开的那几周也可能差 1 小时。上线前先对一根 K 线的时间。</li><li>限价单离现价太近被券商拒绝时，会改成 EA 自己盯价，到价用市价进场，成交价可能比水平差一点。EA 关掉或断线时，这种盯价单就不会成交。</li><li>水平和止盈是用券商的报价算的，不同券商的 K 线有差别，看到的水平和成交结果也会不一样。</li><li>只是工具，不保证盈利。请先用模拟账户试跑。</li></ul></div>
       <h3>文件</h3><div class="body"><p><code>TM_S_Y4_SNRPullback.ex5</code></p></div>
     </div>
   </div>
@@ -144,55 +144,55 @@
     <div class="h2-row"><h2 id="h-params">可以调整的设置</h2><a href="../guide.html">安装手册</a></div>
     <p class="lead">挂上图表后，在“输入”标签页可以修改这些设置，不改就用默认值。 MT5“输入”页里的设置说明是繁体中文；下表是简体中文翻译。</p>
     <div class="table-scroll"><table class="data params" aria-label="可以调整的设置"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpPivotN</code></td><td>2</td><td><span lang="zh-Hant">5 分擺動點：左右各幾根</span></td></tr>
-      <tr><td><code>InpEntryLevelDays</code></td><td>3</td><td><span lang="zh-Hant">15 分進場水平：今天之外再往回幾個交易日</span></td></tr>
-      <tr><td><code>InpStopLevelDays</code></td><td>4</td><td><span lang="zh-Hant">1 小時停損水平：今天之外再往回幾個交易日</span></td></tr>
-      <tr><td><code>InpRequireFresh</code></td><td>true</td><td><span lang="zh-Hant">進場水平要「新鮮」（沒被影線碰過；翻轉後重新算）</span></td></tr>
-      <tr><td><code>InpPristineOnly</code></td><td>false</td><td><span lang="zh-Hant">嚴格新鮮：從沒被碰過、也從沒翻轉過</span></td></tr>
-      <tr><td><code>InpRequireChoch</code></td><td>false</td><td><span lang="zh-Hant">要先有結構轉換（CHoCH）才掛單</span></td></tr>
-      <tr><td><code>InpFarthestLevel</code></td><td>false</td><td><span lang="zh-Hant">有多條水平時選最遠的（false＝選最靠近 0.5 的）</span></td></tr>
-      <tr><td><code>InpWickPrice</code></td><td>false</td><td><span lang="zh-Hant">水平價位用影線極值（false＝第二根 K 的開盤價）</span></td></tr>
-      <tr><td><code>InpStopUse15m</code></td><td>false</td><td><span lang="zh-Hant">停損改用 15 分水平（false＝1 小時水平）</span></td></tr>
-      <tr><td><code>InpStopMinATR</code></td><td>0.5</td><td><span lang="zh-Hant">停損水平至少離進場水平幾倍 ATR</span></td></tr>
-      <tr><td><code>InpStopMaxATR</code></td><td>4.0</td><td><span lang="zh-Hant">停損水平最多離進場水平幾倍 ATR</span></td></tr>
-      <tr><td><code>InpStopBufferATR</code></td><td>0.25</td><td><span lang="zh-Hant">停損再多拉幾倍 ATR（1 小時 ATR14）</span></td></tr>
-      <tr><td><code>InpMinRR</code></td><td>1.0</td><td><span lang="zh-Hant">最低盈虧比（停利距離 ÷ 停損距離）</span></td></tr>
-      <tr><td><code>InpMaxTradesPerDay</code></td><td>1</td><td><span lang="zh-Hant">一天最多成交幾筆</span></td></tr>
-      <tr><td><code>InpLondonBlockMin</code></td><td>15</td><td><span lang="zh-Hant">倫敦開盤前後幾分鐘不掛單、不成交</span></td></tr>
-      <tr><td><code>InpBreakevenLondon</code></td><td>true</td><td><span lang="zh-Hant">倫敦開盤時，之前成交的單停損移到進場價</span></td></tr>
-      <tr><td><code>InpBreakevenNY</code></td><td>false</td><td><span lang="zh-Hant">紐約開盤時也移到進場價</span></td></tr>
-      <tr><td><code>InpForceCloseMidnight</code></td><td>false</td><td><span lang="zh-Hant">true＝台北 00:00 強制平倉；false＝台北 04:00</span></td></tr>
-      <tr><td><code>InpSkipUSHolidays</code></td><td>true</td><td><span lang="zh-Hant">美國銀行假日不做</span></td></tr>
-      <tr><td><code>InpSkipFirstFriday</code></td><td>true</td><td><span lang="zh-Hant">每月第一個週五（非農）不做</span></td></tr>
-      <tr><td><code>InpSkipNFPWeek</code></td><td>false</td><td><span lang="zh-Hant">每月第一週整週不做</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑤ 畫圖</td></tr>
-      <tr><td><code>InpDraw</code></td><td>true</td><td><span lang="zh-Hant">在圖上畫水平與掛單</span></td></tr>
-      <tr><td><code>InpDrawLevelDays</code></td><td>0</td><td><span lang="zh-Hant">畫幾天前的 15 分水平（0＝只畫今天形成的）</span></td></tr>
-      <tr><td><code>InpDrawUnfresh</code></td><td>false</td><td><span lang="zh-Hant">也畫已經不新鮮的水平（虛線）</span></td></tr>
-      <tr><td><code>InpDrawPivots</code></td><td>true</td><td><span lang="zh-Hant">畫今天的 5 分擺動高低點</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ 策略参数</td></tr>
+      <tr><td><code>InpPivotN</code></td><td>2</td><td>5 分钟摆动点：左右各几根</td></tr>
+      <tr><td><code>InpEntryLevelDays</code></td><td>3</td><td>15 分钟入场水平：除今天外再往回几个交易日</td></tr>
+      <tr><td><code>InpStopLevelDays</code></td><td>4</td><td>1 小时止损水平：除今天外再往回几个交易日</td></tr>
+      <tr><td><code>InpRequireFresh</code></td><td>true</td><td>入场水平须“新鲜”（未被影线触及过；翻转后重新计算）</td></tr>
+      <tr><td><code>InpPristineOnly</code></td><td>false</td><td>严格新鲜：从未被触及、也从未翻转过</td></tr>
+      <tr><td><code>InpRequireChoch</code></td><td>false</td><td>须先出现结构转换（CHoCH）才挂单</td></tr>
+      <tr><td><code>InpFarthestLevel</code></td><td>false</td><td>有多条水平时选最远的（false＝选最接近 0.5 的）</td></tr>
+      <tr><td><code>InpWickPrice</code></td><td>false</td><td>水平价位用影线极值（false＝第二根 K 线的开盘价）</td></tr>
+      <tr><td><code>InpStopUse15m</code></td><td>false</td><td>止损改用 15 分钟水平（false＝1 小时水平）</td></tr>
+      <tr><td><code>InpStopMinATR</code></td><td>0.5</td><td>止损水平距入场水平至少几倍 ATR</td></tr>
+      <tr><td><code>InpStopMaxATR</code></td><td>4.0</td><td>止损水平距入场水平最多几倍 ATR</td></tr>
+      <tr><td><code>InpStopBufferATR</code></td><td>0.25</td><td>止损再多放几倍 ATR（1 小时 ATR14）</td></tr>
+      <tr><td><code>InpMinRR</code></td><td>1.0</td><td>最低盈亏比（止盈距离 ÷ 止损距离）</td></tr>
+      <tr><td><code>InpMaxTradesPerDay</code></td><td>1</td><td>一天最多成交几笔</td></tr>
+      <tr><td><code>InpLondonBlockMin</code></td><td>15</td><td>伦敦开盘前后几分钟不挂单、不成交</td></tr>
+      <tr><td><code>InpBreakevenLondon</code></td><td>true</td><td>伦敦开盘时，之前成交的单止损移到入场价</td></tr>
+      <tr><td><code>InpBreakevenNY</code></td><td>false</td><td>纽约开盘时也移到入场价</td></tr>
+      <tr><td><code>InpForceCloseMidnight</code></td><td>false</td><td>true＝台北时间（UTC+8）00:00 强制平仓；false＝台北时间（UTC+8）04:00</td></tr>
+      <tr><td><code>InpSkipUSHolidays</code></td><td>true</td><td>美国银行假日不交易</td></tr>
+      <tr><td><code>InpSkipFirstFriday</code></td><td>true</td><td>每月第一个周五（非农）不交易</td></tr>
+      <tr><td><code>InpSkipNFPWeek</code></td><td>false</td><td>每月第一周整周不交易</td></tr>
+      <tr class="grp"><td class="g" colspan="3">⑤ 绘图</td></tr>
+      <tr><td><code>InpDraw</code></td><td>true</td><td>在图表上画出水平与挂单</td></tr>
+      <tr><td><code>InpDrawLevelDays</code></td><td>0</td><td>画出几天前的 15 分钟水平（0＝只画今天形成的）</td></tr>
+      <tr><td><code>InpDrawUnfresh</code></td><td>false</td><td>也画出已不新鲜的水平（虚线）</td></tr>
+      <tr><td><code>InpDrawPivots</code></td><td>true</td><td>画出今天的 5 分钟摆动高低点</td></tr>
     </tbody></table></div>
     <details class="core"><summary>每个机器人都有的通用设置（手数、风险、时间）</summary><div class="table-scroll"><table class="data params" aria-label="每个机器人都有的通用设置（手数、风险、时间）"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② 风险</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手数（下方风险 % 为 0 时使用）</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每笔最多亏损净值的几 %（0 = 使用固定手数）</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手数上限</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>当天亏损达到净值的几 % 就停止开新单（0 = 不限）</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>点差超过几点就不入场（0 = 不限）</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>周五收盘前平仓（加密货币周末也有行情，可关闭）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 其他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自动处理夏令时（建议开启；关闭后使用下方的固定时差）</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定时差：平台时间比纽约快几小时（关闭自动处理时，或在策略测试器中使用）</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>经纪商切换夏令时的规则：0 自动判断、1 跟随美国（纽约 +7 型）、2 跟随欧洲、3 不切换</td></tr>
+      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td>识别码（同一账户运行多个策略时须各不相同）</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允许滑点（点）</td></tr>
     </tbody></table></div></details>
   </div>
 </section>
 
 <section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同分类的其他策略</h2><a href="../#library">返回策略库</a></div>
   <ul class="neighbors">
-    <li><a href="m3.html"><span class="code">M3</span><b>标普500尾盘动能</b><span class="tf">M1（止损用 M30 ATR）</span></a></li>
+    <li><a href="m3.html"><span class="code">M3</span><b>标普 500 尾盘动能</b><span class="tf">M1（止损用 M30 ATR）</span></a></li>
     <li><a href="x3.html"><span class="code">X3</span><b>斐波那契回调延续</b><span class="tf">H1／M15</span></a></li>
     <li><a href="e4.html"><span class="code">E4</span><b>均线交叉</b><span class="tf">H4</span></a></li>
   </ul></div></section>

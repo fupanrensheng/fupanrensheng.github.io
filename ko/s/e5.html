@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>RSI(2) 평균 회귀｜MT5 EA 전략 설명｜FuPan Life</title>
-<meta name="description" content="봉이 마감될 때마다 확인합니다. (MT5 EA, 수익 보장 없음)">
+<meta name="description" content="종가가 200 이동평균선 위이고 2기간 RSI가 5 아래로 떨어지면 다음 봉에 매수하고, 종가가 5 이동평균선 위로 올라서면 청산합니다. (MT5 EA, 수익 보장 없음)">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("ko","zh-Hant","en",{"zh-Hant":"../../s/e5.html","zh-Hans":"../../zh-hans/s/e5.html","en":"../../en/s/e5.html","ko":"e5.html","ja":"../../ja/s/e5.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/ko/s/e5.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/e5.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FuPan Life 復盤人生">
 <meta property="og:title" content="RSI(2) 평균 회귀｜MT5 EA 전략 설명｜FuPan Life">
-<meta property="og:description" content="봉이 마감될 때마다 확인합니다. (MT5 EA, 수익 보장 없음)">
+<meta property="og:description" content="종가가 200 이동평균선 위이고 2기간 RSI가 5 아래로 떨어지면 다음 봉에 매수하고, 종가가 5 이동평균선 위로 올라서면 청산합니다. (MT5 EA, 수익 보장 없음)">
 <meta property="og:url" content="https://fupanrensheng.github.io/ko/s/e5.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-ko.png">
@@ -73,8 +73,8 @@
     <div>
       <div class="sp-tags"><span class="code" title="코드">E5</span><a class="tag" href="../#library">반전과 평균 회귀</a></div>
       <h1 id="h-name">RSI(2) 평균 회귀</h1>
-      <p class="intro">봉이 마감될 때마다 확인합니다.</p>
-      <dl class="facts"><div><dt>시간 프레임</dt><dd>D1</dd></div><div><dt>갭이나 슬리피지로 실제 손실이 더 커질 수 있습니다</dt><dd>모든 주문에 손절가 포함</dd></div><div><dt>둘 다 라이선스 키가 필요합니다</dt><dd>데모·실계좌 모두 사용 가능</dd></div></dl>
+      <p class="intro">종가가 200 이동평균선 위이고 2기간 RSI가 5 아래로 떨어지면 다음 봉에 매수하고, 종가가 5 이동평균선 위로 올라서면 청산합니다.</p>
+      <dl class="facts"><div><dt>타임프레임</dt><dd>D1</dd></div><div><dt>갭이나 슬리피지로 실제 손실이 더 커질 수 있습니다</dt><dd>모든 주문에 손절가 포함</dd></div><div><dt>둘 다 라이선스 키가 필요합니다</dt><dd>데모·실계좌 모두 사용 가능</dd></div></dl>
       <p class="fits"><b>적합한 종목</b><span>금</span><span>나스닥 100</span><span>S&amp;P 500</span><span>독일 DAX</span><span>닛케이 225</span><span>비트코인</span><span>이더리움</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=WeQQTwn1Hl3XRIzwAaJZdw%3D%3D">이 전략 구독</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=4hZKqMxSakG9Erb2riSL6w%3D%3D">&#39;반전과 평균 회귀&#39; 카테고리 전체 구독</a></div>
       <ul class="buy-notes">
@@ -130,8 +130,8 @@
     <h2 id="h-how">이 전략은</h2>
     <div class="explain">
       <h3>작동 방식</h3><div class="body"><p>봉이 마감될 때마다 확인합니다. 종가가 200 이동평균선 위에 있고 2기간 RSI가 매우 낮게 떨어졌다면(기본은 5 미만), 큰 추세는 위쪽이지만 단기적으로 깊게 빠졌다는 뜻이므로 다음 봉 시가에 매수합니다. 매도는 거울상이며 기본은 꺼져 있습니다. 진입과 동시에 ATR 배수의 보호 손절을 겁니다. 종가가 5 이동평균선 위로 다시 올라서면 청산하고(RSI가 70 이상으로 회복되면 청산하도록 바꿀 수도 있음), 설정한 봉 수보다 오래 보유해도 청산합니다. 청산에 실패하면 자동으로 재시도합니다.</p></div>
-      <h3>적합한 대상</h3><div class="body"><p>장기 추세가 있는 종목용으로 설계되었습니다. 예를 들어 미국 지수(나스닥, S&amp;P), 금, 비트코인 같은 암호화폐 CFD. 기본은 일봉이며 시간대 제한이 없고, 주기를 4시간이나 1시간으로 바꿀 수 있습니다.</p></div>
-      <h3>거래 빈도</h3><div class="body"><p>일봉 기본값에서 한 달에 0~2건 정도(기준값을 10으로 바꾸거나 작은 주기로 바꾸면 더 많아집니다)</p></div>
+      <h3>적합한 대상</h3><div class="body"><p>장기 추세가 있는 종목용으로 설계되었습니다. 예를 들어 미국 지수(나스닥, S&amp;P), 금, 비트코인 같은 암호화폐 CFD. 기본은 일봉이며 시간대 제한이 없고, 타임프레임을 4시간이나 1시간으로 바꿀 수 있습니다.</p></div>
+      <h3>거래 빈도</h3><div class="body"><p>일봉 기본값에서 한 달에 0~2건 정도(기준값을 10으로 바꾸거나 작은 타임프레임으로 바꾸면 더 많아집니다)</p></div>
       <h3 id="risk-text">손실이 나는 경우</h3><div class="body"><p>깊게 빠진 뒤 더 빠질 수도 있어서 추세가 반전되거나 급락할 때는 손절까지 기다렸다가 청산하며 손절 거리도 비교적 넓습니다. 고정 익절이 없어 작은 이익이 여러 번 나고 가끔 비교적 큰 손실이 나는 경우가 많습니다. 기본이 일봉이라 신호가 많지 않아 몇 주 동안 거래가 없을 수 있습니다. 계속 하락하거나 오랫동안 횡보하는 종목에서는 장기 이동평균선 필터 때문에 오랫동안 진입하지 않거나, 진입한 뒤 반복해서 손절될 수 있습니다. 밤을 넘기는 포지션에는 오버나이트 이자가 붙고 암호화폐는 주말에도 움직입니다. 일봉이 시작되는 순간에는 스프레드가 넓은 경우가 많아 진입·청산 가격이 불리할 수 있습니다.</p></div>
       <h3>파일</h3><div class="body"><p><code>TM_S_E5_RSI2.ex5</code></p></div>
     </div>
@@ -150,31 +150,31 @@
     <div class="h2-row"><h2 id="h-params">조정할 수 있는 설정</h2><a href="../guide.html">설치 안내서</a></div>
     <p class="lead">차트에 적용한 뒤 &quot;입력&quot; 탭에서 이 설정을 바꿀 수 있습니다. 바꾸지 않으면 기본값이 쓰입니다. MT5의 &#39;입력&#39; 탭에는 설정 설명이 중국어(번체)로 표시됩니다. 아래 표는 그 번역입니다.</p>
     <div class="table-scroll"><table class="data params" aria-label="조정할 수 있는 설정"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">설정 이름</th><th scope="col">기본값</th><th scope="col">설명</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpTF</code></td><td>PERIOD_D1</td><td><span lang="zh-Hant">訊號週期</span></td></tr>
-      <tr><td><code>InpTrendMA</code></td><td>200</td><td><span lang="zh-Hant">長期趨勢均線（SMA）</span></td></tr>
-      <tr><td><code>InpEntryRsi</code></td><td>5</td><td><span lang="zh-Hant">進場門檻：RSI(2) 低於此值做多（空單用 100 減此值）</span></td></tr>
-      <tr><td><code>InpExitMode</code></td><td>E5_EXIT_MA</td><td><span lang="zh-Hant">出場方式</span></td></tr>
-      <tr><td><code>InpExitMA</code></td><td>5</td><td><span lang="zh-Hant">出場短均線（SMA）</span></td></tr>
-      <tr><td><code>InpExitRsi</code></td><td>70</td><td><span lang="zh-Hant">RSI 出場門檻（做多高於此值出場；空單用 100 減此值）</span></td></tr>
-      <tr><td><code>InpMaxBars</code></td><td>10</td><td><span lang="zh-Hant">最長持有幾根（0 = 不限）</span></td></tr>
-      <tr><td><code>InpSlAtr</code></td><td>3.0</td><td><span lang="zh-Hant">停損 = ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpAllowShort</code></td><td>false</td><td><span lang="zh-Hant">也做空（長期均線下方、RSI(2) 極高時）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ 전략 설정</td></tr>
+      <tr><td><code>InpTF</code></td><td>PERIOD_D1</td><td>신호 시간 프레임</td></tr>
+      <tr><td><code>InpTrendMA</code></td><td>200</td><td>장기 추세 이동평균선 (SMA)</td></tr>
+      <tr><td><code>InpEntryRsi</code></td><td>5</td><td>진입 기준: RSI(2)가 이 값보다 낮으면 매수 (매도는 100에서 이 값을 뺀 값)</td></tr>
+      <tr><td><code>InpExitMode</code></td><td>E5_EXIT_MA</td><td>청산 방식</td></tr>
+      <tr><td><code>InpExitMA</code></td><td>5</td><td>청산용 단기 이동평균선 (SMA)</td></tr>
+      <tr><td><code>InpExitRsi</code></td><td>70</td><td>RSI 청산 기준 (매수는 이 값보다 높으면 청산; 매도는 100에서 이 값을 뺀 값)</td></tr>
+      <tr><td><code>InpMaxBars</code></td><td>10</td><td>최대 보유 봉 수 (0 = 제한 없음)</td></tr>
+      <tr><td><code>InpSlAtr</code></td><td>3.0</td><td>손절 = ATR(14)의 몇 배</td></tr>
+      <tr><td><code>InpAllowShort</code></td><td>false</td><td>매도도 거래 (장기 이동평균선 아래에서 RSI(2)가 극단적으로 높을 때)</td></tr>
     </tbody></table></div>
     <details class="core"><summary>모든 로봇에 있는 공통 설정(랏 수, 리스크, 시간)</summary><div class="table-scroll"><table class="data params" aria-label="모든 로봇에 있는 공통 설정(랏 수, 리스크, 시간)"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">설정 이름</th><th scope="col">기본값</th><th scope="col">설명</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>자동 (로봇마다 다름)</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② 리스크</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>고정 랏 수 (아래 리스크 %가 0일 때 사용)</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>거래당 최대 손실 = 순자산의 몇 % (0 = 고정 랏 수 사용)</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>최대 랏 수</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>당일 손실이 순자산의 몇 %에 도달하면 신규 주문 중지 (0 = 제한 없음)</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>스프레드가 몇 포인트를 넘으면 진입 안 함 (0 = 제한 없음)</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>금요일 장 마감 전 청산 (주말에도 거래되는 암호화폐는 꺼도 됨)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 기타</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>서머타임 자동 처리 (켜 두기 권장; 끄면 아래 고정 시차 사용)</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>고정 시차: 플랫폼 시간이 뉴욕보다 몇 시간 빠른지 (자동 처리를 껐을 때나 전략 테스터에서 사용)</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>브로커 서머타임 규칙: 0 자동 판단, 1 미국 기준 (뉴욕 +7 형), 2 유럽 기준, 3 변경 없음</td></tr>
+      <tr><td><code>InpMagic</code></td><td>자동 (로봇마다 다름)</td><td>매직 넘버 (한 계좌에서 여러 전략을 쓰면 서로 다르게 설정)</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>허용 슬리피지 (포인트)</td></tr>
     </tbody></table></div></details>
   </div>
 </section>

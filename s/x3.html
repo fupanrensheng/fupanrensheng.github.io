@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>斐波那契回調延續｜MT5 EA 策略說明｜復盤人生</title>
-<meta name="description" content="在 1 小時圖上找一個已經確認的擺動高點（左右各 3 根 K），它也必須是前 20 根 K 的新高。（MT5 EA，不保證獲利）">
+<meta name="description" content="1 小時圖確認一段急漲（急跌）後，在斐波那契 50% 回調位掛限價單順勢進場。（MT5 EA，不保證獲利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"x3.html","zh-Hans":"../zh-hans/s/x3.html","en":"../en/s/x3.html","ko":"../ko/s/x3.html","ja":"../ja/s/x3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/s/x3.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/x3.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="復盤人生">
 <meta property="og:title" content="斐波那契回調延續｜MT5 EA 策略說明｜復盤人生">
-<meta property="og:description" content="在 1 小時圖上找一個已經確認的擺動高點（左右各 3 根 K），它也必須是前 20 根 K 的新高。（MT5 EA，不保證獲利）">
+<meta property="og:description" content="1 小時圖確認一段急漲（急跌）後，在斐波那契 50% 回調位掛限價單順勢進場。（MT5 EA，不保證獲利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/s/x3.html">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
@@ -73,8 +73,8 @@
     <div>
       <div class="sp-tags"><span class="code" title="代號">X3</span><a class="tag" href="../#library">趨勢跟隨</a><span class="st untested">尚未回測</span></div>
       <h1 id="h-name">斐波那契回調延續</h1>
-      <p class="intro">在 1 小時圖上找一個已經確認的擺動高點（左右各 3 根 K），它也必須是前 20 根 K 的新高。</p>
-      <dl class="facts"><div><dt>時框</dt><dd>H1／M15</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
+      <p class="intro">1 小時圖確認一段急漲（急跌）後，在斐波那契 50% 回調位掛限價單順勢進場。</p>
+      <dl class="facts"><div><dt>週期</dt><dd>H1／M15</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
       <p class="fits"><b>適合的商品</b><span>黃金</span><span>白銀</span><span>那斯達克</span><span>標普</span><span>德國 DAX</span><span>日經</span><span>歐元</span><span>英鎊</span><span>日圓</span><span>原油</span><span>比特幣</span><span>以太幣</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=CLc9l7Mct9hSFMqwwaJfGg%3D%3D">訂閱這一種</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D">訂閱整個「趨勢跟隨」分類</a></div>
       <ul class="buy-notes">
@@ -129,11 +129,11 @@
 <p>趨勢過濾：1 小時 EMA50 在 EMA200 之上才做多，之下才做空，可以關掉。空單完全相反。如果多空同時成立，取比較新的那段；兩段同時確認就不做。</p>
 <p>其他保護：</p>
 <ul><li>只用已收盤的 K。每根 15 分 K 只處理一次，資料還沒準備好會在同一根 K 重試。</li><li>一次只有一筆。有持倉時會取消所有掛單。</li><li>同一段急走只做一次，用券商的下單紀錄（從擺動點確認那一刻算起）檢查，EA 重開也不會重複下單。</li><li>停損小於目前點差 3 倍就跳過。可以另外設最低風報比，預設不檢查。</li></ul>
-<p>因為一次只持有一筆，原規則裡「成交後再加碼」沒有做。</p></div>
+<p>因為一次只持有一筆，這個方法常見的「成交後再加碼」沒有做。</p></div>
       <h3>適合</h3><div class="body"><p>有明顯趨勢、常走出急漲急跌再回調的商品，例如黃金、指數、主要外匯。適合想等回調、不想追價的人。</p></div>
       <h3>交易頻率</h3><div class="body"><p>低：需要夠大的急走、新高、趨勢過濾三個條件同時成立，同一段急走只做一次。估計每個商品每週 0～幾筆，尚未回測確認。</p></div>
       <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>還沒做過任何回測，效果未知。</p>
-<ol><li>這是逆勢接回調的掛單：在 50% 進場、停損在 78.6% 外，大約要承受 0.29 倍急走長度加上 0.2 倍 ATR。目標設在高點時，風報比大約 1.5:1 不到一點。嚴格版進場價比較高，風報比會更差，甚至可能接近 1:1。</li><li>掛單版和嚴格版的成交筆數與結果會差很多，兩個都要測。</li><li>起點用的是「高點之前最近的擺動低點」。急漲途中如果出現小的擺動低點，這段會被算短，可能達不到 3 倍 ATR 而被跳過。</li><li>如果券商不接受指定掛單到期，會改成不到期，由 EA 自己取消。這時從下單時間算滿 24 根才取消，比原規則稍晚。</li><li>掛單版「先創新高就取消」是從掛單價和停利反推高點。如果掛單還在的時候改了「進場回調位置」「停利目標」或「延伸比例」，判斷會不準。</li><li>最大點差是共用核心的參數，預設 0，也就是不限點差。這支只另外擋掉停損小於 3 倍點差的單。</li><li>回調中途如果創新高，就會改用新的擺動高點，但要等右邊 3 根 1 小時 K 收盤確認，所以會比較晚出現新訊號。</li></ol></div>
+<ol><li>這是逆勢接回調的掛單：在 50% 進場、停損在 78.6% 外，大約要承受 0.29 倍急走長度加上 0.2 倍 ATR。目標設在高點時，風報比大約 1.5:1 不到一點。嚴格版進場價比較高，風報比會更差，甚至可能接近 1:1。</li><li>掛單版和嚴格版的成交筆數與結果會差很多，請兩種都先在模擬帳戶試過。</li><li>起點用的是「高點之前最近的擺動低點」。急漲途中如果出現小的擺動低點，這段會被算短，可能達不到 3 倍 ATR 而被跳過。</li><li>如果券商不接受指定掛單到期，會改成不到期，由 EA 自己取消。這時從下單時間算滿 24 根才取消，比一般情況（擺動點確認後 24 根）稍晚。</li><li>掛單版「先創新高就取消」是從掛單價和停利反推高點。如果掛單還在的時候改了「進場回調位置」「停利目標」或「延伸比例」，判斷會不準。</li><li>最大點差是共同設定裡的參數，預設 0，也就是不限點差。這支只另外擋掉停損小於 3 倍點差的單。</li><li>回調中途如果創新高，就會改用新的擺動高點，但要等右邊 3 根 1 小時 K 收盤確認，所以會比較晚出現新訊號。</li></ol></div>
       <h3>檔案</h3><div class="body"><p><code>TM_S_X3_FibPullback.ex5</code></p></div>
     </div>
   </div>
@@ -189,8 +189,8 @@
 <section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同分類的其他策略</h2><a href="../#library">回策略庫</a></div>
   <ul class="neighbors">
     <li><a href="y4.html"><span class="code">Y4</span><b>15 分支撐壓力回調掛單</b><span class="tf">M15／M5／H1</span></a></li>
-    <li><a href="x2.html"><span class="code">X2</span><b>趨勢回調均線＋K線確認</b><span class="tf">M15</span></a></li>
-    <li><a href="m3.html"><span class="code">M3</span><b>標普500尾盤動能</b><span class="tf">M1（停損用 M30 ATR）</span></a></li>
+    <li><a href="x2.html"><span class="code">X2</span><b>趨勢回調均線＋K 線確認</b><span class="tf">M15</span></a></li>
+    <li><a href="m3.html"><span class="code">M3</span><b>標普 500 尾盤動能</b><span class="tf">M1（停損用 M30 ATR）</span></a></li>
   </ul></div></section>
 
 <section class="band mist" aria-labelledby="h-close">

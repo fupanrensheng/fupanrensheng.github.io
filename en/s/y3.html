@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>Index Liquidity Sweep Reversal – MT5 EA | FuPan Life</title>
-<meta name="description" content="It only looks for entries in the first half hour after the New York open, at most 1 trade a day, and anything still open at noon is closed. MT5 EA. No profit guarantee.">
+<meta name="description" content="In the first 30 minutes after the New York open, after a sweep into an untouched gap, enters when a candle closes back through an opposing gap. MT5 EA. No profit guarantee.">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../../s/y3.html","zh-Hans":"../../zh-hans/s/y3.html","en":"y3.html","ko":"../../ko/s/y3.html","ja":"../../ja/s/y3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/en/s/y3.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/y3.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FuPan Life 復盤人生">
 <meta property="og:title" content="Index Liquidity Sweep Reversal – MT5 EA | FuPan Life">
-<meta property="og:description" content="It only looks for entries in the first half hour after the New York open, at most 1 trade a day, and anything still open at noon is closed. MT5 EA. No profit guarantee.">
+<meta property="og:description" content="In the first 30 minutes after the New York open, after a sweep into an untouched gap, enters when a candle closes back through an opposing gap. MT5 EA. No profit guarantee.">
 <meta property="og:url" content="https://fupanrensheng.github.io/en/s/y3.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-en.png">
@@ -73,9 +73,9 @@
     <div>
       <div class="sp-tags"><span class="code" title="Code">Y3</span><a class="tag" href="../#library">SMC Liquidity</a><span class="st untested">Not backtested yet</span></div>
       <h1 id="h-name">Index Liquidity Sweep Reversal</h1>
-      <p class="intro">It only looks for entries in the first half hour after the New York open, at most 1 trade a day, and anything still open at noon is closed.</p>
+      <p class="intro">In the first 30 minutes after the New York open, after a sweep into an untouched gap, enters when a candle closes back through an opposing gap.</p>
       <dl class="facts"><div><dt>Timeframe</dt><dd>M1</dd></div><div><dt>Gaps and slippage can make the actual loss larger</dt><dd>Every order is sent with a stop-loss price</dd></div><div><dt>Both need a license key</dt><dd>Works on demo and live accounts</dd></div></dl>
-      <p class="fits"><b>Suitable markets</b><span>Nasdaq 100</span><span>S&amp;P 500</span></p>
+      <p class="fits"><b>Suitable instruments</b><span>Nasdaq 100</span><span>S&amp;P 500</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=dzNpbqNTFeS3wwlox-a0Ag%3D%3D">Subscribe to this one</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D">Subscribe to the whole SMC Liquidity category</a></div>
       <ul class="buy-notes">
         <li>Opens the Gumroad checkout with &quot;指數流動性掃單反轉 [Y3]&quot; already selected. Single strategy: US$49/month.</li>
@@ -121,10 +121,10 @@
     <h2 id="h-how">What it is</h2>
     <div class="explain">
       <h3>How it works</h3><div class="body"><p>It only looks for entries in the first half hour after the New York open, at most 1 trade a day, and anything still open at noon is closed. It processes once at the close of each 1-minute candle.</p>
-<ol><li>Direction: it looks at the most recent gap events on the 1-hour and 4-hour charts. A new bullish gap means it only buys, a new bearish gap means it only sells; if a gap is closed through, the direction flips. On days with no direction it does not trade.</li><li>Sweep leg: after the open, price often rushes the other way first and takes out the stops on one side. In the recent 1-minute candles the EA looks for a &#39;first to the high, then down to the low&#39; leg (the opposite for sells), and the low must come after the New York open.</li><li>Key level: this low must touch a 5-minute, 15-minute, 1-hour or 4-hour gap that has not been closed through yet. If it does not touch one, it does not trade.</li><li>Reversal confirmation: inside this drop, it looks for an opposite gap from the 5-minute chart down to the 1-minute chart, and uses the highest time frame that has one. When a candle of that time frame closes back on the other side of the gap for the first time, it enters at market on the next candle&#39;s open.</li><li>The stop-loss goes beyond the body of the candle at the low (can be changed to beyond the wick); if the stop is too small or too large it skips the trade. The take-profit by default is as far as the stop, and can be changed to look at nearby untouched gaps or previous highs and lows.</li><li>The chart draws the key level, sweep leg, reversal gap, and the entry, stop-loss and take-profit lines. Every trade has a stop-loss.</li></ol></div>
+<ol><li>Direction: it looks at the most recent gap events on the 1-hour and 4-hour charts. A new bullish gap means it only buys, a new bearish gap means it only sells; if a gap is closed through, the direction flips. On days with no direction it does not trade.</li><li>Sweep leg: after the open, price often rushes the other way first and takes out the stops on one side. In the recent 1-minute candles the EA looks for a &#39;first to the high, then down to the low&#39; leg (the opposite for sells), and the low must come after the New York open.</li><li>Key level: this low must touch a 5-minute, 15-minute, 1-hour or 4-hour gap that has not been closed through yet. If it does not touch one, it does not trade.</li><li>Reversal confirmation: inside this drop, it looks for an opposite gap from the 5-minute chart down to the 1-minute chart, and uses the highest timeframe that has one. When a candle of that timeframe closes back on the other side of the gap for the first time, it enters at market on the next candle&#39;s open.</li><li>The stop-loss goes beyond the body of the candle at the low (can be changed to beyond the wick); if the stop is too small or too large it skips the trade. The take-profit by default is as far as the stop, and can be changed to look at nearby untouched gaps or previous highs and lows.</li><li>The chart draws the key level, sweep leg, reversal gap, and the entry, stop-loss and take-profit lines. Every trade has a stop-loss.</li></ol></div>
       <h3>Suits</h3><div class="body"><p>US index CFDs such as the Nasdaq NAS100 and the S&amp;P US500; suits accounts with small spreads and big moves at the New York open. The time difference between your platform and New York must be set first in the shared settings.</p></div>
       <h3>Trade frequency</h3><div class="body"><p>At most 1 trade a day, entering only within half an hour after the New York open; on days with no clear direction, no key-level touch or no reversal confirmation it does not trade, so many days have no trade.</p></div>
-      <h3 id="risk-text">When it loses</h3><div class="body"><ol><li>This is an approximation built into code from a public description, and there is no complete backtest record to refer to. The original method has many &#39;pick by eye&#39; parts, such as whether the structure is clean, whether it is a vertical flush, and whether there are small lows next to the stop that are easy to sweep. These cannot be written into code, so the EA takes many trades that an experienced person would skip.</li><li>The direction only looks at the latest higher-time-frame gap event, so on choppy days with back-and-forth moves the direction keeps flipping and it easily trades the wrong side.</li><li>The take-profit by default is about as far as the stop, so wins and losses are close to one to one; if the win rate is not high enough it slowly loses. Spread and commission take a large share on such short stops, and a high-cost broker will find it hard to break even.</li><li>The stop-loss is placed on the 1-minute candle. At the open, slippage and a suddenly wider spread can make the real loss bigger than expected. Economic data is often released around the New York open, and on those days price jumps around.</li><li>CFD quotes, times and spreads are not exactly the same as futures, and the same day can give different signals at different brokers. If your broker does not switch with US daylight saving, the time is off by one hour for a few weeks a year.</li><li>It trades only once a day, with no break-even and no partial exit, so during a losing streak all you can do is wait. Please use a demo account first to check that you can handle it.</li></ol></div>
+      <h3 id="risk-text">When it loses</h3><div class="body"><ol><li>This is an approximation built into code from a public description, and there is no complete backtest record to refer to. The original method has many &#39;pick by eye&#39; parts, such as whether the structure is clean, whether it is a vertical flush, and whether there are small lows next to the stop that are easy to sweep. These cannot be written into code, so the EA takes many trades that an experienced person would skip.</li><li>The direction only looks at the latest higher-timeframe gap event, so on choppy days with back-and-forth moves the direction keeps flipping and it easily trades the wrong side.</li><li>The take-profit by default is about as far as the stop, so wins and losses are close to one to one; if the win rate is not high enough it slowly loses. Spread and commission take a large share on such short stops, and a high-cost broker will find it hard to break even.</li><li>The stop-loss is placed on the 1-minute candle. At the open, slippage and a suddenly wider spread can make the real loss bigger than expected. Economic data is often released around the New York open, and on those days price jumps around.</li><li>CFD quotes, times and spreads are not exactly the same as futures, and the same day can give different signals at different brokers. If your broker does not switch with US daylight saving, the time is off by one hour for a few weeks a year.</li><li>It trades only once a day, with no break-even and no partial exit, so during a losing streak all you can do is wait. Please use a demo account first to check that you can handle it.</li></ol></div>
       <h3>File</h3><div class="body"><p><code>TM_S_Y3_IndexSweepReversal.ex5</code></p></div>
     </div>
   </div>
@@ -142,48 +142,48 @@
     <div class="h2-row"><h2 id="h-params">Adjustable parameters</h2><a href="../guide.html">Setup guide</a></div>
     <p class="lead">After attaching it to a chart, you can change these on the Inputs tab. If you change nothing, the defaults apply. In MT5&#39;s Inputs tab these settings are described in Traditional Chinese; the table below translates them.</p>
     <div class="table-scroll"><table class="data params" aria-label="Adjustable parameters"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 時段</td></tr>
-      <tr><td><code>InpWinStart</code></td><td>930</td><td><span lang="zh-Hant">紐約幾點開始（HHMM）；掃單腿最低點也要在這之後</span></td></tr>
-      <tr><td><code>InpWinEnd</code></td><td>1000</td><td><span lang="zh-Hant">紐約幾點後不再進場（HHMM）</span></td></tr>
-      <tr><td><code>InpCloseHHMM</code></td><td>1200</td><td><span lang="zh-Hant">紐約幾點全部平倉（HHMM；0 = 不平）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑤ 方向與關鍵位</td></tr>
-      <tr><td><code>InpUseBias</code></td><td>true</td><td><span lang="zh-Hant">用 1 小時／4 小時缺口定方向</span></td></tr>
-      <tr><td><code>InpBiasLookH1</code></td><td>100</td><td><span lang="zh-Hant">定方向：1 小時看幾根</span></td></tr>
-      <tr><td><code>InpBiasLookH4</code></td><td>60</td><td><span lang="zh-Hant">定方向：4 小時看幾根</span></td></tr>
-      <tr><td><code>InpKeyM5</code></td><td>true</td><td><span lang="zh-Hant">關鍵位：5 分缺口</span></td></tr>
-      <tr><td><code>InpKeyM15</code></td><td>true</td><td><span lang="zh-Hant">關鍵位：15 分缺口</span></td></tr>
-      <tr><td><code>InpKeyH1</code></td><td>true</td><td><span lang="zh-Hant">關鍵位：1 小時缺口</span></td></tr>
-      <tr><td><code>InpKeyH4</code></td><td>true</td><td><span lang="zh-Hant">關鍵位：4 小時缺口</span></td></tr>
-      <tr><td><code>InpKeyLook</code></td><td>100</td><td><span lang="zh-Hant">關鍵位：每個週期看幾根</span></td></tr>
-      <tr><td><code>InpKeyMinGap</code></td><td>0.1</td><td><span lang="zh-Hant">關鍵位缺口至少是該週期 ATR(14) 的幾倍</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑥ 進場</td></tr>
-      <tr><td><code>InpLegLook</code></td><td>60</td><td><span lang="zh-Hant">找掃單腿：往回看幾根 1 分鐘 K</span></td></tr>
-      <tr><td><code>InpDispBody</code></td><td>0.0</td><td><span lang="zh-Hant">反轉 K 實體至少佔整根的幾成（0 = 不限）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑦ 停損停利</td></tr>
-      <tr><td><code>InpSlMode</code></td><td>Y3_SL_BODY</td><td><span lang="zh-Hant">停損放哪裡</span></td></tr>
-      <tr><td><code>InpMinStopAtr</code></td><td>0.25</td><td><span lang="zh-Hant">停損至少是 5 分 ATR(14) 的幾倍，不到就不做</span></td></tr>
-      <tr><td><code>InpMaxStopAtr</code></td><td>3.0</td><td><span lang="zh-Hant">停損最多是 5 分 ATR(14) 的幾倍，超過就不做</span></td></tr>
-      <tr><td><code>InpTpMode</code></td><td>Y3_TP_FIXED</td><td><span lang="zh-Hant">停利方式</span></td></tr>
-      <tr><td><code>InpTpR</code></td><td>1.0</td><td><span lang="zh-Hant">固定停利：幾倍停損</span></td></tr>
-      <tr><td><code>InpLiqMinR</code></td><td>1.0</td><td><span lang="zh-Hant">流動性停利：至少幾倍停損</span></td></tr>
-      <tr><td><code>InpLiqMaxR</code></td><td>3.0</td><td><span lang="zh-Hant">流動性停利：最多幾倍停損（沒有目標時也用這個）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑧ 畫圖</td></tr>
-      <tr><td><code>InpDraw</code></td><td>true</td><td><span lang="zh-Hant">在圖上畫出關鍵位、掃單腿、反轉缺口、停損停利</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ Trading window</td></tr>
+      <tr><td><code>InpWinStart</code></td><td>930</td><td>Start time, New York (HHMM); the low of the sweep leg must also come after this</td></tr>
+      <tr><td><code>InpWinEnd</code></td><td>1000</td><td>No entries after this time, New York (HHMM)</td></tr>
+      <tr><td><code>InpCloseHHMM</code></td><td>1200</td><td>Time to close everything, New York (HHMM; 0 = don&#39;t close)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">⑤ Direction and key levels</td></tr>
+      <tr><td><code>InpUseBias</code></td><td>true</td><td>Use 1-hour / 4-hour gaps to set the direction</td></tr>
+      <tr><td><code>InpBiasLookH1</code></td><td>100</td><td>Direction: number of 1-hour bars to look at</td></tr>
+      <tr><td><code>InpBiasLookH4</code></td><td>60</td><td>Direction: number of 4-hour bars to look at</td></tr>
+      <tr><td><code>InpKeyM5</code></td><td>true</td><td>Key levels: 5-min gaps</td></tr>
+      <tr><td><code>InpKeyM15</code></td><td>true</td><td>Key levels: 15-min gaps</td></tr>
+      <tr><td><code>InpKeyH1</code></td><td>true</td><td>Key levels: 1-hour gaps</td></tr>
+      <tr><td><code>InpKeyH4</code></td><td>true</td><td>Key levels: 4-hour gaps</td></tr>
+      <tr><td><code>InpKeyLook</code></td><td>100</td><td>Key levels: bars to look at per timeframe</td></tr>
+      <tr><td><code>InpKeyMinGap</code></td><td>0.1</td><td>Key level gaps must be at least this multiple of that timeframe&#39;s ATR(14)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">⑥ Entry</td></tr>
+      <tr><td><code>InpLegLook</code></td><td>60</td><td>Sweep leg search: number of 1-minute bars to look back</td></tr>
+      <tr><td><code>InpDispBody</code></td><td>0.0</td><td>Reversal bar body must be at least this fraction of the whole bar (0 = no limit)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">⑦ Stop loss and take profit</td></tr>
+      <tr><td><code>InpSlMode</code></td><td>Y3_SL_BODY</td><td>Where to place the stop loss</td></tr>
+      <tr><td><code>InpMinStopAtr</code></td><td>0.25</td><td>Stop loss must be at least this multiple of the 5-min ATR(14), otherwise no trade</td></tr>
+      <tr><td><code>InpMaxStopAtr</code></td><td>3.0</td><td>Stop loss must be at most this multiple of the 5-min ATR(14), otherwise no trade</td></tr>
+      <tr><td><code>InpTpMode</code></td><td>Y3_TP_FIXED</td><td>Take profit method</td></tr>
+      <tr><td><code>InpTpR</code></td><td>1.0</td><td>Fixed take profit: multiple of the stop loss</td></tr>
+      <tr><td><code>InpLiqMinR</code></td><td>1.0</td><td>Liquidity take profit: at least this multiple of the stop loss</td></tr>
+      <tr><td><code>InpLiqMaxR</code></td><td>3.0</td><td>Liquidity take profit: at most this multiple of the stop loss (also used when there is no target)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">⑧ Chart drawing</td></tr>
+      <tr><td><code>InpDraw</code></td><td>true</td><td>Draw key levels, the sweep leg, the reversal gap and the stop loss / take profit on the chart</td></tr>
     </tbody></table></div>
     <details class="core"><summary>Common settings every robot has (lot size, risk, time)</summary><div class="table-scroll"><table class="data params" aria-label="Common settings every robot has (lot size, risk, time)"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>Automatic (different for each robot)</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② Risk</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>Fixed lot size (used when the risk % below is 0)</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>Max loss per trade, % of equity (0 = use the fixed lot size)</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>Maximum lot size</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>Stop opening new trades for the day once the day&#39;s loss reaches this % of equity (0 = no limit)</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>No entry if the spread is above this many points (0 = no limit)</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>Close positions before the Friday close (crypto trades at weekends, so you can turn this off)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ Other</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>Handle daylight saving time automatically (recommended on; when off, the fixed offset below is used)</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>Fixed offset: how many hours the platform time is ahead of New York (used when auto is off, or in the Strategy Tester)</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>Broker&#39;s daylight saving rule: 0 = detect automatically, 1 = follows the US (New York +7 type), 2 = follows Europe, 3 = no change</td></tr>
+      <tr><td><code>InpMagic</code></td><td>Automatic (different for each robot)</td><td>Magic number (must be different for each strategy on the same account)</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>Allowed slippage (points)</td></tr>
     </tbody></table></div></details>
   </div>
 </section>

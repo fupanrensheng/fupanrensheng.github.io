@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>五个模块（黄金）｜MT5 EA 策略说明｜复盘人生</title>
-<meta name="description" content="五套短线规则同时跑（突破、趋势、回调），每笔带止损止盈。（MT5 EA，不保证盈利）">
+<meta name="description" content="突破、趋势、回调等五套短线规则同时运行，单很多，每笔都带止损止盈。（MT5 EA，不保证盈利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/g3.html","zh-Hans":"g3.html","en":"../../en/s/g3.html","ko":"../../ko/s/g3.html","ja":"../../ja/s/g3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/zh-hans/s/g3.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/g3.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="复盘人生">
 <meta property="og:title" content="五个模块（黄金）｜MT5 EA 策略说明｜复盘人生">
-<meta property="og:description" content="五套短线规则同时跑（突破、趋势、回调），每笔带止损止盈。（MT5 EA，不保证盈利）">
+<meta property="og:description" content="突破、趋势、回调等五套短线规则同时运行，单很多，每笔都带止损止盈。（MT5 EA，不保证盈利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/zh-hans/s/g3.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hans.png">
@@ -73,7 +73,7 @@
     <div>
       <div class="sp-tags"><span class="code" title="代号">G3</span><a class="tag" href="../#library">黄金精选</a><span class="st checking">回测数字核对中</span></div>
       <h1 id="h-name">五个模块（黄金）</h1>
-      <p class="intro">五套短线规则同时跑（突破、趋势、回调），每笔带止损止盈。</p>
+      <p class="intro">突破、趋势、回调等五套短线规则同时运行，单很多，每笔都带止损止盈。</p>
       <dl class="facts"><div><dt>周期</dt><dd>M1～M15</dd></div><div><dt>跳空或滑点时，实际亏损可能超过止损</dt><dd>每笔下单都附止损价</dd></div><div><dt>都需要授权码</dt><dd>模拟、真实账户都能用</dd></div></dl>
       <p class="fits"><b>适合的品种</b><span>黄金</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=8houyfvop4Jn7vtnrOoudA%3D%3D">订阅这一种</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=T9cFir4HZT8jfZikiOkgaA%3D%3D">订阅整个“黄金精选”分类</a></div>
@@ -123,7 +123,7 @@
       <h3>怎么做</h3><div class="body"><p>五套短线规则同时跑（突破、趋势、回调），每笔带止损止盈。</p></div>
       <h3>适合</h3><div class="body"><p>黄金 XAUUSD。</p></div>
       <h3>交易频率</h3><div class="body"><p>单很多，一天好几笔。</p></div>
-      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><p>单多、回撤可能很大；券商成本高会吃掉优势。</p></div>
+      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><p>单多、回撤可能很大；券商的点差和手续费高时，结果会明显变差。</p></div>
       <h3>文件</h3><div class="body"><p><code>TM_FiveModules.ex5</code></p></div>
     </div>
   </div>
@@ -141,69 +141,69 @@
     <div class="h2-row"><h2 id="h-params">可以调整的设置</h2><a href="../guide.html">安装手册</a></div>
     <p class="lead">挂上图表后，在“输入”标签页可以修改这些设置，不改就用默认值。 MT5“输入”页里的设置说明是繁体中文；下表是简体中文翻译。</p>
     <div class="table-scroll"><table class="data params" aria-label="可以调整的设置"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">① 口數</td></tr>
-      <tr><td><code>InpFixedLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定口數（下面的風險 % 設 0 時用這個）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠帳戶淨值幾 %（0 = 用固定口數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>0.50</td><td><span lang="zh-Hant">口數上限（手）</span></td></tr>
-      <tr><td><code>InpRiskUSD</code></td><td>0.0</td><td><span lang="zh-Hant">每筆停損最多賠幾美元（&gt; 0 就用這個算口數，優先於上面兩項；最小口數也超過就跳過）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 模組開關與停損停利（進場價的 %）</td></tr>
-      <tr><td><code>InpA_On</code></td><td>false</td><td><span lang="zh-Hant">A 突破前一日高低點（全天）</span></td></tr>
-      <tr><td><code>InpA_SL</code></td><td>0.10</td><td><span lang="zh-Hant">A 停損 %</span></td></tr>
-      <tr><td><code>InpA_TP</code></td><td>0.50</td><td><span lang="zh-Hant">A 停利 %（回測用過 0.5 和 1.0）</span></td></tr>
-      <tr><td><code>InpB_On</code></td><td>false</td><td><span lang="zh-Hant">B 1 小時收盤創 20 根新高／新低（全天）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpB_SL</code></td><td>0.10</td><td><span lang="zh-Hant">B 停損 %</span></td></tr>
-      <tr><td><code>InpB_TP</code></td><td>1.00</td><td><span lang="zh-Hant">B 停利 %</span></td></tr>
-      <tr><td><code>InpC_On</code></td><td>false</td><td><span lang="zh-Hant">C 15 分 RSI 穿 70／30、順 1 小時（全天）</span></td></tr>
-      <tr><td><code>InpC_SL</code></td><td>0.10</td><td><span lang="zh-Hant">C 停損 %</span></td></tr>
-      <tr><td><code>InpC_TP</code></td><td>1.00</td><td><span lang="zh-Hant">C 停利 %</span></td></tr>
-      <tr><td><code>InpD_On</code></td><td>false</td><td><span lang="zh-Hant">D 15 分 MACD、順 1 小時（台北 21–02）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpD_SL</code></td><td>0.10</td><td><span lang="zh-Hant">D 停損 %</span></td></tr>
-      <tr><td><code>InpD_TP</code></td><td>0.50</td><td><span lang="zh-Hant">D 停利 %</span></td></tr>
-      <tr><td><code>InpE_On</code></td><td>false</td><td><span lang="zh-Hant">E 5 分 MACD、順 1 小時（台北 21–02）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpE_SL</code></td><td>0.20</td><td><span lang="zh-Hant">E 停損 %</span></td></tr>
-      <tr><td><code>InpE_TP</code></td><td>0.40</td><td><span lang="zh-Hant">E 停利 %</span></td></tr>
-      <tr><td><code>InpF_On</code></td><td>false</td><td><span lang="zh-Hant">F 5 分 RSI 回檔、順 1 小時（台北 21–02）</span></td></tr>
-      <tr><td><code>InpF_SL</code></td><td>0.10</td><td><span lang="zh-Hant">F 停損 %</span></td></tr>
-      <tr><td><code>InpF_TP</code></td><td>1.00</td><td><span lang="zh-Hant">F 停利 %</span></td></tr>
-      <tr><td><code>InpG_On</code></td><td>false</td><td><span lang="zh-Hant">G 5 分回踩 EMA20、順 1 小時（台北 21–02）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpG_SL</code></td><td>0.10</td><td><span lang="zh-Hant">G 停損 %</span></td></tr>
-      <tr><td><code>InpG_TP</code></td><td>1.00</td><td><span lang="zh-Hant">G 停利 %</span></td></tr>
-      <tr><td><code>InpH_On</code></td><td>false</td><td><span lang="zh-Hant">H 順勢等回檔 1 小時／5 分（台北 21–02）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpH_SL</code></td><td>0.10</td><td><span lang="zh-Hant">H 停損 %</span></td></tr>
-      <tr><td><code>InpH_TP</code></td><td>1.00</td><td><span lang="zh-Hant">H 停利 %</span></td></tr>
-      <tr><td><code>InpI_On</code></td><td>false</td><td><span lang="zh-Hant">I 順勢等回檔 15 分／5 分（台北 21–02）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpI_SL</code></td><td>0.20</td><td><span lang="zh-Hant">I 停損 %</span></td></tr>
-      <tr><td><code>InpI_TP</code></td><td>0.40</td><td><span lang="zh-Hant">I 停利 %</span></td></tr>
-      <tr><td><code>InpJ_On</code></td><td>false</td><td><span lang="zh-Hant">J 順勢等回檔 5 分／1 分（全天）〔2023-10 以前回測為負；近 3 年只有做多賺〕</span></td></tr>
-      <tr><td><code>InpJ_SL</code></td><td>0.10</td><td><span lang="zh-Hant">J 停損 %</span></td></tr>
-      <tr><td><code>InpJ_TP</code></td><td>1.00</td><td><span lang="zh-Hant">J 停利 %</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">②之二 筆數多、勝率高的五個模組（停損比停利寬）</td></tr>
-      <tr><td><code>InpK_On</code></td><td>true</td><td><span lang="zh-Hant">K 5 分收盤突破前 36 根高低點，不看方向（全天）</span></td></tr>
-      <tr><td><code>InpK_SL</code></td><td>1.00</td><td><span lang="zh-Hant">K 停損 %</span></td></tr>
-      <tr><td><code>InpK_TP</code></td><td>0.50</td><td><span lang="zh-Hant">K 停利 %</span></td></tr>
-      <tr><td><code>InpL_On</code></td><td>true</td><td><span lang="zh-Hant">L 15 分趨勢、每根 1 分 K 都可進（台北 21–02）</span></td></tr>
-      <tr><td><code>InpL_SL</code></td><td>1.00</td><td><span lang="zh-Hant">L 停損 %</span></td></tr>
-      <tr><td><code>InpL_TP</code></td><td>0.50</td><td><span lang="zh-Hant">L 停利 %</span></td></tr>
-      <tr><td><code>InpM_On</code></td><td>true</td><td><span lang="zh-Hant">M 1 小時趨勢、每根 5 分 K 都可進（台北 21–02）</span></td></tr>
-      <tr><td><code>InpM_SL</code></td><td>1.00</td><td><span lang="zh-Hant">M 停損 %</span></td></tr>
-      <tr><td><code>InpM_TP</code></td><td>0.50</td><td><span lang="zh-Hant">M 停利 %</span></td></tr>
-      <tr><td><code>InpN_On</code></td><td>true</td><td><span lang="zh-Hant">N 順勢等回檔 15 分／1 分、回檔 25%（倫敦＋紐約）</span></td></tr>
-      <tr><td><code>InpN_SL</code></td><td>1.00</td><td><span lang="zh-Hant">N 停損 %</span></td></tr>
-      <tr><td><code>InpN_TP</code></td><td>0.50</td><td><span lang="zh-Hant">N 停利 %</span></td></tr>
-      <tr><td><code>InpO_On</code></td><td>true</td><td><span lang="zh-Hant">O 順勢等回檔 15 分／5 分、回檔 38%（台北 21–02）</span></td></tr>
-      <tr><td><code>InpO_SL</code></td><td>0.50</td><td><span lang="zh-Hant">O 停損 %</span></td></tr>
-      <tr><td><code>InpO_TP</code></td><td>0.50</td><td><span lang="zh-Hant">O 停利 %</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 保護</td></tr>
-      <tr><td><code>InpMaxOpen</code></td><td>0</td><td><span lang="zh-Hant">這支 EA 同時最多幾筆（0 = 不限，每個模組各一筆；1 = 全帳戶一次一筆）</span></td></tr>
-      <tr><td><code>InpMaxSpread</code></td><td>0.35</td><td><span lang="zh-Hant">點差超過幾美元就不進場</span></td></tr>
-      <tr><td><code>InpTargetMult</code></td><td>0.0</td><td><span lang="zh-Hant">淨值到「起始淨值」的幾倍就全部平倉並停止（0 = 不用）</span></td></tr>
-      <tr><td><code>InpStartEquity</code></td><td>0.0</td><td><span lang="zh-Hant">起始淨值（0 = 第一次掛上去時自動記下當時的淨值）</span></td></tr>
-      <tr><td><code>InpStopEquity</code></td><td>0.0</td><td><span lang="zh-Hant">淨值低於多少美元就停止進場（0 = 不用）</span></td></tr>
-      <tr><td><code>InpExtraClose</code></td><td>—</td><td><span lang="zh-Hant">假日前要先平倉的時間（伺服器時間，分號隔開），例：2026.12.24 20:30;2026.12.31 20:30</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 其他</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">伺服器時間 − 紐約時間（Pepperstone = 7）</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>20261206</td><td><span lang="zh-Hant">EA 識別碼（每個模組用 識別碼 + 0～14）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">① 手数</td></tr>
+      <tr><td><code>InpFixedLots</code></td><td>0.01</td><td>固定手数（下方风险 % 设为 0 时使用）</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每笔最多亏损账户净值的几 %（0 = 使用固定手数）</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>0.50</td><td>手数上限（手）</td></tr>
+      <tr><td><code>InpRiskUSD</code></td><td>0.0</td><td>每笔止损最多亏损多少美元（&gt; 0 时用它计算手数，优先于上面两项；最小手数也超过就跳过）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">② 模块开关与止损止盈（入场价的 %）</td></tr>
+      <tr><td><code>InpA_On</code></td><td>false</td><td>A 突破前一日高低点（全天）</td></tr>
+      <tr><td><code>InpA_SL</code></td><td>0.10</td><td>A 止损 %</td></tr>
+      <tr><td><code>InpA_TP</code></td><td>0.50</td><td>A 止盈 %（回测用过 0.5 和 1.0）</td></tr>
+      <tr><td><code>InpB_On</code></td><td>false</td><td>B 1 小时收盘创 20 根新高／新低（全天）〔2023-10 以前回测为负〕</td></tr>
+      <tr><td><code>InpB_SL</code></td><td>0.10</td><td>B 止损 %</td></tr>
+      <tr><td><code>InpB_TP</code></td><td>1.00</td><td>B 止盈 %</td></tr>
+      <tr><td><code>InpC_On</code></td><td>false</td><td>C 15 分钟 RSI 穿越 70／30，顺 1 小时方向（全天）</td></tr>
+      <tr><td><code>InpC_SL</code></td><td>0.10</td><td>C 止损 %</td></tr>
+      <tr><td><code>InpC_TP</code></td><td>1.00</td><td>C 止盈 %</td></tr>
+      <tr><td><code>InpD_On</code></td><td>false</td><td>D 15 分钟 MACD，顺 1 小时方向（台北时间 21–02 点，UTC+8）〔2023-10 以前回测为负〕</td></tr>
+      <tr><td><code>InpD_SL</code></td><td>0.10</td><td>D 止损 %</td></tr>
+      <tr><td><code>InpD_TP</code></td><td>0.50</td><td>D 止盈 %</td></tr>
+      <tr><td><code>InpE_On</code></td><td>false</td><td>E 5 分钟 MACD，顺 1 小时方向（台北时间 21–02 点，UTC+8）〔2023-10 以前回测为负〕</td></tr>
+      <tr><td><code>InpE_SL</code></td><td>0.20</td><td>E 止损 %</td></tr>
+      <tr><td><code>InpE_TP</code></td><td>0.40</td><td>E 止盈 %</td></tr>
+      <tr><td><code>InpF_On</code></td><td>false</td><td>F 5 分钟 RSI 回调，顺 1 小时方向（台北时间 21–02 点，UTC+8）</td></tr>
+      <tr><td><code>InpF_SL</code></td><td>0.10</td><td>F 止损 %</td></tr>
+      <tr><td><code>InpF_TP</code></td><td>1.00</td><td>F 止盈 %</td></tr>
+      <tr><td><code>InpG_On</code></td><td>false</td><td>G 5 分钟回踩 EMA20，顺 1 小时方向（台北时间 21–02 点，UTC+8）〔2023-10 以前回测为负〕</td></tr>
+      <tr><td><code>InpG_SL</code></td><td>0.10</td><td>G 止损 %</td></tr>
+      <tr><td><code>InpG_TP</code></td><td>1.00</td><td>G 止盈 %</td></tr>
+      <tr><td><code>InpH_On</code></td><td>false</td><td>H 顺势等回调 1 小时／5 分钟（台北时间 21–02 点，UTC+8）〔2023-10 以前回测为负〕</td></tr>
+      <tr><td><code>InpH_SL</code></td><td>0.10</td><td>H 止损 %</td></tr>
+      <tr><td><code>InpH_TP</code></td><td>1.00</td><td>H 止盈 %</td></tr>
+      <tr><td><code>InpI_On</code></td><td>false</td><td>I 顺势等回调 15 分钟／5 分钟（台北时间 21–02 点，UTC+8）〔2023-10 以前回测为负〕</td></tr>
+      <tr><td><code>InpI_SL</code></td><td>0.20</td><td>I 止损 %</td></tr>
+      <tr><td><code>InpI_TP</code></td><td>0.40</td><td>I 止盈 %</td></tr>
+      <tr><td><code>InpJ_On</code></td><td>false</td><td>J 顺势等回调 5 分钟／1 分钟（全天）〔2023-10 以前回测为负；近 3 年回测只有做多盈利〕</td></tr>
+      <tr><td><code>InpJ_SL</code></td><td>0.10</td><td>J 止损 %</td></tr>
+      <tr><td><code>InpJ_TP</code></td><td>1.00</td><td>J 止盈 %</td></tr>
+      <tr class="grp"><td class="g" colspan="3">②之二 K～O 五个模块（止损比止盈宽）</td></tr>
+      <tr><td><code>InpK_On</code></td><td>true</td><td>K 5 分钟收盘突破前 36 根的高低点，不看方向（全天）</td></tr>
+      <tr><td><code>InpK_SL</code></td><td>1.00</td><td>K 止损 %</td></tr>
+      <tr><td><code>InpK_TP</code></td><td>0.50</td><td>K 止盈 %</td></tr>
+      <tr><td><code>InpL_On</code></td><td>true</td><td>L 15 分钟趋势，每根 1 分钟 K 线都可入场（台北时间 21–02 点，UTC+8）</td></tr>
+      <tr><td><code>InpL_SL</code></td><td>1.00</td><td>L 止损 %</td></tr>
+      <tr><td><code>InpL_TP</code></td><td>0.50</td><td>L 止盈 %</td></tr>
+      <tr><td><code>InpM_On</code></td><td>true</td><td>M 1 小时趋势，每根 5 分钟 K 线都可入场（台北时间 21–02 点，UTC+8）</td></tr>
+      <tr><td><code>InpM_SL</code></td><td>1.00</td><td>M 止损 %</td></tr>
+      <tr><td><code>InpM_TP</code></td><td>0.50</td><td>M 止盈 %</td></tr>
+      <tr><td><code>InpN_On</code></td><td>true</td><td>N 顺势等回调 15 分钟／1 分钟，回调 25%（伦敦＋纽约时段）</td></tr>
+      <tr><td><code>InpN_SL</code></td><td>1.00</td><td>N 止损 %</td></tr>
+      <tr><td><code>InpN_TP</code></td><td>0.50</td><td>N 止盈 %</td></tr>
+      <tr><td><code>InpO_On</code></td><td>true</td><td>O 顺势等回调 15 分钟／5 分钟，回调 38%（台北时间 21–02 点，UTC+8）</td></tr>
+      <tr><td><code>InpO_SL</code></td><td>0.50</td><td>O 止损 %</td></tr>
+      <tr><td><code>InpO_TP</code></td><td>0.50</td><td>O 止盈 %</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 保护</td></tr>
+      <tr><td><code>InpMaxOpen</code></td><td>0</td><td>这款 EA 同时最多持有几笔（0 = 不限，每个模块各一笔；1 = 全账户一次只持一笔）</td></tr>
+      <tr><td><code>InpMaxSpread</code></td><td>0.35</td><td>点差超过几美元就不入场</td></tr>
+      <tr><td><code>InpTargetMult</code></td><td>0.0</td><td>净值达到“起始净值”的几倍就全部平仓并停止（0 = 不启用）</td></tr>
+      <tr><td><code>InpStartEquity</code></td><td>0.0</td><td>起始净值（0 = 首次加载时自动记录当时的净值）</td></tr>
+      <tr><td><code>InpStopEquity</code></td><td>0.0</td><td>净值低于多少美元就停止入场（0 = 不启用）</td></tr>
+      <tr><td><code>InpExtraClose</code></td><td>—</td><td>假日前需提前平仓的时间（服务器时间，用分号分隔），例：2026.12.24 20:30;2026.12.31 20:30</td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ 其他</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>服务器时间 − 纽约时间（多数经纪商 = 7）</td></tr>
+      <tr><td><code>InpMagic</code></td><td>20261206</td><td>EA 识别码（各模块使用 识别码 + 0～14）</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允许滑点（点）</td></tr>
     </tbody></table></div>
     
   </div>

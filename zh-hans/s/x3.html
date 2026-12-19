@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>斐波那契回调延续｜MT5 EA 策略说明｜复盘人生</title>
-<meta name="description" content="在 1 小时图上找一个已经确认的摆动高点（左右各 3 根 K 线），它也必须是前 20 根 K 线的新高。（MT5 EA，不保证盈利）">
+<meta name="description" content="1 小时图急涨（急跌）后在 50% 回调位挂限价单顺势进场，止损在 78.6% 或起点外。（MT5 EA，不保证盈利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/x3.html","zh-Hans":"x3.html","en":"../../en/s/x3.html","ko":"../../ko/s/x3.html","ja":"../../ja/s/x3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/zh-hans/s/x3.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/x3.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="复盘人生">
 <meta property="og:title" content="斐波那契回调延续｜MT5 EA 策略说明｜复盘人生">
-<meta property="og:description" content="在 1 小时图上找一个已经确认的摆动高点（左右各 3 根 K 线），它也必须是前 20 根 K 线的新高。（MT5 EA，不保证盈利）">
+<meta property="og:description" content="1 小时图急涨（急跌）后在 50% 回调位挂限价单顺势进场，止损在 78.6% 或起点外。（MT5 EA，不保证盈利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/zh-hans/s/x3.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hans.png">
@@ -73,7 +73,7 @@
     <div>
       <div class="sp-tags"><span class="code" title="代号">X3</span><a class="tag" href="../#library">趋势跟随</a><span class="st untested">尚未回测</span></div>
       <h1 id="h-name">斐波那契回调延续</h1>
-      <p class="intro">在 1 小时图上找一个已经确认的摆动高点（左右各 3 根 K 线），它也必须是前 20 根 K 线的新高。</p>
+      <p class="intro">1 小时图急涨（急跌）后在 50% 回调位挂限价单顺势进场，止损在 78.6% 或起点外。</p>
       <dl class="facts"><div><dt>周期</dt><dd>H1／M15</dd></div><div><dt>跳空或滑点时，实际亏损可能超过止损</dt><dd>每笔下单都附止损价</dd></div><div><dt>都需要授权码</dt><dd>模拟、真实账户都能用</dd></div></dl>
       <p class="fits"><b>适合的品种</b><span>黄金</span><span>白银</span><span>纳斯达克</span><span>标普</span><span>德国 DAX</span><span>日经</span><span>欧元</span><span>英镑</span><span>日元</span><span>原油</span><span>比特币</span><span>以太币</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=CLc9l7Mct9hSFMqwwaJfGg%3D%3D">订阅这一种</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D">订阅整个“趋势跟随”分类</a></div>
@@ -129,11 +129,11 @@
 <p>趋势过滤：1 小时 EMA50 在 EMA200 之上才做多，之下才做空，可以关掉。空单完全相反。如果多空同时成立，取比较新的那段；两段同时确认就不做。</p>
 <p>其他保护：</p>
 <ul><li>只用已收盘的 K 线。每根 15 分钟 K 线只处理一次，数据还没准备好会在同一根 K 线重试。</li><li>一次只有一笔。有持仓时会取消所有挂单。</li><li>同一段急走只做一次，用券商的下单记录（从摆动点确认那一刻算起）检查，EA 重开也不会重复下单。</li><li>止损小于当前点差 3 倍就跳过。可以另外设最低盈亏比，默认不检查。</li></ul>
-<p>因为一次只持有一笔，原规则里“成交后再加仓”没有做。</p></div>
+<p>因为一次只持有一笔，公开做法里“成交后再加仓”这一步没有做。</p></div>
       <h3>适合</h3><div class="body"><p>有明显趋势、常走出急涨急跌再回调的品种，例如黄金、指数、主要外汇。适合想等回调、不想追价的人。</p></div>
       <h3>交易频率</h3><div class="body"><p>低：需要够大的急走、新高、趋势过滤三个条件同时成立，同一段急走只做一次。估计每个品种每周 0～几笔，尚未回测确认。</p></div>
       <h3 id="risk-text">会吃亏的时候</h3><div class="body"><p>还没做过任何回测，效果未知。</p>
-<ol><li>这是逆势接回调的挂单：在 50% 进场、止损在 78.6% 外，大约要承受 0.29 倍急走长度加上 0.2 倍 ATR。目标设在高点时，盈亏比大约 1.5:1 不到一点。严格版进场价比较高，盈亏比会更差，甚至可能接近 1:1。</li><li>挂单版和严格版的成交笔数与结果会差很多，两个都要测。</li><li>起点用的是“高点之前最近的摆动低点”。急涨途中如果出现小的摆动低点，这段会被算短，可能达不到 3 倍 ATR 而被跳过。</li><li>如果券商不接受指定挂单到期，会改成不到期，由 EA 自己取消。这时从下单时间算满 24 根才取消，比原规则稍晚。</li><li>挂单版“先创新高就取消”是从挂单价和止盈反推高点。如果挂单还在的时候改了“进场回调位置”“止盈目标”或“延伸比例”，判断会不准。</li><li>最大点差是共用核心的参数，默认 0，也就是不限点差。这支只另外挡掉止损小于 3 倍点差的单。</li><li>回调中途如果创新高，就会改用新的摆动高点，但要等右边 3 根 1 小时 K 线收盘确认，所以会比较晚出现新信号。</li></ol></div>
+<ol><li>这是逆势接回调的挂单：在 50% 进场、止损在 78.6% 外，大约要承受 0.29 倍急走长度加上 0.2 倍 ATR。目标设在高点时，盈亏比大约 1.5:1 不到一点。严格版进场价比较高，盈亏比会更差，甚至可能接近 1:1。</li><li>挂单版和严格版的成交笔数与结果会差很多，请两种都先在模拟账户试过。</li><li>起点用的是“高点之前最近的摆动低点”。急涨途中如果出现小的摆动低点，这段会被算短，可能达不到 3 倍 ATR 而被跳过。</li><li>如果券商不接受指定挂单到期，会改成不到期，由 EA 自己取消。这时从下单时间算满 24 根才取消，比正常的取消时间（从摆动点确认起算）稍晚。</li><li>挂单版“先创新高就取消”是从挂单价和止盈反推高点。如果挂单还在的时候改了“进场回调位置”“止盈目标”或“延伸比例”，判断会不准。</li><li>最大点差是通用设置里的参数，默认 0，也就是不限点差。这个策略只另外挡掉止损小于 3 倍点差的单。</li><li>回调中途如果创新高，就会改用新的摆动高点，但要等右边 3 根 1 小时 K 线收盘确认，所以会比较晚出现新信号。</li></ol></div>
       <h3>文件</h3><div class="body"><p><code>TM_S_X3_FibPullback.ex5</code></p></div>
     </div>
   </div>
@@ -151,37 +151,37 @@
     <div class="h2-row"><h2 id="h-params">可以调整的设置</h2><a href="../guide.html">安装手册</a></div>
     <p class="lead">挂上图表后，在“输入”标签页可以修改这些设置，不改就用默认值。 MT5“输入”页里的设置说明是繁体中文；下表是简体中文翻译。</p>
     <div class="table-scroll"><table class="data params" aria-label="可以调整的设置"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpSwingTF</code></td><td>PERIOD_H1</td><td><span lang="zh-Hant">找急走的週期</span></td></tr>
-      <tr><td><code>InpEntryTF</code></td><td>PERIOD_M15</td><td><span lang="zh-Hant">進場週期（要比找急走的週期短）</span></td></tr>
-      <tr><td><code>InpMode</code></td><td>X3_MODE_LIMIT</td><td><span lang="zh-Hant">進場方式</span></td></tr>
-      <tr><td><code>InpFractal</code></td><td>3</td><td><span lang="zh-Hant">擺動高低點：左右各幾根</span></td></tr>
-      <tr><td><code>InpImpulseAtr</code></td><td>3.0</td><td><span lang="zh-Hant">急走至少要 ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpNewExtBars</code></td><td>20</td><td><span lang="zh-Hant">急走的頂要是前面幾根 K 的新高（新低）</span></td></tr>
-      <tr><td><code>InpEntryLevel</code></td><td>0.5</td><td><span lang="zh-Hant">進場回調位置（0.5 = 50%，可改 0.618）</span></td></tr>
-      <tr><td><code>InpSlMode</code></td><td>X3_SL_786</td><td><span lang="zh-Hant">停損放哪裡</span></td></tr>
-      <tr><td><code>InpSlBufAtr</code></td><td>0.2</td><td><span lang="zh-Hant">停損再往外加 ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpTpMode</code></td><td>X3_TP_EXT0</td><td><span lang="zh-Hant">停利目標</span></td></tr>
-      <tr><td><code>InpExtLevel</code></td><td>0.272</td><td><span lang="zh-Hant">延伸目標的比例（0.272 = -27.2%）</span></td></tr>
-      <tr><td><code>InpExpireBars</code></td><td>24</td><td><span lang="zh-Hant">急走確認後，幾根（找急走週期的）K 沒進場就取消</span></td></tr>
-      <tr><td><code>InpTrendFilter</code></td><td>true</td><td><span lang="zh-Hant">趨勢過濾：EMA50 在 EMA200 之上才做多（之下才做空）</span></td></tr>
-      <tr><td><code>InpEntryEma</code></td><td>20</td><td><span lang="zh-Hant">嚴格版確認用的均線（EMA）</span></td></tr>
-      <tr><td><code>InpMinRR</code></td><td>0.0</td><td><span lang="zh-Hant">停利距離至少是停損的幾倍（0 = 不檢查）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ 策略参数</td></tr>
+      <tr><td><code>InpSwingTF</code></td><td>PERIOD_H1</td><td>寻找急速走势的周期</td></tr>
+      <tr><td><code>InpEntryTF</code></td><td>PERIOD_M15</td><td>入场周期（须短于寻找急速走势的周期）</td></tr>
+      <tr><td><code>InpMode</code></td><td>X3_MODE_LIMIT</td><td>入场方式</td></tr>
+      <tr><td><code>InpFractal</code></td><td>3</td><td>摆动高低点：左右各几根</td></tr>
+      <tr><td><code>InpImpulseAtr</code></td><td>3.0</td><td>急速走势至少为 ATR(14) 的几倍</td></tr>
+      <tr><td><code>InpNewExtBars</code></td><td>20</td><td>急速走势的顶部须是前面几根 K 线的新高（新低）</td></tr>
+      <tr><td><code>InpEntryLevel</code></td><td>0.5</td><td>入场回调位置（0.5 = 50%，可改为 0.618）</td></tr>
+      <tr><td><code>InpSlMode</code></td><td>X3_SL_786</td><td>止损放在哪里</td></tr>
+      <tr><td><code>InpSlBufAtr</code></td><td>0.2</td><td>止损再向外加 ATR(14) 的几倍</td></tr>
+      <tr><td><code>InpTpMode</code></td><td>X3_TP_EXT0</td><td>止盈目标</td></tr>
+      <tr><td><code>InpExtLevel</code></td><td>0.272</td><td>延伸目标的比例（0.272 = -27.2%）</td></tr>
+      <tr><td><code>InpExpireBars</code></td><td>24</td><td>急速走势确认后，几根 K 线（按寻找急速走势的周期计）内未入场就取消</td></tr>
+      <tr><td><code>InpTrendFilter</code></td><td>true</td><td>趋势过滤：EMA50 在 EMA200 之上才做多（之下才做空）</td></tr>
+      <tr><td><code>InpEntryEma</code></td><td>20</td><td>严格版确认所用的均线（EMA）</td></tr>
+      <tr><td><code>InpMinRR</code></td><td>0.0</td><td>止盈距离至少是止损的几倍（0 = 不检查）</td></tr>
     </tbody></table></div>
     <details class="core"><summary>每个机器人都有的通用设置（手数、风险、时间）</summary><div class="table-scroll"><table class="data params" aria-label="每个机器人都有的通用设置（手数、风险、时间）"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② 风险</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手数（下方风险 % 为 0 时使用）</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每笔最多亏损净值的几 %（0 = 使用固定手数）</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手数上限</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>当天亏损达到净值的几 % 就停止开新单（0 = 不限）</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>点差超过几点就不入场（0 = 不限）</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>周五收盘前平仓（加密货币周末也有行情，可关闭）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 其他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自动处理夏令时（建议开启；关闭后使用下方的固定时差）</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定时差：平台时间比纽约快几小时（关闭自动处理时，或在策略测试器中使用）</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>经纪商切换夏令时的规则：0 自动判断、1 跟随美国（纽约 +7 型）、2 跟随欧洲、3 不切换</td></tr>
+      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td>识别码（同一账户运行多个策略时须各不相同）</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允许滑点（点）</td></tr>
     </tbody></table></div></details>
   </div>
 </section>
@@ -189,8 +189,8 @@
 <section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同分类的其他策略</h2><a href="../#library">返回策略库</a></div>
   <ul class="neighbors">
     <li><a href="y4.html"><span class="code">Y4</span><b>15 分钟支撑阻力回调挂单</b><span class="tf">M15／M5／H1</span></a></li>
-    <li><a href="x2.html"><span class="code">X2</span><b>趋势回调均线＋K线确认</b><span class="tf">M15</span></a></li>
-    <li><a href="m3.html"><span class="code">M3</span><b>标普500尾盘动能</b><span class="tf">M1（止损用 M30 ATR）</span></a></li>
+    <li><a href="x2.html"><span class="code">X2</span><b>趋势回调均线＋K 线确认</b><span class="tf">M15</span></a></li>
+    <li><a href="m3.html"><span class="code">M3</span><b>标普 500 尾盘动能</b><span class="tf">M1（止损用 M30 ATR）</span></a></li>
   </ul></div></section>
 
 <section class="band mist" aria-labelledby="h-close">

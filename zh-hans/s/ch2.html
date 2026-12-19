@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>缠论背驰转折｜MT5 EA 策略说明｜复盘人生</title>
-<meta name="description" content="这是缠论的简化版，用来抓“同方向推了两段、第二段已经没力”的转折点。（MT5 EA，不保证盈利）">
+<meta name="description" content="同向两段走势中第二段 MACD 力度变弱（背驰）并出现反向分型时反向进场，止损在极值外。（MT5 EA，不保证盈利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/ch2.html","zh-Hans":"ch2.html","en":"../../en/s/ch2.html","ko":"../../ko/s/ch2.html","ja":"../../ja/s/ch2.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/zh-hans/s/ch2.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/ch2.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="复盘人生">
 <meta property="og:title" content="缠论背驰转折｜MT5 EA 策略说明｜复盘人生">
-<meta property="og:description" content="这是缠论的简化版，用来抓“同方向推了两段、第二段已经没力”的转折点。（MT5 EA，不保证盈利）">
+<meta property="og:description" content="同向两段走势中第二段 MACD 力度变弱（背驰）并出现反向分型时反向进场，止损在极值外。（MT5 EA，不保证盈利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/zh-hans/s/ch2.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hans.png">
@@ -73,7 +73,7 @@
     <div>
       <div class="sp-tags"><span class="code" title="代号">CH2</span><a class="tag" href="../#library">缠论＋价格行为</a></div>
       <h1 id="h-name">缠论背驰转折</h1>
-      <p class="intro">这是缠论的简化版，用来抓“同方向推了两段、第二段已经没力”的转折点。</p>
+      <p class="intro">同向两段走势中第二段 MACD 力度变弱（背驰）并出现反向分型时反向进场，止损在极值外。</p>
       <dl class="facts"><div><dt>周期</dt><dd>H1</dd></div><div><dt>跳空或滑点时，实际亏损可能超过止损</dt><dd>每笔下单都附止损价</dd></div><div><dt>都需要授权码</dt><dd>模拟、真实账户都能用</dd></div></dl>
       <p class="fits"><b>适合的品种</b><span>黄金</span><span>白银</span><span>纳斯达克</span><span>标普</span><span>德国 DAX</span><span>日经</span><span>欧元</span><span>英镑</span><span>日元</span><span>原油</span><span>比特币</span><span>以太币</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=9iq1FLnyMeeeOrZp_wx5DQ%3D%3D">订阅这一种</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=HtDMhZvM3CxyhV6MheMW7Q%3D%3D">订阅整个“缠论＋价格行为”分类</a></div>
@@ -134,7 +134,7 @@
     <h2 id="h-how">这是什么</h2>
     <div class="explain">
       <h3>怎么做</h3><div class="body"><p>这是缠论的简化版，用来抓“同方向推了两段、第二段已经没力”的转折点。</p>
-<ol><li>切段：用 MACD 柱把走势切成一段一段。这里的 MACD 柱是“快慢线差减掉信号线”，也就是一般看盘软件的红绿柱（MT5 内置 MACD 画的柱子不是这个）。柱子在零轴上方算一段、下方算一段，太短的段当成杂讯，并进前一段。</li><li>找背驰：最近两段同方向的走势，后一段价格创了新高（或新低），但 MACD 柱的力度比前一段弱到设定的比例以下，就算背驰。力度默认比整段面积，也可以改比最长那根。</li><li>等确认：价格在新极值做出反向分型才进场（顶分型＝中间那根的高点和低点都比左右两根高，底分型相反）。分型那根必须就是第二段的极值，而且右边那根要收盘确认。只看已收盘的 K 线，下一根开盘用市价进场。</li><li>止损：放在第二段的极值外面，再加一小段 ATR 缓冲；止损太近时会自动放宽到最小距离。</li><li>止盈：目标是回到两段之间的中枢。默认是中枢中间（第一段极值和回调极值的中点），也可以改成中枢的另一端。到目标的距离至少要达到设定的止损倍数，不够就不做；价格已经跑到目标也不做。</li><li>手上有反方向的单、而且新的背驰信号完全合格时，会先平掉旧单再反手；新信号不合格就不动旧单。同一段走势只做一次，EA 重新启动也会查交易记录，不会重复下单。</li></ol>
+<ol><li>切段：用 MACD 柱把走势切成一段一段。这里的 MACD 柱是“快慢线差减掉信号线”，也就是一般看盘软件的红绿柱（MT5 内置 MACD 画的柱子不是这个）。柱子在零轴上方算一段、下方算一段，太短的段当成噪声，并入前一段。</li><li>找背驰：最近两段同方向的走势，后一段价格创了新高（或新低），但 MACD 柱的力度比前一段弱到设定的比例以下，就算背驰。力度默认比整段面积，也可以改比最长那根。</li><li>等确认：价格在新极值做出反向分型才进场（顶分型＝中间那根的高点和低点都比左右两根高，底分型相反）。分型那根必须就是第二段的极值，而且右边那根要收盘确认。只看已收盘的 K 线，下一根开盘用市价进场。</li><li>止损：放在第二段的极值外面，再加一小段 ATR 缓冲；止损太近时会自动放宽到最小距离。</li><li>止盈：目标是回到两段之间的中枢。默认是中枢中间（第一段极值和回调极值的中点），也可以改成中枢的另一端。到目标的距离至少要达到设定的止损倍数，不够就不做；价格已经跑到目标也不做。</li><li>手上有反方向的单、而且新的背驰信号完全合格时，会先平掉旧单再反手；新信号不合格就不动旧单。同一段走势只做一次，EA 重新启动也会查交易记录，不会重复下单。</li></ol>
 <p>距离都用 ATR 和实际的高低点算，黄金、指数、外汇、加密货币差价合约都能用。</p></div>
       <h3>适合</h3><div class="body"><p>有明显波段、常出现假突破后反转的品种，例如黄金、指数差价合约、主要外汇、比特币差价合约；适合不想追单、想抓转折的波段交易者</p></div>
       <h3>交易频率</h3><div class="body"><p>偏少：要同时有两段同向走势、背驰、反向分型、回报至少 1 倍止损才进场，H1 大约几天到一两周一笔（视品种波动而定）</p></div>
@@ -156,32 +156,32 @@
     <div class="h2-row"><h2 id="h-params">可以调整的设置</h2><a href="../guide.html">安装手册</a></div>
     <p class="lead">挂上图表后，在“输入”标签页可以修改这些设置，不改就用默认值。 MT5“输入”页里的设置说明是繁体中文；下表是简体中文翻译。</p>
     <div class="table-scroll"><table class="data params" aria-label="可以调整的设置"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpTF</code></td><td>PERIOD_H1</td><td><span lang="zh-Hant">訊號週期</span></td></tr>
-      <tr><td><code>InpFast</code></td><td>12</td><td><span lang="zh-Hant">MACD 快線</span></td></tr>
-      <tr><td><code>InpSlow</code></td><td>26</td><td><span lang="zh-Hant">MACD 慢線</span></td></tr>
-      <tr><td><code>InpSignal</code></td><td>9</td><td><span lang="zh-Hant">MACD 訊號線</span></td></tr>
-      <tr><td><code>InpMeasure</code></td><td>CH2_AREA</td><td><span lang="zh-Hant">力道怎麼比</span></td></tr>
-      <tr><td><code>InpDivRatio</code></td><td>0.8</td><td><span lang="zh-Hant">後一段力道要小於前一段的幾倍才算背馳</span></td></tr>
-      <tr><td><code>InpMinRun</code></td><td>3</td><td><span lang="zh-Hant">同色柱至少幾根才算一段（更短當雜訊併掉）</span></td></tr>
-      <tr><td><code>InpTarget</code></td><td>CH2_TGT_MID</td><td><span lang="zh-Hant">停利目標</span></td></tr>
-      <tr><td><code>InpMinRR</code></td><td>1.0</td><td><span lang="zh-Hant">到目標的距離至少要停損的幾倍才進場</span></td></tr>
-      <tr><td><code>InpSlBufAtr</code></td><td>0.2</td><td><span lang="zh-Hant">停損放極值外再加 ATR(14) 的幾倍</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ 策略参数</td></tr>
+      <tr><td><code>InpTF</code></td><td>PERIOD_H1</td><td>信号周期</td></tr>
+      <tr><td><code>InpFast</code></td><td>12</td><td>MACD 快线</td></tr>
+      <tr><td><code>InpSlow</code></td><td>26</td><td>MACD 慢线</td></tr>
+      <tr><td><code>InpSignal</code></td><td>9</td><td>MACD 信号线</td></tr>
+      <tr><td><code>InpMeasure</code></td><td>CH2_AREA</td><td>力度怎么比较</td></tr>
+      <tr><td><code>InpDivRatio</code></td><td>0.8</td><td>后一段力度须小于前一段的几倍才算背驰</td></tr>
+      <tr><td><code>InpMinRun</code></td><td>3</td><td>同色柱至少几根才算一段（更短的视为噪音并入）</td></tr>
+      <tr><td><code>InpTarget</code></td><td>CH2_TGT_MID</td><td>止盈目标</td></tr>
+      <tr><td><code>InpMinRR</code></td><td>1.0</td><td>到目标的距离至少是止损的几倍才入场</td></tr>
+      <tr><td><code>InpSlBufAtr</code></td><td>0.2</td><td>止损放在极值外，再加 ATR(14) 的几倍</td></tr>
     </tbody></table></div>
     <details class="core"><summary>每个机器人都有的通用设置（手数、风险、时间）</summary><div class="table-scroll"><table class="data params" aria-label="每个机器人都有的通用设置（手数、风险、时间）"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② 风险</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手数（下方风险 % 为 0 时使用）</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每笔最多亏损净值的几 %（0 = 使用固定手数）</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手数上限</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>当天亏损达到净值的几 % 就停止开新单（0 = 不限）</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>点差超过几点就不入场（0 = 不限）</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>周五收盘前平仓（加密货币周末也有行情，可关闭）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 其他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自动处理夏令时（建议开启；关闭后使用下方的固定时差）</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定时差：平台时间比纽约快几小时（关闭自动处理时，或在策略测试器中使用）</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>经纪商切换夏令时的规则：0 自动判断、1 跟随美国（纽约 +7 型）、2 跟随欧洲、3 不切换</td></tr>
+      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td>识别码（同一账户运行多个策略时须各不相同）</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允许滑点（点）</td></tr>
     </tbody></table></div></details>
   </div>
 </section>

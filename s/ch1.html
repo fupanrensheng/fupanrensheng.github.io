@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>纏論中樞突破｜MT5 EA 策略說明｜復盤人生</title>
-<meta name="description" content="每根 K 線收盤後，EA 用最近一段已收盤的 K 線重新整理一次走勢：（MT5 EA，不保證獲利）">
+<meta name="description" content="用纏論的筆和中樞找第三類買賣點：離開中樞後回踩不回中樞，分型確認時市價進場。（MT5 EA，不保證獲利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"ch1.html","zh-Hans":"../zh-hans/s/ch1.html","en":"../en/s/ch1.html","ko":"../ko/s/ch1.html","ja":"../ja/s/ch1.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/s/ch1.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/ch1.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="復盤人生">
 <meta property="og:title" content="纏論中樞突破｜MT5 EA 策略說明｜復盤人生">
-<meta property="og:description" content="每根 K 線收盤後，EA 用最近一段已收盤的 K 線重新整理一次走勢：（MT5 EA，不保證獲利）">
+<meta property="og:description" content="用纏論的筆和中樞找第三類買賣點：離開中樞後回踩不回中樞，分型確認時市價進場。（MT5 EA，不保證獲利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/s/ch1.html">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
@@ -73,8 +73,8 @@
     <div>
       <div class="sp-tags"><span class="code" title="代號">CH1</span><a class="tag" href="../#library">纏論＋價格行為</a><span class="st untested">尚未回測</span></div>
       <h1 id="h-name">纏論中樞突破</h1>
-      <p class="intro">每根 K 線收盤後，EA 用最近一段已收盤的 K 線重新整理一次走勢：</p>
-      <dl class="facts"><div><dt>時框</dt><dd>H1</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
+      <p class="intro">用纏論的筆和中樞找第三類買賣點：離開中樞後回踩不回中樞，分型確認時市價進場。</p>
+      <dl class="facts"><div><dt>週期</dt><dd>H1</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
       <p class="fits"><b>適合的商品</b><span>黃金</span><span>白銀</span><span>那斯達克</span><span>標普</span><span>德國 DAX</span><span>日經</span><span>歐元</span><span>英鎊</span><span>日圓</span><span>原油</span><span>比特幣</span><span>以太幣</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=csTntO1L9oUP80UDnsYTvQ%3D%3D">訂閱這一種</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=HtDMhZvM3CxyhV6MheMW7Q%3D%3D">訂閱整個「纏論＋價格行為」分類</a></div>
       <ul class="buy-notes">

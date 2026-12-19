@@ -141,21 +141,21 @@
     <div class="h2-row"><h2 id="h-params">可以调整的设置</h2><a href="../guide.html">安装手册</a></div>
     <p class="lead">挂上图表后，在“输入”标签页可以修改这些设置，不改就用默认值。 MT5“输入”页里的设置说明是繁体中文；下表是简体中文翻译。</p>
     <div class="table-scroll"><table class="data params" aria-label="可以调整的设置"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">① 風險與口數</td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>1.0</td><td><span lang="zh-Hant">每筆最多賠帳戶淨值幾 %</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>0.05</td><td><span lang="zh-Hant">口數上限（手）</span></td></tr>
-      <tr><td><code>InpMaxMinLotRiskPct</code></td><td>5.0</td><td><span lang="zh-Hant">最小口數的一筆停損超過淨值幾 % 就不下單</span></td></tr>
-      <tr><td><code>InpFixedLot</code></td><td>0.0</td><td><span lang="zh-Hant">固定口數（&gt; 0 就每筆都下這個口數，不看上面三項；0 = 照風險 % 算）</span></td></tr>
-      <tr><td><code>InpRiskUSD</code></td><td>0.0</td><td><span lang="zh-Hant">每筆停損最多賠幾美元（&gt; 0 就用這個算口數，優先於上面四項；最小口數也超過就不下單）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 保護</td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>5.0</td><td><span lang="zh-Hant">單日（台北日）淨值最多跌幾 % 就停到隔天（0 = 不用）</span></td></tr>
-      <tr><td><code>InpMaxSpread</code></td><td>0.35</td><td><span lang="zh-Hant">點差超過幾美元就不掛單、已掛的撤掉</span></td></tr>
-      <tr><td><code>InpMaxConsecLoss</code></td><td>0</td><td><span lang="zh-Hant">連續虧損幾筆就停到隔天（0 = 不啟用）</span></td></tr>
-      <tr><td><code>InpBlockIfManual</code></td><td>true</td><td><span lang="zh-Hant">這個商品有手動單時 EA 不進場</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">伺服器時間 − 紐約時間（Pepperstone = 7）</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>20261130</td><td><span lang="zh-Hant">EA 識別碼</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">① 风险与手数</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>1.0</td><td>每笔最多亏损账户净值的几 %</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>0.05</td><td>手数上限（手）</td></tr>
+      <tr><td><code>InpMaxMinLotRiskPct</code></td><td>5.0</td><td>以最小手数下单时，一笔止损若超过净值的几 % 就不下单</td></tr>
+      <tr><td><code>InpFixedLot</code></td><td>0.0</td><td>固定手数（&gt; 0 时每笔都用这个手数，忽略上面三项；0 = 按风险 % 计算）</td></tr>
+      <tr><td><code>InpRiskUSD</code></td><td>0.0</td><td>每笔止损最多亏损多少美元（&gt; 0 时用它计算手数，优先于上面四项；最小手数也超过就不下单）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">② 保护</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>5.0</td><td>单日（按台北时间 UTC+8 计）净值最多下跌几 %，达到就暂停到次日（0 = 不启用）</td></tr>
+      <tr><td><code>InpMaxSpread</code></td><td>0.35</td><td>点差超过几美元就不挂单，已挂的撤销</td></tr>
+      <tr><td><code>InpMaxConsecLoss</code></td><td>0</td><td>连续亏损几笔就暂停到次日（0 = 不启用）</td></tr>
+      <tr><td><code>InpBlockIfManual</code></td><td>true</td><td>该品种有手动单时 EA 不入场</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 其他</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>服务器时间 − 纽约时间（多数经纪商 = 7）</td></tr>
+      <tr><td><code>InpMagic</code></td><td>20261130</td><td>EA 识别码</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允许滑点（点）</td></tr>
     </tbody></table></div>
     
   </div>

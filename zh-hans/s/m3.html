@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
-<title>标普500尾盘动能｜MT5 EA 策略说明｜复盘人生</title>
-<meta name="description" content="纽约 15:30 顺着“前一天收盘到今天早上 10:00”的涨跌方向进场，止损 1 倍 30 分钟 ATR…（MT5 EA，不保证盈利）">
+<title>标普 500 尾盘动能｜MT5 EA 策略说明｜复盘人生</title>
+<meta name="description" content="纽约 15:30 顺着前一天收盘到今天 10:00 的涨跌方向进场，止损 1 倍 30 分钟 ATR，收盘前平仓。（MT5 EA，不保证盈利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/m3.html","zh-Hans":"m3.html","en":"../../en/s/m3.html","ko":"../../ko/s/m3.html","ja":"../../ja/s/m3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/zh-hans/s/m3.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/m3.html">
@@ -18,8 +18,8 @@
 <link rel="alternate" hreflang="x-default" href="https://fupanrensheng.github.io/s/m3.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="复盘人生">
-<meta property="og:title" content="标普500尾盘动能｜MT5 EA 策略说明｜复盘人生">
-<meta property="og:description" content="纽约 15:30 顺着“前一天收盘到今天早上 10:00”的涨跌方向进场，止损 1 倍 30 分钟 ATR…（MT5 EA，不保证盈利）">
+<meta property="og:title" content="标普 500 尾盘动能｜MT5 EA 策略说明｜复盘人生">
+<meta property="og:description" content="纽约 15:30 顺着前一天收盘到今天 10:00 的涨跌方向进场，止损 1 倍 30 分钟 ATR，收盘前平仓。（MT5 EA，不保证盈利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/zh-hans/s/m3.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hans.png">
@@ -35,7 +35,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap"></noscript>
 <link rel="stylesheet" href="../../assets/site.css?v=ed71d4dc">
 <script src="../../assets/site.js?v=c20e1b0c" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"策略库","item":"https://fupanrensheng.github.io/zh-hans/"},{"@type":"ListItem","position":2,"name":"标普500尾盘动能","item":"https://fupanrensheng.github.io/zh-hans/s/m3.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"策略库","item":"https://fupanrensheng.github.io/zh-hans/"},{"@type":"ListItem","position":2,"name":"标普 500 尾盘动能","item":"https://fupanrensheng.github.io/zh-hans/s/m3.html"}]}</script>
 </head>
 <body class="has-buybar">
 <a class="skip" href="#main">跳到主要内容</a>
@@ -66,19 +66,19 @@
 <nav class="wrap crumb" aria-label="Breadcrumb"><ol>
   <li><a href="../#library">策略库</a></li>
   <li>趋势跟随</li>
-  <li><span aria-current="page">标普500尾盘动能</span></li>
+  <li><span aria-current="page">标普 500 尾盘动能</span></li>
 </ol></nav>
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
       <div class="sp-tags"><span class="code" title="代号">M3</span><a class="tag" href="../#library">趋势跟随</a><span class="st weak">自己的测试结果不好</span></div>
-      <h1 id="h-name">标普500尾盘动能</h1>
-      <p class="intro">纽约 15:30 顺着“前一天收盘到今天早上 10:00”的涨跌方向进场，止损 1 倍 30 分钟 ATR…</p>
+      <h1 id="h-name">标普 500 尾盘动能</h1>
+      <p class="intro">纽约 15:30 顺着前一天收盘到今天 10:00 的涨跌方向进场，止损 1 倍 30 分钟 ATR，收盘前平仓。</p>
       <dl class="facts"><div><dt>周期</dt><dd>M1（止损用 M30 ATR）</dd></div><div><dt>跳空或滑点时，实际亏损可能超过止损</dt><dd>每笔下单都附止损价</dd></div><div><dt>都需要授权码</dt><dd>模拟、真实账户都能用</dd></div></dl>
       <p class="fits"><b>适合的品种</b><span>标普</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=oirViQ_HTYibvppSOZ949w%3D%3D">订阅这一种</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D">订阅整个“趋势跟随”分类</a></div>
       <ul class="buy-notes">
-        <li>会到 Gumroad 结账，已经帮你选好「標普500尾盤動能 [M3]」。单一策略 US$49／月。</li>
+        <li>会到 Gumroad 结账，已经帮你选好「標普 500 尾盤動能 [M3]」。单一策略 US$49／月。</li>
         <li class="launch-note">开业优惠：月付第一个月 5 折，优惠码会自动套用。</li>
         <li>没有免费试用；模拟账户也要先订阅。 <a href="../#pricing">看全部方案</a></li>
       </ul>
@@ -91,7 +91,7 @@
     </aside>
   </div>
 </section>
-<div class="subnav" aria-label="标普500尾盘动能">
+<div class="subnav" aria-label="标普 500 尾盘动能">
   <div class="wrap subnav-in">
     <a class="jump" href="#perf">绩效</a>
     <a class="jump" href="#how">这是什么</a>
@@ -141,32 +141,32 @@
     <div class="h2-row"><h2 id="h-params">可以调整的设置</h2><a href="../guide.html">安装手册</a></div>
     <p class="lead">挂上图表后，在“输入”标签页可以修改这些设置，不改就用默认值。 MT5“输入”页里的设置说明是繁体中文；下表是简体中文翻译。</p>
     <div class="table-scroll"><table class="data params" aria-label="可以调整的设置"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpSignal</code></td><td>M3_SIG_FIRST30</td><td><span lang="zh-Hant">方向怎麼決定</span></td></tr>
-      <tr><td><code>InpFirstHHMM</code></td><td>1000</td><td><span lang="zh-Hant">第一段量到紐約幾點（HHMM，1000 = 10:00）</span></td></tr>
-      <tr><td><code>InpMidHHMM</code></td><td>1500</td><td><span lang="zh-Hant">「倒數第二個半小時」從紐約幾點開始（只有同方向模式用）</span></td></tr>
-      <tr><td><code>InpEntryHHMM</code></td><td>1530</td><td><span lang="zh-Hant">紐約幾點進場（HHMM）</span></td></tr>
-      <tr><td><code>InpCloseHHMM</code></td><td>1600</td><td><span lang="zh-Hant">美股收盤時間：前一天收盤價取這裡，也是今天全部平倉的時間</span></td></tr>
-      <tr><td><code>InpLateMin</code></td><td>3</td><td><span lang="zh-Hant">進場時間過了幾分鐘內還可以補進（EA 晚開或資料晚到）</span></td></tr>
-      <tr><td><code>InpMinMovePct</code></td><td>0.0</td><td><span lang="zh-Hant">方向那段至少要漲跌幾 %（0 = 不限，有漲有跌就做）</span></td></tr>
-      <tr><td><code>InpSlAtr</code></td><td>1.0</td><td><span lang="zh-Hant">停損 = 30 分鐘 K 的 ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpTpR</code></td><td>0.0</td><td><span lang="zh-Hant">停利 = 停損的幾倍（0 = 不設，16:00 平倉）</span></td></tr>
-      <tr><td><code>InpMaxSpreadR</code></td><td>0.15</td><td><span lang="zh-Hant">點差超過停損距離的幾倍就不做</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ 策略参数</td></tr>
+      <tr><td><code>InpSignal</code></td><td>M3_SIG_FIRST30</td><td>方向如何决定</td></tr>
+      <tr><td><code>InpFirstHHMM</code></td><td>1000</td><td>第一段计算到纽约时间几点（HHMM，1000 = 10:00）</td></tr>
+      <tr><td><code>InpMidHHMM</code></td><td>1500</td><td>“倒数第二个半小时”从纽约时间几点开始（仅同方向模式使用）</td></tr>
+      <tr><td><code>InpEntryHHMM</code></td><td>1530</td><td>纽约时间几点入场（HHMM）</td></tr>
+      <tr><td><code>InpCloseHHMM</code></td><td>1600</td><td>美股收盘时间：前一天的收盘价取此时间，也是当天全部平仓的时间</td></tr>
+      <tr><td><code>InpLateMin</code></td><td>3</td><td>入场时间过后几分钟内仍可补入场（EA 晚启动或数据延迟时）</td></tr>
+      <tr><td><code>InpMinMovePct</code></td><td>0.0</td><td>判断方向的那段至少要涨跌几 %（0 = 不限，有涨跌就做）</td></tr>
+      <tr><td><code>InpSlAtr</code></td><td>1.0</td><td>止损 = 30 分钟 K 线 ATR(14) 的几倍</td></tr>
+      <tr><td><code>InpTpR</code></td><td>0.0</td><td>止盈 = 止损的几倍（0 = 不设，16:00 平仓）</td></tr>
+      <tr><td><code>InpMaxSpreadR</code></td><td>0.15</td><td>点差超过止损距离的几倍就不做</td></tr>
     </tbody></table></div>
     <details class="core"><summary>每个机器人都有的通用设置（手数、风险、时间）</summary><div class="table-scroll"><table class="data params" aria-label="每个机器人都有的通用设置（手数、风险、时间）"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② 风险</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手数（下方风险 % 为 0 时使用）</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每笔最多亏损净值的几 %（0 = 使用固定手数）</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手数上限</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>当天亏损达到净值的几 % 就停止开新单（0 = 不限）</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>点差超过几点就不入场（0 = 不限）</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>周五收盘前平仓（加密货币周末也有行情，可关闭）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 其他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自动处理夏令时（建议开启；关闭后使用下方的固定时差）</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定时差：平台时间比纽约快几小时（关闭自动处理时，或在策略测试器中使用）</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>经纪商切换夏令时的规则：0 自动判断、1 跟随美国（纽约 +7 型）、2 跟随欧洲、3 不切换</td></tr>
+      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td>识别码（同一账户运行多个策略时须各不相同）</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允许滑点（点）</td></tr>
     </tbody></table></div></details>
   </div>
 </section>
@@ -187,7 +187,7 @@
   </div>
 </section>
 </main>
-<div class="buybar" id="buybar"><div><b>标普500尾盘动能</b><span>US$49／月</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=oirViQ_HTYibvppSOZ949w%3D%3D">订阅这一种</a></div>
+<div class="buybar" id="buybar"><div><b>标普 500 尾盘动能</b><span>US$49／月</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=oirViQ_HTYibvppSOZ949w%3D%3D">订阅这一种</a></div>
 <footer class="site">
   <div class="wrap">
     <div class="cols">

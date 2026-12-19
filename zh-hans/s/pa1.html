@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>关键位长影线拒绝｜MT5 EA 策略说明｜复盘人生</title>
-<meta name="description" content="每根 K 线收盘后，检查刚收盘的那一根是不是“长影线拒绝 K 线”。（MT5 EA，不保证盈利）">
+<meta name="description" content="关键位出现长影线拒绝 K 线、且顺着大周期方向时，下一根开盘进场，止损放在影线外。（MT5 EA，不保证盈利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/pa1.html","zh-Hans":"pa1.html","en":"../../en/s/pa1.html","ko":"../../ko/s/pa1.html","ja":"../../ja/s/pa1.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/zh-hans/s/pa1.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/pa1.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="复盘人生">
 <meta property="og:title" content="关键位长影线拒绝｜MT5 EA 策略说明｜复盘人生">
-<meta property="og:description" content="每根 K 线收盘后，检查刚收盘的那一根是不是“长影线拒绝 K 线”。（MT5 EA，不保证盈利）">
+<meta property="og:description" content="关键位出现长影线拒绝 K 线、且顺着大周期方向时，下一根开盘进场，止损放在影线外。（MT5 EA，不保证盈利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/zh-hans/s/pa1.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hans.png">
@@ -73,7 +73,7 @@
     <div>
       <div class="sp-tags"><span class="code" title="代号">PA1</span><a class="tag" href="../#library">缠论＋价格行为</a></div>
       <h1 id="h-name">关键位长影线拒绝</h1>
-      <p class="intro">每根 K 线收盘后，检查刚收盘的那一根是不是“长影线拒绝 K 线”。</p>
+      <p class="intro">关键位出现长影线拒绝 K 线、且顺着大周期方向时，下一根开盘进场，止损放在影线外。</p>
       <dl class="facts"><div><dt>周期</dt><dd>M15</dd></div><div><dt>跳空或滑点时，实际亏损可能超过止损</dt><dd>每笔下单都附止损价</dd></div><div><dt>都需要授权码</dt><dd>模拟、真实账户都能用</dd></div></dl>
       <p class="fits"><b>适合的品种</b><span>黄金</span><span>白银</span><span>纳斯达克</span><span>标普</span><span>德国 DAX</span><span>日经</span><span>欧元</span><span>英镑</span><span>日元</span><span>原油</span><span>比特币</span><span>以太币</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=OLBO4e-SB1mmpm_1hHZo4w%3D%3D">订阅这一种</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=HtDMhZvM3CxyhV6MheMW7Q%3D%3D">订阅整个“缠论＋价格行为”分类</a></div>
@@ -135,7 +135,7 @@
       <h3>怎么做</h3><div class="body"><p>每根 K 线收盘后，检查刚收盘的那一根是不是“长影线拒绝 K 线”。拒绝方向的影线要明显比实体长（默认至少两倍，可以调），也要比另一边的影线长，收盘落在 K 线另一端的三分之一内，而且整根 K 线的高低差不能太小（以 ATR 衡量）。接着确认影线碰到了关键位附近。关键位有两种：拒绝 K 线所在那天的前一日高点或低点，以及最近一个已经确认的摆动高点或低点。整个实体也必须在关键位的另一侧，例如看涨拒绝 K 线是下影线碰到关键位、开盘和收盘都在关键位之上。最后只做和大周期同方向的单：默认看四小时图的指数移动平均线，大周期收盘在均线之上才做多，在均线之下才做空。条件都符合时，在下一根 K 线开盘以市价进场。止损放在影线外，再多留一点 ATR 缓冲；止盈是止损距离的固定倍数，可以自己调。一次只持有一笔，每笔都有止损。默认用十五分钟图。黄金、指数、外汇、加密货币差价合约都可以用，因为距离全部用 ATR 和 K 线本身换算。</p></div>
       <h3>适合</h3><div class="body"><p>XAUUSD、NAS100 等指数差价合约、主要外汇、BTCUSD；适合想用固定规则做“关键位＋K 线形态”的人</p></div>
       <h3>交易频率</h3><div class="body"><p>中等：每天 0 到数笔，要同时符合拒绝 K 线形态、碰到关键位、大周期同向，所以很多天不会有单</p></div>
-      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><p>震荡、消息行情或大幅跳空时，长影线常常只是杂讯，价格可能直接突破关键位，打到止损。止损放在影线外，影线很长时止损距离也会跟着变大，建议用“每笔风险 %”控制手数。市价进场会受点差和滑点影响，点差大的时段（例如换日前后）成本特别明显。大周期方向转换时，顺势过滤反应比较慢，可能连续止损。图表数据还没同步完成时，这支工具会先跳过，不会用旧数据下单。这是规则固定的工具，不会判断基本面或新闻。请先用模拟账户或策略测试器熟悉它的行为，自行决定仓位大小。只是工具，不保证盈利。</p></div>
+      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><p>震荡、消息行情或大幅跳空时，长影线常常只是噪声，价格可能直接突破关键位，打到止损。止损放在影线外，影线很长时止损距离也会跟着变大，建议用“每笔风险 %”控制手数。市价进场会受点差和滑点影响，点差大的时段（例如换日前后）成本特别明显。大周期方向转换时，顺势过滤反应比较慢，可能连续止损。图表数据还没同步完成时，这款工具会先跳过，不会用旧数据下单。这是规则固定的工具，不会判断基本面或新闻。请先用模拟账户或策略测试器熟悉它的行为，自行决定仓位大小。只是工具，不保证盈利。</p></div>
       <h3>文件</h3><div class="body"><p><code>TM_S_PA1_PinBarLevel.ex5</code></p></div>
     </div>
   </div>
@@ -153,30 +153,30 @@
     <div class="h2-row"><h2 id="h-params">可以调整的设置</h2><a href="../guide.html">安装手册</a></div>
     <p class="lead">挂上图表后，在“输入”标签页可以修改这些设置，不改就用默认值。 MT5“输入”页里的设置说明是繁体中文；下表是简体中文翻译。</p>
     <div class="table-scroll"><table class="data params" aria-label="可以调整的设置"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpTF</code></td><td>PERIOD_M15</td><td><span lang="zh-Hant">訊號週期</span></td></tr>
-      <tr><td><code>InpHTF</code></td><td>PERIOD_H4</td><td><span lang="zh-Hant">方向週期（EMA50 判斷多空；不大於訊號週期 = 不過濾）</span></td></tr>
-      <tr><td><code>InpWickBody</code></td><td>2.0</td><td><span lang="zh-Hant">拒絕影線至少是實體的幾倍</span></td></tr>
-      <tr><td><code>InpMinRangeAtr</code></td><td>0.6</td><td><span lang="zh-Hant">拒絕 K 的高低差至少是 ATR(14) 的幾倍（太小的 K 不算）</span></td></tr>
-      <tr><td><code>InpSwing</code></td><td>3</td><td><span lang="zh-Hant">擺動點左右各幾根</span></td></tr>
-      <tr><td><code>InpNearAtr</code></td><td>0.25</td><td><span lang="zh-Hant">影線離關鍵位多近算碰到（ATR(14) 的幾倍）</span></td></tr>
-      <tr><td><code>InpSlBufAtr</code></td><td>0.2</td><td><span lang="zh-Hant">停損放影線外再加 ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpTpR</code></td><td>2.0</td><td><span lang="zh-Hant">停利 = 停損的幾倍</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ 策略参数</td></tr>
+      <tr><td><code>InpTF</code></td><td>PERIOD_M15</td><td>信号周期</td></tr>
+      <tr><td><code>InpHTF</code></td><td>PERIOD_H4</td><td>方向周期（用 EMA50 判断多空；不大于信号周期 = 不过滤）</td></tr>
+      <tr><td><code>InpWickBody</code></td><td>2.0</td><td>拒绝影线至少是实体的几倍</td></tr>
+      <tr><td><code>InpMinRangeAtr</code></td><td>0.6</td><td>拒绝 K 线的高低差至少是 ATR(14) 的几倍（太小的 K 线不算）</td></tr>
+      <tr><td><code>InpSwing</code></td><td>3</td><td>摆动点左右各几根</td></tr>
+      <tr><td><code>InpNearAtr</code></td><td>0.25</td><td>影线离关键位多近算触及（ATR(14) 的几倍）</td></tr>
+      <tr><td><code>InpSlBufAtr</code></td><td>0.2</td><td>止损放在影线外，再加 ATR(14) 的几倍</td></tr>
+      <tr><td><code>InpTpR</code></td><td>2.0</td><td>止盈 = 止损的几倍</td></tr>
     </tbody></table></div>
     <details class="core"><summary>每个机器人都有的通用设置（手数、风险、时间）</summary><div class="table-scroll"><table class="data params" aria-label="每个机器人都有的通用设置（手数、风险、时间）"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② 风险</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手数（下方风险 % 为 0 时使用）</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每笔最多亏损净值的几 %（0 = 使用固定手数）</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手数上限</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>当天亏损达到净值的几 % 就停止开新单（0 = 不限）</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>点差超过几点就不入场（0 = 不限）</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>周五收盘前平仓（加密货币周末也有行情，可关闭）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 其他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自动处理夏令时（建议开启；关闭后使用下方的固定时差）</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定时差：平台时间比纽约快几小时（关闭自动处理时，或在策略测试器中使用）</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>经纪商切换夏令时的规则：0 自动判断、1 跟随美国（纽约 +7 型）、2 跟随欧洲、3 不切换</td></tr>
+      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td>识别码（同一账户运行多个策略时须各不相同）</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允许滑点（点）</td></tr>
     </tbody></table></div></details>
   </div>
 </section>

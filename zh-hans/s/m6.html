@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>比特币周末缺口回补｜MT5 EA 策略说明｜复盘人生</title>
-<meta name="description" content="比特币周末涨跌超过 0.5% 时，周日纽约 18:00 反向进场，目标是回到周五纽约 17:00 的价格…（MT5 EA，不保证盈利）">
+<meta name="description" content="比特币周末涨跌超过 0.5% 时，周日纽约 18:00 反向进场，目标回到周五价格，止损等于缺口大小。（MT5 EA，不保证盈利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/m6.html","zh-Hans":"m6.html","en":"../../en/s/m6.html","ko":"../../ko/s/m6.html","ja":"../../ja/s/m6.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/zh-hans/s/m6.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/m6.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="复盘人生">
 <meta property="og:title" content="比特币周末缺口回补｜MT5 EA 策略说明｜复盘人生">
-<meta property="og:description" content="比特币周末涨跌超过 0.5% 时，周日纽约 18:00 反向进场，目标是回到周五纽约 17:00 的价格…（MT5 EA，不保证盈利）">
+<meta property="og:description" content="比特币周末涨跌超过 0.5% 时，周日纽约 18:00 反向进场，目标回到周五价格，止损等于缺口大小。（MT5 EA，不保证盈利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/zh-hans/s/m6.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hans.png">
@@ -73,7 +73,7 @@
     <div>
       <div class="sp-tags"><span class="code" title="代号">M6</span><a class="tag" href="../#library">反转与均值回归</a><span class="st weak">自己的测试结果不好</span></div>
       <h1 id="h-name">比特币周末缺口回补</h1>
-      <p class="intro">比特币周末涨跌超过 0.5% 时，周日纽约 18:00 反向进场，目标是回到周五纽约 17:00 的价格…</p>
+      <p class="intro">比特币周末涨跌超过 0.5% 时，周日纽约 18:00 反向进场，目标回到周五价格，止损等于缺口大小。</p>
       <dl class="facts"><div><dt>周期</dt><dd>H1</dd></div><div><dt>跳空或滑点时，实际亏损可能超过止损</dt><dd>每笔下单都附止损价</dd></div><div><dt>都需要授权码</dt><dd>模拟、真实账户都能用</dd></div></dl>
       <p class="fits"><b>适合的品种</b><span>比特币</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=ZRlR5akH1vMFDZBuRLt0lw%3D%3D">订阅这一种</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=4hZKqMxSakG9Erb2riSL6w%3D%3D">订阅整个“反转与均值回归”分类</a></div>
@@ -141,29 +141,29 @@
     <div class="h2-row"><h2 id="h-params">可以调整的设置</h2><a href="../guide.html">安装手册</a></div>
     <p class="lead">挂上图表后，在“输入”标签页可以修改这些设置，不改就用默认值。 MT5“输入”页里的设置说明是繁体中文；下表是简体中文翻译。</p>
     <div class="table-scroll"><table class="data params" aria-label="可以调整的设置"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpMinGapPct</code></td><td>0.5</td><td><span lang="zh-Hant">週末漲跌至少幾 %（相對週五價格）才做（1.0 = 只做大缺口，筆數少很多）</span></td></tr>
-      <tr><td><code>InpMaxGapPct</code></td><td>0.0</td><td><span lang="zh-Hant">週末漲跌超過幾 % 就不做（0 = 不限）</span></td></tr>
-      <tr><td><code>InpSlGapMult</code></td><td>1.0</td><td><span lang="zh-Hant">停損 = 缺口大小的幾倍（從進場價往反方向算）</span></td></tr>
-      <tr><td><code>InpTpFill</code></td><td>1.0</td><td><span lang="zh-Hant">停利 = 補缺口的幾成（1 = 回到週五價格，0.5 = 補一半）</span></td></tr>
-      <tr><td><code>InpHoldHours</code></td><td>71</td><td><span lang="zh-Hant">從週日紐約 18:00 起算幾小時後平倉（71 = 週三 17:00；23 = 週一 17:00）</span></td></tr>
-      <tr><td><code>InpMaxLateH</code></td><td>2</td><td><span lang="zh-Hant">週日 18:00 那根 K 沒有時（券商維護），最晚延後幾小時進場</span></td></tr>
-      <tr><td><code>InpMaxSpreadR</code></td><td>0.10</td><td><span lang="zh-Hant">點差超過停損距離的幾倍就不做</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ 策略参数</td></tr>
+      <tr><td><code>InpMinGapPct</code></td><td>0.5</td><td>周末涨跌至少几 %（相对周五价格）才做（1.0 = 只做大缺口，交易笔数会少很多）</td></tr>
+      <tr><td><code>InpMaxGapPct</code></td><td>0.0</td><td>周末涨跌超过几 % 就不做（0 = 不限）</td></tr>
+      <tr><td><code>InpSlGapMult</code></td><td>1.0</td><td>止损 = 缺口大小的几倍（从入场价往反方向计算）</td></tr>
+      <tr><td><code>InpTpFill</code></td><td>1.0</td><td>止盈 = 回补缺口的几成（1 = 回到周五价格，0.5 = 回补一半）</td></tr>
+      <tr><td><code>InpHoldHours</code></td><td>71</td><td>从周日纽约时间 18:00 起算几小时后平仓（71 = 周三 17:00；23 = 周一 17:00）</td></tr>
+      <tr><td><code>InpMaxLateH</code></td><td>2</td><td>周日 18:00 那根 K 线缺失时（经纪商维护），最晚延后几小时入场</td></tr>
+      <tr><td><code>InpMaxSpreadR</code></td><td>0.10</td><td>点差超过止损距离的几倍就不做</td></tr>
     </tbody></table></div>
     <details class="core"><summary>每个机器人都有的通用设置（手数、风险、时间）</summary><div class="table-scroll"><table class="data params" aria-label="每个机器人都有的通用设置（手数、风险、时间）"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② 风险</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手数（下方风险 % 为 0 时使用）</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每笔最多亏损净值的几 %（0 = 使用固定手数）</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手数上限</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>当天亏损达到净值的几 % 就停止开新单（0 = 不限）</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>点差超过几点就不入场（0 = 不限）</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>周五收盘前平仓（加密货币周末也有行情，可关闭）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 其他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自动处理夏令时（建议开启；关闭后使用下方的固定时差）</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定时差：平台时间比纽约快几小时（关闭自动处理时，或在策略测试器中使用）</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>经纪商切换夏令时的规则：0 自动判断、1 跟随美国（纽约 +7 型）、2 跟随欧洲、3 不切换</td></tr>
+      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td>识别码（同一账户运行多个策略时须各不相同）</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允许滑点（点）</td></tr>
     </tbody></table></div></details>
   </div>
 </section>

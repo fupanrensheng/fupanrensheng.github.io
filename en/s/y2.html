@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>New York 10:00 Window Gap + Sweep Displacement Gap – MT5 EA | FuPan Life</title>
-<meta name="description" content="First it draws several liquidity lines: the previous trading day&#39;s high and low, the Asian session high and low, and the London session high and low. MT5 EA. No profit guarantee.">
+<meta name="description" content="After a sweep of a previous-day, Asian or London high or low, places a limit order at the first three-candle gap in the 10:00-11:00 New York window. MT5 EA. No profit guarantee.">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../../s/y2.html","zh-Hans":"../../zh-hans/s/y2.html","en":"y2.html","ko":"../../ko/s/y2.html","ja":"../../ja/s/y2.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/en/s/y2.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/y2.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FuPan Life 復盤人生">
 <meta property="og:title" content="New York 10:00 Window Gap + Sweep Displacement Gap – MT5 EA | FuPan Life">
-<meta property="og:description" content="First it draws several liquidity lines: the previous trading day&#39;s high and low, the Asian session high and low, and the London session high and low. MT5 EA. No profit guarantee.">
+<meta property="og:description" content="After a sweep of a previous-day, Asian or London high or low, places a limit order at the first three-candle gap in the 10:00-11:00 New York window. MT5 EA. No profit guarantee.">
 <meta property="og:url" content="https://fupanrensheng.github.io/en/s/y2.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-en.png">
@@ -73,9 +73,9 @@
     <div>
       <div class="sp-tags"><span class="code" title="Code">Y2</span><a class="tag" href="../#library">SMC Liquidity</a><span class="st weak">Did poorly in our own tests</span></div>
       <h1 id="h-name">New York 10:00 Window Gap + Sweep Displacement Gap</h1>
-      <p class="intro">First it draws several liquidity lines: the previous trading day&#39;s high and low, the Asian session high and low, and the London session high and low.</p>
+      <p class="intro">After a sweep of a previous-day, Asian or London high or low, places a limit order at the first three-candle gap in the 10:00-11:00 New York window.</p>
       <dl class="facts"><div><dt>Timeframe</dt><dd>M5</dd></div><div><dt>Gaps and slippage can make the actual loss larger</dt><dd>Every order is sent with a stop-loss price</dd></div><div><dt>Both need a license key</dt><dd>Works on demo and live accounts</dd></div></dl>
-      <p class="fits"><b>Suitable markets</b><span>Nasdaq 100</span><span>S&amp;P 500</span><span>Gold</span><span>EUR/USD</span><span>GBP/USD</span></p>
+      <p class="fits"><b>Suitable instruments</b><span>Nasdaq 100</span><span>S&amp;P 500</span><span>Gold</span><span>EUR/USD</span><span>GBP/USD</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=RljuQBTrm4l7M1t2AUEISQ%3D%3D">Subscribe to this one</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D">Subscribe to the whole SMC Liquidity category</a></div>
       <ul class="buy-notes">
         <li>Opens the Gumroad checkout with &quot;紐約 10 點時段缺口＋掃單位移缺口 [Y2]&quot; already selected. Single strategy: US$49/month.</li>
@@ -145,54 +145,54 @@
     <div class="h2-row"><h2 id="h-params">Adjustable parameters</h2><a href="../guide.html">Setup guide</a></div>
     <p class="lead">After attaching it to a chart, you can change these on the Inputs tab. If you change nothing, the defaults apply. In MT5&#39;s Inputs tab these settings are described in Traditional Chinese; the table below translates them.</p>
     <div class="table-scroll"><table class="data params" aria-label="Adjustable parameters"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 模式</td></tr>
-      <tr><td><code>InpModel</code></td><td>Y2_MODEL_WINDOW</td><td><span lang="zh-Hant">用哪個模式</span></td></tr>
-      <tr><td><code>InpTargetMode</code></td><td>Y2_TGT_POOL</td><td><span lang="zh-Hant">停利方式</span></td></tr>
-      <tr><td><code>InpFixedRR</code></td><td>2.0</td><td><span lang="zh-Hant">固定倍數（停利方式＝固定倍數時用）</span></td></tr>
-      <tr><td><code>InpMinPoolRR</code></td><td>1.0</td><td><span lang="zh-Hant">流動性目標最少要離進場幾倍風險（不夠遠就不做）</span></td></tr>
-      <tr><td><code>InpEntryMode</code></td><td>Y2_ENTRY_NEAR</td><td><span lang="zh-Hant">掛單價位</span></td></tr>
-      <tr><td><code>InpSignalTF</code></td><td>PERIOD_M5</td><td><span lang="zh-Hant">訊號用的 K 棒週期（預設 5 分）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑤ 時間（全部用紐約時間，HHMM 寫法；平台時差在「③ 其他」）</td></tr>
-      <tr><td><code>InpDayStart</code></td><td>1800</td><td><span lang="zh-Hant">交易日從幾點開始（紐約 18:00）</span></td></tr>
-      <tr><td><code>InpAsiaStart</code></td><td>2000</td><td><span lang="zh-Hant">亞洲區間 開始</span></td></tr>
-      <tr><td><code>InpAsiaEnd</code></td><td>2400</td><td><span lang="zh-Hant">亞洲區間 結束（2400 = 半夜 12 點）</span></td></tr>
-      <tr><td><code>InpLondonStart</code></td><td>200</td><td><span lang="zh-Hant">倫敦區間 開始</span></td></tr>
-      <tr><td><code>InpLondonEnd</code></td><td>500</td><td><span lang="zh-Hant">倫敦區間 結束</span></td></tr>
-      <tr><td><code>InpExitTime</code></td><td>1600</td><td><span lang="zh-Hant">還沒出場的單，幾點強制平倉（最晚到美股收盤前 5 分鐘）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑥ 模式 1：紐約 10 點時段缺口</td></tr>
-      <tr><td><code>InpWinSweepStart</code></td><td>830</td><td><span lang="zh-Hant">從幾點開始算「掃單」</span></td></tr>
-      <tr><td><code>InpWinStart</code></td><td>1000</td><td><span lang="zh-Hant">時段 開始</span></td></tr>
-      <tr><td><code>InpWinEnd</code></td><td>1100</td><td><span lang="zh-Hant">時段 結束（沒成交就撤單）</span></td></tr>
-      <tr><td><code>InpWinMinFrameATR</code></td><td>1.0</td><td><span lang="zh-Hant">最小空間：目標距離至少幾倍 ATR（0 = 不檢查）</span></td></tr>
-      <tr><td><code>InpATRPeriod</code></td><td>14</td><td><span lang="zh-Hant">ATR 根數（簡單平均）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑦ 模式 2：掃單＋位移缺口</td></tr>
-      <tr><td><code>InpSessNYStart</code></td><td>830</td><td><span lang="zh-Hant">紐約時段 開始</span></td></tr>
-      <tr><td><code>InpSessNYEnd</code></td><td>1100</td><td><span lang="zh-Hant">紐約時段 結束（沒成交就撤單）</span></td></tr>
-      <tr><td><code>InpUseLondonSess</code></td><td>false</td><td><span lang="zh-Hant">也做倫敦時段</span></td></tr>
-      <tr><td><code>InpSessLonStart</code></td><td>200</td><td><span lang="zh-Hant">倫敦時段 開始</span></td></tr>
-      <tr><td><code>InpSessLonEnd</code></td><td>500</td><td><span lang="zh-Hant">倫敦時段 結束</span></td></tr>
-      <tr><td><code>InpMaxShiftBars</code></td><td>12</td><td><span lang="zh-Hant">掃完後最多等幾根 K 棒出現結構轉換</span></td></tr>
-      <tr><td><code>InpFVGWaitBars</code></td><td>3</td><td><span lang="zh-Hant">結構轉換後最多再等幾根 K 棒出現缺口</span></td></tr>
-      <tr><td><code>InpSwingLookback</code></td><td>60</td><td><span lang="zh-Hant">往回找短線高低點最多幾根</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑧ 畫圖</td></tr>
-      <tr><td><code>InpDraw</code></td><td>true</td><td><span lang="zh-Hant">在圖上畫流動性、缺口、進出場線</span></td></tr>
-      <tr><td><code>InpReplayBars</code></td><td>600</td><td><span lang="zh-Hant">啟動時往回重播幾根 K 棒（只畫圖不下單）</span></td></tr>
-      <tr><td><code>InpShowPanel</code></td><td>true</td><td><span lang="zh-Hant">左上角狀態顯示流動性與目前設定</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ Mode</td></tr>
+      <tr><td><code>InpModel</code></td><td>Y2_MODEL_WINDOW</td><td>Which mode to use</td></tr>
+      <tr><td><code>InpTargetMode</code></td><td>Y2_TGT_POOL</td><td>Take profit method</td></tr>
+      <tr><td><code>InpFixedRR</code></td><td>2.0</td><td>Fixed multiple (used when the take profit method = fixed multiple)</td></tr>
+      <tr><td><code>InpMinPoolRR</code></td><td>1.0</td><td>The liquidity target must be at least this many times the risk away from the entry (not far enough = no trade)</td></tr>
+      <tr><td><code>InpEntryMode</code></td><td>Y2_ENTRY_NEAR</td><td>Pending order price</td></tr>
+      <tr><td><code>InpSignalTF</code></td><td>PERIOD_M5</td><td>Bar timeframe for signals (default 5 min)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">⑤ Times (all in New York time, written as HHMM; the platform time offset is under &quot;③ Other&quot;)</td></tr>
+      <tr><td><code>InpDayStart</code></td><td>1800</td><td>Trading day start time (New York 18:00)</td></tr>
+      <tr><td><code>InpAsiaStart</code></td><td>2000</td><td>Asian range start</td></tr>
+      <tr><td><code>InpAsiaEnd</code></td><td>2400</td><td>Asian range end (2400 = midnight)</td></tr>
+      <tr><td><code>InpLondonStart</code></td><td>200</td><td>London range start</td></tr>
+      <tr><td><code>InpLondonEnd</code></td><td>500</td><td>London range end</td></tr>
+      <tr><td><code>InpExitTime</code></td><td>1600</td><td>Forced close-out time for trades still open (no later than 5 minutes before the US stock market close)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">⑥ Mode 1: New York 10:00 window gap</td></tr>
+      <tr><td><code>InpWinSweepStart</code></td><td>830</td><td>Time from which sweeps are counted</td></tr>
+      <tr><td><code>InpWinStart</code></td><td>1000</td><td>Window start</td></tr>
+      <tr><td><code>InpWinEnd</code></td><td>1100</td><td>Window end (unfilled orders are cancelled)</td></tr>
+      <tr><td><code>InpWinMinFrameATR</code></td><td>1.0</td><td>Minimum room: the target distance must be at least this multiple of ATR (0 = no check)</td></tr>
+      <tr><td><code>InpATRPeriod</code></td><td>14</td><td>ATR period in bars (simple average)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">⑦ Mode 2: sweep + displacement gap</td></tr>
+      <tr><td><code>InpSessNYStart</code></td><td>830</td><td>New York session start</td></tr>
+      <tr><td><code>InpSessNYEnd</code></td><td>1100</td><td>New York session end (unfilled orders are cancelled)</td></tr>
+      <tr><td><code>InpUseLondonSess</code></td><td>false</td><td>Also trade the London session</td></tr>
+      <tr><td><code>InpSessLonStart</code></td><td>200</td><td>London session start</td></tr>
+      <tr><td><code>InpSessLonEnd</code></td><td>500</td><td>London session end</td></tr>
+      <tr><td><code>InpMaxShiftBars</code></td><td>12</td><td>Max bars to wait after the sweep for a structure shift</td></tr>
+      <tr><td><code>InpFVGWaitBars</code></td><td>3</td><td>Max further bars to wait after the structure shift for a gap</td></tr>
+      <tr><td><code>InpSwingLookback</code></td><td>60</td><td>Max bars to look back for short-term highs/lows</td></tr>
+      <tr class="grp"><td class="g" colspan="3">⑧ Chart drawing</td></tr>
+      <tr><td><code>InpDraw</code></td><td>true</td><td>Draw liquidity, gaps and entry/exit lines on the chart</td></tr>
+      <tr><td><code>InpReplayBars</code></td><td>600</td><td>Bars to replay at start-up (drawing only, no orders)</td></tr>
+      <tr><td><code>InpShowPanel</code></td><td>true</td><td>Status panel at top left shows liquidity and the current settings</td></tr>
     </tbody></table></div>
     <details class="core"><summary>Common settings every robot has (lot size, risk, time)</summary><div class="table-scroll"><table class="data params" aria-label="Common settings every robot has (lot size, risk, time)"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>Automatic (different for each robot)</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② Risk</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>Fixed lot size (used when the risk % below is 0)</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>Max loss per trade, % of equity (0 = use the fixed lot size)</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>Maximum lot size</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>Stop opening new trades for the day once the day&#39;s loss reaches this % of equity (0 = no limit)</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>No entry if the spread is above this many points (0 = no limit)</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>Close positions before the Friday close (crypto trades at weekends, so you can turn this off)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ Other</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>Handle daylight saving time automatically (recommended on; when off, the fixed offset below is used)</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>Fixed offset: how many hours the platform time is ahead of New York (used when auto is off, or in the Strategy Tester)</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>Broker&#39;s daylight saving rule: 0 = detect automatically, 1 = follows the US (New York +7 type), 2 = follows Europe, 3 = no change</td></tr>
+      <tr><td><code>InpMagic</code></td><td>Automatic (different for each robot)</td><td>Magic number (must be different for each strategy on the same account)</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>Allowed slippage (points)</td></tr>
     </tbody></table></div></details>
   </div>
 </section>

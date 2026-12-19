@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>一目均衡表云层突破｜MT5 EA 策略说明｜复盘人生</title>
-<meta name="description" content="每根 K 线收盘后检查：收盘价站上云层、转换线在基准线上方、而且收盘价高于 26 根前的收盘价…（MT5 EA，不保证盈利）">
+<meta name="description" content="收盘站上云层、转换线在基准线上方等三个条件同时成立就做多（做空相反），止损在云层另一侧。（MT5 EA，不保证盈利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/e14.html","zh-Hans":"e14.html","en":"../../en/s/e14.html","ko":"../../ko/s/e14.html","ja":"../../ja/s/e14.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/zh-hans/s/e14.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/e14.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="复盘人生">
 <meta property="og:title" content="一目均衡表云层突破｜MT5 EA 策略说明｜复盘人生">
-<meta property="og:description" content="每根 K 线收盘后检查：收盘价站上云层、转换线在基准线上方、而且收盘价高于 26 根前的收盘价…（MT5 EA，不保证盈利）">
+<meta property="og:description" content="收盘站上云层、转换线在基准线上方等三个条件同时成立就做多（做空相反），止损在云层另一侧。（MT5 EA，不保证盈利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/zh-hans/s/e14.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hans.png">
@@ -73,7 +73,7 @@
     <div>
       <div class="sp-tags"><span class="code" title="代号">E14</span><a class="tag" href="../#library">突破</a></div>
       <h1 id="h-name">一目均衡表云层突破</h1>
-      <p class="intro">每根 K 线收盘后检查：收盘价站上云层、转换线在基准线上方、而且收盘价高于 26 根前的收盘价…</p>
+      <p class="intro">收盘站上云层、转换线在基准线上方等三个条件同时成立就做多（做空相反），止损在云层另一侧。</p>
       <dl class="facts"><div><dt>周期</dt><dd>H4</dd></div><div><dt>跳空或滑点时，实际亏损可能超过止损</dt><dd>每笔下单都附止损价</dd></div><div><dt>都需要授权码</dt><dd>模拟、真实账户都能用</dd></div></dl>
       <p class="fits"><b>适合的品种</b><span>黄金</span><span>白银</span><span>纳斯达克</span><span>标普</span><span>德国 DAX</span><span>日经</span><span>欧元</span><span>英镑</span><span>日元</span><span>原油</span><span>比特币</span><span>以太币</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=qkJjJCNeIZjdRonDGTowwg%3D%3D">订阅这一种</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=TRP4SOG4A51pYD6tVRtbwA%3D%3D">订阅整个“突破”分类</a></div>
@@ -133,7 +133,7 @@
     <h2 id="h-how">这是什么</h2>
     <div class="explain">
       <h3>怎么做</h3><div class="body"><p>每根 K 线收盘后检查：收盘价站上云层、转换线在基准线上方、而且收盘价高于 26 根前的收盘价，三个条件刚同时成立就在下一根开盘做多；做空完全相反。止损默认放在云层的另一侧（太近时至少拉到一定的 ATR 距离），也可以改成固定 ATR 倍数。收盘跌回云层内，或转换线反向穿过基准线时出场，默认不设固定止盈。</p></div>
-      <h3>适合</h3><div class="body"><p>有明显趋势的品种：黄金、美股指数 CFD／期货、主要外汇、比特币等加密货币 CFD；设计给 4 小时或日线，不限时段（全天都看）。</p></div>
+      <h3>适合</h3><div class="body"><p>有明显趋势的品种：黄金、美股指数差价合约／期货、主要外汇、比特币等加密货币差价合约；设计给 4 小时或日线，不限时段（全天都看）。</p></div>
       <h3>交易频率</h3><div class="body"><p>4 小时图大约一个月几笔；日线大约一两个月一笔（按设计估计，不是回测数字）</p></div>
       <h3 id="risk-text">会吃亏的时候</h3><div class="body"><p>震荡、云层很薄时价格容易在云层上下来回，可能连续小额止损；云层很厚时止损距离会很大，建议用“每笔风险 %”控制手数，不要用固定大手数。信号等收盘确认才进场，突破后进场价常常已经离起涨点一段距离。一次只持有一张单，持仓可能好几天，会有隔夜利息与周末跳空的风险。信号出现当下如果因点差、保证金等原因没下单，不会在之后补单。</p></div>
       <h3>文件</h3><div class="body"><p><code>TM_S_E14_Ichimoku.ex5</code></p></div>
@@ -153,31 +153,31 @@
     <div class="h2-row"><h2 id="h-params">可以调整的设置</h2><a href="../guide.html">安装手册</a></div>
     <p class="lead">挂上图表后，在“输入”标签页可以修改这些设置，不改就用默认值。 MT5“输入”页里的设置说明是繁体中文；下表是简体中文翻译。</p>
     <div class="table-scroll"><table class="data params" aria-label="可以调整的设置"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpTF</code></td><td>PERIOD_H4</td><td><span lang="zh-Hant">訊號週期</span></td></tr>
-      <tr><td><code>InpTenkan</code></td><td>9</td><td><span lang="zh-Hant">轉換線週期</span></td></tr>
-      <tr><td><code>InpKijun</code></td><td>26</td><td><span lang="zh-Hant">基準線週期（也是雲層位移、遲行線比較的根數）</span></td></tr>
-      <tr><td><code>InpSpanB</code></td><td>52</td><td><span lang="zh-Hant">先行帶 B 週期</span></td></tr>
-      <tr><td><code>InpConfirm</code></td><td>true</td><td><span lang="zh-Hant">轉換線、遲行線也要同方向（false = 只看收盤突破雲層）</span></td></tr>
-      <tr><td><code>InpExitTK</code></td><td>true</td><td><span lang="zh-Hant">轉換線反向穿過基準線也出場（收盤跌回雲內一定出場）</span></td></tr>
-      <tr><td><code>InpSlMode</code></td><td>E14_SL_CLOUD</td><td><span lang="zh-Hant">停損方式</span></td></tr>
-      <tr><td><code>InpSlAtr</code></td><td>1.0</td><td><span lang="zh-Hant">雲層停損：最少 ATR(14) 的幾倍；ATR 停損：ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpTpR</code></td><td>0.0</td><td><span lang="zh-Hant">停利 = 停損距離的幾倍（0 = 不設，等訊號出場）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ 策略参数</td></tr>
+      <tr><td><code>InpTF</code></td><td>PERIOD_H4</td><td>信号周期</td></tr>
+      <tr><td><code>InpTenkan</code></td><td>9</td><td>转换线周期</td></tr>
+      <tr><td><code>InpKijun</code></td><td>26</td><td>基准线周期（也是云层位移、迟行线比较的根数）</td></tr>
+      <tr><td><code>InpSpanB</code></td><td>52</td><td>先行带 B 周期</td></tr>
+      <tr><td><code>InpConfirm</code></td><td>true</td><td>转换线、迟行线也须同方向（false = 只看收盘突破云层）</td></tr>
+      <tr><td><code>InpExitTK</code></td><td>true</td><td>转换线反向穿过基准线也出场（收盘回到云层内必定出场）</td></tr>
+      <tr><td><code>InpSlMode</code></td><td>E14_SL_CLOUD</td><td>止损方式</td></tr>
+      <tr><td><code>InpSlAtr</code></td><td>1.0</td><td>云层止损：最少为 ATR(14) 的几倍；ATR 止损：ATR(14) 的几倍</td></tr>
+      <tr><td><code>InpTpR</code></td><td>0.0</td><td>止盈 = 止损距离的几倍（0 = 不设，等信号出场）</td></tr>
     </tbody></table></div>
     <details class="core"><summary>每个机器人都有的通用设置（手数、风险、时间）</summary><div class="table-scroll"><table class="data params" aria-label="每个机器人都有的通用设置（手数、风险、时间）"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② 风险</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手数（下方风险 % 为 0 时使用）</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每笔最多亏损净值的几 %（0 = 使用固定手数）</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手数上限</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>当天亏损达到净值的几 % 就停止开新单（0 = 不限）</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>点差超过几点就不入场（0 = 不限）</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>周五收盘前平仓（加密货币周末也有行情，可关闭）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 其他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自动处理夏令时（建议开启；关闭后使用下方的固定时差）</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定时差：平台时间比纽约快几小时（关闭自动处理时，或在策略测试器中使用）</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>经纪商切换夏令时的规则：0 自动判断、1 跟随美国（纽约 +7 型）、2 跟随欧洲、3 不切换</td></tr>
+      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td>识别码（同一账户运行多个策略时须各不相同）</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允许滑点（点）</td></tr>
     </tbody></table></div></details>
   </div>
 </section>
@@ -185,7 +185,7 @@
 <section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同分类的其他策略</h2><a href="../#library">返回策略库</a></div>
   <ul class="neighbors">
     <li><a href="m2.html"><span class="code">M2</span><b>纳指噪声区间动能</b><span class="tf">M1（每 30 分钟检查一次）</span></a></li>
-    <li><a href="e13.html"><span class="code">E13</span><b>NR7窄幅日突破</b><span class="tf">D1 信号</span></a></li>
+    <li><a href="e13.html"><span class="code">E13</span><b>NR7 窄幅日突破</b><span class="tf">D1 信号</span></a></li>
     <li><a href="e1.html"><span class="code">E1</span><b>开盘区间突破</b><span class="tf">M1</span></a></li>
   </ul></div></section>
 

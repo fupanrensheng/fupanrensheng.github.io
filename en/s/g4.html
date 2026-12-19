@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>Fifteen Modules (Gold) – MT5 EA | FuPan Life</title>
-<meta name="description" content="Fifteen rule sets run together, with the most trades and the biggest swings. MT5 EA. No profit guarantee.">
+<meta name="description" content="Runs fifteen rule sets on gold at the same time, so it trades the most of the Gold Picks and its results swing the most. MT5 EA. No profit guarantee.">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../../s/g4.html","zh-Hans":"../../zh-hans/s/g4.html","en":"g4.html","ko":"../../ko/s/g4.html","ja":"../../ja/s/g4.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/en/s/g4.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/g4.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FuPan Life 復盤人生">
 <meta property="og:title" content="Fifteen Modules (Gold) – MT5 EA | FuPan Life">
-<meta property="og:description" content="Fifteen rule sets run together, with the most trades and the biggest swings. MT5 EA. No profit guarantee.">
+<meta property="og:description" content="Runs fifteen rule sets on gold at the same time, so it trades the most of the Gold Picks and its results swing the most. MT5 EA. No profit guarantee.">
 <meta property="og:url" content="https://fupanrensheng.github.io/en/s/g4.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-en.png">
@@ -73,9 +73,9 @@
     <div>
       <div class="sp-tags"><span class="code" title="Code">G4</span><a class="tag" href="../#library">Gold Picks</a><span class="st checking">Figures being checked</span></div>
       <h1 id="h-name">Fifteen Modules (Gold)</h1>
-      <p class="intro">Fifteen rule sets run together, with the most trades and the biggest swings.</p>
+      <p class="intro">Runs fifteen rule sets on gold at the same time, so it trades the most of the Gold Picks and its results swing the most.</p>
       <dl class="facts"><div><dt>Timeframe</dt><dd>M1–M15</dd></div><div><dt>Gaps and slippage can make the actual loss larger</dt><dd>Every order is sent with a stop-loss price</dd></div><div><dt>Both need a license key</dt><dd>Works on demo and live accounts</dd></div></dl>
-      <p class="fits"><b>Suitable markets</b><span>Gold</span></p>
+      <p class="fits"><b>Suitable instruments</b><span>Gold</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=2IPWkFWIxaHgztWntvNz3w%3D%3D">Subscribe to this one</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=T9cFir4HZT8jfZikiOkgaA%3D%3D">Subscribe to the whole Gold Picks category</a></div>
       <ul class="buy-notes">
         <li>Opens the Gumroad checkout with &quot;十五個模組（黃金） [G4]&quot; already selected. Single strategy: US$49/month.</li>
@@ -141,69 +141,69 @@
     <div class="h2-row"><h2 id="h-params">Adjustable parameters</h2><a href="../guide.html">Setup guide</a></div>
     <p class="lead">After attaching it to a chart, you can change these on the Inputs tab. If you change nothing, the defaults apply. In MT5&#39;s Inputs tab these settings are described in Traditional Chinese; the table below translates them.</p>
     <div class="table-scroll"><table class="data params" aria-label="Adjustable parameters"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">① 口數</td></tr>
-      <tr><td><code>InpFixedLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定口數（下面的風險 % 設 0 時用這個）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠帳戶淨值幾 %（0 = 用固定口數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>0.50</td><td><span lang="zh-Hant">口數上限（手）</span></td></tr>
-      <tr><td><code>InpRiskUSD</code></td><td>0.0</td><td><span lang="zh-Hant">每筆停損最多賠幾美元（&gt; 0 就用這個算口數，優先於上面兩項；最小口數也超過就跳過）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 模組開關與停損停利（進場價的 %）</td></tr>
-      <tr><td><code>InpA_On</code></td><td>false</td><td><span lang="zh-Hant">A 突破前一日高低點（全天）</span></td></tr>
-      <tr><td><code>InpA_SL</code></td><td>0.10</td><td><span lang="zh-Hant">A 停損 %</span></td></tr>
-      <tr><td><code>InpA_TP</code></td><td>0.50</td><td><span lang="zh-Hant">A 停利 %（回測用過 0.5 和 1.0）</span></td></tr>
-      <tr><td><code>InpB_On</code></td><td>false</td><td><span lang="zh-Hant">B 1 小時收盤創 20 根新高／新低（全天）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpB_SL</code></td><td>0.10</td><td><span lang="zh-Hant">B 停損 %</span></td></tr>
-      <tr><td><code>InpB_TP</code></td><td>1.00</td><td><span lang="zh-Hant">B 停利 %</span></td></tr>
-      <tr><td><code>InpC_On</code></td><td>false</td><td><span lang="zh-Hant">C 15 分 RSI 穿 70／30、順 1 小時（全天）</span></td></tr>
-      <tr><td><code>InpC_SL</code></td><td>0.10</td><td><span lang="zh-Hant">C 停損 %</span></td></tr>
-      <tr><td><code>InpC_TP</code></td><td>1.00</td><td><span lang="zh-Hant">C 停利 %</span></td></tr>
-      <tr><td><code>InpD_On</code></td><td>false</td><td><span lang="zh-Hant">D 15 分 MACD、順 1 小時（台北 21–02）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpD_SL</code></td><td>0.10</td><td><span lang="zh-Hant">D 停損 %</span></td></tr>
-      <tr><td><code>InpD_TP</code></td><td>0.50</td><td><span lang="zh-Hant">D 停利 %</span></td></tr>
-      <tr><td><code>InpE_On</code></td><td>false</td><td><span lang="zh-Hant">E 5 分 MACD、順 1 小時（台北 21–02）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpE_SL</code></td><td>0.20</td><td><span lang="zh-Hant">E 停損 %</span></td></tr>
-      <tr><td><code>InpE_TP</code></td><td>0.40</td><td><span lang="zh-Hant">E 停利 %</span></td></tr>
-      <tr><td><code>InpF_On</code></td><td>false</td><td><span lang="zh-Hant">F 5 分 RSI 回檔、順 1 小時（台北 21–02）</span></td></tr>
-      <tr><td><code>InpF_SL</code></td><td>0.10</td><td><span lang="zh-Hant">F 停損 %</span></td></tr>
-      <tr><td><code>InpF_TP</code></td><td>1.00</td><td><span lang="zh-Hant">F 停利 %</span></td></tr>
-      <tr><td><code>InpG_On</code></td><td>false</td><td><span lang="zh-Hant">G 5 分回踩 EMA20、順 1 小時（台北 21–02）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpG_SL</code></td><td>0.10</td><td><span lang="zh-Hant">G 停損 %</span></td></tr>
-      <tr><td><code>InpG_TP</code></td><td>1.00</td><td><span lang="zh-Hant">G 停利 %</span></td></tr>
-      <tr><td><code>InpH_On</code></td><td>false</td><td><span lang="zh-Hant">H 順勢等回檔 1 小時／5 分（台北 21–02）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpH_SL</code></td><td>0.10</td><td><span lang="zh-Hant">H 停損 %</span></td></tr>
-      <tr><td><code>InpH_TP</code></td><td>1.00</td><td><span lang="zh-Hant">H 停利 %</span></td></tr>
-      <tr><td><code>InpI_On</code></td><td>false</td><td><span lang="zh-Hant">I 順勢等回檔 15 分／5 分（台北 21–02）〔2023-10 以前回測為負〕</span></td></tr>
-      <tr><td><code>InpI_SL</code></td><td>0.20</td><td><span lang="zh-Hant">I 停損 %</span></td></tr>
-      <tr><td><code>InpI_TP</code></td><td>0.40</td><td><span lang="zh-Hant">I 停利 %</span></td></tr>
-      <tr><td><code>InpJ_On</code></td><td>false</td><td><span lang="zh-Hant">J 順勢等回檔 5 分／1 分（全天）〔2023-10 以前回測為負；近 3 年只有做多賺〕</span></td></tr>
-      <tr><td><code>InpJ_SL</code></td><td>0.10</td><td><span lang="zh-Hant">J 停損 %</span></td></tr>
-      <tr><td><code>InpJ_TP</code></td><td>1.00</td><td><span lang="zh-Hant">J 停利 %</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">②之二 筆數多、勝率高的五個模組（停損比停利寬）</td></tr>
-      <tr><td><code>InpK_On</code></td><td>true</td><td><span lang="zh-Hant">K 5 分收盤突破前 36 根高低點，不看方向（全天）</span></td></tr>
-      <tr><td><code>InpK_SL</code></td><td>1.00</td><td><span lang="zh-Hant">K 停損 %</span></td></tr>
-      <tr><td><code>InpK_TP</code></td><td>0.50</td><td><span lang="zh-Hant">K 停利 %</span></td></tr>
-      <tr><td><code>InpL_On</code></td><td>true</td><td><span lang="zh-Hant">L 15 分趨勢、每根 1 分 K 都可進（台北 21–02）</span></td></tr>
-      <tr><td><code>InpL_SL</code></td><td>1.00</td><td><span lang="zh-Hant">L 停損 %</span></td></tr>
-      <tr><td><code>InpL_TP</code></td><td>0.50</td><td><span lang="zh-Hant">L 停利 %</span></td></tr>
-      <tr><td><code>InpM_On</code></td><td>true</td><td><span lang="zh-Hant">M 1 小時趨勢、每根 5 分 K 都可進（台北 21–02）</span></td></tr>
-      <tr><td><code>InpM_SL</code></td><td>1.00</td><td><span lang="zh-Hant">M 停損 %</span></td></tr>
-      <tr><td><code>InpM_TP</code></td><td>0.50</td><td><span lang="zh-Hant">M 停利 %</span></td></tr>
-      <tr><td><code>InpN_On</code></td><td>true</td><td><span lang="zh-Hant">N 順勢等回檔 15 分／1 分、回檔 25%（倫敦＋紐約）</span></td></tr>
-      <tr><td><code>InpN_SL</code></td><td>1.00</td><td><span lang="zh-Hant">N 停損 %</span></td></tr>
-      <tr><td><code>InpN_TP</code></td><td>0.50</td><td><span lang="zh-Hant">N 停利 %</span></td></tr>
-      <tr><td><code>InpO_On</code></td><td>true</td><td><span lang="zh-Hant">O 順勢等回檔 15 分／5 分、回檔 38%（台北 21–02）</span></td></tr>
-      <tr><td><code>InpO_SL</code></td><td>0.50</td><td><span lang="zh-Hant">O 停損 %</span></td></tr>
-      <tr><td><code>InpO_TP</code></td><td>0.50</td><td><span lang="zh-Hant">O 停利 %</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 保護</td></tr>
-      <tr><td><code>InpMaxOpen</code></td><td>0</td><td><span lang="zh-Hant">這支 EA 同時最多幾筆（0 = 不限，每個模組各一筆；1 = 全帳戶一次一筆）</span></td></tr>
-      <tr><td><code>InpMaxSpread</code></td><td>0.35</td><td><span lang="zh-Hant">點差超過幾美元就不進場</span></td></tr>
-      <tr><td><code>InpTargetMult</code></td><td>0.0</td><td><span lang="zh-Hant">淨值到「起始淨值」的幾倍就全部平倉並停止（0 = 不用）</span></td></tr>
-      <tr><td><code>InpStartEquity</code></td><td>0.0</td><td><span lang="zh-Hant">起始淨值（0 = 第一次掛上去時自動記下當時的淨值）</span></td></tr>
-      <tr><td><code>InpStopEquity</code></td><td>0.0</td><td><span lang="zh-Hant">淨值低於多少美元就停止進場（0 = 不用）</span></td></tr>
-      <tr><td><code>InpExtraClose</code></td><td>—</td><td><span lang="zh-Hant">假日前要先平倉的時間（伺服器時間，分號隔開），例：2026.12.24 20:30;2026.12.31 20:30</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 其他</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">伺服器時間 − 紐約時間（Pepperstone = 7）</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>20261206</td><td><span lang="zh-Hant">EA 識別碼（每個模組用 識別碼 + 0～14）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">① Lot size</td></tr>
+      <tr><td><code>InpFixedLots</code></td><td>0.01</td><td>Fixed lot size (used when the risk % below is set to 0)</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>Max loss per trade, % of account equity (0 = use the fixed lot size)</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>0.50</td><td>Maximum lot size (lots)</td></tr>
+      <tr><td><code>InpRiskUSD</code></td><td>0.0</td><td>Max loss per trade at the stop loss, in US$ (&gt; 0 = lot size is calculated from this, overriding the two settings above; skipped if even the minimum lot exceeds it)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">② Module on/off and stop loss / take profit (% of entry price)</td></tr>
+      <tr><td><code>InpA_On</code></td><td>false</td><td>A: breakout of the previous day&#39;s high/low (all day)</td></tr>
+      <tr><td><code>InpA_SL</code></td><td>0.10</td><td>A stop loss %</td></tr>
+      <tr><td><code>InpA_TP</code></td><td>0.50</td><td>A take profit % (0.5 and 1.0 were used in backtests)</td></tr>
+      <tr><td><code>InpB_On</code></td><td>false</td><td>B: 1-hour close at a new 20-bar high/low (all day) [backtest negative before 2023-10]</td></tr>
+      <tr><td><code>InpB_SL</code></td><td>0.10</td><td>B stop loss %</td></tr>
+      <tr><td><code>InpB_TP</code></td><td>1.00</td><td>B take profit %</td></tr>
+      <tr><td><code>InpC_On</code></td><td>false</td><td>C: 15-min RSI crosses 70/30, with the 1-hour trend (all day)</td></tr>
+      <tr><td><code>InpC_SL</code></td><td>0.10</td><td>C stop loss %</td></tr>
+      <tr><td><code>InpC_TP</code></td><td>1.00</td><td>C take profit %</td></tr>
+      <tr><td><code>InpD_On</code></td><td>false</td><td>D: 15-min MACD, with the 1-hour trend (21:00–02:00 Taipei time, UTC+8) [backtest negative before 2023-10]</td></tr>
+      <tr><td><code>InpD_SL</code></td><td>0.10</td><td>D stop loss %</td></tr>
+      <tr><td><code>InpD_TP</code></td><td>0.50</td><td>D take profit %</td></tr>
+      <tr><td><code>InpE_On</code></td><td>false</td><td>E: 5-min MACD, with the 1-hour trend (21:00–02:00 Taipei time, UTC+8) [backtest negative before 2023-10]</td></tr>
+      <tr><td><code>InpE_SL</code></td><td>0.20</td><td>E stop loss %</td></tr>
+      <tr><td><code>InpE_TP</code></td><td>0.40</td><td>E take profit %</td></tr>
+      <tr><td><code>InpF_On</code></td><td>false</td><td>F: 5-min RSI pullback, with the 1-hour trend (21:00–02:00 Taipei time, UTC+8)</td></tr>
+      <tr><td><code>InpF_SL</code></td><td>0.10</td><td>F stop loss %</td></tr>
+      <tr><td><code>InpF_TP</code></td><td>1.00</td><td>F take profit %</td></tr>
+      <tr><td><code>InpG_On</code></td><td>false</td><td>G: 5-min pullback to EMA20, with the 1-hour trend (21:00–02:00 Taipei time, UTC+8) [backtest negative before 2023-10]</td></tr>
+      <tr><td><code>InpG_SL</code></td><td>0.10</td><td>G stop loss %</td></tr>
+      <tr><td><code>InpG_TP</code></td><td>1.00</td><td>G take profit %</td></tr>
+      <tr><td><code>InpH_On</code></td><td>false</td><td>H: with-trend pullback entry, 1-hour / 5-min (21:00–02:00 Taipei time, UTC+8) [backtest negative before 2023-10]</td></tr>
+      <tr><td><code>InpH_SL</code></td><td>0.10</td><td>H stop loss %</td></tr>
+      <tr><td><code>InpH_TP</code></td><td>1.00</td><td>H take profit %</td></tr>
+      <tr><td><code>InpI_On</code></td><td>false</td><td>I: with-trend pullback entry, 15-min / 5-min (21:00–02:00 Taipei time, UTC+8) [backtest negative before 2023-10]</td></tr>
+      <tr><td><code>InpI_SL</code></td><td>0.20</td><td>I stop loss %</td></tr>
+      <tr><td><code>InpI_TP</code></td><td>0.40</td><td>I take profit %</td></tr>
+      <tr><td><code>InpJ_On</code></td><td>false</td><td>J: with-trend pullback entry, 5-min / 1-min (all day) [backtest negative before 2023-10; over the last 3 years only longs were profitable]</td></tr>
+      <tr><td><code>InpJ_SL</code></td><td>0.10</td><td>J stop loss %</td></tr>
+      <tr><td><code>InpJ_TP</code></td><td>1.00</td><td>J take profit %</td></tr>
+      <tr class="grp"><td class="g" colspan="3">②-2 The five modules with more trades and a higher win rate (stop loss wider than take profit)</td></tr>
+      <tr><td><code>InpK_On</code></td><td>true</td><td>K: 5-min close breaks the high/low of the previous 36 bars, either direction (all day)</td></tr>
+      <tr><td><code>InpK_SL</code></td><td>1.00</td><td>K stop loss %</td></tr>
+      <tr><td><code>InpK_TP</code></td><td>0.50</td><td>K take profit %</td></tr>
+      <tr><td><code>InpL_On</code></td><td>true</td><td>L: 15-min trend, can enter on any 1-min bar (21:00–02:00 Taipei time, UTC+8)</td></tr>
+      <tr><td><code>InpL_SL</code></td><td>1.00</td><td>L stop loss %</td></tr>
+      <tr><td><code>InpL_TP</code></td><td>0.50</td><td>L take profit %</td></tr>
+      <tr><td><code>InpM_On</code></td><td>true</td><td>M: 1-hour trend, can enter on any 5-min bar (21:00–02:00 Taipei time, UTC+8)</td></tr>
+      <tr><td><code>InpM_SL</code></td><td>1.00</td><td>M stop loss %</td></tr>
+      <tr><td><code>InpM_TP</code></td><td>0.50</td><td>M take profit %</td></tr>
+      <tr><td><code>InpN_On</code></td><td>true</td><td>N: with-trend pullback entry, 15-min / 1-min, 25% pullback (London + New York)</td></tr>
+      <tr><td><code>InpN_SL</code></td><td>1.00</td><td>N stop loss %</td></tr>
+      <tr><td><code>InpN_TP</code></td><td>0.50</td><td>N take profit %</td></tr>
+      <tr><td><code>InpO_On</code></td><td>true</td><td>O: with-trend pullback entry, 15-min / 5-min, 38% pullback (21:00–02:00 Taipei time, UTC+8)</td></tr>
+      <tr><td><code>InpO_SL</code></td><td>0.50</td><td>O stop loss %</td></tr>
+      <tr><td><code>InpO_TP</code></td><td>0.50</td><td>O take profit %</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ Protection</td></tr>
+      <tr><td><code>InpMaxOpen</code></td><td>0</td><td>Max trades this EA can have open at once (0 = no limit, one per module; 1 = one at a time for the whole account)</td></tr>
+      <tr><td><code>InpMaxSpread</code></td><td>0.35</td><td>No entry if the spread is above this many US$</td></tr>
+      <tr><td><code>InpTargetMult</code></td><td>0.0</td><td>Close everything and stop when equity reaches this multiple of the &quot;starting equity&quot; (0 = off)</td></tr>
+      <tr><td><code>InpStartEquity</code></td><td>0.0</td><td>Starting equity (0 = record the equity automatically when the EA is first attached)</td></tr>
+      <tr><td><code>InpStopEquity</code></td><td>0.0</td><td>Stop entering when equity falls below this many US$ (0 = off)</td></tr>
+      <tr><td><code>InpExtraClose</code></td><td>—</td><td>Times to close positions before holidays (server time, separated by semicolons), e.g. 2026.12.24 20:30;2026.12.31 20:30</td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ Other</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>Server time − New York time, in hours (Pepperstone = 7)</td></tr>
+      <tr><td><code>InpMagic</code></td><td>20261206</td><td>EA magic number (each module uses magic number + 0 to 14)</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>Allowed slippage (points)</td></tr>
     </tbody></table></div>
     
   </div>

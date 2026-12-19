@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>ニューヨーク寄り付き VWAP 押しのスキャルピング｜MT5 EA 戦略解説｜FuPan Life</title>
-<meta name="description" content="方向：ニューヨーク 09:30 の寄り付きから VWAP を計算し直します（ティックの出来高がなければ…（MT5 EA、利益保証なし）">
+<meta name="description" content="VWAP と 5 分足 EMA で当日の方向を決め、押しの足の外に注文を置き、11:30 にすべて決済します。（MT5 EA、利益保証なし）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("ja","zh-Hant","en",{"zh-Hant":"../../s/x4.html","zh-Hans":"../../zh-hans/s/x4.html","en":"../../en/s/x4.html","ko":"../../ko/s/x4.html","ja":"x4.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/ja/s/x4.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/x4.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FuPan Life 復盤人生">
 <meta property="og:title" content="ニューヨーク寄り付き VWAP 押しのスキャルピング｜MT5 EA 戦略解説｜FuPan Life">
-<meta property="og:description" content="方向：ニューヨーク 09:30 の寄り付きから VWAP を計算し直します（ティックの出来高がなければ…（MT5 EA、利益保証なし）">
+<meta property="og:description" content="VWAP と 5 分足 EMA で当日の方向を決め、押しの足の外に注文を置き、11:30 にすべて決済します。（MT5 EA、利益保証なし）">
 <meta property="og:url" content="https://fupanrensheng.github.io/ja/s/x4.html">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-ja.png">
@@ -45,7 +45,7 @@
     <nav class="nav" aria-label="メニュー">
       <a href="../#library">戦略ライブラリ</a>
       <a href="../#pricing">プラン</a>
-      <a href="../#start">はじめ方</a>
+      <a href="../#start">はじめかた</a>
       <a href="../#faq">よくある質問</a>
       <a href="../guide.html">インストールガイド</a>
     </nav>
@@ -55,7 +55,7 @@
       <details class="menu">
         <summary aria-label="メニュー"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></summary>
         <div class="menu-panel">
-          <nav aria-label="メニュー"><a href="../#library">戦略ライブラリ</a><a href="../#pricing">プラン</a><a href="../#start">はじめ方</a><a href="../#faq">よくある質問</a><a href="../guide.html">インストールガイド</a></nav>
+          <nav aria-label="メニュー"><a href="../#library">戦略ライブラリ</a><a href="../#pricing">プラン</a><a href="../#start">はじめかた</a><a href="../#faq">よくある質問</a><a href="../guide.html">インストールガイド</a></nav>
           <div class="langs" aria-label="言語" role="group"><a href="../../s/x4.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../zh-hans/s/x4.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../en/s/x4.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../../ko/s/x4.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="x4.html" lang="ja" hreflang="ja" data-lang="ja" aria-current="true">日本語</a></div>
         </div>
       </details>
@@ -73,12 +73,12 @@
     <div>
       <div class="sp-tags"><span class="code" title="コード">X4</span><a class="tag" href="../#library">スキャルピング</a><span class="st weak">当社テストでは成績不良</span></div>
       <h1 id="h-name">ニューヨーク寄り付き VWAP 押しのスキャルピング</h1>
-      <p class="intro">方向：ニューヨーク 09:30 の寄り付きから VWAP を計算し直します（ティックの出来高がなければ…</p>
+      <p class="intro">VWAP と 5 分足 EMA で当日の方向を決め、押しの足の外に注文を置き、11:30 にすべて決済します。</p>
       <dl class="facts"><div><dt>時間足</dt><dd>M1</dd></div><div><dt>窓開けやスリッページで、実際の損失が大きくなることがあります</dt><dd>すべての注文に損切り価格を付けます</dd></div><div><dt>どちらもライセンスキーが必要</dt><dd>デモ・リアル口座どちらでも使える</dd></div></dl>
       <p class="fits"><b>向いている銘柄</b><span>ゴールド</span><span>ナスダック100</span><span>S&amp;P500</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=QtQX_AdkyQrSiazv2m0NTQ%3D%3D">この戦略を購読</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=Qpd0xJLHlc8sim867SgPYQ%3D%3D">「スキャルピング」カテゴリをまるごと購読</a></div>
       <ul class="buy-notes">
-        <li>Gumroad の決済ページに進み、「紐約開盤VWAP回調頭皮 [X4]」があらかじめ選択されています。単一戦略は月額 US$49。</li>
+        <li>Gumroad の決済ページに進み、「紐約開盤 VWAP 回調剝頭皮 [X4]」があらかじめ選択されています。単一戦略は月額 US$49。</li>
         <li class="launch-note">オープン記念：月払いの最初の 1 か月が 50% オフ（自動で適用）。</li>
         <li>無料体験はありません。デモ口座でも購読が必要です。 <a href="../#pricing">すべてのプランを見る</a></li>
       </ul>
@@ -123,7 +123,7 @@
       <h3>仕組み</h3><div class="body"><ul><li>方向：ニューヨーク 09:30 の寄り付きから VWAP を計算し直します（ティックの出来高がなければ、寄り付き後の平均価格で代用します）。09:35 の時点で、終値が基準線の上にあり、かつ 5 分足の EMA9 &gt; EMA21 なら買いだけ、逆なら売りだけで、2 つが一致しなければその日は取引しません。</li><li>押し：1～5 分足の値幅が基準線または EMA20 の許容ゾーン（0.1 倍 ATR）に触れていて、終値がなお基準線の正しい側にあること。</li><li>エントリー：押しの足の外側にブレイクアウト注文を置き、足 1 本の間だけ残します。</li><li>ストップロス：押しの足の外側にさらに 0.3 倍 ATR を足し、最低 1 倍 ATR。</li><li>テイクプロフィット：1.5R または寄り付き後の高値（安値）のうち、近い方。高値（安値）まで 1R に満たなければ取引しません。これはオフにできます。</li><li>時間：09:35～11:00 にエントリーし、11:30 にすべて決済します。</li><li>1 日の制限：最大 3 回、2 回負けたら停止し、口座の履歴から数えます。</li><li>スプレッドのチェック：スプレッドがストップロスの 0.15 倍より大きい、またはストップロスがスプレッドの 3 倍に満たない場合は取引しません。</li><li>ニュース：米ドル関連の重要ニュースの前後 10 分間はエントリーしません。バックテストでは機能しません。</li></ul></div>
       <h3>向いている対象</h3><div class="body"><p>ゴールド（XAUUSD）、ナスダック指数（NQ／US100）。スプレッドが小さく、ニューヨークの寄り付きで値動きが大きい銘柄。</p></div>
       <h3>取引頻度</h3><div class="body"><p>1 日 0～3 回（方向がはっきりしない日は取引しません）</p></div>
-      <h3 id="risk-text">負けやすい場面</h3><div class="body"><ul><li>バックテストはまだです。1 分足のスキャルピングはコストを加味すると、以前のテストでは成績が非常に悪かったので、実際のスプレッドと手数料で、十分に長い期間を見てから判断する必要があります。</li><li>ニュースフィルターは MT5 のバックテストでは機能しないので、バックテストの結果にはニュースの時間帯の取引が含まれます。</li><li>ゴールドの出来高はレートの更新回数で、実際の出来高ではないため、VWAP は近似値にすぎません。</li><li>ニューヨーク時間の換算は InpServerMinusNY（デフォルトは 7）に頼っています。ブローカーのタイムゾーンが違う場合や、米国と欧州のサマータイムがずれる週は、寄り付きの時刻が 1 時間ずれます。</li><li>「寄り付き後の高値（安値）まで 1R に満たなければ取引しない」は、元の仕様になかったルールで、デフォルトでオンです。</li><li>11:30 に決済が拒否された場合、EA はティックごとに再試行するので、ログに大量のエラーメッセージが出ることがあります。</li><li>より厳格な「触れた」の判定に変えたあとは、以前よりシグナルが減ります。</li></ul></div>
+      <h3 id="risk-text">負けやすい場面</h3><div class="body"><ul><li>バックテストはまだです。1 分足のスキャルピングはコストを加味すると、以前のテストでは成績が非常に悪かったので、実際のスプレッドと手数料で、十分に長い期間を見てから判断する必要があります。</li><li>ニュースフィルターは MT5 のバックテストでは機能しないので、バックテストの結果にはニュースの時間帯の取引が含まれます。</li><li>ゴールドの出来高はレートの更新回数で、実際の出来高ではないため、VWAP は近似値にすぎません。</li><li>ニューヨーク時間の換算は InpServerMinusNY（デフォルトは 7）に頼っています。ブローカーのタイムゾーンが違う場合や、米国と欧州のサマータイムがずれる週は、寄り付きの時刻が 1 時間ずれます。</li><li>「寄り付き後の高値（安値）まで 1R に満たなければ取引しない」は当社が追加したルールで、デフォルトでオンです。</li><li>11:30 に決済が拒否された場合、EA はティックごとに再試行するので、ログに大量のエラーメッセージが出ることがあります。</li><li>「触れた」の判定は厳しめなので、シグナルは多くありません。</li></ul></div>
       <h3>ファイル</h3><div class="body"><p><code>TM_S_X4_NYVwapScalp.ex5</code></p></div>
     </div>
   </div>
@@ -141,45 +141,45 @@
     <div class="h2-row"><h2 id="h-params">調整できる設定</h2><a href="../guide.html">インストールガイド</a></div>
     <p class="lead">チャートに適用したあと、「入力」タブでこれらの設定を変更できます。変更しない場合は初期値が使われます。 MT5 の「パラメータ（Inputs）」タブでは設定の説明が中国語（繁体字）で表示されます。下の表はその翻訳です。</p>
     <div class="table-scroll"><table class="data params" aria-label="調整できる設定"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">設定名</th><th scope="col">初期値</th><th scope="col">説明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpTF</code></td><td>PERIOD_M1</td><td><span lang="zh-Hant">訊號週期（1～5 分鐘）</span></td></tr>
-      <tr><td><code>InpLine</code></td><td>X4_LINE_AUTO</td><td><span lang="zh-Hant">多空分界線</span></td></tr>
-      <tr><td><code>InpOpenHHMM</code></td><td>930</td><td><span lang="zh-Hant">紐約開盤時間（HHMM，930 = 09:30），VWAP 從這裡重新算</span></td></tr>
-      <tr><td><code>InpDirMin</code></td><td>5</td><td><span lang="zh-Hant">開盤後幾分鐘決定當天方向</span></td></tr>
-      <tr><td><code>InpStartHHMM</code></td><td>935</td><td><span lang="zh-Hant">紐約幾點開始進場（HHMM）</span></td></tr>
-      <tr><td><code>InpEndHHMM</code></td><td>1100</td><td><span lang="zh-Hant">紐約幾點後不再進場（HHMM），沒成交的掛單也取消</span></td></tr>
-      <tr><td><code>InpFlatHHMM</code></td><td>1130</td><td><span lang="zh-Hant">紐約幾點全部平倉（HHMM）</span></td></tr>
-      <tr><td><code>InpTrendTF</code></td><td>PERIOD_M5</td><td><span lang="zh-Hant">方向均線的週期</span></td></tr>
-      <tr><td><code>InpTrendFast</code></td><td>9</td><td><span lang="zh-Hant">方向快線 EMA</span></td></tr>
-      <tr><td><code>InpTrendSlow</code></td><td>21</td><td><span lang="zh-Hant">方向慢線 EMA</span></td></tr>
-      <tr><td><code>InpPullEma</code></td><td>20</td><td><span lang="zh-Hant">回調參考 EMA（訊號週期）</span></td></tr>
-      <tr><td><code>InpTouchAtr</code></td><td>0.1</td><td><span lang="zh-Hant">碰到分界線／EMA 的容許距離 = ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpSlBufAtr</code></td><td>0.3</td><td><span lang="zh-Hant">停損放回調 K 低（高）點外 ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpMinSlAtr</code></td><td>1.0</td><td><span lang="zh-Hant">停損至少 ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpTpR</code></td><td>1.5</td><td><span lang="zh-Hant">停利 = 停損的幾倍</span></td></tr>
-      <tr><td><code>InpTpSession</code></td><td>true</td><td><span lang="zh-Hant">開盤後高點（空單：低點）比較近就用它當停利</span></td></tr>
-      <tr><td><code>InpMinRoomR</code></td><td>1.0</td><td><span lang="zh-Hant">離開盤後高（低）點不到停損的幾倍就不做（0 = 不檢查）</span></td></tr>
-      <tr><td><code>InpWaitBars</code></td><td>1</td><td><span lang="zh-Hant">突破掛單幾根 K 沒成交就取消</span></td></tr>
-      <tr><td><code>InpMaxTrades</code></td><td>3</td><td><span lang="zh-Hant">每天最多進場幾筆</span></td></tr>
-      <tr><td><code>InpMaxLosses</code></td><td>2</td><td><span lang="zh-Hant">每天虧損幾筆就停止</span></td></tr>
-      <tr><td><code>InpMaxSpreadR</code></td><td>0.15</td><td><span lang="zh-Hant">點差超過停損距離的幾倍就不做（停損也一定要大於 3 倍點差）</span></td></tr>
-      <tr><td><code>InpNewsMin</code></td><td>10</td><td><span lang="zh-Hant">重要新聞前後幾分鐘不進場（0 = 不檢查；回測沒有新聞資料）</span></td></tr>
-      <tr><td><code>InpNewsCcy</code></td><td>USD</td><td><span lang="zh-Hant">看哪個貨幣的重要新聞</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ 戦略パラメーター</td></tr>
+      <tr><td><code>InpTF</code></td><td>PERIOD_M1</td><td>シグナルの時間足（1～5分足）</td></tr>
+      <tr><td><code>InpLine</code></td><td>X4_LINE_AUTO</td><td>買い・売りの境界線</td></tr>
+      <tr><td><code>InpOpenHHMM</code></td><td>930</td><td>ニューヨークの寄り付き時刻（HHMM。930 = 09:30）。VWAP はここから計算し直す</td></tr>
+      <tr><td><code>InpDirMin</code></td><td>5</td><td>寄り付き後、何分でその日の方向を決めるか</td></tr>
+      <tr><td><code>InpStartHHMM</code></td><td>935</td><td>エントリー開始時刻（ニューヨーク時間 HHMM）</td></tr>
+      <tr><td><code>InpEndHHMM</code></td><td>1100</td><td>この時刻以降はエントリーしない（ニューヨーク時間 HHMM）。未約定の待機注文も取り消す</td></tr>
+      <tr><td><code>InpFlatHHMM</code></td><td>1130</td><td>全決済の時刻（ニューヨーク時間 HHMM）</td></tr>
+      <tr><td><code>InpTrendTF</code></td><td>PERIOD_M5</td><td>方向判定用移動平均線の時間足</td></tr>
+      <tr><td><code>InpTrendFast</code></td><td>9</td><td>方向判定の短期線 EMA</td></tr>
+      <tr><td><code>InpTrendSlow</code></td><td>21</td><td>方向判定の長期線 EMA</td></tr>
+      <tr><td><code>InpPullEma</code></td><td>20</td><td>押し目／戻りの基準 EMA（シグナルの時間足）</td></tr>
+      <tr><td><code>InpTouchAtr</code></td><td>0.1</td><td>境界線／EMA へのタッチとみなす許容距離（ATR(14) に対する倍率）</td></tr>
+      <tr><td><code>InpSlBufAtr</code></td><td>0.3</td><td>損切りは押し目足の安値（戻り足の高値）の外側、ATR(14) のこの倍数の位置に置く</td></tr>
+      <tr><td><code>InpMinSlAtr</code></td><td>1.0</td><td>損切り幅の下限（ATR(14) に対する倍率）</td></tr>
+      <tr><td><code>InpTpR</code></td><td>1.5</td><td>利確幅（損切り幅に対する倍率）</td></tr>
+      <tr><td><code>InpTpSession</code></td><td>true</td><td>寄り付き後の高値（売りの場合は安値）の方が近ければ、それを利確に使う</td></tr>
+      <tr><td><code>InpMinRoomR</code></td><td>1.0</td><td>寄り付き後の高値（安値）までの距離が損切り幅のこの倍数に満たない場合は見送り（0 = チェックしない）</td></tr>
+      <tr><td><code>InpWaitBars</code></td><td>1</td><td>ブレイクの待機注文の有効本数（この本数のあいだ約定しなければ取り消し）</td></tr>
+      <tr><td><code>InpMaxTrades</code></td><td>3</td><td>1日の最大エントリー数</td></tr>
+      <tr><td><code>InpMaxLosses</code></td><td>2</td><td>1日にこの回数だけ損失が出たら停止</td></tr>
+      <tr><td><code>InpMaxSpreadR</code></td><td>0.15</td><td>スプレッドが損切り幅のこの倍数を超えたら見送り（損切り幅は常にスプレッドの 3 倍より大きいことも必要）</td></tr>
+      <tr><td><code>InpNewsMin</code></td><td>10</td><td>重要指標の発表前後、何分間エントリーしないか（0 = チェックしない。バックテストにはニュースデータなし）</td></tr>
+      <tr><td><code>InpNewsCcy</code></td><td>USD</td><td>対象とする通貨の重要指標</td></tr>
     </tbody></table></div>
     <details class="core"><summary>すべてのロボットに共通の設定（ロット数、リスク、時間）</summary><div class="table-scroll"><table class="data params" aria-label="すべてのロボットに共通の設定（ロット数、リスク、時間）"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">設定名</th><th scope="col">初期値</th><th scope="col">説明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>自動（ロボットごとに異なる）</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② リスク</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定ロット（下のリスク % が 0 のときに使用）</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>1取引あたりの最大損失（有効証拠金に対する %。0 = 固定ロットを使用）</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>ロット数の上限</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>当日の損失が有効証拠金のこの % に達したら新規注文を停止（0 = 制限なし）</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>スプレッドがこのポイント数を超えたらエントリーしない（0 = 制限なし）</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>金曜の取引終了前に決済（週末も取引できる暗号資産ではオフにしてもよい）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ その他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>夏時間を自動で処理（オン推奨。オフにすると下の固定時差を使用）</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定時差：プラットフォーム時間がニューヨーク時間より何時間進んでいるか（自動をオフにした場合やストラテジーテスターで使用）</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>ブローカーの夏時間切り替えルール：0 自動判定、1 米国式（ニューヨーク +7 型）、2 欧州式、3 切り替えなし</td></tr>
+      <tr><td><code>InpMagic</code></td><td>自動（ロボットごとに異なる）</td><td>マジックナンバー（同じ口座で複数の戦略を動かす場合はそれぞれ別の値に）</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>許容スリッページ（ポイント）</td></tr>
     </tbody></table></div></details>
   </div>
 </section>
@@ -208,7 +208,7 @@
       </div>
       <nav aria-labelledby="ft-site">
         <h2 id="ft-site">サイト</h2>
-        <ul><li><a href="../#library">戦略ライブラリ</a></li><li><a href="../#pricing">プラン</a></li><li><a href="../#start">はじめ方</a></li><li><a href="../#faq">よくある質問</a></li><li><a href="../guide.html">インストールガイド</a></li><li><a href="../terms.html">利用規約とリスク開示</a></li></ul>
+        <ul><li><a href="../#library">戦略ライブラリ</a></li><li><a href="../#pricing">プラン</a></li><li><a href="../#start">はじめかた</a></li><li><a href="../#faq">よくある質問</a></li><li><a href="../guide.html">インストールガイド</a></li><li><a href="../terms.html">利用規約とリスク開示</a></li></ul>
       </nav>
       <div>
         <h2>お問い合わせ</h2>

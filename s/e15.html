@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>SuperTrend 趨勢跟隨｜MT5 EA 策略說明｜復盤人生</title>
-<meta name="description" content="機器人用 ATR 自己畫出 SuperTrend 線。（MT5 EA，不保證獲利）">
+<meta name="description" content="SuperTrend 翻多做多、翻空做空，預設要日線同方向才進場，停損跟著 SuperTrend 線移動。（MT5 EA，不保證獲利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"e15.html","zh-Hans":"../zh-hans/s/e15.html","en":"../en/s/e15.html","ko":"../ko/s/e15.html","ja":"../ja/s/e15.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/s/e15.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/e15.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="復盤人生">
 <meta property="og:title" content="SuperTrend 趨勢跟隨｜MT5 EA 策略說明｜復盤人生">
-<meta property="og:description" content="機器人用 ATR 自己畫出 SuperTrend 線。（MT5 EA，不保證獲利）">
+<meta property="og:description" content="SuperTrend 翻多做多、翻空做空，預設要日線同方向才進場，停損跟著 SuperTrend 線移動。（MT5 EA，不保證獲利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/s/e15.html">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
@@ -73,8 +73,8 @@
     <div>
       <div class="sp-tags"><span class="code" title="代號">E15</span><a class="tag" href="../#library">趨勢跟隨</a></div>
       <h1 id="h-name">SuperTrend 趨勢跟隨</h1>
-      <p class="intro">機器人用 ATR 自己畫出 SuperTrend 線。</p>
-      <dl class="facts"><div><dt>時框</dt><dd>H4</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
+      <p class="intro">SuperTrend 翻多做多、翻空做空，預設要日線同方向才進場，停損跟著 SuperTrend 線移動。</p>
+      <dl class="facts"><div><dt>週期</dt><dd>H4</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
       <p class="fits"><b>適合的商品</b><span>黃金</span><span>白銀</span><span>那斯達克</span><span>標普</span><span>德國 DAX</span><span>日經</span><span>歐元</span><span>英鎊</span><span>日圓</span><span>原油</span><span>比特幣</span><span>以太幣</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=h5YYoVQE1vo9Y1zzUOc22w%3D%3D">訂閱這一種</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D">訂閱整個「趨勢跟隨」分類</a></div>
       <ul class="buy-notes">
@@ -131,7 +131,7 @@
     <h2 id="h-how">這是什麼</h2>
     <div class="explain">
       <h3>怎麼做</h3><div class="body"><p>機器人用 ATR 自己畫出 SuperTrend 線。K 棒收盤時翻成多方就做多，翻成空方就做空；預設只在大週期（日線）的 SuperTrend 也是同方向時才進場。停損放在 SuperTrend 線上，之後每根新 K 棒都跟著線往有利方向移動；趨勢反向翻轉時平倉，方向允許的話就直接反手；如果手上的單跟目前趨勢方向相反，會在下一根 K 棒平掉。</p></div>
-      <h3>適合</h3><div class="body"><p>黃金、指數 CFD（如 NAS100）、外匯、加密貨幣 CFD 都能套用；設計給 1 小時到日線的波段趨勢，不限時段</p></div>
+      <h3>適合</h3><div class="body"><p>黃金、指數差價合約（如 NAS100）、外匯、加密貨幣差價合約都能套用；設計給 1 小時到日線的波段趨勢，不限時段</p></div>
       <h3>交易頻率</h3><div class="body"><p>4 小時加日線過濾時，大約一個月幾筆</p></div>
       <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>盤整、來回震盪時容易一直翻轉，可能連續停損；停損放在趨勢線上，距離常常比較寬，每筆可能賠得比較多；不設停利、等反向翻轉才出場，獲利常會先吐回一段；4 小時週期持倉可能跨夜、跨週末，會有隔夜利息和跳空風險；開了大週期過濾後進場次數會變少，翻轉當下大週期方向不同就會錯過整段行情。</p></div>
       <h3>檔案</h3><div class="body"><p><code>TM_S_E15_SuperTrend.ex5</code></p></div>

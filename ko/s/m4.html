@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>런던 4시 픽싱 이후 반전｜MT5 EA 전략 설명｜FuPan Life</title>
-<meta name="description" content="런던 16:00 외환 픽싱 뒤에, 픽싱 전 35분간의 움직임과 반대 방향으로 거래합니다. (MT5 EA, 수익 보장 없음)">
+<meta name="description" content="런던 16:00 외환 픽싱 뒤에 픽싱 전 35분의 움직임과 반대로 진입하고, 손절은 그 구간 고점(저점) 바깥에 둡니다. (MT5 EA, 수익 보장 없음)">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("ko","zh-Hant","en",{"zh-Hant":"../../s/m4.html","zh-Hans":"../../zh-hans/s/m4.html","en":"../../en/s/m4.html","ko":"m4.html","ja":"../../ja/s/m4.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/ko/s/m4.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/m4.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FuPan Life 復盤人生">
 <meta property="og:title" content="런던 4시 픽싱 이후 반전｜MT5 EA 전략 설명｜FuPan Life">
-<meta property="og:description" content="런던 16:00 외환 픽싱 뒤에, 픽싱 전 35분간의 움직임과 반대 방향으로 거래합니다. (MT5 EA, 수익 보장 없음)">
+<meta property="og:description" content="런던 16:00 외환 픽싱 뒤에 픽싱 전 35분의 움직임과 반대로 진입하고, 손절은 그 구간 고점(저점) 바깥에 둡니다. (MT5 EA, 수익 보장 없음)">
 <meta property="og:url" content="https://fupanrensheng.github.io/ko/s/m4.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-ko.png">
@@ -73,12 +73,12 @@
     <div>
       <div class="sp-tags"><span class="code" title="코드">M4</span><a class="tag" href="../#library">반전과 평균 회귀</a><span class="st weak">자체 테스트 결과 부진</span></div>
       <h1 id="h-name">런던 4시 픽싱 이후 반전</h1>
-      <p class="intro">런던 16:00 외환 픽싱 뒤에, 픽싱 전 35분간의 움직임과 반대 방향으로 거래합니다.</p>
-      <dl class="facts"><div><dt>시간 프레임</dt><dd>M1 (변동성은 H1 ATR 사용)</dd></div><div><dt>갭이나 슬리피지로 실제 손실이 더 커질 수 있습니다</dt><dd>모든 주문에 손절가 포함</dd></div><div><dt>둘 다 라이선스 키가 필요합니다</dt><dd>데모·실계좌 모두 사용 가능</dd></div></dl>
+      <p class="intro">런던 16:00 외환 픽싱 뒤에 픽싱 전 35분의 움직임과 반대로 진입하고, 손절은 그 구간 고점(저점) 바깥에 둡니다.</p>
+      <dl class="facts"><div><dt>타임프레임</dt><dd>M1 (변동성은 H1 ATR 사용)</dd></div><div><dt>갭이나 슬리피지로 실제 손실이 더 커질 수 있습니다</dt><dd>모든 주문에 손절가 포함</dd></div><div><dt>둘 다 라이선스 키가 필요합니다</dt><dd>데모·실계좌 모두 사용 가능</dd></div></dl>
       <p class="fits"><b>적합한 종목</b><span>유로/달러</span><span>파운드/달러</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=Kj_hkluIKXVzX6-0oDW9yA%3D%3D">이 전략 구독</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=4hZKqMxSakG9Erb2riSL6w%3D%3D">&#39;반전과 평균 회귀&#39; 카테고리 전체 구독</a></div>
       <ul class="buy-notes">
-        <li>Gumroad 결제 페이지로 이동하며 &#39;倫敦4點定盤後反轉 [M4]&#39;가 미리 선택되어 있습니다. 단일 전략 월 US$49.</li>
+        <li>Gumroad 결제 페이지로 이동하며 &#39;倫敦 4 點定盤後反轉 [M4]&#39;가 미리 선택되어 있습니다. 단일 전략 월 US$49.</li>
         <li class="launch-note">오픈 기념 혜택: 월간 요금제 첫 달 50% 할인, 자동 적용.</li>
         <li>무료 체험은 없습니다. 데모 계좌에서도 구독이 필요합니다. <a href="../#pricing">전체 요금제 보기</a></li>
       </ul>
@@ -121,9 +121,9 @@
     <h2 id="h-how">이 전략은</h2>
     <div class="explain">
       <h3>작동 방식</h3><div class="body"><p>런던 16:00 외환 픽싱 뒤에, 픽싱 전 35분간의 움직임과 반대 방향으로 거래합니다. 손절은 그 구간의 최고(저)점 바깥에 두고, 익절은 손절의 1배이며, 17:30까지 청산되지 않으면 정리합니다.</p></div>
-      <h3>적합한 대상</h3><div class="body"><p>주로 영국 파운드/미국 달러(GBPUSD), 유로/미국 달러(EURUSD)도 가능합니다. 대만 시간으로 대략 밤 11시부터 새벽 1시(서머타임에 따라 다름).</p></div>
+      <h3>적합한 대상</h3><div class="body"><p>주로 영국 파운드/미국 달러(GBPUSD), 유로/미국 달러(EURUSD)도 가능합니다. 한국 시간으로 대략 자정부터 새벽 2시(서머타임에 따라 다름).</p></div>
       <h3>거래 빈도</h3><div class="body"><p>하루 최대 1건, 런던 픽싱 뒤에만 합니다. 픽싱 전 움직임이 너무 작은 날은 거래하지 않습니다.</p></div>
-      <h3 id="risk-text">손실이 나는 경우</h3><div class="body"><p>픽싱 전의 움직임이 진짜 추세(큰 뉴스가 있는 날)이면 픽싱 뒤에도 계속 가고 돌아오지 않습니다. 손절이 작아서 스프레드와 수수료의 비중이 높고, 비용을 빼면 우리 테스트에서는 손실이 나왔습니다.</p></div>
+      <h3 id="risk-text">손실이 나는 경우</h3><div class="body"><p>픽싱 전의 움직임이 진짜 추세(큰 뉴스가 있는 날)이면 픽싱 뒤에도 계속 가고 돌아오지 않습니다. 손절이 작아서 스프레드와 수수료의 비중이 높고, 비용을 빼면 저희 테스트에서는 손실이 나왔습니다.</p></div>
       <h3>파일</h3><div class="body"><p><code>TM_S_M4_LondonFixFade.ex5</code></p></div>
     </div>
   </div>
@@ -141,38 +141,38 @@
     <div class="h2-row"><h2 id="h-params">조정할 수 있는 설정</h2><a href="../guide.html">설치 안내서</a></div>
     <p class="lead">차트에 적용한 뒤 &quot;입력&quot; 탭에서 이 설정을 바꿀 수 있습니다. 바꾸지 않으면 기본값이 쓰입니다. MT5의 &#39;입력&#39; 탭에는 설정 설명이 중국어(번체)로 표시됩니다. 아래 표는 그 번역입니다.</p>
     <div class="table-scroll"><table class="data params" aria-label="조정할 수 있는 설정"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">설정 이름</th><th scope="col">기본값</th><th scope="col">설명</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpPreStartHHMM</code></td><td>1530</td><td><span lang="zh-Hant">定盤前走勢從倫敦幾點開始算（HHMM）</span></td></tr>
-      <tr><td><code>InpEntryHHMM</code></td><td>1605</td><td><span lang="zh-Hant">倫敦幾點進場（HHMM）；走勢算到前一根 1 分鐘 K 收盤</span></td></tr>
-      <tr><td><code>InpLateMin</code></td><td>5</td><td><span lang="zh-Hant">進場時間過了幾分鐘內還可以補進（EA 沒收到報價時用）</span></td></tr>
-      <tr><td><code>InpExitHHMM</code></td><td>1730</td><td><span lang="zh-Hant">倫敦幾點還沒出場就平倉（HHMM）</span></td></tr>
-      <tr><td><code>InpMinMoveAtr</code></td><td>0.5</td><td><span lang="zh-Hant">定盤前走勢至少是 1 小時 ATR(14) 的幾倍（0 = 不限）</span></td></tr>
-      <tr><td><code>InpSlBufAtr</code></td><td>0.25</td><td><span lang="zh-Hant">停損放走勢最高（低）點外 1 小時 ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpMinSlAtr</code></td><td>0.5</td><td><span lang="zh-Hant">停損至少是 1 小時 ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpTpR</code></td><td>1.0</td><td><span lang="zh-Hant">停利 = 停損的幾倍（0 = 不設，到平倉時間出場）</span></td></tr>
-      <tr><td><code>InpMaxSpreadR</code></td><td>0.2</td><td><span lang="zh-Hant">點差超過停損距離的幾倍就不做</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ 전략 설정</td></tr>
+      <tr><td><code>InpPreStartHHMM</code></td><td>1530</td><td>픽싱 전 흐름 계산 시작 시각 (런던 시간 HHMM)</td></tr>
+      <tr><td><code>InpEntryHHMM</code></td><td>1605</td><td>런던 시간 진입 시각 (HHMM); 흐름은 직전 1분봉 종가까지 계산</td></tr>
+      <tr><td><code>InpLateMin</code></td><td>5</td><td>진입 시각이 지난 뒤 몇 분 안에는 늦게라도 진입 가능 (EA가 호가를 받지 못한 경우)</td></tr>
+      <tr><td><code>InpExitHHMM</code></td><td>1730</td><td>런던 시간 이 시각까지 청산되지 않으면 청산 (HHMM)</td></tr>
+      <tr><td><code>InpMinMoveAtr</code></td><td>0.5</td><td>픽싱 전 흐름 최소 = 1시간봉 ATR(14)의 몇 배 (0 = 제한 없음)</td></tr>
+      <tr><td><code>InpSlBufAtr</code></td><td>0.25</td><td>손절은 흐름의 최고점(최저점) 바깥 1시간봉 ATR(14)의 몇 배 위치</td></tr>
+      <tr><td><code>InpMinSlAtr</code></td><td>0.5</td><td>손절 최소 = 1시간봉 ATR(14)의 몇 배</td></tr>
+      <tr><td><code>InpTpR</code></td><td>1.0</td><td>익절 = 손절의 몇 배 (0 = 설정 안 함, 청산 시각에 청산)</td></tr>
+      <tr><td><code>InpMaxSpreadR</code></td><td>0.2</td><td>스프레드가 손절 거리의 몇 배를 넘으면 거래 안 함</td></tr>
     </tbody></table></div>
     <details class="core"><summary>모든 로봇에 있는 공통 설정(랏 수, 리스크, 시간)</summary><div class="table-scroll"><table class="data params" aria-label="모든 로봇에 있는 공통 설정(랏 수, 리스크, 시간)"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">설정 이름</th><th scope="col">기본값</th><th scope="col">설명</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>자동 (로봇마다 다름)</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② 리스크</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>고정 랏 수 (아래 리스크 %가 0일 때 사용)</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>거래당 최대 손실 = 순자산의 몇 % (0 = 고정 랏 수 사용)</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>최대 랏 수</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>당일 손실이 순자산의 몇 %에 도달하면 신규 주문 중지 (0 = 제한 없음)</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>스프레드가 몇 포인트를 넘으면 진입 안 함 (0 = 제한 없음)</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>금요일 장 마감 전 청산 (주말에도 거래되는 암호화폐는 꺼도 됨)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 기타</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>서머타임 자동 처리 (켜 두기 권장; 끄면 아래 고정 시차 사용)</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>고정 시차: 플랫폼 시간이 뉴욕보다 몇 시간 빠른지 (자동 처리를 껐을 때나 전략 테스터에서 사용)</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>브로커 서머타임 규칙: 0 자동 판단, 1 미국 기준 (뉴욕 +7 형), 2 유럽 기준, 3 변경 없음</td></tr>
+      <tr><td><code>InpMagic</code></td><td>자동 (로봇마다 다름)</td><td>매직 넘버 (한 계좌에서 여러 전략을 쓰면 서로 다르게 설정)</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>허용 슬리피지 (포인트)</td></tr>
     </tbody></table></div></details>
   </div>
 </section>
 
 <section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">같은 카테고리의 다른 전략</h2><a href="../#library">전략 라이브러리로 돌아가기</a></div>
   <ul class="neighbors">
-    <li><a href="m5.html"><span class="code">M5</span><b>원유 재고 보고서 후 반대 회귀</b><span class="tf">M5</span></a></li>
+    <li><a href="m5.html"><span class="code">M5</span><b>원유 재고 발표 후 되돌림 매매</b><span class="tf">M5</span></a></li>
     <li><a href="e12.html"><span class="code">E12</span><b>런던의 아시아 구간 가짜 돌파 후 역방향</b><span class="tf">M15</span></a></li>
     <li><a href="m6.html"><span class="code">M6</span><b>비트코인 주말 갭 메우기</b><span class="tf">H1</span></a></li>
   </ul></div></section>

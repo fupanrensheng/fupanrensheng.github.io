@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>二十日假突破反轉｜MT5 EA 策略說明｜復盤人生</title>
-<meta name="description" content="找出前 20 根 K 棒的最高點和最低點，而且這個點至少是 4 根以前形成的。（MT5 EA，不保證獲利）">
+<meta name="description" content="價格穿過前 20 根 K 的舊高點或舊低點、收盤又收回來時，在下一根開盤反向進場。（MT5 EA，不保證獲利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"a6.html","zh-Hans":"../zh-hans/s/a6.html","en":"../en/s/a6.html","ko":"../ko/s/a6.html","ja":"../ja/s/a6.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/s/a6.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/a6.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="復盤人生">
 <meta property="og:title" content="二十日假突破反轉｜MT5 EA 策略說明｜復盤人生">
-<meta property="og:description" content="找出前 20 根 K 棒的最高點和最低點，而且這個點至少是 4 根以前形成的。（MT5 EA，不保證獲利）">
+<meta property="og:description" content="價格穿過前 20 根 K 的舊高點或舊低點、收盤又收回來時，在下一根開盤反向進場。（MT5 EA，不保證獲利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/s/a6.html">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
@@ -73,8 +73,8 @@
     <div>
       <div class="sp-tags"><span class="code" title="代號">A6</span><a class="tag" href="../#library">SMC 流動性</a><span class="st untested">尚未回測</span></div>
       <h1 id="h-name">二十日假突破反轉</h1>
-      <p class="intro">找出前 20 根 K 棒的最高點和最低點，而且這個點至少是 4 根以前形成的。</p>
-      <dl class="facts"><div><dt>時框</dt><dd>D1</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
+      <p class="intro">價格穿過前 20 根 K 的舊高點或舊低點、收盤又收回來時，在下一根開盤反向進場。</p>
+      <dl class="facts"><div><dt>週期</dt><dd>D1</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
       <p class="fits"><b>適合的商品</b><span>黃金</span><span>白銀</span><span>那斯達克</span><span>標普</span><span>德國 DAX</span><span>日經</span><span>歐元</span><span>英鎊</span><span>日圓</span><span>原油</span><span>比特幣</span><span>以太幣</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=yPbeuS2tFsxpgGxOzhNNSw%3D%3D">訂閱這一種</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D">訂閱整個「SMC 流動性」分類</a></div>
       <ul class="buy-notes">
@@ -121,9 +121,9 @@
     <h2 id="h-how">這是什麼</h2>
     <div class="explain">
       <h3>怎麼做</h3><div class="body"><p>找出前 20 根 K 棒的最高點和最低點，而且這個點至少是 4 根以前形成的。剛收盤的那根 K 棒如果跌破舊低點、收盤又收回低點上方，就在下一根開盤做多；突破舊高點後又收回來就做空（另一個模式是：收盤還在外面時，下一根站回舊高低點才用掛單進場，一根內沒成交就取消）。停損放在假突破那根的最高或最低點外面一點，停利是停損距離的倍數，持有太多根還沒結束也會自動平倉。</p></div>
-      <h3>適合</h3><div class="body"><p>黃金、指數差價合約（如 NAS100）、外匯、加密貨幣（如 BTCUSD）都可用；原版設計是日線，也可改 4 小時。不限時段，只在 K 棒收盤後判斷。</p></div>
+      <h3>適合</h3><div class="body"><p>黃金、指數差價合約（如 NAS100）、外匯、加密貨幣（如 BTCUSD）都可用；這個方法原本用日線，也可改 4 小時。不限時段，只在 K 棒收盤後判斷。</p></div>
       <h3>交易頻率</h3><div class="body"><p>日線約一個月幾筆；4 小時約一週一兩筆（依商品而不同，設計推估，非回測）</p></div>
-      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>這是逆勢策略，所以在真正突破的行情中會連續停損。停損沒有最小寬度限制，取決於假突破那根 K 棒的大小，請用風險 % 來決定手數。在 Plus One 模式下，停損只用訊號 K 棒的最低點或最高點（原版是取兩天中較低的那個），而且如果下一根 K 棒開盤時已經越過舊的高低點，掛單就會變成市價單，成交價更差。這個 EA 沒有做過回測。只是工具，不保證獲利。</p></div>
+      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>這是逆勢策略，所以在真正突破的行情中會連續停損。停損沒有最小寬度限制，取決於假突破那根 K 棒的大小，請用風險 % 來決定手數。在另一個進場模式（Plus One：下一根站回舊高低點才掛單）下，停損只用訊號 K 棒的最低點或最高點（這個方法的原始做法是取兩天中較低的那個），而且如果下一根 K 棒開盤時已經越過舊的高低點，掛單就會變成市價單，成交價更差。這個 EA 沒有做過回測。只是工具，不保證獲利。</p></div>
       <h3>檔案</h3><div class="body"><p><code>TM_S_A6_20DayFakeout.ex5</code></p></div>
     </div>
   </div>
@@ -172,7 +172,7 @@
   <ul class="neighbors">
     <li><a href="b1.html"><span class="code">B1</span><b>結構突破＋訂單塊回踩</b><span class="tf">M15</span></a></li>
     <li><a href="a4.html"><span class="code">A4</span><b>日內三段（累積→操縱→派發）</b><span class="tf">M15</span></a></li>
-    <li><a href="b2.html"><span class="code">B2</span><b>三根K缺口回踩</b><span class="tf">M15</span></a></li>
+    <li><a href="b2.html"><span class="code">B2</span><b>三根 K 缺口回踩</b><span class="tf">M15</span></a></li>
   </ul></div></section>
 
 <section class="band mist" aria-labelledby="h-close">

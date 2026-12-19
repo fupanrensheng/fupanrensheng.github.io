@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>結構突破＋訂單塊回踩｜MT5 EA 策略說明｜復盤人生</title>
-<meta name="description" content="程式用擺動高低點畫出市場結構，當一根K棒收盤突破前一個擺動高點（或跌破擺動低點）…（MT5 EA，不保證獲利）">
+<meta name="description" content="收盤突破前一個擺動高點（低點）後，在突破前最後一根反向 K（訂單塊）邊緣掛限價單等回踩。（MT5 EA，不保證獲利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"b1.html","zh-Hans":"../zh-hans/s/b1.html","en":"../en/s/b1.html","ko":"../ko/s/b1.html","ja":"../ja/s/b1.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/s/b1.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/b1.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="復盤人生">
 <meta property="og:title" content="結構突破＋訂單塊回踩｜MT5 EA 策略說明｜復盤人生">
-<meta property="og:description" content="程式用擺動高低點畫出市場結構，當一根K棒收盤突破前一個擺動高點（或跌破擺動低點）…（MT5 EA，不保證獲利）">
+<meta property="og:description" content="收盤突破前一個擺動高點（低點）後，在突破前最後一根反向 K（訂單塊）邊緣掛限價單等回踩。（MT5 EA，不保證獲利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/s/b1.html">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
@@ -73,8 +73,8 @@
     <div>
       <div class="sp-tags"><span class="code" title="代號">B1</span><a class="tag" href="../#library">SMC 流動性</a></div>
       <h1 id="h-name">結構突破＋訂單塊回踩</h1>
-      <p class="intro">程式用擺動高低點畫出市場結構，當一根K棒收盤突破前一個擺動高點（或跌破擺動低點）…</p>
-      <dl class="facts"><div><dt>時框</dt><dd>M15</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
+      <p class="intro">收盤突破前一個擺動高點（低點）後，在突破前最後一根反向 K（訂單塊）邊緣掛限價單等回踩。</p>
+      <dl class="facts"><div><dt>週期</dt><dd>M15</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
       <p class="fits"><b>適合的商品</b><span>黃金</span><span>白銀</span><span>那斯達克</span><span>標普</span><span>德國 DAX</span><span>日經</span><span>歐元</span><span>英鎊</span><span>日圓</span><span>原油</span><span>比特幣</span><span>以太幣</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=sYJ5OLjERR1_yYUAhRwXaw%3D%3D">訂閱這一種</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D">訂閱整個「SMC 流動性」分類</a></div>
       <ul class="buy-notes">
@@ -129,8 +129,8 @@
   <div class="wrap">
     <h2 id="h-how">這是什麼</h2>
     <div class="explain">
-      <h3>怎麼做</h3><div class="body"><p>程式用擺動高低點畫出市場結構，當一根K棒收盤突破前一個擺動高點（或跌破擺動低點），就找出造成這波突破之前的最後一根反向K當作「訂單塊」，在訂單塊邊緣掛限價單等價格回來。停損放在訂單塊和這波回檔最低點（做空時是最高點）兩者中更外側的位置，再加一點緩衝；停利是停損距離的固定倍數。掛單太久沒成交、出現新的結構突破、或已經有持倉時，會自動取消掛單。可選擇用較大週期的均線只順著大方向做。</p></div>
-      <h3>適合</h3><div class="body"><p>黃金、指數差價合約（如那斯達克）、外匯、加密貨幣差價合約都可套用；不限時段，15分到1小時圖設計，加密貨幣週末開盤可關掉週五平倉。</p></div>
+      <h3>怎麼做</h3><div class="body"><p>程式用擺動高低點畫出市場結構，當一根 K 棒收盤突破前一個擺動高點（或跌破擺動低點），就找出造成這波突破之前的最後一根反向 K 當作「訂單塊」，在訂單塊邊緣掛限價單等價格回來。停損放在訂單塊和這波回檔最低點（做空時是最高點）兩者中更外側的位置，再加一點緩衝；停利是停損距離的固定倍數。掛單太久沒成交、出現新的結構突破、或已經有持倉時，會自動取消掛單。可選擇用較大週期的均線只順著大方向做。</p></div>
+      <h3>適合</h3><div class="body"><p>黃金、指數差價合約（如那斯達克）、外匯、加密貨幣差價合約都可套用；不限時段，15 分到 1 小時圖設計，加密貨幣週末開盤可關掉週五平倉。</p></div>
       <h3>交易頻率</h3><div class="body"><p>一天約 0～幾筆（15 分圖；要突破後再回踩到訂單塊才成交）</p></div>
       <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>擺動點與訂單塊的定義人人不同，這裡用的是一種固定寫法，可能和你在圖上畫的不一樣；盤整時結構反覆被突破，容易連續停損；價格回踩不到就不會成交，錯過的行情不會補單；行情急殺急拉時限價單可能剛成交就被打到停損；大週期均線過濾在轉折初期會慢半拍。只是工具，不保證獲利。</p></div>
       <h3>檔案</h3><div class="body"><p><code>TM_S_B1_StructureOB.ex5</code></p></div>
@@ -180,7 +180,7 @@
 
 <section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同分類的其他策略</h2><a href="../#library">回策略庫</a></div>
   <ul class="neighbors">
-    <li><a href="b2.html"><span class="code">B2</span><b>三根K缺口回踩</b><span class="tf">M15</span></a></li>
+    <li><a href="b2.html"><span class="code">B2</span><b>三根 K 缺口回踩</b><span class="tf">M15</span></a></li>
     <li><a href="a6.html"><span class="code">A6</span><b>二十日假突破反轉</b><span class="tf">D1</span></a></li>
     <li><a href="b3.html"><span class="code">B3</span><b>前高前低掃單反轉</b><span class="tf">M15</span></a></li>
   </ul></div></section>

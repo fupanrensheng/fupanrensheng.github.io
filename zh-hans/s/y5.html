@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>完整缠论结构（笔、线段、中枢、三类买卖点）｜MT5 EA 策略说明｜复盘人生</title>
-<meta name="description" content="每根 K 线收盘后，EA 把新的一根加进去，一步一步整理出缠论的结构，并画在图上：（MT5 EA，不保证盈利）">
+<meta name="description" content="自动画出缠论笔、线段和中枢，按选定的买卖点市价进场，止损在结构点外加 ATR 缓冲。（MT5 EA，不保证盈利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/y5.html","zh-Hans":"y5.html","en":"../../en/s/y5.html","ko":"../../ko/s/y5.html","ja":"../../ja/s/y5.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/zh-hans/s/y5.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/y5.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="复盘人生">
 <meta property="og:title" content="完整缠论结构（笔、线段、中枢、三类买卖点）｜MT5 EA 策略说明｜复盘人生">
-<meta property="og:description" content="每根 K 线收盘后，EA 把新的一根加进去，一步一步整理出缠论的结构，并画在图上：（MT5 EA，不保证盈利）">
+<meta property="og:description" content="自动画出缠论笔、线段和中枢，按选定的买卖点市价进场，止损在结构点外加 ATR 缓冲。（MT5 EA，不保证盈利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/zh-hans/s/y5.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hans.png">
@@ -73,7 +73,7 @@
     <div>
       <div class="sp-tags"><span class="code" title="代号">Y5</span><a class="tag" href="../#library">缠论＋价格行为</a><span class="st weak">自己的测试结果不好</span></div>
       <h1 id="h-name">完整缠论结构（笔、线段、中枢、三类买卖点）</h1>
-      <p class="intro">每根 K 线收盘后，EA 把新的一根加进去，一步一步整理出缠论的结构，并画在图上：</p>
+      <p class="intro">自动画出缠论笔、线段和中枢，按选定的买卖点市价进场，止损在结构点外加 ATR 缓冲。</p>
       <dl class="facts"><div><dt>周期</dt><dd>M30</dd></div><div><dt>跳空或滑点时，实际亏损可能超过止损</dt><dd>每笔下单都附止损价</dd></div><div><dt>都需要授权码</dt><dd>模拟、真实账户都能用</dd></div></dl>
       <p class="fits"><b>适合的品种</b><span>黄金</span><span>白银</span><span>纳斯达克</span><span>标普</span><span>德国 DAX</span><span>日经</span><span>欧元</span><span>英镑</span><span>日元</span><span>原油</span><span>比特币</span><span>以太币</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=yLvG0JB9_k8OVxXu99qigw%3D%3D">订阅这一种</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=HtDMhZvM3CxyhV6MheMW7Q%3D%3D">订阅整个“缠论＋价格行为”分类</a></div>
@@ -121,16 +121,11 @@
     <h2 id="h-how">这是什么</h2>
     <div class="explain">
       <h3>怎么做</h3><div class="body"><p>每根 K 线收盘后，EA 把新的一根加进去，一步一步整理出缠论的结构，并画在图上：</p>
-<ul><li>K 线包含处理：一根 K 线完全被另一根包住时就合并。向上走取“高中取高”，向下走取“低中取低”。</li><li>在合并后的 K 线上找顶分型、底分型。顶底要交替，中间至少隔一根独立的 K 线，而且终点要是这一笔里最高（最低）的地方，才连成一“笔”。最新一笔如果又出现更高的顶或更低的底，终点会跟着延伸。</li><li>线段：用特征序列判断线段在哪里结束，有缺口和没缺口两种情况分开处理。线段只画在图上给你看，不影响下单。</li><li>中枢：连续三笔的重叠区间，有上沿 ZG 和下沿 ZD。之后的笔只要还碰到这个区间，都算中枢延伸。</li><li>买卖点（设置里选一种来下单，其他种类一样会标在图上）：</li></ul>
-<p>三买／三卖：中枢还在的时候，最新一笔离开中枢、回踩的低点没有回到上沿以下（做空相反）。</p>
-<p>一买／一卖：最新一笔创了中枢的新低（新高），但这一笔的 MACD 面积比进入中枢那一笔小，代表力度变弱（背驰）。</p>
-<p>二买／二卖：一买之后第一次回踩，低点没有跌破一买的低点（做空相反）。</p>
-<p>趋势背驰一买／一卖：跟一买一样，但前面要先有两个同方向、不重叠的中枢。</p>
-<ul><li>信号出现在刚收盘的那一根，下一个报价就用市价进场。止损放在结构点外面，再加一点 ATR 缓冲；太近的话会放宽到最小距离。止盈是止损距离的固定倍数（默认两倍），可以自己调。</li><li>一次只拿一张单，同方向不加仓；出现反方向的同类信号时，可以选择平仓后反手。也可以关掉下单，只把结构画在图上看。</li></ul>
+<ul><li>K 线包含处理：一根 K 线完全被另一根包住时就合并。向上走取“高中取高”，向下走取“低中取低”。</li><li>在合并后的 K 线上找顶分型、底分型。顶底要交替，中间至少隔一根独立的 K 线，而且终点要是这一笔里最高（最低）的地方，才连成一“笔”。最新一笔如果又出现更高的顶或更低的底，终点会跟着延伸。</li><li>线段：用特征序列判断线段在哪里结束，有缺口和没缺口两种情况分开处理。线段只画在图上给你看，不影响下单。</li><li>中枢：连续三笔的重叠区间，有上沿 ZG 和下沿 ZD。之后的笔只要还碰到这个区间，都算中枢延伸。</li><li>买卖点（设置里选一种来下单，其他种类一样会标在图上）：</li><li>三买／三卖：中枢还在的时候，最新一笔离开中枢、回踩的低点没有回到上沿以下（做空相反）。</li><li>一买／一卖：最新一笔创了中枢的新低（新高），但这一笔的 MACD 面积比进入中枢那一笔小，代表力度变弱（背驰）。</li><li>二买／二卖：一买之后第一次回踩，低点没有跌破一买的低点（做空相反）。</li><li>趋势背驰一买／一卖：跟一买一样，但前面要先有两个同方向、不重叠的中枢。</li><li>信号出现在刚收盘的那一根，下一个报价就用市价进场。止损放在结构点外面，再加一点 ATR 缓冲；太近的话会放宽到最小距离。止盈是止损距离的固定倍数（默认两倍），可以自己调。</li><li>一次只拿一张单，同方向不加仓；出现反方向的同类信号时，可以选择平仓后反手。也可以关掉下单，只把结构画在图上看。</li></ul>
 <p>所有距离都用 ATR 和实际走出来的高低点算，没有写死的价格，黄金、指数、外汇、加密货币差价合约都能用。</p></div>
       <h3>适合</h3><div class="body"><p>想看懂缠论结构、喜欢在图上看到笔、线段、中枢自动画出来的人；也适合想把缠论规则做成固定规则、先在模拟账户上观察的交易者。默认是 30 分钟图，也可以改成 5 分钟图。</p></div>
-      <h3>交易频率</h3><div class="body"><p>依选的买卖点和周期而定：三买三卖最常出现，二买二卖最少；30 分钟图大约每周几笔，5 分钟图会多很多。信号出现后拿到止损、止盈或反手为止，常常会过夜、过周末。</p></div>
-      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><ul><li>我们用黄金和 NAS100、30 分钟和 5 分钟、四种买卖点全部做过历史回测，没有一组达到我们自己定的及格标准。大部分组合扣掉成本后是亏的，少数接近打平的，换一段时间或成本变高就不赚了。</li><li>在黄金上做一买一卖（包括趋势背驰版），回测的方向判断比随机掷硬币还差。意思是“背驰就反手”在黄金上常常抓错转折，趋势强的时候会连续止损。</li><li>止盈是止损的两倍，需要够多单打到止盈才打得平。回测里打到止盈的比例偏低，所以就算方向偶尔对，整体还是容易亏，而且会碰到很长的连续亏损。</li><li>5 分钟图单数多很多，成本吃得更凶，结果比 30 分钟图更差或差不多。</li><li>回测没有算隔夜利息；这支 EA 常常拿过夜、过周末，实际会再差一点。遇到跳空、周末缺口、重大消息时，成交价可能比止损差很多。</li><li>笔、中枢是用最近一段 K 线算出来的（默认往回读几千根），刚挂上图时前面的结构可能跟你手动画的、或跟别的软件看到的不一样。最新一笔的终点还会延伸，图上看到的笔和当时下单的判断可能不同。</li><li>只在信号出现的那一根进场；当时如果断线、点差太大、EA 刚重开或一次收到好几根新 K 线，这个信号就不会补做。</li><li>反手功能开启时，旧单会在反向信号出现时直接平掉；如果新单接着因为价格已经越过结构点、止损太近、点差或保证金被挡下，会暂时没有持仓。</li><li>这是把缠论机械化的单一周期版本，很多细节（例如中枢用笔来算）是为了让电脑能跑才补上的规则，跟手动看多个周期的做法不一样，结果也不一定相同。</li><li>只是工具，不保证盈利。建议先用“只画图”或模拟账户观察，下单时用“每笔最多亏净值几 %”控制风险。</li></ul></div>
+      <h3>交易频率</h3><div class="body"><p>视所选的买卖点和周期而定：三买三卖最常出现，二买二卖最少；30 分钟图大约每周几笔，5 分钟图会多很多。信号出现后拿到止损、止盈或反手为止，常常会过夜、过周末。</p></div>
+      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><ul><li>我们用黄金和 NAS100、30 分钟和 5 分钟、四种买卖点全部做过历史回测，没有一组达到我们自己定的及格标准。大部分组合扣掉成本后是亏的，少数接近打平的，换一段时间或成本变高就不赚了。</li><li>在黄金上做一买一卖（包括趋势背驰版），回测的方向判断比随机掷硬币还差。意思是“背驰就反手”在黄金上常常抓错转折，趋势强的时候会连续止损。</li><li>止盈是止损的两倍，需要够多单打到止盈才打得平。回测里打到止盈的比例偏低，所以就算方向偶尔对，整体还是容易亏，而且会碰到很长的连续亏损。</li><li>5 分钟图单数多很多，成本吃得更凶，结果比 30 分钟图更差或差不多。</li><li>回测没有算隔夜利息；这款 EA 常常拿过夜、过周末，实际会再差一点。遇到跳空、周末缺口、重大消息时，成交价可能比止损差很多。</li><li>笔、中枢是用最近一段 K 线算出来的（默认往回读几千根），刚挂上图时前面的结构可能跟你手动画的、或跟别的软件看到的不一样。最新一笔的终点还会延伸，图上看到的笔和当时下单的判断可能不同。</li><li>只在信号出现的那一根进场；当时如果断线、点差太大、EA 刚重开或一次收到好几根新 K 线，这个信号就不会补做。</li><li>反手功能开启时，旧单会在反向信号出现时直接平掉；如果新单接着因为价格已经越过结构点、止损太近、点差或保证金被挡下，会暂时没有持仓。</li><li>这是把缠论机械化的单一周期版本，很多细节（例如中枢用笔来算）是为了让电脑能跑才补上的规则，跟手动看多个周期的做法不一样，结果也不一定相同。</li><li>只是工具，不保证盈利。建议先用“只画图”或模拟账户观察，下单时用“每笔最多亏净值几 %”控制风险。</li></ul></div>
       <h3>文件</h3><div class="body"><p><code>TM_S_Y5_ChanFullStructure.ex5</code></p></div>
     </div>
   </div>
@@ -148,48 +143,48 @@
     <div class="h2-row"><h2 id="h-params">可以调整的设置</h2><a href="../guide.html">安装手册</a></div>
     <p class="lead">挂上图表后，在“输入”标签页可以修改这些设置，不改就用默认值。 MT5“输入”页里的设置说明是繁体中文；下表是简体中文翻译。</p>
     <div class="table-scroll"><table class="data params" aria-label="可以调整的设置"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 纏論結構</td></tr>
-      <tr><td><code>InpTF</code></td><td>PERIOD_M30</td><td><span lang="zh-Hant">計算週期（建議 M30 或 M5）</span></td></tr>
-      <tr><td><code>InpHistBars</code></td><td>5000</td><td><span lang="zh-Hant">啟動時往回讀幾根 K 先把結構算好</span></td></tr>
-      <tr><td><code>InpBiGap</code></td><td>4</td><td><span lang="zh-Hant">一筆兩端分型至少差幾根合併後的 K（4 = 中間至少一根獨立 K）</span></td></tr>
-      <tr><td><code>InpMacdFast</code></td><td>12</td><td><span lang="zh-Hant">MACD 快線</span></td></tr>
-      <tr><td><code>InpMacdSlow</code></td><td>26</td><td><span lang="zh-Hant">MACD 慢線</span></td></tr>
-      <tr><td><code>InpMacdSignal</code></td><td>9</td><td><span lang="zh-Hant">MACD 訊號線</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑤ 交易規則</td></tr>
-      <tr><td><code>InpTrade</code></td><td>true</td><td><span lang="zh-Hant">要不要真的下單（false = 只畫圖）</span></td></tr>
-      <tr><td><code>InpMode</code></td><td>Y5_B3</td><td><span lang="zh-Hant">交易哪一種買賣點</span></td></tr>
-      <tr><td><code>InpDivRate</code></td><td>0.9</td><td><span lang="zh-Hant">背馳：離開筆的 MACD 面積 &lt; 進入筆面積 × 這個倍數</span></td></tr>
-      <tr><td><code>InpTpR</code></td><td>2.0</td><td><span lang="zh-Hant">停利 = 停損距離的幾倍</span></td></tr>
-      <tr><td><code>InpSlBufAtr</code></td><td>0.1</td><td><span lang="zh-Hant">停損放在結構點外，再加 ATR 的幾倍</span></td></tr>
-      <tr><td><code>InpMinSlAtr</code></td><td>0.3</td><td><span lang="zh-Hant">停損距離最少 ATR 的幾倍（太近就放寬到這裡）</span></td></tr>
-      <tr><td><code>InpAtrLen</code></td><td>14</td><td><span lang="zh-Hant">ATR 長度</span></td></tr>
-      <tr><td><code>InpReverse</code></td><td>true</td><td><span lang="zh-Hant">出現反方向同類訊號：平倉並反手</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">⑥ 畫圖</td></tr>
-      <tr><td><code>InpDrawBi</code></td><td>true</td><td><span lang="zh-Hant">畫筆</span></td></tr>
-      <tr><td><code>InpDrawSeg</code></td><td>true</td><td><span lang="zh-Hant">畫線段</span></td></tr>
-      <tr><td><code>InpDrawZs</code></td><td>true</td><td><span lang="zh-Hant">畫中樞</span></td></tr>
-      <tr><td><code>InpDrawSig</code></td><td>true</td><td><span lang="zh-Hant">標出買賣點</span></td></tr>
-      <tr><td><code>InpDrawPoints</code></td><td>300</td><td><span lang="zh-Hant">只畫最近幾個分型端點</span></td></tr>
-      <tr><td><code>InpColBi</code></td><td>clrSilver</td><td><span lang="zh-Hant">筆顏色</span></td></tr>
-      <tr><td><code>InpColSeg</code></td><td>clrGold</td><td><span lang="zh-Hant">線段顏色</span></td></tr>
-      <tr><td><code>InpColZs</code></td><td>clrSteelBlue</td><td><span lang="zh-Hant">中樞顏色</span></td></tr>
-      <tr><td><code>InpColBuy</code></td><td>clrLime</td><td><span lang="zh-Hant">買點顏色</span></td></tr>
-      <tr><td><code>InpColSell</code></td><td>clrTomato</td><td><span lang="zh-Hant">賣點顏色</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ 缠论结构</td></tr>
+      <tr><td><code>InpTF</code></td><td>PERIOD_M30</td><td>计算周期（建议 M30 或 M5）</td></tr>
+      <tr><td><code>InpHistBars</code></td><td>5000</td><td>启动时往回读取几根 K 线，先把结构算好</td></tr>
+      <tr><td><code>InpBiGap</code></td><td>4</td><td>一笔两端的分型至少相差几根合并后的 K 线（4 = 中间至少一根独立 K 线）</td></tr>
+      <tr><td><code>InpMacdFast</code></td><td>12</td><td>MACD 快线</td></tr>
+      <tr><td><code>InpMacdSlow</code></td><td>26</td><td>MACD 慢线</td></tr>
+      <tr><td><code>InpMacdSignal</code></td><td>9</td><td>MACD 信号线</td></tr>
+      <tr class="grp"><td class="g" colspan="3">⑤ 交易规则</td></tr>
+      <tr><td><code>InpTrade</code></td><td>true</td><td>是否真的下单（false = 只画图）</td></tr>
+      <tr><td><code>InpMode</code></td><td>Y5_B3</td><td>交易哪一种买卖点</td></tr>
+      <tr><td><code>InpDivRate</code></td><td>0.9</td><td>背驰：离开笔的 MACD 面积 &lt; 进入笔面积 × 这个倍数</td></tr>
+      <tr><td><code>InpTpR</code></td><td>2.0</td><td>止盈 = 止损距离的几倍</td></tr>
+      <tr><td><code>InpSlBufAtr</code></td><td>0.1</td><td>止损放在结构点外，再加 ATR 的几倍</td></tr>
+      <tr><td><code>InpMinSlAtr</code></td><td>0.3</td><td>止损距离最少为 ATR 的几倍（太近就放宽到这里）</td></tr>
+      <tr><td><code>InpAtrLen</code></td><td>14</td><td>ATR 周期</td></tr>
+      <tr><td><code>InpReverse</code></td><td>true</td><td>出现反方向同类信号：平仓并反手</td></tr>
+      <tr class="grp"><td class="g" colspan="3">⑥ 绘图</td></tr>
+      <tr><td><code>InpDrawBi</code></td><td>true</td><td>画笔</td></tr>
+      <tr><td><code>InpDrawSeg</code></td><td>true</td><td>画线段</td></tr>
+      <tr><td><code>InpDrawZs</code></td><td>true</td><td>画中枢</td></tr>
+      <tr><td><code>InpDrawSig</code></td><td>true</td><td>标出买卖点</td></tr>
+      <tr><td><code>InpDrawPoints</code></td><td>300</td><td>只画最近几个分型端点</td></tr>
+      <tr><td><code>InpColBi</code></td><td>clrSilver</td><td>笔的颜色</td></tr>
+      <tr><td><code>InpColSeg</code></td><td>clrGold</td><td>线段颜色</td></tr>
+      <tr><td><code>InpColZs</code></td><td>clrSteelBlue</td><td>中枢颜色</td></tr>
+      <tr><td><code>InpColBuy</code></td><td>clrLime</td><td>买点颜色</td></tr>
+      <tr><td><code>InpColSell</code></td><td>clrTomato</td><td>卖点颜色</td></tr>
     </tbody></table></div>
     <details class="core"><summary>每个机器人都有的通用设置（手数、风险、时间）</summary><div class="table-scroll"><table class="data params" aria-label="每个机器人都有的通用设置（手数、风险、时间）"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② 风险</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手数（下方风险 % 为 0 时使用）</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每笔最多亏损净值的几 %（0 = 使用固定手数）</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手数上限</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>当天亏损达到净值的几 % 就停止开新单（0 = 不限）</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>点差超过几点就不入场（0 = 不限）</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>周五收盘前平仓（加密货币周末也有行情，可关闭）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 其他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自动处理夏令时（建议开启；关闭后使用下方的固定时差）</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定时差：平台时间比纽约快几小时（关闭自动处理时，或在策略测试器中使用）</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>经纪商切换夏令时的规则：0 自动判断、1 跟随美国（纽约 +7 型）、2 跟随欧洲、3 不切换</td></tr>
+      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td>识别码（同一账户运行多个策略时须各不相同）</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允许滑点（点）</td></tr>
     </tbody></table></div></details>
   </div>
 </section>

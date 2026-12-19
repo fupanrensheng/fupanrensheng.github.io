@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>Nasdaq Noise-Band Momentum – MT5 EA | FuPan Life</title>
-<meta name="description" content="At every full hour and half hour from 10:00 to 15:30 New York time it checks once: if price moves outside the normal range of the same time of day… MT5 EA. No profit guarantee.">
+<meta name="description" content="Every half hour from 10:00 to 15:30 New York, enters when the Nasdaq leaves its usual 14-day range for that time, stop at today&#39;s open, out by 16:00. MT5 EA. No profit guarantee.">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../../s/m2.html","zh-Hans":"../../zh-hans/s/m2.html","en":"m2.html","ko":"../../ko/s/m2.html","ja":"../../ja/s/m2.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/en/s/m2.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/m2.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FuPan Life 復盤人生">
 <meta property="og:title" content="Nasdaq Noise-Band Momentum – MT5 EA | FuPan Life">
-<meta property="og:description" content="At every full hour and half hour from 10:00 to 15:30 New York time it checks once: if price moves outside the normal range of the same time of day… MT5 EA. No profit guarantee.">
+<meta property="og:description" content="Every half hour from 10:00 to 15:30 New York, enters when the Nasdaq leaves its usual 14-day range for that time, stop at today&#39;s open, out by 16:00. MT5 EA. No profit guarantee.">
 <meta property="og:url" content="https://fupanrensheng.github.io/en/s/m2.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-en.png">
@@ -73,9 +73,9 @@
     <div>
       <div class="sp-tags"><span class="code" title="Code">M2</span><a class="tag" href="../#library">Breakout</a></div>
       <h1 id="h-name">Nasdaq Noise-Band Momentum</h1>
-      <p class="intro">At every full hour and half hour from 10:00 to 15:30 New York time it checks once: if price moves outside the normal range of the same time of day…</p>
+      <p class="intro">Every half hour from 10:00 to 15:30 New York, enters when the Nasdaq leaves its usual 14-day range for that time, stop at today&#39;s open, out by 16:00.</p>
       <dl class="facts"><div><dt>Timeframe</dt><dd>M1 (checks every 30 minutes)</dd></div><div><dt>Gaps and slippage can make the actual loss larger</dt><dd>Every order is sent with a stop-loss price</dd></div><div><dt>Both need a license key</dt><dd>Works on demo and live accounts</dd></div></dl>
-      <p class="fits"><b>Suitable markets</b><span>Nasdaq 100</span><span>S&amp;P 500</span></p>
+      <p class="fits"><b>Suitable instruments</b><span>Nasdaq 100</span><span>S&amp;P 500</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=ojv12v3xD3tPKViddZ1DmQ%3D%3D">Subscribe to this one</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=TRP4SOG4A51pYD6tVRtbwA%3D%3D">Subscribe to the whole Breakout category</a></div>
       <ul class="buy-notes">
         <li>Opens the Gumroad checkout with &quot;那指雜訊區間動能 [M2]&quot; already selected. Single strategy: US$49/month.</li>
@@ -86,7 +86,7 @@
     <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">Performance</h2>
       <div class="kpis"><div><b>53.9%</b><span>Take-profit hit rate</span></div><div><b>US$70.71</b><span>Average per trade</span></div><div><b>6.5%</b><span>Max drawdown</span></div></div>
-      <p class="meta">Market tested: S&amp;P 500<br>Backtest period: Jan 2023 – Nov 2026<br>1 more test markets below<br>Data source: Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)</p>
+      <p class="meta">Instrument tested: S&amp;P 500<br>Backtest period: Jan 2023 – Nov 2026<br>1 more test markets below<br>Data source: Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)</p>
       <p class="meta warn">Selected backtest results. Past performance does not indicate future results, and profit is not guaranteed.</p>
       <p class="meta"><a href="#perf">See the full numbers</a></p>
     </aside>
@@ -108,7 +108,7 @@
     <p class="lead">The take-profit hit rate counts only trades that actually hit the take-profit. Break-even exits and small gains do not count as wins.</p>
     <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
       <caption id="perfCap">Backtest period: Jan 2023 – Nov 2026</caption>
-      <thead><tr><th scope="col">Market tested</th><th scope="col">Number of trades</th><th scope="col">Take-profit hit rate</th><th scope="col">Average per trade</th><th scope="col">Return</th><th scope="col">Max drawdown</th><th scope="col">Longest losing streak</th><th scope="col">Profit factor</th></tr></thead>
+      <thead><tr><th scope="col">Instrument tested</th><th scope="col">Number of trades</th><th scope="col">Take-profit hit rate</th><th scope="col">Average per trade</th><th scope="col">Return</th><th scope="col">Max drawdown</th><th scope="col">Longest losing streak</th><th scope="col">Profit factor</th></tr></thead>
       <tbody>
       <tr><th scope="row">S&amp;P 500</th><td data-label="Number of trades">416</td><td data-label="Take-profit hit rate">53.9%</td><td data-label="Average per trade">US$70.71</td><td data-label="Return">+294.2%</td><td data-label="Max drawdown">6.5%</td><td data-label="Longest losing streak">6</td><td data-label="Profit factor">2.36</td></tr>
       <tr><th scope="row">Nasdaq 100</th><td data-label="Number of trades">447</td><td data-label="Take-profit hit rate">58.6%</td><td data-label="Average per trade">US$71.95</td><td data-label="Return">+321.6%</td><td data-label="Max drawdown">10.1%</td><td data-label="Longest losing streak">6</td><td data-label="Profit factor">2.52</td></tr>
@@ -131,7 +131,7 @@
     <h2 id="h-how">What it is</h2>
     <div class="explain">
       <h3>How it works</h3><div class="body"><p>At every full hour and half hour from 10:00 to 15:30 New York time it checks once: if price moves outside the normal range of the same time of day over the past 14 days, it enters in that direction, with the stop-loss at today&#39;s open, and exits when price returns inside the range or at 16:00.</p></div>
-      <h3>Suits</h3><div class="body"><p>Day trading the Nasdaq (NAS100) in the regular US session. The win rate is not high and it makes money from a few big-move days, so it suits people who can accept consecutive small losses.</p></div>
+      <h3>Suits</h3><div class="body"><p>Day trading the Nasdaq (NAS100) in the regular US session. The win rate is not high and results depend on a few big-move days, so it suits people who can accept consecutive small losses.</p></div>
       <h3>Trade frequency</h3><div class="body"><p>Most days 0 to 1 trade, and sometimes 2 to 3 with reversals; each trade is held from 30 minutes to a few hours, with no overnight holding.</p></div>
       <h3 id="risk-text">When it loses</h3><div class="body"><p>On choppy days with back-and-forth moves, price is pulled back just after leaving the range, so consecutive small losses are easy. When it enters after price has already gone far from the open, the stop distance is large. On the S&amp;P it does worse than on the Nasdaq. On early-close days you need to watch it yourself, because the robot may not close before the early close.</p></div>
       <h3>File</h3><div class="body"><p><code>TM_S_M2_NoiseBandMomentum.ex5</code></p></div>
@@ -151,33 +151,33 @@
     <div class="h2-row"><h2 id="h-params">Adjustable parameters</h2><a href="../guide.html">Setup guide</a></div>
     <p class="lead">After attaching it to a chart, you can change these on the Inputs tab. If you change nothing, the defaults apply. In MT5&#39;s Inputs tab these settings are described in Traditional Chinese; the table below translates them.</p>
     <div class="table-scroll"><table class="data params" aria-label="Adjustable parameters"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpOpenHHMM</code></td><td>930</td><td><span lang="zh-Hant">紐約開盤時間（HHMM，930 = 09:30）</span></td></tr>
-      <tr><td><code>InpFirstHHMM</code></td><td>1000</td><td><span lang="zh-Hant">第一個檢查點（紐約時間 HHMM）</span></td></tr>
-      <tr><td><code>InpLastHHMM</code></td><td>1530</td><td><span lang="zh-Hant">最後一個可以進場的檢查點（紐約時間 HHMM）</span></td></tr>
-      <tr><td><code>InpEveryMin</code></td><td>30</td><td><span lang="zh-Hant">每隔幾分鐘檢查一次（30 = 整點和半點）</span></td></tr>
-      <tr><td><code>InpFlatHHMM</code></td><td>1600</td><td><span lang="zh-Hant">紐約幾點全部平倉（HHMM）</span></td></tr>
-      <tr><td><code>InpLookback</code></td><td>14</td><td><span lang="zh-Hant">雜訊寬度回看幾個交易日</span></td></tr>
-      <tr><td><code>InpK</code></td><td>1.0</td><td><span lang="zh-Hant">區間寬度 = 雜訊寬度的幾倍</span></td></tr>
-      <tr><td><code>InpTrail</code></td><td>M2_TRAIL_BAND</td><td><span lang="zh-Hant">移動出場線</span></td></tr>
-      <tr><td><code>InpTpR</code></td><td>0.0</td><td><span lang="zh-Hant">停利 = 停損距離的幾倍（0 = 不設停利）</span></td></tr>
-      <tr><td><code>InpMaxTrades</code></td><td>0</td><td><span lang="zh-Hant">每天最多進場幾筆（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadR</code></td><td>0.15</td><td><span lang="zh-Hant">點差超過停損距離的幾倍就不進場</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ Strategy parameters</td></tr>
+      <tr><td><code>InpOpenHHMM</code></td><td>930</td><td>New York open time (HHMM, 930 = 09:30)</td></tr>
+      <tr><td><code>InpFirstHHMM</code></td><td>1000</td><td>First check time (New York time, HHMM)</td></tr>
+      <tr><td><code>InpLastHHMM</code></td><td>1530</td><td>Last check time at which an entry is allowed (New York time, HHMM)</td></tr>
+      <tr><td><code>InpEveryMin</code></td><td>30</td><td>Check interval in minutes (30 = on the hour and half hour)</td></tr>
+      <tr><td><code>InpFlatHHMM</code></td><td>1600</td><td>Time to close everything, New York (HHMM)</td></tr>
+      <tr><td><code>InpLookback</code></td><td>14</td><td>Trading days to look back for the noise width</td></tr>
+      <tr><td><code>InpK</code></td><td>1.0</td><td>Band width = multiple of the noise width</td></tr>
+      <tr><td><code>InpTrail</code></td><td>M2_TRAIL_BAND</td><td>Trailing exit line</td></tr>
+      <tr><td><code>InpTpR</code></td><td>0.0</td><td>Take profit = multiple of the stop distance (0 = no take profit)</td></tr>
+      <tr><td><code>InpMaxTrades</code></td><td>0</td><td>Max entries per day (0 = no limit)</td></tr>
+      <tr><td><code>InpMaxSpreadR</code></td><td>0.15</td><td>No entry if the spread exceeds this multiple of the stop distance</td></tr>
     </tbody></table></div>
     <details class="core"><summary>Common settings every robot has (lot size, risk, time)</summary><div class="table-scroll"><table class="data params" aria-label="Common settings every robot has (lot size, risk, time)"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>Automatic (different for each robot)</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② Risk</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>Fixed lot size (used when the risk % below is 0)</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>Max loss per trade, % of equity (0 = use the fixed lot size)</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>Maximum lot size</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>Stop opening new trades for the day once the day&#39;s loss reaches this % of equity (0 = no limit)</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>No entry if the spread is above this many points (0 = no limit)</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>Close positions before the Friday close (crypto trades at weekends, so you can turn this off)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ Other</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>Handle daylight saving time automatically (recommended on; when off, the fixed offset below is used)</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>Fixed offset: how many hours the platform time is ahead of New York (used when auto is off, or in the Strategy Tester)</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>Broker&#39;s daylight saving rule: 0 = detect automatically, 1 = follows the US (New York +7 type), 2 = follows Europe, 3 = no change</td></tr>
+      <tr><td><code>InpMagic</code></td><td>Automatic (different for each robot)</td><td>Magic number (must be different for each strategy on the same account)</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>Allowed slippage (points)</td></tr>
     </tbody></table></div></details>
   </div>
 </section>

@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>15 分主信号（黄金）｜MT5 EA 策略说明｜复盘人生</title>
-<meta name="description" content="15 分钟图上顺着大方向的突破信号，避开亚洲盘，每笔带止损止盈。（MT5 EA，不保证盈利）">
+<meta name="description" content="在 15 分钟图上只做顺着大方向的突破信号，避开亚洲盘，每笔都带止损止盈。（MT5 EA，不保证盈利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/g2.html","zh-Hans":"g2.html","en":"../../en/s/g2.html","ko":"../../ko/s/g2.html","ja":"../../ja/s/g2.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/zh-hans/s/g2.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/g2.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="复盘人生">
 <meta property="og:title" content="15 分主信号（黄金）｜MT5 EA 策略说明｜复盘人生">
-<meta property="og:description" content="15 分钟图上顺着大方向的突破信号，避开亚洲盘，每笔带止损止盈。（MT5 EA，不保证盈利）">
+<meta property="og:description" content="在 15 分钟图上只做顺着大方向的突破信号，避开亚洲盘，每笔都带止损止盈。（MT5 EA，不保证盈利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/zh-hans/s/g2.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hans.png">
@@ -73,7 +73,7 @@
     <div>
       <div class="sp-tags"><span class="code" title="代号">G2</span><a class="tag" href="../#library">黄金精选</a></div>
       <h1 id="h-name">15 分主信号（黄金）</h1>
-      <p class="intro">15 分钟图上顺着大方向的突破信号，避开亚洲盘，每笔带止损止盈。</p>
+      <p class="intro">在 15 分钟图上只做顺着大方向的突破信号，避开亚洲盘，每笔都带止损止盈。</p>
       <dl class="facts"><div><dt>周期</dt><dd>M15</dd></div><div><dt>跳空或滑点时，实际亏损可能超过止损</dt><dd>每笔下单都附止损价</dd></div><div><dt>都需要授权码</dt><dd>模拟、真实账户都能用</dd></div></dl>
       <p class="fits"><b>适合的品种</b><span>黄金</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=pbC6QUczmOBtHHQiQb-I8A%3D%3D">订阅这一种</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=T9cFir4HZT8jfZikiOkgaA%3D%3D">订阅整个“黄金精选”分类</a></div>
@@ -150,23 +150,23 @@
     <div class="h2-row"><h2 id="h-params">可以调整的设置</h2><a href="../guide.html">安装手册</a></div>
     <p class="lead">挂上图表后，在“输入”标签页可以修改这些设置，不改就用默认值。 MT5“输入”页里的设置说明是繁体中文；下表是简体中文翻译。</p>
     <div class="table-scroll"><table class="data params" aria-label="可以调整的设置"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">① 口數</td></tr>
-      <tr><td><code>InpFixedLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定口數（下面的風險 % 設 0 時用這個）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠帳戶淨值幾 %（0 = 用固定口數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>0.50</td><td><span lang="zh-Hant">口數上限（手）</span></td></tr>
-      <tr><td><code>InpRiskUSD</code></td><td>0.0</td><td><span lang="zh-Hant">每筆停損最多賠幾美元（&gt; 0 就用這個算口數，優先於上面兩項；最小口數也超過就跳過）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 規則（和回測相同，一般不用改）</td></tr>
-      <tr><td><code>InpStopAtr</code></td><td>4.0</td><td><span lang="zh-Hant">停損 = 幾倍 15 分 ATR14</span></td></tr>
-      <tr><td><code>InpMinRR</code></td><td>1.5</td><td><span lang="zh-Hant">停利至少是停損的幾倍</span></td></tr>
-      <tr><td><code>InpMaxRR</code></td><td>3.5</td><td><span lang="zh-Hant">關鍵位超過停損的幾倍就不採用</span></td></tr>
-      <tr><td><code>InpBlockAsia</code></td><td>true</td><td><span lang="zh-Hant">紐約 18:00～02:59 不進場（擋亞洲盤）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 保護</td></tr>
-      <tr><td><code>InpMaxSpread</code></td><td>0.35</td><td><span lang="zh-Hant">點差超過幾美元就不進場</span></td></tr>
-      <tr><td><code>InpStopEquity</code></td><td>0.0</td><td><span lang="zh-Hant">淨值低於多少美元就停止進場（0 = 不用）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 其他</td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">伺服器時間 − 紐約時間（Pepperstone = 7）</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>20261222</td><td><span lang="zh-Hant">EA 識別碼</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">① 手数</td></tr>
+      <tr><td><code>InpFixedLots</code></td><td>0.01</td><td>固定手数（下方风险 % 设为 0 时使用）</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每笔最多亏损账户净值的几 %（0 = 使用固定手数）</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>0.50</td><td>手数上限（手）</td></tr>
+      <tr><td><code>InpRiskUSD</code></td><td>0.0</td><td>每笔止损最多亏损多少美元（&gt; 0 时用它计算手数，优先于上面两项；最小手数也超过就跳过）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">② 规则（与回测相同，一般不用改）</td></tr>
+      <tr><td><code>InpStopAtr</code></td><td>4.0</td><td>止损 = 15 分钟 ATR14 的几倍</td></tr>
+      <tr><td><code>InpMinRR</code></td><td>1.5</td><td>止盈至少是止损的几倍</td></tr>
+      <tr><td><code>InpMaxRR</code></td><td>3.5</td><td>关键位距离超过止损的几倍就不采用</td></tr>
+      <tr><td><code>InpBlockAsia</code></td><td>true</td><td>纽约时间 18:00～02:59 不入场（避开亚洲盘）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 保护</td></tr>
+      <tr><td><code>InpMaxSpread</code></td><td>0.35</td><td>点差超过几美元就不入场</td></tr>
+      <tr><td><code>InpStopEquity</code></td><td>0.0</td><td>净值低于多少美元就停止入场（0 = 不启用）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ 其他</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>服务器时间 − 纽约时间（多数经纪商 = 7）</td></tr>
+      <tr><td><code>InpMagic</code></td><td>20261222</td><td>EA 识别码</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允许滑点（点）</td></tr>
     </tbody></table></div>
     
   </div>

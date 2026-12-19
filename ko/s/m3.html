@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>S&amp;P 500 장 마감 모멘텀｜MT5 EA 전략 설명｜FuPan Life</title>
-<meta name="description" content="뉴욕 15:30에 &#39;전날 종가부터 오늘 오전 10:00까지&#39;의 등락 방향을 따라 진입하고, 손절은 30분 ATR의 1배이며… (MT5 EA, 수익 보장 없음)">
+<meta name="description" content="뉴욕 15:30에 전날 종가부터 오늘 10:00까지의 등락 방향으로 S&amp;P 500에 진입하고, 16:00 마감 전에 전부 청산합니다. (MT5 EA, 수익 보장 없음)">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("ko","zh-Hant","en",{"zh-Hant":"../../s/m3.html","zh-Hans":"../../zh-hans/s/m3.html","en":"../../en/s/m3.html","ko":"m3.html","ja":"../../ja/s/m3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/ko/s/m3.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/m3.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FuPan Life 復盤人生">
 <meta property="og:title" content="S&amp;P 500 장 마감 모멘텀｜MT5 EA 전략 설명｜FuPan Life">
-<meta property="og:description" content="뉴욕 15:30에 &#39;전날 종가부터 오늘 오전 10:00까지&#39;의 등락 방향을 따라 진입하고, 손절은 30분 ATR의 1배이며… (MT5 EA, 수익 보장 없음)">
+<meta property="og:description" content="뉴욕 15:30에 전날 종가부터 오늘 10:00까지의 등락 방향으로 S&amp;P 500에 진입하고, 16:00 마감 전에 전부 청산합니다. (MT5 EA, 수익 보장 없음)">
 <meta property="og:url" content="https://fupanrensheng.github.io/ko/s/m3.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-ko.png">
@@ -73,12 +73,12 @@
     <div>
       <div class="sp-tags"><span class="code" title="코드">M3</span><a class="tag" href="../#library">추세 추종</a><span class="st weak">자체 테스트 결과 부진</span></div>
       <h1 id="h-name">S&amp;P 500 장 마감 모멘텀</h1>
-      <p class="intro">뉴욕 15:30에 &#39;전날 종가부터 오늘 오전 10:00까지&#39;의 등락 방향을 따라 진입하고, 손절은 30분 ATR의 1배이며…</p>
-      <dl class="facts"><div><dt>시간 프레임</dt><dd>M1 (손절은 M30 ATR 사용)</dd></div><div><dt>갭이나 슬리피지로 실제 손실이 더 커질 수 있습니다</dt><dd>모든 주문에 손절가 포함</dd></div><div><dt>둘 다 라이선스 키가 필요합니다</dt><dd>데모·실계좌 모두 사용 가능</dd></div></dl>
+      <p class="intro">뉴욕 15:30에 전날 종가부터 오늘 10:00까지의 등락 방향으로 S&amp;P 500에 진입하고, 16:00 마감 전에 전부 청산합니다.</p>
+      <dl class="facts"><div><dt>타임프레임</dt><dd>M1 (손절은 M30 ATR 사용)</dd></div><div><dt>갭이나 슬리피지로 실제 손실이 더 커질 수 있습니다</dt><dd>모든 주문에 손절가 포함</dd></div><div><dt>둘 다 라이선스 키가 필요합니다</dt><dd>데모·실계좌 모두 사용 가능</dd></div></dl>
       <p class="fits"><b>적합한 종목</b><span>S&amp;P 500</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=oirViQ_HTYibvppSOZ949w%3D%3D">이 전략 구독</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D">&#39;추세 추종&#39; 카테고리 전체 구독</a></div>
       <ul class="buy-notes">
-        <li>Gumroad 결제 페이지로 이동하며 &#39;標普500尾盤動能 [M3]&#39;가 미리 선택되어 있습니다. 단일 전략 월 US$49.</li>
+        <li>Gumroad 결제 페이지로 이동하며 &#39;標普 500 尾盤動能 [M3]&#39;가 미리 선택되어 있습니다. 단일 전략 월 US$49.</li>
         <li class="launch-note">오픈 기념 혜택: 월간 요금제 첫 달 50% 할인, 자동 적용.</li>
         <li>무료 체험은 없습니다. 데모 계좌에서도 구독이 필요합니다. <a href="../#pricing">전체 요금제 보기</a></li>
       </ul>
@@ -123,7 +123,7 @@
       <h3>작동 방식</h3><div class="body"><p>뉴욕 15:30에 &#39;전날 종가부터 오늘 오전 10:00까지&#39;의 등락 방향을 따라 진입하고, 손절은 30분 ATR의 1배이며, 16:00 마감 전에 전부 청산합니다.</p></div>
       <h3>적합한 대상</h3><div class="body"><p>S&amp;P(US500)만 거래하고, 낮에는 시장을 볼 시간이 없으며, 마감 전 30분에 한 건만 하고 싶은 분.</p></div>
       <h3>거래 빈도</h3><div class="body"><p>거래일마다 최대 1건, 대략 일주일에 4~5건. 약 30분만 보유하며 밤새 보유하지 않습니다.</p></div>
-      <h3 id="risk-text">손실이 나는 경우</h3><div class="body"><p>시장이 잠잠한 날, 하루 종일 위아래로 흔들리는 날, 마감 전에 갑자기 나온 뉴스로 흐름이 뒤집힐 때입니다. 한 건의 손익이 작아서 비용 비중이 높습니다. 연구에서는 이 현상이 최근 약해졌다고 하며, 우리가 최근 몇 년의 데이터로 테스트했을 때도 손실이었습니다.</p></div>
+      <h3 id="risk-text">손실이 나는 경우</h3><div class="body"><p>시장이 잠잠한 날, 하루 종일 위아래로 흔들리는 날, 마감 전에 갑자기 나온 뉴스로 흐름이 뒤집힐 때입니다. 한 건의 손익이 작아서 비용 비중이 높습니다. 연구에서는 이 현상이 최근 약해졌다고 하며, 저희가 최근 몇 년의 데이터로 테스트했을 때도 손실이었습니다.</p></div>
       <h3>파일</h3><div class="body"><p><code>TM_S_M3_US500CloseMomentum.ex5</code></p></div>
     </div>
   </div>
@@ -141,32 +141,32 @@
     <div class="h2-row"><h2 id="h-params">조정할 수 있는 설정</h2><a href="../guide.html">설치 안내서</a></div>
     <p class="lead">차트에 적용한 뒤 &quot;입력&quot; 탭에서 이 설정을 바꿀 수 있습니다. 바꾸지 않으면 기본값이 쓰입니다. MT5의 &#39;입력&#39; 탭에는 설정 설명이 중국어(번체)로 표시됩니다. 아래 표는 그 번역입니다.</p>
     <div class="table-scroll"><table class="data params" aria-label="조정할 수 있는 설정"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">설정 이름</th><th scope="col">기본값</th><th scope="col">설명</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpSignal</code></td><td>M3_SIG_FIRST30</td><td><span lang="zh-Hant">方向怎麼決定</span></td></tr>
-      <tr><td><code>InpFirstHHMM</code></td><td>1000</td><td><span lang="zh-Hant">第一段量到紐約幾點（HHMM，1000 = 10:00）</span></td></tr>
-      <tr><td><code>InpMidHHMM</code></td><td>1500</td><td><span lang="zh-Hant">「倒數第二個半小時」從紐約幾點開始（只有同方向模式用）</span></td></tr>
-      <tr><td><code>InpEntryHHMM</code></td><td>1530</td><td><span lang="zh-Hant">紐約幾點進場（HHMM）</span></td></tr>
-      <tr><td><code>InpCloseHHMM</code></td><td>1600</td><td><span lang="zh-Hant">美股收盤時間：前一天收盤價取這裡，也是今天全部平倉的時間</span></td></tr>
-      <tr><td><code>InpLateMin</code></td><td>3</td><td><span lang="zh-Hant">進場時間過了幾分鐘內還可以補進（EA 晚開或資料晚到）</span></td></tr>
-      <tr><td><code>InpMinMovePct</code></td><td>0.0</td><td><span lang="zh-Hant">方向那段至少要漲跌幾 %（0 = 不限，有漲有跌就做）</span></td></tr>
-      <tr><td><code>InpSlAtr</code></td><td>1.0</td><td><span lang="zh-Hant">停損 = 30 分鐘 K 的 ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpTpR</code></td><td>0.0</td><td><span lang="zh-Hant">停利 = 停損的幾倍（0 = 不設，16:00 平倉）</span></td></tr>
-      <tr><td><code>InpMaxSpreadR</code></td><td>0.15</td><td><span lang="zh-Hant">點差超過停損距離的幾倍就不做</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ 전략 설정</td></tr>
+      <tr><td><code>InpSignal</code></td><td>M3_SIG_FIRST30</td><td>방향 결정 방식</td></tr>
+      <tr><td><code>InpFirstHHMM</code></td><td>1000</td><td>첫 구간 측정 종료 시각 (뉴욕 시간 HHMM, 1000 = 10:00)</td></tr>
+      <tr><td><code>InpMidHHMM</code></td><td>1500</td><td>&#39;끝에서 두 번째 30분&#39;의 시작 시각 (뉴욕 시간, 같은 방향 모드에서만 사용)</td></tr>
+      <tr><td><code>InpEntryHHMM</code></td><td>1530</td><td>뉴욕 시간 진입 시각 (HHMM)</td></tr>
+      <tr><td><code>InpCloseHHMM</code></td><td>1600</td><td>미국 주식 장 마감 시각: 전일 종가를 이 시각 기준으로 잡으며, 당일 전부 청산 시각이기도 함</td></tr>
+      <tr><td><code>InpLateMin</code></td><td>3</td><td>진입 시각이 지난 뒤 몇 분 안에는 늦게라도 진입 가능 (EA를 늦게 켰거나 데이터가 늦게 들어온 경우)</td></tr>
+      <tr><td><code>InpMinMovePct</code></td><td>0.0</td><td>방향 구간의 최소 등락률 % (0 = 제한 없음, 오르거나 내리기만 하면 거래)</td></tr>
+      <tr><td><code>InpSlAtr</code></td><td>1.0</td><td>손절 = 30분봉 ATR(14)의 몇 배</td></tr>
+      <tr><td><code>InpTpR</code></td><td>0.0</td><td>익절 = 손절의 몇 배 (0 = 설정 안 함, 16:00에 청산)</td></tr>
+      <tr><td><code>InpMaxSpreadR</code></td><td>0.15</td><td>스프레드가 손절 거리의 몇 배를 넘으면 거래 안 함</td></tr>
     </tbody></table></div>
     <details class="core"><summary>모든 로봇에 있는 공통 설정(랏 수, 리스크, 시간)</summary><div class="table-scroll"><table class="data params" aria-label="모든 로봇에 있는 공통 설정(랏 수, 리스크, 시간)"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">설정 이름</th><th scope="col">기본값</th><th scope="col">설명</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>자동 (로봇마다 다름)</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② 리스크</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>고정 랏 수 (아래 리스크 %가 0일 때 사용)</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>거래당 최대 손실 = 순자산의 몇 % (0 = 고정 랏 수 사용)</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>최대 랏 수</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>당일 손실이 순자산의 몇 %에 도달하면 신규 주문 중지 (0 = 제한 없음)</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>스프레드가 몇 포인트를 넘으면 진입 안 함 (0 = 제한 없음)</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>금요일 장 마감 전 청산 (주말에도 거래되는 암호화폐는 꺼도 됨)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 기타</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>서머타임 자동 처리 (켜 두기 권장; 끄면 아래 고정 시차 사용)</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>고정 시차: 플랫폼 시간이 뉴욕보다 몇 시간 빠른지 (자동 처리를 껐을 때나 전략 테스터에서 사용)</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>브로커 서머타임 규칙: 0 자동 판단, 1 미국 기준 (뉴욕 +7 형), 2 유럽 기준, 3 변경 없음</td></tr>
+      <tr><td><code>InpMagic</code></td><td>자동 (로봇마다 다름)</td><td>매직 넘버 (한 계좌에서 여러 전략을 쓰면 서로 다르게 설정)</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>허용 슬리피지 (포인트)</td></tr>
     </tbody></table></div></details>
   </div>
 </section>
@@ -174,7 +174,7 @@
 <section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">같은 카테고리의 다른 전략</h2><a href="../#library">전략 라이브러리로 돌아가기</a></div>
   <ul class="neighbors">
     <li><a href="e4.html"><span class="code">E4</span><b>이동평균선 교차</b><span class="tf">H4</span></a></li>
-    <li><a href="y4.html"><span class="code">Y4</span><b>15분 지지·저항 되돌림 지정가</b><span class="tf">M15／M5／H1</span></a></li>
+    <li><a href="y4.html"><span class="code">Y4</span><b>15분 지지·저항 되돌림 지정가</b><span class="tf">M15/M5/H1</span></a></li>
     <li><a href="e6.html"><span class="code">E6</span><b>MACD 시그널선 교차 + 추세 필터</b><span class="tf">H1</span></a></li>
   </ul></div></section>
 

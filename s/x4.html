@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
-<title>紐約開盤VWAP回調頭皮｜MT5 EA 策略說明｜復盤人生</title>
-<meta name="description" content="方向：紐約 09:30 開盤 VWAP 重新算（沒有 tick 量就改用開盤後平均價）。（MT5 EA，不保證獲利）">
+<title>紐約開盤 VWAP 回調剝頭皮｜MT5 EA 策略說明｜復盤人生</title>
+<meta name="description" content="紐約開盤後用 VWAP 和 5 分鐘均線決定當天方向，價格回調到分界線附近時掛突破單，11:30 全部平倉。（MT5 EA，不保證獲利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"x4.html","zh-Hans":"../zh-hans/s/x4.html","en":"../en/s/x4.html","ko":"../ko/s/x4.html","ja":"../ja/s/x4.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/s/x4.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/x4.html">
@@ -18,8 +18,8 @@
 <link rel="alternate" hreflang="x-default" href="https://fupanrensheng.github.io/s/x4.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="復盤人生">
-<meta property="og:title" content="紐約開盤VWAP回調頭皮｜MT5 EA 策略說明｜復盤人生">
-<meta property="og:description" content="方向：紐約 09:30 開盤 VWAP 重新算（沒有 tick 量就改用開盤後平均價）。（MT5 EA，不保證獲利）">
+<meta property="og:title" content="紐約開盤 VWAP 回調剝頭皮｜MT5 EA 策略說明｜復盤人生">
+<meta property="og:description" content="紐約開盤後用 VWAP 和 5 分鐘均線決定當天方向，價格回調到分界線附近時掛突破單，11:30 全部平倉。（MT5 EA，不保證獲利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/s/x4.html">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
@@ -35,7 +35,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap"></noscript>
 <link rel="stylesheet" href="../assets/site.css?v=ed71d4dc">
 <script src="../assets/site.js?v=c20e1b0c" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"策略庫","item":"https://fupanrensheng.github.io/"},{"@type":"ListItem","position":2,"name":"紐約開盤VWAP回調頭皮","item":"https://fupanrensheng.github.io/s/x4.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"策略庫","item":"https://fupanrensheng.github.io/"},{"@type":"ListItem","position":2,"name":"紐約開盤 VWAP 回調剝頭皮","item":"https://fupanrensheng.github.io/s/x4.html"}]}</script>
 </head>
 <body class="has-buybar">
 <a class="skip" href="#main">跳到主要內容</a>
@@ -66,19 +66,19 @@
 <nav class="wrap crumb" aria-label="Breadcrumb"><ol>
   <li><a href="../#library">策略庫</a></li>
   <li>剝頭皮</li>
-  <li><span aria-current="page">紐約開盤VWAP回調頭皮</span></li>
+  <li><span aria-current="page">紐約開盤 VWAP 回調剝頭皮</span></li>
 </ol></nav>
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
       <div class="sp-tags"><span class="code" title="代號">X4</span><a class="tag" href="../#library">剝頭皮</a><span class="st weak">自己的測試結果不好</span></div>
-      <h1 id="h-name">紐約開盤VWAP回調頭皮</h1>
-      <p class="intro">方向：紐約 09:30 開盤 VWAP 重新算（沒有 tick 量就改用開盤後平均價）。</p>
-      <dl class="facts"><div><dt>時框</dt><dd>M1</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
+      <h1 id="h-name">紐約開盤 VWAP 回調剝頭皮</h1>
+      <p class="intro">紐約開盤後用 VWAP 和 5 分鐘均線決定當天方向，價格回調到分界線附近時掛突破單，11:30 全部平倉。</p>
+      <dl class="facts"><div><dt>週期</dt><dd>M1</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
       <p class="fits"><b>適合的商品</b><span>黃金</span><span>那斯達克</span><span>標普</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=QtQX_AdkyQrSiazv2m0NTQ%3D%3D">訂閱這一種</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=Qpd0xJLHlc8sim867SgPYQ%3D%3D">訂閱整個「剝頭皮」分類</a></div>
       <ul class="buy-notes">
-        <li>會到 Gumroad 結帳，已經幫你選好「紐約開盤VWAP回調頭皮 [X4]」。單一策略 US$49／月。</li>
+        <li>會到 Gumroad 結帳，已經幫你選好「紐約開盤 VWAP 回調剝頭皮 [X4]」。單一策略 US$49／月。</li>
         <li class="launch-note">開幕優惠：月繳第一個月 5 折，優惠碼會自動套用。</li>
         <li>沒有免費試用；模擬帳戶也要先訂閱。 <a href="../#pricing">看全部方案</a></li>
       </ul>
@@ -91,7 +91,7 @@
     </aside>
   </div>
 </section>
-<div class="subnav" aria-label="紐約開盤VWAP回調頭皮">
+<div class="subnav" aria-label="紐約開盤 VWAP 回調剝頭皮">
   <div class="wrap subnav-in">
     <a class="jump" href="#perf">績效</a>
     <a class="jump" href="#how">這是什麼</a>
@@ -123,7 +123,7 @@
       <h3>怎麼做</h3><div class="body"><ul><li>方向：紐約 09:30 開盤 VWAP 重新算（沒有 tick 量就改用開盤後平均價）。09:35 時，收盤在分界線之上、而且 5 分鐘 EMA9 &gt; EMA21 只做多；反過來只做空；兩個不一致當天不做。</li><li>回調：1～5 分 K 的範圍碰到分界線或 EMA20 的容許區（0.1 倍 ATR），收盤仍在分界線正確的一側。</li><li>進場：在回調 K 外側掛突破單，只放 1 根 K。</li><li>停損：回調 K 外再加 0.3 倍 ATR，最少 1 倍 ATR。</li><li>停利：1.5R 或開盤後高（低）點，取比較近的。離高（低）點不到 1R 就不做，可以關掉。</li><li>時間：09:35～11:00 進場，11:30 全部平倉。</li><li>每天限制：最多 3 筆、虧 2 筆就停，從帳戶歷史算。</li><li>點差檢查：點差大於停損 0.15 倍、或停損不到 3 倍點差就不做。</li><li>新聞：美元重要新聞前後 10 分鐘不進場，回測裡沒有作用。</li></ul></div>
       <h3>適合</h3><div class="body"><p>黃金（XAUUSD）、那斯達克指數（NQ／US100）；點差小、紐約開盤波動大的商品</p></div>
       <h3>交易頻率</h3><div class="body"><p>每天 0～3 筆（方向不明確的日子不做）</p></div>
-      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><ul><li>還沒回測。1 分鐘頭皮加上成本後，我們之前的測試表現很差，要用真實點差和手續費、看足夠長的時間再決定。</li><li>新聞過濾在 MT5 回測裡沒有作用，回測結果會包含新聞時段的單。</li><li>黃金的成交量是報價次數，不是真實成交量，所以 VWAP 只是近似值。</li><li>紐約時間換算靠 InpServerMinusNY（預設 7）。券商時區不同、或美歐夏令時間錯開的那幾週，開盤時間會差 1 小時。</li><li>「離開盤後高（低）點不到 1R 就不做」是原規格沒有的規則，預設開著。</li><li>11:30 如果平倉被拒絕，EA 會在每個 tick 重試，紀錄裡可能出現很多錯誤訊息。</li><li>改成比較嚴格的「碰到」判斷後，訊號會比原本少。</li></ul></div>
+      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><ul><li>還沒回測。1 分鐘剝頭皮加上成本後，我們之前的測試表現很差，要用真實點差和手續費、看足夠長的時間再決定。</li><li>新聞過濾在 MT5 回測裡沒有作用，回測結果會包含新聞時段的單。</li><li>黃金的成交量是報價次數，不是真實成交量，所以 VWAP 只是近似值。</li><li>紐約時間換算靠 InpServerMinusNY（預設 7）。券商時區不同、或美歐夏令時間錯開的那幾週，開盤時間會差 1 小時。</li><li>「離開盤後高（低）點不到 1R 就不做」是我們另外加上的規則，預設開著，可以關掉。</li><li>11:30 如果平倉被拒絕，EA 會在每個 tick 重試，紀錄裡可能出現很多錯誤訊息。</li><li>「碰到」的判斷比較嚴格，訊號不多。</li></ul></div>
       <h3>檔案</h3><div class="body"><p><code>TM_S_X4_NYVwapScalp.ex5</code></p></div>
     </div>
   </div>
@@ -186,7 +186,7 @@
 
 <section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同分類的其他策略</h2><a href="../#library">回策略庫</a></div>
   <ul class="neighbors">
-    <li><a href="x5.html"><span class="code">X5</span><b>倫敦開盤區間突破動能頭皮</b><span class="tf">M5</span></a></li>
+    <li><a href="x5.html"><span class="code">X5</span><b>倫敦開盤區間突破動能剝頭皮</b><span class="tf">M5</span></a></li>
   </ul></div></section>
 
 <section class="band mist" aria-labelledby="h-close">
@@ -198,7 +198,7 @@
   </div>
 </section>
 </main>
-<div class="buybar" id="buybar"><div><b>紐約開盤VWAP回調頭皮</b><span>US$49／月</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=QtQX_AdkyQrSiazv2m0NTQ%3D%3D">訂閱這一種</a></div>
+<div class="buybar" id="buybar"><div><b>紐約開盤 VWAP 回調剝頭皮</b><span>US$49／月</span></div><a class="cta sm" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=QtQX_AdkyQrSiazv2m0NTQ%3D%3D">訂閱這一種</a></div>
 <footer class="site">
   <div class="wrap">
     <div class="cols">

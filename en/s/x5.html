@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>London Open Range Breakout Momentum Scalp – MT5 EA | FuPan Life</title>
-<meta name="description" content="In short: Asian range -&gt; the first close breaking out after the London open -&gt; if momentum is strong enough, enter at the next bar&#39;s open… MT5 EA. No profit guarantee.">
+<meta name="description" content="If the first close beyond the 00:00-07:00 London range between 07:00 and 09:30 has strong momentum, enters at the next open, one trade a day at most. MT5 EA. No profit guarantee.">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../../s/x5.html","zh-Hans":"../../zh-hans/s/x5.html","en":"x5.html","ko":"../../ko/s/x5.html","ja":"../../ja/s/x5.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/en/s/x5.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/x5.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FuPan Life 復盤人生">
 <meta property="og:title" content="London Open Range Breakout Momentum Scalp – MT5 EA | FuPan Life">
-<meta property="og:description" content="In short: Asian range -&gt; the first close breaking out after the London open -&gt; if momentum is strong enough, enter at the next bar&#39;s open… MT5 EA. No profit guarantee.">
+<meta property="og:description" content="If the first close beyond the 00:00-07:00 London range between 07:00 and 09:30 has strong momentum, enters at the next open, one trade a day at most. MT5 EA. No profit guarantee.">
 <meta property="og:url" content="https://fupanrensheng.github.io/en/s/x5.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-en.png">
@@ -73,12 +73,12 @@
     <div>
       <div class="sp-tags"><span class="code" title="Code">X5</span><a class="tag" href="../#library">Scalping</a><span class="st untested">Not backtested yet</span></div>
       <h1 id="h-name">London Open Range Breakout Momentum Scalp</h1>
-      <p class="intro">In short: Asian range -&gt; the first close breaking out after the London open -&gt; if momentum is strong enough, enter at the next bar&#39;s open…</p>
+      <p class="intro">If the first close beyond the 00:00-07:00 London range between 07:00 and 09:30 has strong momentum, enters at the next open, one trade a day at most.</p>
       <dl class="facts"><div><dt>Timeframe</dt><dd>M5</dd></div><div><dt>Gaps and slippage can make the actual loss larger</dt><dd>Every order is sent with a stop-loss price</dd></div><div><dt>Both need a license key</dt><dd>Works on demo and live accounts</dd></div></dl>
-      <p class="fits"><b>Suitable markets</b><span>Gold</span><span>EUR/USD</span><span>GBP/USD</span></p>
+      <p class="fits"><b>Suitable instruments</b><span>Gold</span><span>EUR/USD</span><span>GBP/USD</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=WJsFjiAj5N9FAH3f09yHWw%3D%3D">Subscribe to this one</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=Qpd0xJLHlc8sim867SgPYQ%3D%3D">Subscribe to the whole Scalping category</a></div>
       <ul class="buy-notes">
-        <li>Opens the Gumroad checkout with &quot;倫敦開盤區間突破動能頭皮 [X5]&quot; already selected. Single strategy: US$49/month.</li>
+        <li>Opens the Gumroad checkout with &quot;倫敦開盤區間突破動能剝頭皮 [X5]&quot; already selected. Single strategy: US$49/month.</li>
         <li class="launch-note">Launch offer: 50% off the first month of a monthly plan, applied automatically.</li>
         <li>There is no free trial; demo accounts need a subscription too. <a href="../#pricing">See all plans</a></li>
       </ul>
@@ -142,41 +142,41 @@
     <div class="h2-row"><h2 id="h-params">Adjustable parameters</h2><a href="../guide.html">Setup guide</a></div>
     <p class="lead">After attaching it to a chart, you can change these on the Inputs tab. If you change nothing, the defaults apply. In MT5&#39;s Inputs tab these settings are described in Traditional Chinese; the table below translates them.</p>
     <div class="table-scroll"><table class="data params" aria-label="Adjustable parameters"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpTF</code></td><td>PERIOD_M5</td><td><span lang="zh-Hant">訊號週期（15 分鐘以下，建議 5 分鐘）</span></td></tr>
-      <tr><td><code>InpRangeStart</code></td><td>0</td><td><span lang="zh-Hant">亞洲區間開始（倫敦時間 HHMM，0 = 00:00）</span></td></tr>
-      <tr><td><code>InpRangeEnd</code></td><td>700</td><td><span lang="zh-Hant">亞洲區間結束、開始找突破（倫敦時間 HHMM）</span></td></tr>
-      <tr><td><code>InpEntryEnd</code></td><td>930</td><td><span lang="zh-Hant">幾點後不再找新訊號（倫敦時間 HHMM）</span></td></tr>
-      <tr><td><code>InpCloseAt</code></td><td>1200</td><td><span lang="zh-Hant">幾點全部平倉（倫敦時間 HHMM）</span></td></tr>
-      <tr><td><code>InpMinRngD</code></td><td>0.5</td><td><span lang="zh-Hant">區間高度至少是日線 ATR(14) 的幾倍（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxRngD</code></td><td>1.5</td><td><span lang="zh-Hant">區間高度最多是日線 ATR(14) 的幾倍（0 = 不限）</span></td></tr>
-      <tr><td><code>InpBreakBuf</code></td><td>0.1</td><td><span lang="zh-Hant">收盤要超出區間高（低）點 ATR(14) 的幾倍才算突破</span></td></tr>
-      <tr><td><code>InpBodyPct</code></td><td>0.6</td><td><span lang="zh-Hant">訊號 K 實體至少佔全長的幾成</span></td></tr>
-      <tr><td><code>InpMinBarAtr</code></td><td>1.0</td><td><span lang="zh-Hant">訊號 K 全長至少是 ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpFirstOnly</code></td><td>true</td><td><span lang="zh-Hant">只看當天第一根突破 K（不合動能條件就當天不做）</span></td></tr>
-      <tr><td><code>InpSlAtr</code></td><td>1.5</td><td><span lang="zh-Hant">停損 = ATR(14) 的幾倍（和區間中點取較近的）</span></td></tr>
-      <tr><td><code>InpSlMid</code></td><td>true</td><td><span lang="zh-Hant">停損可用區間中點（較近時用中點）</span></td></tr>
-      <tr><td><code>InpExitMode</code></td><td>X5_EXIT_TP</td><td><span lang="zh-Hant">出場方式</span></td></tr>
-      <tr><td><code>InpTpR</code></td><td>1.5</td><td><span lang="zh-Hant">固定停利 = 停損的幾倍</span></td></tr>
-      <tr><td><code>InpBeR</code></td><td>1.0</td><td><span lang="zh-Hant">追蹤模式：走到停損的幾倍後移到保本</span></td></tr>
-      <tr><td><code>InpTrailAtr</code></td><td>1.0</td><td><span lang="zh-Hant">追蹤模式：停損跟在進場後最高（低）點外 ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpMaxSpreadAtr</code></td><td>0.25</td><td><span lang="zh-Hant">點差超過 ATR(14) 的幾倍就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMinSlSpread</code></td><td>3.0</td><td><span lang="zh-Hant">停損至少要是目前點差的幾倍，不到就不做</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ Strategy parameters</td></tr>
+      <tr><td><code>InpTF</code></td><td>PERIOD_M5</td><td>Signal timeframe (15 minutes or lower; 5 minutes suggested)</td></tr>
+      <tr><td><code>InpRangeStart</code></td><td>0</td><td>Asian range start (London time, HHMM; 0 = 00:00)</td></tr>
+      <tr><td><code>InpRangeEnd</code></td><td>700</td><td>Asian range end and start of the breakout search (London time, HHMM)</td></tr>
+      <tr><td><code>InpEntryEnd</code></td><td>930</td><td>No new signals after this time (London time, HHMM)</td></tr>
+      <tr><td><code>InpCloseAt</code></td><td>1200</td><td>Time to close everything (London time, HHMM)</td></tr>
+      <tr><td><code>InpMinRngD</code></td><td>0.5</td><td>Minimum range height, as a multiple of daily ATR(14) (0 = no limit)</td></tr>
+      <tr><td><code>InpMaxRngD</code></td><td>1.5</td><td>Maximum range height, as a multiple of daily ATR(14) (0 = no limit)</td></tr>
+      <tr><td><code>InpBreakBuf</code></td><td>0.1</td><td>A breakout needs a close beyond the range high (low) by this multiple of ATR(14)</td></tr>
+      <tr><td><code>InpBodyPct</code></td><td>0.6</td><td>Signal bar body must be at least this fraction of its full length</td></tr>
+      <tr><td><code>InpMinBarAtr</code></td><td>1.0</td><td>Signal bar full length must be at least this multiple of ATR(14)</td></tr>
+      <tr><td><code>InpFirstOnly</code></td><td>true</td><td>Only the day&#39;s first breakout bar counts (if it fails the momentum conditions, no trade that day)</td></tr>
+      <tr><td><code>InpSlAtr</code></td><td>1.5</td><td>Stop loss = multiple of ATR(14) (or the range midpoint, whichever is nearer)</td></tr>
+      <tr><td><code>InpSlMid</code></td><td>true</td><td>Allow the range midpoint as the stop loss (used when it is nearer)</td></tr>
+      <tr><td><code>InpExitMode</code></td><td>X5_EXIT_TP</td><td>Exit method</td></tr>
+      <tr><td><code>InpTpR</code></td><td>1.5</td><td>Fixed take profit = multiple of the stop loss</td></tr>
+      <tr><td><code>InpBeR</code></td><td>1.0</td><td>Trailing mode: move to break-even after price moves this multiple of the stop loss</td></tr>
+      <tr><td><code>InpTrailAtr</code></td><td>1.0</td><td>Trailing mode: the stop loss trails the highest (lowest) point since entry by this multiple of ATR(14)</td></tr>
+      <tr><td><code>InpMaxSpreadAtr</code></td><td>0.25</td><td>No entry if the spread exceeds this multiple of ATR(14) (0 = no limit)</td></tr>
+      <tr><td><code>InpMinSlSpread</code></td><td>3.0</td><td>Stop loss must be at least this multiple of the current spread, otherwise no trade</td></tr>
     </tbody></table></div>
     <details class="core"><summary>Common settings every robot has (lot size, risk, time)</summary><div class="table-scroll"><table class="data params" aria-label="Common settings every robot has (lot size, risk, time)"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>Automatic (different for each robot)</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② Risk</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>Fixed lot size (used when the risk % below is 0)</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>Max loss per trade, % of equity (0 = use the fixed lot size)</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>Maximum lot size</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>Stop opening new trades for the day once the day&#39;s loss reaches this % of equity (0 = no limit)</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>No entry if the spread is above this many points (0 = no limit)</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>Close positions before the Friday close (crypto trades at weekends, so you can turn this off)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ Other</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>Handle daylight saving time automatically (recommended on; when off, the fixed offset below is used)</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>Fixed offset: how many hours the platform time is ahead of New York (used when auto is off, or in the Strategy Tester)</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>Broker&#39;s daylight saving rule: 0 = detect automatically, 1 = follows the US (New York +7 type), 2 = follows Europe, 3 = no change</td></tr>
+      <tr><td><code>InpMagic</code></td><td>Automatic (different for each robot)</td><td>Magic number (must be different for each strategy on the same account)</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>Allowed slippage (points)</td></tr>
     </tbody></table></div></details>
   </div>
 </section>

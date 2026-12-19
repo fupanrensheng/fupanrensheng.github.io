@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>フィボナッチ押し・戻りの継続｜MT5 EA 戦略解説｜FuPan Life</title>
-<meta name="description" content="1 時間足で、確認済みのスイング高値（左右各 3 本）を探します。（MT5 EA、利益保証なし）">
+<meta name="description" content="1 時間足の上昇の 50% の押しに買いの指値注文を置き（売りは逆）、ストップロスは 78.6% か起点の外です。（MT5 EA、利益保証なし）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("ja","zh-Hant","en",{"zh-Hant":"../../s/x3.html","zh-Hans":"../../zh-hans/s/x3.html","en":"../../en/s/x3.html","ko":"../../ko/s/x3.html","ja":"x3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/ja/s/x3.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/x3.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FuPan Life 復盤人生">
 <meta property="og:title" content="フィボナッチ押し・戻りの継続｜MT5 EA 戦略解説｜FuPan Life">
-<meta property="og:description" content="1 時間足で、確認済みのスイング高値（左右各 3 本）を探します。（MT5 EA、利益保証なし）">
+<meta property="og:description" content="1 時間足の上昇の 50% の押しに買いの指値注文を置き（売りは逆）、ストップロスは 78.6% か起点の外です。（MT5 EA、利益保証なし）">
 <meta property="og:url" content="https://fupanrensheng.github.io/ja/s/x3.html">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-ja.png">
@@ -45,7 +45,7 @@
     <nav class="nav" aria-label="メニュー">
       <a href="../#library">戦略ライブラリ</a>
       <a href="../#pricing">プラン</a>
-      <a href="../#start">はじめ方</a>
+      <a href="../#start">はじめかた</a>
       <a href="../#faq">よくある質問</a>
       <a href="../guide.html">インストールガイド</a>
     </nav>
@@ -55,7 +55,7 @@
       <details class="menu">
         <summary aria-label="メニュー"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></summary>
         <div class="menu-panel">
-          <nav aria-label="メニュー"><a href="../#library">戦略ライブラリ</a><a href="../#pricing">プラン</a><a href="../#start">はじめ方</a><a href="../#faq">よくある質問</a><a href="../guide.html">インストールガイド</a></nav>
+          <nav aria-label="メニュー"><a href="../#library">戦略ライブラリ</a><a href="../#pricing">プラン</a><a href="../#start">はじめかた</a><a href="../#faq">よくある質問</a><a href="../guide.html">インストールガイド</a></nav>
           <div class="langs" aria-label="言語" role="group"><a href="../../s/x3.html?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../../zh-hans/s/x3.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../../en/s/x3.html" lang="en" hreflang="en" data-lang="en">English</a><a href="../../ko/s/x3.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="x3.html" lang="ja" hreflang="ja" data-lang="ja" aria-current="true">日本語</a></div>
         </div>
       </details>
@@ -73,7 +73,7 @@
     <div>
       <div class="sp-tags"><span class="code" title="コード">X3</span><a class="tag" href="../#library">トレンドフォロー</a><span class="st untested">バックテスト未実施</span></div>
       <h1 id="h-name">フィボナッチ押し・戻りの継続</h1>
-      <p class="intro">1 時間足で、確認済みのスイング高値（左右各 3 本）を探します。</p>
+      <p class="intro">1 時間足の上昇の 50% の押しに買いの指値注文を置き（売りは逆）、ストップロスは 78.6% か起点の外です。</p>
       <dl class="facts"><div><dt>時間足</dt><dd>H1／M15</dd></div><div><dt>窓開けやスリッページで、実際の損失が大きくなることがあります</dt><dd>すべての注文に損切り価格を付けます</dd></div><div><dt>どちらもライセンスキーが必要</dt><dd>デモ・リアル口座どちらでも使える</dd></div></dl>
       <p class="fits"><b>向いている銘柄</b><span>ゴールド</span><span>シルバー</span><span>ナスダック100</span><span>S&amp;P500</span><span>ドイツDAX</span><span>日経225</span><span>ユーロ/ドル</span><span>ポンド/ドル</span><span>ドル/円</span><span>WTI原油</span><span>ビットコイン</span><span>イーサリアム</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=CLc9l7Mct9hSFMqwwaJfGg%3D%3D">この戦略を購読</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D">「トレンドフォロー」カテゴリをまるごと購読</a></div>
@@ -129,11 +129,11 @@
 <p>トレンドフィルター：1 時間足の EMA50 が EMA200 の上にあるときだけ買い、下にあるときだけ売りで、オフにできます。売りはまったく逆です。買いと売りが同時に成立した場合は、より新しい方の区間を取り、2 つの区間が同時に確認された場合は取引しません。</p>
 <p>その他の保護：</p>
 <ul><li>確定した足だけを使います。15 分足 1 本につき 1 回だけ処理し、データがまだ準備できていなければ同じ足の中で再試行します。</li><li>一度に取引するのは 1 つだけです。ポジションがあるときは、すべての待機注文を取り消します。</li><li>同じ急な動きは 1 回だけ取引し、ブローカーの注文履歴（スイングポイントが確認された瞬間から数える）で確認するので、EA を再起動しても注文が重複しません。</li><li>ストップロスが現在のスプレッドの 3 倍より小さいときは見送ります。最低のリスクリワードを別に設定でき、デフォルトではチェックしません。</li></ul>
-<p>一度に保有するのは 1 つだけなので、元のルールにある「約定後の追加エントリー（ナンピン）」は実装していません。</p></div>
+<p>一度に保有するのは 1 つだけで、約定後の追加エントリー（ナンピン）はしません。</p></div>
       <h3>向いている対象</h3><div class="body"><p>はっきりしたトレンドがあり、急騰や急落のあとに押し・戻りが出ることの多い銘柄。たとえばゴールド、指数、主要な FX。価格を追いかけず、押し・戻りを待ちたい人に向いています。</p></div>
       <h3>取引頻度</h3><div class="body"><p>低い：十分に大きな急な動き、新高値、トレンドフィルターの 3 つの条件が同時に成り立つ必要があり、同じ急な動きでは 1 回しか取引しません。銘柄ごとに週に 0 回から数回と推定されますが、バックテストではまだ確認していません。</p></div>
       <h3 id="risk-text">負けやすい場面</h3><div class="body"><p>バックテストはまったく行っておらず、効果は不明です。</p>
-<ol><li>これはトレンドに逆らって押し・戻りを拾う待機注文です。50% でエントリーし、ストップロスを 78.6% の外側に置くと、急な動きの長さの約 0.29 倍に 0.2 倍 ATR を足した分を負担することになります。目標を高値に置いた場合、リスクリワードは約 1.5:1 に少し届かない程度です。厳格版はエントリー価格が高いので、リスクリワードはさらに悪く、1:1 に近づくこともあります。</li><li>待機注文版と厳格版では、約定回数と結果が大きく違うことがあるので、両方をテストする必要があります。</li><li>起点は「高値より前の最も近いスイング安値」です。急騰の途中で小さなスイング安値ができると、この区間が短く数えられ、3 倍 ATR に届かず見送られることがあります。</li><li>ブローカーが注文の有効期限の指定を受け付けない場合は、期限なしに変更し、EA 自身が取り消します。このときは注文を出した時刻から 24 本分を数えてから取り消すため、元のルールより少し遅くなります。</li><li>待機注文版の「先に新高値をつけたら取り消し」は、注文価格とテイクプロフィットから逆算して高値を求めます。待機注文が残っているときに「エントリーの押し位置」「テイクプロフィットの目標」「延長の比率」を変更すると、判断が不正確になります。</li><li>最大スプレッドは共通のコアのパラメータで、デフォルトは 0、つまりスプレッドの制限なしです。この戦略は、ストップロスがスプレッドの 3 倍より小さい注文だけを別に止めます。</li><li>押しの途中で新高値をつけた場合は、新しいスイング高値に切り替わりますが、右側の 1 時間足 3 本が確定して確認されるのを待つ必要があるため、新しいシグナルは遅れて出ます。</li></ol></div>
+<ol><li>これはトレンドに逆らって押し・戻りを拾う待機注文です。50% でエントリーし、ストップロスを 78.6% の外側に置くと、急な動きの長さの約 0.29 倍に 0.2 倍 ATR を足した分を負担することになります。目標を高値に置いた場合、リスクリワードは約 1.5:1 に少し届かない程度です。厳格版はエントリー価格が高いので、リスクリワードはさらに悪く、1:1 に近づくこともあります。</li><li>待機注文版と厳格版では、約定回数と結果が大きく違うことがあるので、両方をまずデモ口座で試してください。</li><li>起点は「高値より前の最も近いスイング安値」です。急騰の途中で小さなスイング安値ができると、この区間が短く数えられ、3 倍 ATR に届かず見送られることがあります。</li><li>ブローカーが注文の有効期限の指定を受け付けない場合は、期限なしに変更し、EA 自身が取り消します。このときは注文を出した時刻から 24 本分を数えてから取り消すため、通常の取り消し（スイングポイントの確認から数える）より少し遅くなります。</li><li>待機注文版の「先に新高値をつけたら取り消し」は、注文価格とテイクプロフィットから逆算して高値を求めます。待機注文が残っているときに「エントリーの押し位置」「テイクプロフィットの目標」「延長の比率」を変更すると、判断が不正確になります。</li><li>最大スプレッドは共通のコアのパラメータで、デフォルトは 0、つまりスプレッドの制限なしです。この戦略は、ストップロスがスプレッドの 3 倍より小さい注文だけを別に止めます。</li><li>押しの途中で新高値をつけた場合は、新しいスイング高値に切り替わりますが、右側の 1 時間足 3 本が確定して確認されるのを待つ必要があるため、新しいシグナルは遅れて出ます。</li></ol></div>
       <h3>ファイル</h3><div class="body"><p><code>TM_S_X3_FibPullback.ex5</code></p></div>
     </div>
   </div>
@@ -151,37 +151,37 @@
     <div class="h2-row"><h2 id="h-params">調整できる設定</h2><a href="../guide.html">インストールガイド</a></div>
     <p class="lead">チャートに適用したあと、「入力」タブでこれらの設定を変更できます。変更しない場合は初期値が使われます。 MT5 の「パラメータ（Inputs）」タブでは設定の説明が中国語（繁体字）で表示されます。下の表はその翻訳です。</p>
     <div class="table-scroll"><table class="data params" aria-label="調整できる設定"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">設定名</th><th scope="col">初期値</th><th scope="col">説明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpSwingTF</code></td><td>PERIOD_H1</td><td><span lang="zh-Hant">找急走的週期</span></td></tr>
-      <tr><td><code>InpEntryTF</code></td><td>PERIOD_M15</td><td><span lang="zh-Hant">進場週期（要比找急走的週期短）</span></td></tr>
-      <tr><td><code>InpMode</code></td><td>X3_MODE_LIMIT</td><td><span lang="zh-Hant">進場方式</span></td></tr>
-      <tr><td><code>InpFractal</code></td><td>3</td><td><span lang="zh-Hant">擺動高低點：左右各幾根</span></td></tr>
-      <tr><td><code>InpImpulseAtr</code></td><td>3.0</td><td><span lang="zh-Hant">急走至少要 ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpNewExtBars</code></td><td>20</td><td><span lang="zh-Hant">急走的頂要是前面幾根 K 的新高（新低）</span></td></tr>
-      <tr><td><code>InpEntryLevel</code></td><td>0.5</td><td><span lang="zh-Hant">進場回調位置（0.5 = 50%，可改 0.618）</span></td></tr>
-      <tr><td><code>InpSlMode</code></td><td>X3_SL_786</td><td><span lang="zh-Hant">停損放哪裡</span></td></tr>
-      <tr><td><code>InpSlBufAtr</code></td><td>0.2</td><td><span lang="zh-Hant">停損再往外加 ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpTpMode</code></td><td>X3_TP_EXT0</td><td><span lang="zh-Hant">停利目標</span></td></tr>
-      <tr><td><code>InpExtLevel</code></td><td>0.272</td><td><span lang="zh-Hant">延伸目標的比例（0.272 = -27.2%）</span></td></tr>
-      <tr><td><code>InpExpireBars</code></td><td>24</td><td><span lang="zh-Hant">急走確認後，幾根（找急走週期的）K 沒進場就取消</span></td></tr>
-      <tr><td><code>InpTrendFilter</code></td><td>true</td><td><span lang="zh-Hant">趨勢過濾：EMA50 在 EMA200 之上才做多（之下才做空）</span></td></tr>
-      <tr><td><code>InpEntryEma</code></td><td>20</td><td><span lang="zh-Hant">嚴格版確認用的均線（EMA）</span></td></tr>
-      <tr><td><code>InpMinRR</code></td><td>0.0</td><td><span lang="zh-Hant">停利距離至少是停損的幾倍（0 = 不檢查）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ 戦略パラメーター</td></tr>
+      <tr><td><code>InpSwingTF</code></td><td>PERIOD_H1</td><td>急変動を探す時間足</td></tr>
+      <tr><td><code>InpEntryTF</code></td><td>PERIOD_M15</td><td>エントリーの時間足（急変動を探す時間足より短くすること）</td></tr>
+      <tr><td><code>InpMode</code></td><td>X3_MODE_LIMIT</td><td>エントリー方法</td></tr>
+      <tr><td><code>InpFractal</code></td><td>3</td><td>スイング高値・安値：左右それぞれの本数</td></tr>
+      <tr><td><code>InpImpulseAtr</code></td><td>3.0</td><td>急変動の値幅の下限（ATR(14) に対する倍率）</td></tr>
+      <tr><td><code>InpNewExtBars</code></td><td>20</td><td>急変動の頂点が直前何本の中で高値更新（安値更新）であること</td></tr>
+      <tr><td><code>InpEntryLevel</code></td><td>0.5</td><td>エントリーする押し戻りの位置（0.5 = 50%。0.618 も可）</td></tr>
+      <tr><td><code>InpSlMode</code></td><td>X3_SL_786</td><td>損切りの位置</td></tr>
+      <tr><td><code>InpSlBufAtr</code></td><td>0.2</td><td>損切りをさらに外側へずらす幅（ATR(14) に対する倍率）</td></tr>
+      <tr><td><code>InpTpMode</code></td><td>X3_TP_EXT0</td><td>利確の目標</td></tr>
+      <tr><td><code>InpExtLevel</code></td><td>0.272</td><td>延長目標の比率（0.272 = -27.2%）</td></tr>
+      <tr><td><code>InpExpireBars</code></td><td>24</td><td>急変動の確認後、（急変動を探す時間足で）何本以内にエントリーしなければ取り消すか</td></tr>
+      <tr><td><code>InpTrendFilter</code></td><td>true</td><td>トレンドフィルター：EMA50 が EMA200 より上のときだけ買い（下のときだけ売り）</td></tr>
+      <tr><td><code>InpEntryEma</code></td><td>20</td><td>厳格版の確認に使う移動平均線（EMA）</td></tr>
+      <tr><td><code>InpMinRR</code></td><td>0.0</td><td>利確幅の下限（損切り幅に対する倍率。0 = チェックしない）</td></tr>
     </tbody></table></div>
     <details class="core"><summary>すべてのロボットに共通の設定（ロット数、リスク、時間）</summary><div class="table-scroll"><table class="data params" aria-label="すべてのロボットに共通の設定（ロット数、リスク、時間）"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">設定名</th><th scope="col">初期値</th><th scope="col">説明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>自動（ロボットごとに異なる）</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② リスク</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定ロット（下のリスク % が 0 のときに使用）</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>1取引あたりの最大損失（有効証拠金に対する %。0 = 固定ロットを使用）</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>ロット数の上限</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>当日の損失が有効証拠金のこの % に達したら新規注文を停止（0 = 制限なし）</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>スプレッドがこのポイント数を超えたらエントリーしない（0 = 制限なし）</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>金曜の取引終了前に決済（週末も取引できる暗号資産ではオフにしてもよい）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ その他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>夏時間を自動で処理（オン推奨。オフにすると下の固定時差を使用）</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定時差：プラットフォーム時間がニューヨーク時間より何時間進んでいるか（自動をオフにした場合やストラテジーテスターで使用）</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>ブローカーの夏時間切り替えルール：0 自動判定、1 米国式（ニューヨーク +7 型）、2 欧州式、3 切り替えなし</td></tr>
+      <tr><td><code>InpMagic</code></td><td>自動（ロボットごとに異なる）</td><td>マジックナンバー（同じ口座で複数の戦略を動かす場合はそれぞれ別の値に）</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>許容スリッページ（ポイント）</td></tr>
     </tbody></table></div></details>
   </div>
 </section>
@@ -212,7 +212,7 @@
       </div>
       <nav aria-labelledby="ft-site">
         <h2 id="ft-site">サイト</h2>
-        <ul><li><a href="../#library">戦略ライブラリ</a></li><li><a href="../#pricing">プラン</a></li><li><a href="../#start">はじめ方</a></li><li><a href="../#faq">よくある質問</a></li><li><a href="../guide.html">インストールガイド</a></li><li><a href="../terms.html">利用規約とリスク開示</a></li></ul>
+        <ul><li><a href="../#library">戦略ライブラリ</a></li><li><a href="../#pricing">プラン</a></li><li><a href="../#start">はじめかた</a></li><li><a href="../#faq">よくある質問</a></li><li><a href="../guide.html">インストールガイド</a></li><li><a href="../terms.html">利用規約とリスク開示</a></li></ul>
       </nav>
       <div>
         <h2>お問い合わせ</h2>

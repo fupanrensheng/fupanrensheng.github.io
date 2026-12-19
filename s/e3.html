@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>唐奇安通道突破｜MT5 EA 策略說明｜復盤人生</title>
-<meta name="description" content="價格突破前 N 根 K 棒的最高價就做多，跌破前 N 根的最低價就做空；預設要等 K 棒收盤確認突破…（MT5 EA，不保證獲利）">
+<meta name="description" content="收盤突破前 N 根 K 的最高價做多、跌破最低價做空，用 ATR 停損，並跟著出場通道移動。（MT5 EA，不保證獲利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"e3.html","zh-Hans":"../zh-hans/s/e3.html","en":"../en/s/e3.html","ko":"../ko/s/e3.html","ja":"../ja/s/e3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/s/e3.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/e3.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="復盤人生">
 <meta property="og:title" content="唐奇安通道突破｜MT5 EA 策略說明｜復盤人生">
-<meta property="og:description" content="價格突破前 N 根 K 棒的最高價就做多，跌破前 N 根的最低價就做空；預設要等 K 棒收盤確認突破…（MT5 EA，不保證獲利）">
+<meta property="og:description" content="收盤突破前 N 根 K 的最高價做多、跌破最低價做空，用 ATR 停損，並跟著出場通道移動。（MT5 EA，不保證獲利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/s/e3.html">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
@@ -73,8 +73,8 @@
     <div>
       <div class="sp-tags"><span class="code" title="代號">E3</span><a class="tag" href="../#library">突破</a></div>
       <h1 id="h-name">唐奇安通道突破</h1>
-      <p class="intro">價格突破前 N 根 K 棒的最高價就做多，跌破前 N 根的最低價就做空；預設要等 K 棒收盤確認突破…</p>
-      <dl class="facts"><div><dt>時框</dt><dd>H4</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
+      <p class="intro">收盤突破前 N 根 K 的最高價做多、跌破最低價做空，用 ATR 停損，並跟著出場通道移動。</p>
+      <dl class="facts"><div><dt>週期</dt><dd>H4</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
       <p class="fits"><b>適合的商品</b><span>黃金</span><span>白銀</span><span>那斯達克</span><span>標普</span><span>德國 DAX</span><span>日經</span><span>歐元</span><span>英鎊</span><span>日圓</span><span>原油</span><span>比特幣</span><span>以太幣</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=FdfAzqkW_FXbUccXm4QaPw%3D%3D">訂閱這一種</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=TRP4SOG4A51pYD6tVRtbwA%3D%3D">訂閱整個「突破」分類</a></div>
       <ul class="buy-notes">
@@ -134,7 +134,7 @@
       <h3>怎麼做</h3><div class="body"><p>價格突破前 N 根 K 棒的最高價就做多，跌破前 N 根的最低價就做空；預設要等 K 棒收盤確認突破，也可以改成價格一碰到通道就進場。每筆一進場就設好停損，距離是 ATR 的倍數。之後停損會跟著出場通道往有利的方向移動：多單跌破前 M 根的最低價就出場，空單漲破前 M 根的最高價就出場。不設固定停利，一次只持有一筆，不加碼。</p></div>
       <h3>適合</h3><div class="body"><p>有明顯大趨勢的商品，例如黃金、指數差價合約（NAS100 等）、外匯主要貨幣對、比特幣等加密貨幣差價合約；適合 4 小時或日線，全天候運作，不限時段</p></div>
       <h3>交易頻率</h3><div class="body"><p>4 小時圖大約一個月幾筆；日線大約一個月 1 筆左右或更少</p></div>
-      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>盤整、沒有趨勢的時候容易一直假突破，常常連續停損好幾筆。停損比較寬（ATR 的倍數），每筆虧損金額比較大，小帳戶要把手數或風險 % 調低。因為不設停利，獲利常常會回吐一段才出場。持倉時間比較長，通常會過夜甚至跨週，要負擔隔夜利息，週末也可能跳空。賺的錢主要來自少數幾段大行情，碰上長時間沒有行情，可能很久都不賺錢。</p></div>
+      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>盤整、沒有趨勢的時候容易一直假突破，常常連續停損好幾筆。停損比較寬（ATR 的倍數），每筆虧損金額比較大，小帳戶要把手數或風險 % 調低。因為不設停利，獲利常常會回吐一段才出場。持倉時間比較長，通常會過夜甚至跨週，要負擔隔夜利息，週末也可能跳空。結果主要看少數幾段大行情，碰上長時間沒有行情，可能很久都不賺錢。</p></div>
       <h3>檔案</h3><div class="body"><p><code>TM_S_E3_Donchian.ex5</code></p></div>
     </div>
   </div>
@@ -182,7 +182,7 @@
 <section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同分類的其他策略</h2><a href="../#library">回策略庫</a></div>
   <ul class="neighbors">
     <li><a href="e7.html"><span class="code">E7</span><b>布林通道擠壓後突破</b><span class="tf">H1</span></a></li>
-    <li><a href="e2.html"><span class="code">E2</span><b>開盤首根K方向突破</b><span class="tf">M5</span></a></li>
+    <li><a href="e2.html"><span class="code">E2</span><b>開盤首根 K 方向突破</b><span class="tf">M5</span></a></li>
     <li><a href="e11.html"><span class="code">E11</span><b>倫敦開盤突破亞洲區間</b><span class="tf">M15</span></a></li>
   </ul></div></section>
 

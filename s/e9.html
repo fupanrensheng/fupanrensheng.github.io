@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>傳統樞軸點 R1/S1 反彈或突破｜MT5 EA 策略說明｜復盤人生</title>
-<meta name="description" content="每天用前一日的高、低、收盤價算出中軸 PP 和上下兩條線 R1、S1。（MT5 EA，不保證獲利）">
+<meta name="description" content="用前一日高低收算出 PP、R1、S1，預設碰到 S1 或 R1 又收回時反彈進場，目標回到 PP。（MT5 EA，不保證獲利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"e9.html","zh-Hans":"../zh-hans/s/e9.html","en":"../en/s/e9.html","ko":"../ko/s/e9.html","ja":"../ja/s/e9.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/s/e9.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/e9.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="復盤人生">
 <meta property="og:title" content="傳統樞軸點 R1/S1 反彈或突破｜MT5 EA 策略說明｜復盤人生">
-<meta property="og:description" content="每天用前一日的高、低、收盤價算出中軸 PP 和上下兩條線 R1、S1。（MT5 EA，不保證獲利）">
+<meta property="og:description" content="用前一日高低收算出 PP、R1、S1，預設碰到 S1 或 R1 又收回時反彈進場，目標回到 PP。（MT5 EA，不保證獲利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/s/e9.html">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
@@ -73,8 +73,8 @@
     <div>
       <div class="sp-tags"><span class="code" title="代號">E9</span><a class="tag" href="../#library">反轉與均值回歸</a></div>
       <h1 id="h-name">傳統樞軸點 R1/S1 反彈或突破</h1>
-      <p class="intro">每天用前一日的高、低、收盤價算出中軸 PP 和上下兩條線 R1、S1。</p>
-      <dl class="facts"><div><dt>時框</dt><dd>M15</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
+      <p class="intro">用前一日高低收算出 PP、R1、S1，預設碰到 S1 或 R1 又收回時反彈進場，目標回到 PP。</p>
+      <dl class="facts"><div><dt>週期</dt><dd>M15</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
       <p class="fits"><b>適合的商品</b><span>黃金</span><span>白銀</span><span>那斯達克</span><span>標普</span><span>德國 DAX</span><span>日經</span><span>歐元</span><span>英鎊</span><span>日圓</span><span>原油</span><span>比特幣</span><span>以太幣</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=hdClP8xYNF8qB3TE4rt7Uw%3D%3D">訂閱這一種</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=4hZKqMxSakG9Erb2riSL6w%3D%3D">訂閱整個「反轉與均值回歸」分類</a></div>
       <ul class="buy-notes">
@@ -133,7 +133,7 @@
       <h3>怎麼做</h3><div class="body"><p>每天用前一日的高、低、收盤價算出中軸 PP 和上下兩條線 R1、S1。預設的反彈模式：K 棒收盤後確認碰到 S1 又收紅站回線上就做多，碰到 R1 又收黑跌回線下就做空，停損放在碰線那根 K 棒的極值外，目標回到中軸 PP；也可以改成突破模式，收盤穿過 R1 做多、跌破 S1 做空（預設要求成交量比前 20 根平均大），目標看下一條線 R2／S2，停損放在被突破那條線的另一側。一次只持有一張單，同方向一天最多進場一次；預設在紐約時間 16:45 平掉還沒出場的單，如果那段時間沒有報價，換日後第一個報價就會平掉前一天留下的單。</p></div>
       <h3>適合</h3><div class="body"><p>黃金、指數差價合約（如 NAS100）、外匯、加密貨幣差價合約；5～30 分鐘日內交易，紐約時間 17:00 換日後到 15:00 前進場</p></div>
       <h3>交易頻率</h3><div class="body"><p>一天 0～2 筆（同方向一天最多一次）</p></div>
-      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>樞軸線是用固定公式算出來的位置。趨勢很強的日子，價格常常直接穿過 R1／S1，反彈模式容易連續停損；盤整時，突破模式則容易遇到假突破。「前一日」怎麼切要看券商的日線，不同平台算出來的線可能不一樣，有些券商週日會多一根很短的日線。停損用 ATR 倍數加緩衝，波動大的商品（例如加密貨幣）停損金額會比較大，請搭配風險百分比設定手數。預設只做日內交易、收盤前平倉，不適合想抱單過夜的人。平台和紐約的時差（核心裡的設定）要設對，換日時間和平倉時間才會準。</p></div>
+      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>樞軸線是用固定公式算出來的位置。趨勢很強的日子，價格常常直接穿過 R1／S1，反彈模式容易連續停損；盤整時，突破模式則容易遇到假突破。「前一日」怎麼切要看券商的日線，不同平台算出來的線可能不一樣，有些券商週日會多一根很短的日線。停損用 ATR 倍數加緩衝，波動大的商品（例如加密貨幣）停損金額會比較大，請搭配風險百分比設定手數。預設只做日內交易、收盤前平倉，不適合想抱單過夜的人。平台和紐約的時差（在共同設定裡）要設對，換日時間和平倉時間才會準。</p></div>
       <h3>檔案</h3><div class="body"><p><code>TM_S_E9_FloorPivot.ex5</code></p></div>
     </div>
   </div>

@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>Fibonacci Pullback Continuation – MT5 EA | FuPan Life</title>
-<meta name="description" content="On the 1-hour chart it finds a confirmed swing high (3 bars on each side), which must also be a new high of the previous 20 bars. MT5 EA. No profit guarantee.">
+<meta name="description" content="After a 1-hour move of at least 3 ATR to a new 20-bar high or low, enters on a 50% Fibonacci pullback, with the stop beyond 78.6% or the start. MT5 EA. No profit guarantee.">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../../s/x3.html","zh-Hans":"../../zh-hans/s/x3.html","en":"x3.html","ko":"../../ko/s/x3.html","ja":"../../ja/s/x3.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/en/s/x3.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/x3.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FuPan Life 復盤人生">
 <meta property="og:title" content="Fibonacci Pullback Continuation – MT5 EA | FuPan Life">
-<meta property="og:description" content="On the 1-hour chart it finds a confirmed swing high (3 bars on each side), which must also be a new high of the previous 20 bars. MT5 EA. No profit guarantee.">
+<meta property="og:description" content="After a 1-hour move of at least 3 ATR to a new 20-bar high or low, enters on a 50% Fibonacci pullback, with the stop beyond 78.6% or the start. MT5 EA. No profit guarantee.">
 <meta property="og:url" content="https://fupanrensheng.github.io/en/s/x3.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-en.png">
@@ -73,9 +73,9 @@
     <div>
       <div class="sp-tags"><span class="code" title="Code">X3</span><a class="tag" href="../#library">Trend Following</a><span class="st untested">Not backtested yet</span></div>
       <h1 id="h-name">Fibonacci Pullback Continuation</h1>
-      <p class="intro">On the 1-hour chart it finds a confirmed swing high (3 bars on each side), which must also be a new high of the previous 20 bars.</p>
+      <p class="intro">After a 1-hour move of at least 3 ATR to a new 20-bar high or low, enters on a 50% Fibonacci pullback, with the stop beyond 78.6% or the start.</p>
       <dl class="facts"><div><dt>Timeframe</dt><dd>H1/M15</dd></div><div><dt>Gaps and slippage can make the actual loss larger</dt><dd>Every order is sent with a stop-loss price</dd></div><div><dt>Both need a license key</dt><dd>Works on demo and live accounts</dd></div></dl>
-      <p class="fits"><b>Suitable markets</b><span>Gold</span><span>Silver</span><span>Nasdaq 100</span><span>S&amp;P 500</span><span>Germany 40 (DAX)</span><span>Nikkei 225</span><span>EUR/USD</span><span>GBP/USD</span><span>USD/JPY</span><span>WTI Crude Oil</span><span>Bitcoin</span><span>Ethereum</span></p>
+      <p class="fits"><b>Suitable instruments</b><span>Gold</span><span>Silver</span><span>Nasdaq 100</span><span>S&amp;P 500</span><span>Germany 40 (DAX)</span><span>Nikkei 225</span><span>EUR/USD</span><span>GBP/USD</span><span>USD/JPY</span><span>WTI Crude Oil</span><span>Bitcoin</span><span>Ethereum</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=CLc9l7Mct9hSFMqwwaJfGg%3D%3D">Subscribe to this one</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D">Subscribe to the whole Trend Following category</a></div>
       <ul class="buy-notes">
         <li>Opens the Gumroad checkout with &quot;斐波那契回調延續 [X3]&quot; already selected. Single strategy: US$49/month.</li>
@@ -129,11 +129,11 @@
 <p>Trend filter: it only buys when the 1-hour EMA50 is above EMA200 and only sells when it is below; this can be turned off. Sells are the exact opposite. If both directions qualify at once, it takes the more recent leg; if both legs are confirmed at the same time, it does not trade.</p>
 <p>Other protections:</p>
 <ul><li>It only uses closed bars. Each 15-minute bar is processed once, and if data is not ready it retries within the same bar.</li><li>Only one trade at a time. When a position is open, all pending orders are cancelled.</li><li>Each sharp move is traded only once, checked from the broker&#39;s order history (counting from the moment the swing point was confirmed), so restarting the EA does not repeat an order.</li><li>A stop-loss smaller than 3 times the current spread is skipped. A minimum risk-reward ratio can also be set, and it is not checked by default.</li></ul>
-<p>Because only one trade is held at a time, the original rule of &#39;adding to the position after it fills&#39; is not implemented.</p></div>
+<p>Because only one trade is held at a time, it does not add to the position after the order fills, as some versions of this method do.</p></div>
       <h3>Suits</h3><div class="body"><p>Instruments with a clear trend that often make a sharp rise or fall and then pull back, for example gold, indices and major forex. Suited to people who want to wait for the pullback rather than chase price.</p></div>
       <h3>Trade frequency</h3><div class="body"><p>Low: a large enough sharp move, a new high and the trend filter must all hold together, and each sharp move is traded only once. Estimated at 0 to a few trades a week per instrument, not yet confirmed by a backtest.</p></div>
       <h3 id="risk-text">When it loses</h3><div class="body"><p>It has not been backtested at all, and its effectiveness is unknown.</p>
-<ol><li>This is a counter-direction pending order that catches the pullback: entering at 50% with the stop-loss beyond 78.6% means taking roughly 0.29 times the length of the sharp move plus 0.2 times ATR. With the target at the high, the risk-reward ratio is a little under about 1.5:1. The strict version enters at a higher price, so the risk-reward ratio is worse and can get close to 1:1.</li><li>The pending-order version and the strict version differ a lot in the number of trades and in results, so both need to be tested.</li><li>The starting point is &#39;the nearest swing low before the high&#39;. If a small swing low appears during a sharp rise, the leg is counted as shorter and may be skipped for not reaching 3 times ATR.</li><li>If the broker does not accept a specified order expiry, the order is set to no expiry and the EA cancels it itself. In that case it cancels after a full 24 bars counted from the time of the order, which is slightly later than the original rule.</li><li>In the pending-order version, &#39;cancel if a new high is made first&#39; works backwards from the order price and the take-profit to find the high. If you change the entry pullback level, the take-profit target or the extension ratio while the order is still pending, the judgement will be inaccurate.</li><li>The maximum spread is a shared core setting that defaults to 0, meaning no spread limit. This strategy only additionally blocks orders whose stop-loss is less than 3 times the spread.</li><li>If a new high is made in the middle of a pullback, it switches to the new swing high, but it has to wait for 3 bars to close on the right side on the 1-hour chart to confirm, so the new signal appears later.</li></ol></div>
+<ol><li>This is a counter-direction pending order that catches the pullback: entering at 50% with the stop-loss beyond 78.6% means taking roughly 0.29 times the length of the sharp move plus 0.2 times ATR. With the target at the high, the risk-reward ratio is a little under about 1.5:1. The strict version enters at a higher price, so the risk-reward ratio is worse and can get close to 1:1.</li><li>The pending-order version and the strict version differ a lot in the number of trades and in results, so try both on a demo account first.</li><li>The starting point is &#39;the nearest swing low before the high&#39;. If a small swing low appears during a sharp rise, the leg is counted as shorter and may be skipped for not reaching 3 times ATR.</li><li>If the broker does not accept a specified order expiry, the order is set to no expiry and the EA cancels it itself. In that case it cancels after a full 24 bars counted from the time of the order, which is slightly later than the normal rule (24 bars from the confirmed swing point).</li><li>In the pending-order version, &#39;cancel if a new high is made first&#39; works backwards from the order price and the take-profit to find the high. If you change the entry pullback level, the take-profit target or the extension ratio while the order is still pending, the judgement will be inaccurate.</li><li>The maximum spread is a shared core setting that defaults to 0, meaning no spread limit. This strategy only additionally blocks orders whose stop-loss is less than 3 times the spread.</li><li>If a new high is made in the middle of a pullback, it switches to the new swing high, but it has to wait for 3 bars to close on the right side on the 1-hour chart to confirm, so the new signal appears later.</li></ol></div>
       <h3>File</h3><div class="body"><p><code>TM_S_X3_FibPullback.ex5</code></p></div>
     </div>
   </div>
@@ -151,37 +151,37 @@
     <div class="h2-row"><h2 id="h-params">Adjustable parameters</h2><a href="../guide.html">Setup guide</a></div>
     <p class="lead">After attaching it to a chart, you can change these on the Inputs tab. If you change nothing, the defaults apply. In MT5&#39;s Inputs tab these settings are described in Traditional Chinese; the table below translates them.</p>
     <div class="table-scroll"><table class="data params" aria-label="Adjustable parameters"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpSwingTF</code></td><td>PERIOD_H1</td><td><span lang="zh-Hant">找急走的週期</span></td></tr>
-      <tr><td><code>InpEntryTF</code></td><td>PERIOD_M15</td><td><span lang="zh-Hant">進場週期（要比找急走的週期短）</span></td></tr>
-      <tr><td><code>InpMode</code></td><td>X3_MODE_LIMIT</td><td><span lang="zh-Hant">進場方式</span></td></tr>
-      <tr><td><code>InpFractal</code></td><td>3</td><td><span lang="zh-Hant">擺動高低點：左右各幾根</span></td></tr>
-      <tr><td><code>InpImpulseAtr</code></td><td>3.0</td><td><span lang="zh-Hant">急走至少要 ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpNewExtBars</code></td><td>20</td><td><span lang="zh-Hant">急走的頂要是前面幾根 K 的新高（新低）</span></td></tr>
-      <tr><td><code>InpEntryLevel</code></td><td>0.5</td><td><span lang="zh-Hant">進場回調位置（0.5 = 50%，可改 0.618）</span></td></tr>
-      <tr><td><code>InpSlMode</code></td><td>X3_SL_786</td><td><span lang="zh-Hant">停損放哪裡</span></td></tr>
-      <tr><td><code>InpSlBufAtr</code></td><td>0.2</td><td><span lang="zh-Hant">停損再往外加 ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpTpMode</code></td><td>X3_TP_EXT0</td><td><span lang="zh-Hant">停利目標</span></td></tr>
-      <tr><td><code>InpExtLevel</code></td><td>0.272</td><td><span lang="zh-Hant">延伸目標的比例（0.272 = -27.2%）</span></td></tr>
-      <tr><td><code>InpExpireBars</code></td><td>24</td><td><span lang="zh-Hant">急走確認後，幾根（找急走週期的）K 沒進場就取消</span></td></tr>
-      <tr><td><code>InpTrendFilter</code></td><td>true</td><td><span lang="zh-Hant">趨勢過濾：EMA50 在 EMA200 之上才做多（之下才做空）</span></td></tr>
-      <tr><td><code>InpEntryEma</code></td><td>20</td><td><span lang="zh-Hant">嚴格版確認用的均線（EMA）</span></td></tr>
-      <tr><td><code>InpMinRR</code></td><td>0.0</td><td><span lang="zh-Hant">停利距離至少是停損的幾倍（0 = 不檢查）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ Strategy parameters</td></tr>
+      <tr><td><code>InpSwingTF</code></td><td>PERIOD_H1</td><td>Timeframe used to find the impulse leg</td></tr>
+      <tr><td><code>InpEntryTF</code></td><td>PERIOD_M15</td><td>Entry timeframe (must be lower than the impulse timeframe)</td></tr>
+      <tr><td><code>InpMode</code></td><td>X3_MODE_LIMIT</td><td>Entry method</td></tr>
+      <tr><td><code>InpFractal</code></td><td>3</td><td>Swing high/low: bars on each side</td></tr>
+      <tr><td><code>InpImpulseAtr</code></td><td>3.0</td><td>The impulse leg must be at least this multiple of ATR(14)</td></tr>
+      <tr><td><code>InpNewExtBars</code></td><td>20</td><td>The impulse top must be a new high (low) versus this many previous bars</td></tr>
+      <tr><td><code>InpEntryLevel</code></td><td>0.5</td><td>Entry pullback level (0.5 = 50%; can be set to 0.618)</td></tr>
+      <tr><td><code>InpSlMode</code></td><td>X3_SL_786</td><td>Where to place the stop loss</td></tr>
+      <tr><td><code>InpSlBufAtr</code></td><td>0.2</td><td>Extra stop loss buffer beyond that, as a multiple of ATR(14)</td></tr>
+      <tr><td><code>InpTpMode</code></td><td>X3_TP_EXT0</td><td>Take profit target</td></tr>
+      <tr><td><code>InpExtLevel</code></td><td>0.272</td><td>Extension target ratio (0.272 = -27.2%)</td></tr>
+      <tr><td><code>InpExpireBars</code></td><td>24</td><td>Cancel if there is no entry within this many bars (of the impulse timeframe) after the impulse is confirmed</td></tr>
+      <tr><td><code>InpTrendFilter</code></td><td>true</td><td>Trend filter: long only when EMA50 is above EMA200 (short only when below)</td></tr>
+      <tr><td><code>InpEntryEma</code></td><td>20</td><td>Moving average (EMA) used for the strict-version confirmation</td></tr>
+      <tr><td><code>InpMinRR</code></td><td>0.0</td><td>Take profit distance must be at least this multiple of the stop loss (0 = no check)</td></tr>
     </tbody></table></div>
     <details class="core"><summary>Common settings every robot has (lot size, risk, time)</summary><div class="table-scroll"><table class="data params" aria-label="Common settings every robot has (lot size, risk, time)"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>Automatic (different for each robot)</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② Risk</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>Fixed lot size (used when the risk % below is 0)</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>Max loss per trade, % of equity (0 = use the fixed lot size)</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>Maximum lot size</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>Stop opening new trades for the day once the day&#39;s loss reaches this % of equity (0 = no limit)</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>No entry if the spread is above this many points (0 = no limit)</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>Close positions before the Friday close (crypto trades at weekends, so you can turn this off)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ Other</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>Handle daylight saving time automatically (recommended on; when off, the fixed offset below is used)</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>Fixed offset: how many hours the platform time is ahead of New York (used when auto is off, or in the Strategy Tester)</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>Broker&#39;s daylight saving rule: 0 = detect automatically, 1 = follows the US (New York +7 type), 2 = follows Europe, 3 = no change</td></tr>
+      <tr><td><code>InpMagic</code></td><td>Automatic (different for each robot)</td><td>Magic number (must be different for each strategy on the same account)</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>Allowed slippage (points)</td></tr>
     </tbody></table></div></details>
   </div>
 </section>

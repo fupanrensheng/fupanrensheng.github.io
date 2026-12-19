@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>均線交叉｜MT5 EA 策略說明｜復盤人生</title>
-<meta name="description" content="快的均線由下往上穿過慢的均線就做多，由上往下就做空。（MT5 EA，不保證獲利）">
+<meta name="description" content="快均線往上穿過慢均線做多、往下穿過做空，停損用 ATR 倍數，反向交叉時出場並反手。（MT5 EA，不保證獲利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"e4.html","zh-Hans":"../zh-hans/s/e4.html","en":"../en/s/e4.html","ko":"../ko/s/e4.html","ja":"../ja/s/e4.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/s/e4.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/e4.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="復盤人生">
 <meta property="og:title" content="均線交叉｜MT5 EA 策略說明｜復盤人生">
-<meta property="og:description" content="快的均線由下往上穿過慢的均線就做多，由上往下就做空。（MT5 EA，不保證獲利）">
+<meta property="og:description" content="快均線往上穿過慢均線做多、往下穿過做空，停損用 ATR 倍數，反向交叉時出場並反手。（MT5 EA，不保證獲利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/s/e4.html">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
@@ -73,8 +73,8 @@
     <div>
       <div class="sp-tags"><span class="code" title="代號">E4</span><a class="tag" href="../#library">趨勢跟隨</a></div>
       <h1 id="h-name">均線交叉</h1>
-      <p class="intro">快的均線由下往上穿過慢的均線就做多，由上往下就做空。</p>
-      <dl class="facts"><div><dt>時框</dt><dd>H4</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
+      <p class="intro">快均線往上穿過慢均線做多、往下穿過做空，停損用 ATR 倍數，反向交叉時出場並反手。</p>
+      <dl class="facts"><div><dt>週期</dt><dd>H4</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
       <p class="fits"><b>適合的商品</b><span>黃金</span><span>白銀</span><span>那斯達克</span><span>標普</span><span>德國 DAX</span><span>日經</span><span>歐元</span><span>英鎊</span><span>日圓</span><span>原油</span><span>比特幣</span><span>以太幣</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=YOQiWRbuR_Yq6DThRISWBQ%3D%3D">訂閱這一種</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D">訂閱整個「趨勢跟隨」分類</a></div>
       <ul class="buy-notes">
@@ -131,8 +131,8 @@
     <h2 id="h-how">這是什麼</h2>
     <div class="explain">
       <h3>怎麼做</h3><div class="body"><p>快的均線由下往上穿過慢的均線就做多，由上往下就做空。停損放在 ATR 的固定倍數，預設等到反向交叉才出場並反手。</p></div>
-      
-      
+      <h3>適合</h3><div class="body"><p>有明顯趨勢的商品：黃金、指數差價合約、主要外匯、加密貨幣差價合約；預設 4 小時圖，不限時段。</p></div>
+      <h3>交易頻率</h3><div class="body"><p>4 小時圖大約一個月幾筆（依設計估計，不是回測數字）。</p></div>
       <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>盤整時均線來回交叉，容易連續小賠；反轉時要等交叉才出場，會回吐一段利潤。</p></div>
       <h3>檔案</h3><div class="body"><p><code>TM_S_E4_MACross.ex5</code></p></div>
     </div>
@@ -180,7 +180,7 @@
 <section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同分類的其他策略</h2><a href="../#library">回策略庫</a></div>
   <ul class="neighbors">
     <li><a href="e6.html"><span class="code">E6</span><b>MACD 訊號線交叉＋趨勢濾網</b><span class="tf">H1</span></a></li>
-    <li><a href="m3.html"><span class="code">M3</span><b>標普500尾盤動能</b><span class="tf">M1（停損用 M30 ATR）</span></a></li>
+    <li><a href="m3.html"><span class="code">M3</span><b>標普 500 尾盤動能</b><span class="tf">M1（停損用 M30 ATR）</span></a></li>
     <li><a href="e15.html"><span class="code">E15</span><b>SuperTrend 趨勢跟隨</b><span class="tf">H4</span></a></li>
   </ul></div></section>
 

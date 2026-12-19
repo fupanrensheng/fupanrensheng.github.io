@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>拋物線 SAR 趨勢｜MT5 EA 策略說明｜復盤人生</title>
-<meta name="description" content="每根 4 小時 K 收盤後檢查拋物線 SAR：SAR 從價格上方翻到下方就在下一根開盤做多，從下方翻到上方就做空。（MT5 EA，不保證獲利）">
+<meta name="description" content="4 小時 K 收盤時拋物線 SAR 翻轉，就在下一根開盤順著新方向進場，停損跟著 SAR 移動。（MT5 EA，不保證獲利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"c8.html","zh-Hans":"../zh-hans/s/c8.html","en":"../en/s/c8.html","ko":"../ko/s/c8.html","ja":"../ja/s/c8.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/s/c8.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/c8.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="復盤人生">
 <meta property="og:title" content="拋物線 SAR 趨勢｜MT5 EA 策略說明｜復盤人生">
-<meta property="og:description" content="每根 4 小時 K 收盤後檢查拋物線 SAR：SAR 從價格上方翻到下方就在下一根開盤做多，從下方翻到上方就做空。（MT5 EA，不保證獲利）">
+<meta property="og:description" content="4 小時 K 收盤時拋物線 SAR 翻轉，就在下一根開盤順著新方向進場，停損跟著 SAR 移動。（MT5 EA，不保證獲利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/s/c8.html">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
@@ -73,8 +73,8 @@
     <div>
       <div class="sp-tags"><span class="code" title="代號">C8</span><a class="tag" href="../#library">趨勢跟隨</a></div>
       <h1 id="h-name">拋物線 SAR 趨勢</h1>
-      <p class="intro">每根 4 小時 K 收盤後檢查拋物線 SAR：SAR 從價格上方翻到下方就在下一根開盤做多，從下方翻到上方就做空。</p>
-      <dl class="facts"><div><dt>時框</dt><dd>H4</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
+      <p class="intro">4 小時 K 收盤時拋物線 SAR 翻轉，就在下一根開盤順著新方向進場，停損跟著 SAR 移動。</p>
+      <dl class="facts"><div><dt>週期</dt><dd>H4</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
       <p class="fits"><b>適合的商品</b><span>黃金</span><span>白銀</span><span>那斯達克</span><span>標普</span><span>德國 DAX</span><span>日經</span><span>歐元</span><span>英鎊</span><span>日圓</span><span>原油</span><span>比特幣</span><span>以太幣</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=t7f35-XlrQGEoiBvIncrew%3D%3D">訂閱這一種</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=rpTXU8rdSr_fuOORBa5VZA%3D%3D">訂閱整個「趨勢跟隨」分類</a></div>
       <ul class="buy-notes">
@@ -134,7 +134,7 @@
       <h3>怎麼做</h3><div class="body"><p>每根 4 小時 K 收盤後檢查拋物線 SAR：SAR 從價格上方翻到下方就在下一根開盤做多，從下方翻到上方就做空。停損放在 SAR 點（最少保留一段 ATR 距離），之後每根新 K 把停損跟著 SAR 往有利方向移動；可設停損距離幾倍的固定停利。SAR 反向翻轉時平掉原本的單並反手，停損被打到後就等下一次翻轉才再進場。</p></div>
       <h3>適合</h3><div class="body"><p>設計給有明顯趨勢的商品：黃金、美股指數差價合約、加密貨幣差價合約、主要外匯；預設 4 小時圖，全天候運作不分時段（加密貨幣可關掉週五平倉）。</p></div>
       <h3>交易頻率</h3><div class="body"><p>一週約 2～3 筆（依 SAR 翻轉次數而定）</p></div>
-      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>盤整、來回震盪時 SAR 會頻繁翻轉，容易連續小額停損；勝率偏低，主要靠少數大行情彌補，連虧期間可能很長。結果對券商 4 小時 K 的起始時間很敏感，不同平台可能差很多。換到 1 小時等較短週期時翻轉更頻繁、成本影響更大。持倉常跨夜，要注意隔夜利息與週末跳空；跳空時停損可能以更差的價格成交。若新 K 開盤時指標資料還沒更新好，會在同一根 K 內稍後才進場，成交價可能跟開盤價不同。</p></div>
+      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>盤整、來回震盪時 SAR 會頻繁翻轉，容易連續小額停損；勝率偏低，結果主要看少數大行情，連虧期間可能很長。結果對券商 4 小時 K 的起始時間很敏感，不同平台可能差很多。換到 1 小時等較短週期時翻轉更頻繁、成本影響更大。持倉常跨夜，要注意隔夜利息與週末跳空；跳空時停損可能以更差的價格成交。若新 K 開盤時指標資料還沒更新好，會在同一根 K 內稍後才進場，成交價可能跟開盤價不同。</p></div>
       <h3>檔案</h3><div class="body"><p><code>TM_S_C8_SAR4H.ex5</code></p></div>
     </div>
   </div>

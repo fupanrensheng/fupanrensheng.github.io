@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>伦敦开盘突破亚洲区间｜MT5 EA 策略说明｜复盘人生</title>
-<meta name="description" content="亚洲盘结束时（默认伦敦时间 07:00），取亚洲盘这段时间的最高点和最低点，在高点上方、低点下方各挂一张突破单…（MT5 EA，不保证盈利）">
+<meta name="description" content="取亚洲盘高低点，在两侧挂突破单顺着突破方向进场，止损在区间另一侧，伦敦下午平仓。（MT5 EA，不保证盈利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hans","zh-Hant","en",{"zh-Hant":"../../s/e11.html","zh-Hans":"e11.html","en":"../../en/s/e11.html","ko":"../../ko/s/e11.html","ja":"../../ja/s/e11.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/zh-hans/s/e11.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/e11.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="复盘人生">
 <meta property="og:title" content="伦敦开盘突破亚洲区间｜MT5 EA 策略说明｜复盘人生">
-<meta property="og:description" content="亚洲盘结束时（默认伦敦时间 07:00），取亚洲盘这段时间的最高点和最低点，在高点上方、低点下方各挂一张突破单…（MT5 EA，不保证盈利）">
+<meta property="og:description" content="取亚洲盘高低点，在两侧挂突破单顺着突破方向进场，止损在区间另一侧，伦敦下午平仓。（MT5 EA，不保证盈利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/zh-hans/s/e11.html">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hans.png">
@@ -73,7 +73,7 @@
     <div>
       <div class="sp-tags"><span class="code" title="代号">E11</span><a class="tag" href="../#library">突破</a></div>
       <h1 id="h-name">伦敦开盘突破亚洲区间</h1>
-      <p class="intro">亚洲盘结束时（默认伦敦时间 07:00），取亚洲盘这段时间的最高点和最低点，在高点上方、低点下方各挂一张突破单…</p>
+      <p class="intro">取亚洲盘高低点，在两侧挂突破单顺着突破方向进场，止损在区间另一侧，伦敦下午平仓。</p>
       <dl class="facts"><div><dt>周期</dt><dd>M15</dd></div><div><dt>跳空或滑点时，实际亏损可能超过止损</dt><dd>每笔下单都附止损价</dd></div><div><dt>都需要授权码</dt><dd>模拟、真实账户都能用</dd></div></dl>
       <p class="fits"><b>适合的品种</b><span>黄金</span><span>白银</span><span>欧元</span><span>英镑</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=uqcXdXyCJ1UhqGWx9Ebjtg%3D%3D">订阅这一种</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=TRP4SOG4A51pYD6tVRtbwA%3D%3D">订阅整个“突破”分类</a></div>
@@ -151,39 +151,39 @@
     <div class="h2-row"><h2 id="h-params">可以调整的设置</h2><a href="../guide.html">安装手册</a></div>
     <p class="lead">挂上图表后，在“输入”标签页可以修改这些设置，不改就用默认值。 MT5“输入”页里的设置说明是繁体中文；下表是简体中文翻译。</p>
     <div class="table-scroll"><table class="data params" aria-label="可以调整的设置"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpTF</code></td><td>PERIOD_M15</td><td><span lang="zh-Hant">計算區間用的 K 棒週期</span></td></tr>
-      <tr><td><code>InpRangeStartH</code></td><td>0</td><td><span lang="zh-Hant">亞洲區間開始：時（倫敦時間）</span></td></tr>
-      <tr><td><code>InpRangeEndH</code></td><td>7</td><td><span lang="zh-Hant">亞洲區間結束、開始掛單：時（倫敦時間）</span></td></tr>
-      <tr><td><code>InpExitH</code></td><td>15</td><td><span lang="zh-Hant">出場時間：時（倫敦時間，到了就平倉、取消掛單）</span></td></tr>
-      <tr><td><code>InpBufAtr</code></td><td>0.2</td><td><span lang="zh-Hant">突破緩衝 = ATR(14) 的幾倍（掛在高低點外多遠）</span></td></tr>
-      <tr><td><code>InpSlMode</code></td><td>E11_SL_OTHER_SIDE</td><td><span lang="zh-Hant">停損位置</span></td></tr>
-      <tr><td><code>InpTpR</code></td><td>2.0</td><td><span lang="zh-Hant">停利 = 風險的幾倍（0 = 不設，到出場時間平倉）</span></td></tr>
-      <tr><td><code>InpMinRngAtr</code></td><td>0.15</td><td><span lang="zh-Hant">區間寬度至少是日線 ATR(14) 的幾倍（太窄不做；0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxRngAtr</code></td><td>0.9</td><td><span lang="zh-Hant">區間寬度最多是日線 ATR(14) 的幾倍（太寬不做；0 = 不限）</span></td></tr>
-      <tr><td><code>InpTrendEma</code></td><td>0</td><td><span lang="zh-Hant">趨勢過濾：4 小時 EMA 期數，只做順勢那一邊（0 = 不用）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ 策略参数</td></tr>
+      <tr><td><code>InpTF</code></td><td>PERIOD_M15</td><td>计算区间所用的 K 线周期</td></tr>
+      <tr><td><code>InpRangeStartH</code></td><td>0</td><td>亚洲区间开始：时（伦敦时间）</td></tr>
+      <tr><td><code>InpRangeEndH</code></td><td>7</td><td>亚洲区间结束、开始挂单：时（伦敦时间）</td></tr>
+      <tr><td><code>InpExitH</code></td><td>15</td><td>出场时间：时（伦敦时间，到时平仓并取消挂单）</td></tr>
+      <tr><td><code>InpBufAtr</code></td><td>0.2</td><td>突破缓冲 = ATR(14) 的几倍（挂单放在高低点外多远）</td></tr>
+      <tr><td><code>InpSlMode</code></td><td>E11_SL_OTHER_SIDE</td><td>止损位置</td></tr>
+      <tr><td><code>InpTpR</code></td><td>2.0</td><td>止盈 = 风险的几倍（0 = 不设，到出场时间平仓）</td></tr>
+      <tr><td><code>InpMinRngAtr</code></td><td>0.15</td><td>区间宽度至少为日线 ATR(14) 的几倍（太窄不做；0 = 不限）</td></tr>
+      <tr><td><code>InpMaxRngAtr</code></td><td>0.9</td><td>区间宽度最多为日线 ATR(14) 的几倍（太宽不做；0 = 不限）</td></tr>
+      <tr><td><code>InpTrendEma</code></td><td>0</td><td>趋势过滤：4 小时 EMA 周期，只做顺势一侧（0 = 不启用）</td></tr>
     </tbody></table></div>
     <details class="core"><summary>每个机器人都有的通用设置（手数、风险、时间）</summary><div class="table-scroll"><table class="data params" aria-label="每个机器人都有的通用设置（手数、风险、时间）"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">设置名称</th><th scope="col">默认值</th><th scope="col">说明</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② 风险</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>固定手数（下方风险 % 为 0 时使用）</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>每笔最多亏损净值的几 %（0 = 使用固定手数）</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>手数上限</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>当天亏损达到净值的几 % 就停止开新单（0 = 不限）</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>点差超过几点就不入场（0 = 不限）</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>周五收盘前平仓（加密货币周末也有行情，可关闭）</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ 其他</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>自动处理夏令时（建议开启；关闭后使用下方的固定时差）</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>固定时差：平台时间比纽约快几小时（关闭自动处理时，或在策略测试器中使用）</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>经纪商切换夏令时的规则：0 自动判断、1 跟随美国（纽约 +7 型）、2 跟随欧洲、3 不切换</td></tr>
+      <tr><td><code>InpMagic</code></td><td>自动（每个不同）</td><td>识别码（同一账户运行多个策略时须各不相同）</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>允许滑点（点）</td></tr>
     </tbody></table></div></details>
   </div>
 </section>
 
 <section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同分类的其他策略</h2><a href="../#library">返回策略库</a></div>
   <ul class="neighbors">
-    <li><a href="e13.html"><span class="code">E13</span><b>NR7窄幅日突破</b><span class="tf">D1 信号</span></a></li>
+    <li><a href="e13.html"><span class="code">E13</span><b>NR7 窄幅日突破</b><span class="tf">D1 信号</span></a></li>
     <li><a href="e7.html"><span class="code">E7</span><b>布林带挤压后突破</b><span class="tf">H1</span></a></li>
     <li><a href="e14.html"><span class="code">E14</span><b>一目均衡表云层突破</b><span class="tf">H4</span></a></li>
   </ul></div></section>

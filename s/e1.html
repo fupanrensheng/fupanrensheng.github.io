@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>開盤區間突破｜MT5 EA 策略說明｜復盤人生</title>
-<meta name="description" content="開盤後先觀察一段時間（15、30 或 60 分鐘，預設紐約 09:30 開盤），記下這段時間的最高價和最低價當作區間。（MT5 EA，不保證獲利）">
+<meta name="description" content="記下開盤後 15～60 分鐘的高低點當區間，突破就順勢進場，停損放在區間另一側，當天平倉。（MT5 EA，不保證獲利）">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("zh-Hant","zh-Hant","en",{"zh-Hant":"e1.html","zh-Hans":"../zh-hans/s/e1.html","en":"../en/s/e1.html","ko":"../ko/s/e1.html","ja":"../ja/s/e1.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/s/e1.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/e1.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="復盤人生">
 <meta property="og:title" content="開盤區間突破｜MT5 EA 策略說明｜復盤人生">
-<meta property="og:description" content="開盤後先觀察一段時間（15、30 或 60 分鐘，預設紐約 09:30 開盤），記下這段時間的最高價和最低價當作區間。（MT5 EA，不保證獲利）">
+<meta property="og:description" content="記下開盤後 15～60 分鐘的高低點當區間，突破就順勢進場，停損放在區間另一側，當天平倉。（MT5 EA，不保證獲利）">
 <meta property="og:url" content="https://fupanrensheng.github.io/s/e1.html">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-zh-Hant.png">
@@ -73,8 +73,8 @@
     <div>
       <div class="sp-tags"><span class="code" title="代號">E1</span><a class="tag" href="../#library">突破</a><span class="st checking">回測數字核對中</span></div>
       <h1 id="h-name">開盤區間突破</h1>
-      <p class="intro">開盤後先觀察一段時間（15、30 或 60 分鐘，預設紐約 09:30 開盤），記下這段時間的最高價和最低價當作區間。</p>
-      <dl class="facts"><div><dt>時框</dt><dd>M1</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
+      <p class="intro">記下開盤後 15～60 分鐘的高低點當區間，突破就順勢進場，停損放在區間另一側，當天平倉。</p>
+      <dl class="facts"><div><dt>週期</dt><dd>M1</dd></div><div><dt>跳空或滑價時，實際虧損可能超過停損</dt><dd>每筆下單都附停損價</dd></div><div><dt>都需要授權碼</dt><dd>模擬、真實帳戶都能用</dd></div></dl>
       <p class="fits"><b>適合的商品</b><span>黃金</span><span>白銀</span><span>那斯達克</span><span>標普</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=fCNcboYkh0Iz7gjRCeZR0A%3D%3D">訂閱這一種</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=TRP4SOG4A51pYD6tVRtbwA%3D%3D">訂閱整個「突破」分類</a></div>
       <ul class="buy-notes">
@@ -123,7 +123,7 @@
       <h3>怎麼做</h3><div class="body"><p>開盤後先觀察一段時間（15、30 或 60 分鐘，預設紐約 09:30 開盤），記下這段時間的最高價和最低價當作區間。區間走完後，價格突破高點就做多、跌破低點就做空，可選觸價就進場（在區間上下兩側掛突破單）或等 5 分 K 收盤確認。其中一邊成交，另一邊的掛單會立刻取消，一次只持有一筆。區間走完時價格如果已經在區間外，當天就不做，不追價。停損放在區間另一側（或區間中點），停利是區間寬度的倍數，到設定的平倉時間還沒出場就全部平倉，不留過夜。</p></div>
       <h3>適合</h3><div class="body"><p>預設是美股開盤（紐約 09:30），適合那斯達克、標普等指數差價合約與黃金；改開盤時間後也可用在倫敦開盤的外匯，或加密貨幣（自訂一個每天的起點時間）。</p></div>
       <h3>交易頻率</h3><div class="body"><p>一天最多 1 筆（可設成 2 筆），區間被過濾或沒突破的日子不交易</p></div>
-      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>突破後馬上拉回的假突破很常見，盤整日容易連續停損；停損放區間另一側時，區間寬的日子停損也會比較寬；只在開盤後的特定時段交易，開盤時間要依商品和券商時區調整（平台與紐約的時差在共用設定裡）；區間太窄、太寬，或區間走完時價格已經在區間外，當天都會跳過不做，有些日子不會有任何交易；突破瞬間可能有滑價，跳空或消息行情時成交價會比掛單價差。</p></div>
+      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>突破後馬上拉回的假突破很常見，盤整日容易連續停損；停損放區間另一側時，區間寬的日子停損也會比較寬；只在開盤後的特定時段交易，開盤時間要依商品和券商時區調整（平台與紐約的時差在共同設定裡）；區間太窄、太寬，或區間走完時價格已經在區間外，當天都會跳過不做，有些日子不會有任何交易；突破瞬間可能有滑價，跳空或消息行情時成交價會比掛單價差。</p></div>
       <h3>檔案</h3><div class="body"><p><code>TM_S_E1_ORB.ex5</code></p></div>
     </div>
   </div>
@@ -174,7 +174,7 @@
 
 <section class="band" aria-labelledby="h-nb"><div class="wrap"><div class="h2-row"><h2 id="h-nb">同分類的其他策略</h2><a href="../#library">回策略庫</a></div>
   <ul class="neighbors">
-    <li><a href="e2.html"><span class="code">E2</span><b>開盤首根K方向突破</b><span class="tf">M5</span></a></li>
+    <li><a href="e2.html"><span class="code">E2</span><b>開盤首根 K 方向突破</b><span class="tf">M5</span></a></li>
     <li><a href="m2.html"><span class="code">M2</span><b>那指雜訊區間動能</b><span class="tf">M1（每 30 分鐘檢查一次）</span></a></li>
     <li><a href="e3.html"><span class="code">E3</span><b>唐奇安通道突破</b><span class="tf">H4</span></a></li>
   </ul></div></section>

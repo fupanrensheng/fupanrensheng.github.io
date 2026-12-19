@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#0b3256">
 <title>Three-Bar Gap Retest – MT5 EA | FuPan Life</title>
-<meta name="description" content="After each bar closes it checks the last three closed bars: if the wicks of bar 1 and bar 3 do not overlap, the space in between is a gap. MT5 EA. No profit guarantee.">
+<meta name="description" content="Finds three-bar gaps where the wicks of bars 1 and 3 do not overlap and places a limit order at the gap for a retest, with the stop beyond bar 1. MT5 EA. No profit guarantee.">
 <script>(function chooseLanguage(here, def, fallback, urls, zones) {var query = new URLSearchParams(location.search), want = query.get("lang"), root = document.documentElement, rest;function has(map, key) { return Object.prototype.hasOwnProperty.call(map, key); }function detect() {var list, i, x;try { x = localStorage.getItem("lang"); if (has(urls, x)) return x; } catch (e) {}list = navigator.languages || [navigator.language || ""];for (i = 0; i < list.length; i++) {x = String(list[i]).toLowerCase();if (/^zh-(tw|hk|mo|hant)/.test(x)) return "zh-Hant";if (x.indexOf("zh") === 0) return "zh-Hans";if (x.indexOf("ko") === 0) return "ko";if (x.indexOf("ja") === 0) return "ja";if (x.indexOf("en") === 0) return "en";}try { x = Intl.DateTimeFormat().resolvedOptions().timeZone; if (has(zones, x)) return zones[x]; } catch (e) {}return fallback;}if (!has(urls, want)) {if (here !== def || /bot|crawler|spider|crawling|facebookexternalhit|slurp|bingpreview|whatsapp|telegrambot|line-poker|kakaotalk-scrap|yeti|lighthouse|pagespeed/i.test(navigator.userAgent)) return;want = detect();}if (want === here || !has(urls, want)) return;if (want !== def) query.delete("lang");rest = query.toString();root.style.visibility = "hidden";setTimeout(function () { root.style.visibility = ""; }, 3000);location.replace(urls[want] + (rest ? "?" + rest : "") + location.hash);})("en","zh-Hant","en",{"zh-Hant":"../../s/b2.html","zh-Hans":"../../zh-hans/s/b2.html","en":"b2.html","ko":"../../ko/s/b2.html","ja":"../../ja/s/b2.html"},{"Asia/Taipei":"zh-Hant","Asia/Hong_Kong":"zh-Hant","Asia/Macau":"zh-Hant","Asia/Shanghai":"zh-Hans","Asia/Chongqing":"zh-Hans","Asia/Urumqi":"zh-Hans","Asia/Singapore":"zh-Hans","Asia/Kuala_Lumpur":"zh-Hans","Asia/Seoul":"ko","Asia/Tokyo":"ja"})</script>
 <link rel="canonical" href="https://fupanrensheng.github.io/en/s/b2.html">
 <link rel="alternate" hreflang="zh-Hant" href="https://fupanrensheng.github.io/s/b2.html">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FuPan Life 復盤人生">
 <meta property="og:title" content="Three-Bar Gap Retest – MT5 EA | FuPan Life">
-<meta property="og:description" content="After each bar closes it checks the last three closed bars: if the wicks of bar 1 and bar 3 do not overlap, the space in between is a gap. MT5 EA. No profit guarantee.">
+<meta property="og:description" content="Finds three-bar gaps where the wicks of bars 1 and 3 do not overlap and places a limit order at the gap for a retest, with the stop beyond bar 1. MT5 EA. No profit guarantee.">
 <meta property="og:url" content="https://fupanrensheng.github.io/en/s/b2.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://fupanrensheng.github.io/assets/og/home-en.png">
@@ -73,12 +73,12 @@
     <div>
       <div class="sp-tags"><span class="code" title="Code">B2</span><a class="tag" href="../#library">SMC Liquidity</a></div>
       <h1 id="h-name">Three-Bar Gap Retest</h1>
-      <p class="intro">After each bar closes it checks the last three closed bars: if the wicks of bar 1 and bar 3 do not overlap, the space in between is a gap.</p>
+      <p class="intro">Finds three-bar gaps where the wicks of bars 1 and 3 do not overlap and places a limit order at the gap for a retest, with the stop beyond bar 1.</p>
       <dl class="facts"><div><dt>Timeframe</dt><dd>M15</dd></div><div><dt>Gaps and slippage can make the actual loss larger</dt><dd>Every order is sent with a stop-loss price</dd></div><div><dt>Both need a license key</dt><dd>Works on demo and live accounts</dd></div></dl>
-      <p class="fits"><b>Suitable markets</b><span>Gold</span><span>Silver</span><span>Nasdaq 100</span><span>S&amp;P 500</span><span>Germany 40 (DAX)</span><span>Nikkei 225</span><span>EUR/USD</span><span>GBP/USD</span><span>USD/JPY</span><span>WTI Crude Oil</span><span>Bitcoin</span><span>Ethereum</span></p>
+      <p class="fits"><b>Suitable instruments</b><span>Gold</span><span>Silver</span><span>Nasdaq 100</span><span>S&amp;P 500</span><span>Germany 40 (DAX)</span><span>Nikkei 225</span><span>EUR/USD</span><span>GBP/USD</span><span>USD/JPY</span><span>WTI Crude Oil</span><span>Bitcoin</span><span>Ethereum</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=7gvs5ajWs9HZISdEOpagMw%3D%3D">Subscribe to this one</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D">Subscribe to the whole SMC Liquidity category</a></div>
       <ul class="buy-notes">
-        <li>Opens the Gumroad checkout with &quot;三根K缺口回踩 [B2]&quot; already selected. Single strategy: US$49/month.</li>
+        <li>Opens the Gumroad checkout with &quot;三根 K 缺口回踩 [B2]&quot; already selected. Single strategy: US$49/month.</li>
         <li class="launch-note">Launch offer: 50% off the first month of a monthly plan, applied automatically.</li>
         <li>There is no free trial; demo accounts need a subscription too. <a href="../#pricing">See all plans</a></li>
       </ul>
@@ -86,7 +86,7 @@
     <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">Performance</h2>
       <div class="kpis"><div><b>53.3%</b><span>Take-profit hit rate</span></div><div><b>US$24.95</b><span>Average per trade</span></div><div><b>5.8%</b><span>Max drawdown</span></div></div>
-      <p class="meta">Market tested: Gold<br>Backtest period: Jan 2022 – Nov 2026<br>1 more test markets below<br>Data source: Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)</p>
+      <p class="meta">Instrument tested: Gold<br>Backtest period: Jan 2022 – Nov 2026<br>1 more test markets below<br>Data source: Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)</p>
       <p class="meta warn">Selected backtest results. Past performance does not indicate future results, and profit is not guaranteed.</p>
       <p class="meta"><a href="#perf">See the full numbers</a></p>
     </aside>
@@ -108,7 +108,7 @@
     <p class="lead">The take-profit hit rate counts only trades that actually hit the take-profit. Break-even exits and small gains do not count as wins.</p>
     <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
       <caption id="perfCap">Backtest period: Jan 2022 – Nov 2026</caption>
-      <thead><tr><th scope="col">Market tested</th><th scope="col">Number of trades</th><th scope="col">Take-profit hit rate</th><th scope="col">Average per trade</th><th scope="col">Return</th><th scope="col">Max drawdown</th><th scope="col">Longest losing streak</th><th scope="col">Profit factor</th></tr></thead>
+      <thead><tr><th scope="col">Instrument tested</th><th scope="col">Number of trades</th><th scope="col">Take-profit hit rate</th><th scope="col">Average per trade</th><th scope="col">Return</th><th scope="col">Max drawdown</th><th scope="col">Longest losing streak</th><th scope="col">Profit factor</th></tr></thead>
       <tbody>
       <tr><th scope="row">Gold</th><td data-label="Number of trades">1,873</td><td data-label="Take-profit hit rate">53.3%</td><td data-label="Average per trade">US$24.95</td><td data-label="Return">+467.4%</td><td data-label="Max drawdown">5.8%</td><td data-label="Longest losing streak">5</td><td data-label="Profit factor">3.10</td></tr>
       <tr><th scope="row">Bitcoin</th><td data-label="Number of trades">2,029</td><td data-label="Take-profit hit rate">48.6%</td><td data-label="Average per trade">US$18.59</td><td data-label="Return">+377.3%</td><td data-label="Max drawdown">8.8%</td><td data-label="Longest losing streak">5</td><td data-label="Profit factor">2.74</td></tr>
@@ -151,29 +151,29 @@
     <div class="h2-row"><h2 id="h-params">Adjustable parameters</h2><a href="../guide.html">Setup guide</a></div>
     <p class="lead">After attaching it to a chart, you can change these on the Inputs tab. If you change nothing, the defaults apply. In MT5&#39;s Inputs tab these settings are described in Traditional Chinese; the table below translates them.</p>
     <div class="table-scroll"><table class="data params" aria-label="Adjustable parameters"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">④ 策略參數</td></tr>
-      <tr><td><code>InpTF</code></td><td>PERIOD_M15</td><td><span lang="zh-Hant">訊號週期</span></td></tr>
-      <tr><td><code>InpMode</code></td><td>B2_WITH</td><td><span lang="zh-Hant">做法</span></td></tr>
-      <tr><td><code>InpEntry</code></td><td>B2_HALF</td><td><span lang="zh-Hant">進場位置</span></td></tr>
-      <tr><td><code>InpMinGapAtr</code></td><td>0.3</td><td><span lang="zh-Hant">缺口最小寬度 = ATR(14) 的幾倍</span></td></tr>
-      <tr><td><code>InpValidBars</code></td><td>20</td><td><span lang="zh-Hant">缺口有效幾根 K（掛單到期自動取消）</span></td></tr>
-      <tr><td><code>InpSlBufAtr</code></td><td>0.2</td><td><span lang="zh-Hant">停損再多留 ATR 的幾倍</span></td></tr>
-      <tr><td><code>InpTpR</code></td><td>2.0</td><td><span lang="zh-Hant">停利 = 停損的幾倍（0 = 不設）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">④ Strategy parameters</td></tr>
+      <tr><td><code>InpTF</code></td><td>PERIOD_M15</td><td>Signal timeframe</td></tr>
+      <tr><td><code>InpMode</code></td><td>B2_WITH</td><td>Trading approach</td></tr>
+      <tr><td><code>InpEntry</code></td><td>B2_HALF</td><td>Entry position</td></tr>
+      <tr><td><code>InpMinGapAtr</code></td><td>0.3</td><td>Minimum gap width = multiple of ATR(14)</td></tr>
+      <tr><td><code>InpValidBars</code></td><td>20</td><td>Gap stays valid for this many bars (the pending order is cancelled automatically when it expires)</td></tr>
+      <tr><td><code>InpSlBufAtr</code></td><td>0.2</td><td>Extra stop loss room, as a multiple of ATR</td></tr>
+      <tr><td><code>InpTpR</code></td><td>2.0</td><td>Take profit = multiple of the stop loss (0 = none)</td></tr>
     </tbody></table></div>
     <details class="core"><summary>Common settings every robot has (lot size, risk, time)</summary><div class="table-scroll"><table class="data params" aria-label="Common settings every robot has (lot size, risk, time)"><colgroup><col class="n"><col class="v"><col></colgroup><thead><tr><th scope="col">Parameter</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">② 風險</td></tr>
-      <tr><td><code>InpLots</code></td><td>0.01</td><td><span lang="zh-Hant">固定手數（下面的風險 % 是 0 時用）</span></td></tr>
-      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td><span lang="zh-Hant">每筆最多賠淨值幾 %（0 = 用固定手數）</span></td></tr>
-      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td><span lang="zh-Hant">手數上限</span></td></tr>
-      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td><span lang="zh-Hant">當天虧損達淨值幾 % 就停止開新單（0 = 不限）</span></td></tr>
-      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td><span lang="zh-Hant">點差超過幾點就不進場（0 = 不限）</span></td></tr>
-      <tr><td><code>InpCloseFriday</code></td><td>false</td><td><span lang="zh-Hant">週五收盤前平倉（加密貨幣週末有開盤可關掉）</span></td></tr>
-      <tr class="grp"><td class="g" colspan="3" lang="zh-Hant">③ 其他</td></tr>
-      <tr><td><code>InpAutoDST</code></td><td>true</td><td><span lang="zh-Hant">自動處理夏令時間（建議開著；關掉就用下面的固定時差）</span></td></tr>
-      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td><span lang="zh-Hant">固定時差：平台時間比紐約快幾小時（關掉自動、或在策略測試器裡用）</span></td></tr>
-      <tr><td><code>InpBrokerDST</code></td><td>0</td><td><span lang="zh-Hant">券商換夏令的規則：0 自動判斷、1 跟美國（紐約 +7 型）、2 跟歐洲、3 不換</span></td></tr>
-      <tr><td><code>InpMagic</code></td><td>Automatic (different for each robot)</td><td><span lang="zh-Hant">識別碼（同一帳戶多支策略要不同）</span></td></tr>
-      <tr><td><code>InpSlippagePts</code></td><td>30</td><td><span lang="zh-Hant">允許滑價（點）</span></td></tr>
+      <tr class="grp"><td class="g" colspan="3">② Risk</td></tr>
+      <tr><td><code>InpLots</code></td><td>0.01</td><td>Fixed lot size (used when the risk % below is 0)</td></tr>
+      <tr><td><code>InpRiskPct</code></td><td>0.0</td><td>Max loss per trade, % of equity (0 = use the fixed lot size)</td></tr>
+      <tr><td><code>InpMaxLots</code></td><td>1.0</td><td>Maximum lot size</td></tr>
+      <tr><td><code>InpMaxDailyLossPct</code></td><td>0.0</td><td>Stop opening new trades for the day once the day&#39;s loss reaches this % of equity (0 = no limit)</td></tr>
+      <tr><td><code>InpMaxSpreadPts</code></td><td>0</td><td>No entry if the spread is above this many points (0 = no limit)</td></tr>
+      <tr><td><code>InpCloseFriday</code></td><td>false</td><td>Close positions before the Friday close (crypto trades at weekends, so you can turn this off)</td></tr>
+      <tr class="grp"><td class="g" colspan="3">③ Other</td></tr>
+      <tr><td><code>InpAutoDST</code></td><td>true</td><td>Handle daylight saving time automatically (recommended on; when off, the fixed offset below is used)</td></tr>
+      <tr><td><code>InpServerMinusNY</code></td><td>7</td><td>Fixed offset: how many hours the platform time is ahead of New York (used when auto is off, or in the Strategy Tester)</td></tr>
+      <tr><td><code>InpBrokerDST</code></td><td>0</td><td>Broker&#39;s daylight saving rule: 0 = detect automatically, 1 = follows the US (New York +7 type), 2 = follows Europe, 3 = no change</td></tr>
+      <tr><td><code>InpMagic</code></td><td>Automatic (different for each robot)</td><td>Magic number (must be different for each strategy on the same account)</td></tr>
+      <tr><td><code>InpSlippagePts</code></td><td>30</td><td>Allowed slippage (points)</td></tr>
     </tbody></table></div></details>
   </div>
 </section>
