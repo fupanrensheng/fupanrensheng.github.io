@@ -71,7 +71,7 @@
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
-      <div class="sp-tags"><span class="code" title="代号">M6</span><a class="tag" href="../?cat=REV#library">反转与均值回归</a><span class="st weak">自己的测试结果不好</span></div>
+      <div class="sp-tags"><span class="code" title="代号">M6</span><a class="tag" href="../?cat=REV#library">反转与均值回归</a><span class="st checking">回测数字核对中</span></div>
       <h1 id="h-name">比特币周末缺口回补</h1>
       <p class="intro">比特币周末涨跌超过 0.5% 时，周日纽约 18:00 反向进场，目标回到周五价格，止损等于缺口大小。</p>
       <ul class="facts"><li><b>H1</b><span>周期</span></li><li><b>每笔下单都附止损价</b><span>跳空或滑点时，实际亏损可能超过止损</span></li><li><b>模拟、真实账户都能用</b><span>都需要授权码</span></li></ul>
@@ -85,8 +85,8 @@
     </div>
     <aside class="status-card" aria-labelledby="pcT">
       <h2 id="pcT">绩效</h2>
-      <p><span class="st weak">自己的测试结果不好</span></p>
-      <p>我们自己测试的结果不好（亏损或没有达到自己的标准），所以这里不放数字。说明写在下面“会吃亏的时候”。</p>
+      <p><span class="st checking">回测数字核对中</span></p>
+      <p>这个策略的回测数字和网站上其他说明对不上，正在核对，核对完才会公布。</p>
       <a href="#risk-text">会吃亏的时候</a>
     </aside>
   </div>
@@ -104,7 +104,7 @@
 <section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf">绩效</h2>
-    <p class="lead"><span class="st weak">自己的测试结果不好</span> 尚未公布回测数字。</p>
+    <p class="lead"><span class="st checking">回测数字核对中</span> 尚未公布回测数字。</p>
     <div class="risk-box" role="note">
       <h3><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>风险声明</h3>
       <p>这个策略没有公布回测数字。任何回测都只是用历史数据模拟，不是真实账户的交易记录。</p>
@@ -123,7 +123,7 @@
       <h3>怎么做</h3><div class="body"><p>比特币周末涨跌超过 0.5% 时，周日纽约 18:00 反向进场，目标是回到周五纽约 17:00 的价格；止损等于缺口大小，最晚周三纽约 17:00 平仓。</p></div>
       <h3>适合</h3><div class="body"><p>比特币（经纪商周末也能交易的 BTCUSD）。想一周只做一笔、不用盯盘的人。</p></div>
       <h3>交易频率</h3><div class="body"><p>每周最多 1 笔，大约每 3 周有 2 笔。</p></div>
-      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><p>周末大涨大跌之后，行情常常继续往同一个方向走（趋势延续、重大消息），反向单会连续止损。我们用历史数据测过，这个做法是亏的。</p></div>
+      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><p>周末大涨大跌之后，行情常常继续往同一个方向走（趋势延续、重大消息），反向单会连续止损。回撤期间可能比较长。</p></div>
       <h3>文件</h3><div class="body"><p><code>TM_S_M6_WeekendGapFill.ex5</code></p></div>
     </div>
   </div>

@@ -71,7 +71,7 @@
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
-      <div class="sp-tags"><span class="code" title="代号">X2</span><a class="tag" href="../?cat=TRD#library">趋势跟随</a><span class="st untested">尚未回测</span></div>
+      <div class="sp-tags"><span class="code" title="代号">X2</span><a class="tag" href="../?cat=TRD#library">趋势跟随</a></div>
       <h1 id="h-name">趋势回调均线＋K 线确认</h1>
       <p class="intro">1 小时趋势向上（向下）时，等 15 分钟图回调到 EMA20 并出现确认 K 线，再用突破单顺势进场。</p>
       <ul class="facts"><li><b>M15</b><span>周期</span></li><li><b>每笔下单都附止损价</b><span>跳空或滑点时，实际亏损可能超过止损</span></li><li><b>模拟、真实账户都能用</b><span>都需要授权码</span></li></ul>
@@ -83,11 +83,12 @@
         <li>没有免费试用；模拟账户也要先订阅。 <a href="../#pricing">看全部方案</a></li>
       </ul>
     </div>
-    <aside class="status-card" aria-labelledby="pcT">
+    <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">绩效</h2>
-      <p><span class="st untested">尚未回测</span></p>
-      <p>这个策略还没有做过回测，所以这里没有数字。目前知道的情况写在下面“会吃亏的时候”。</p>
-      <a href="#risk-text">会吃亏的时候</a>
+      <div class="kpis"><div><b>52.5%</b><span>止盈胜率</span></div><div><b>US$17.64</b><span>平均每笔</span></div><div><b>6.9%</b><span>最大回撤</span></div></div>
+      <p class="meta">测试品种：黄金<br>回测期间：2021.01–2026.11<br>另有 2 个测试品种，见下方<br>数据来源：运营者自行回测（用历史数据模拟，不是真实账户的交易记录）</p>
+      <p class="meta warn">挑选后的回测结果。过去业绩不代表未来，也不保证盈利。</p>
+      <p class="meta"><a href="#perf">查看完整数字</a></p>
     </aside>
   </div>
 </section>
@@ -104,10 +105,20 @@
 <section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf">绩效</h2>
-    <p class="lead"><span class="st untested">尚未回测</span> 尚未公布回测数字。</p>
+    <p class="lead">止盈胜率只算真正打到止盈的单，保本、小赚都不算赢。</p>
+    <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
+      <caption id="perfCap">回测期间：2021.01–2026.11</caption>
+      <thead><tr><th scope="col">测试品种</th><th scope="col">交易笔数</th><th scope="col">止盈胜率</th><th scope="col">平均每笔</th><th scope="col">收益率</th><th scope="col">最大回撤</th><th scope="col">最长连亏</th><th scope="col">盈利因子</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">黄金</th><td data-label="交易笔数">2,085</td><td data-label="止盈胜率">52.5%</td><td data-label="平均每笔">US$17.64</td><td data-label="收益率">+367.7%</td><td data-label="最大回撤">6.9%</td><td data-label="最长连亏">5</td><td data-label="盈利因子">2.80</td></tr>
+      <tr><th scope="row">标普</th><td data-label="交易笔数">1,823</td><td data-label="止盈胜率">55.6%</td><td data-label="平均每笔">US$17.67</td><td data-label="收益率">+322.1%</td><td data-label="最大回撤">8.3%</td><td data-label="最长连亏">6</td><td data-label="盈利因子">2.63</td></tr>
+      <tr><th scope="row">比特币</th><td data-label="交易笔数">2,248</td><td data-label="止盈胜率">49.5%</td><td data-label="平均每笔">US$21.58</td><td data-label="收益率">+485.0%</td><td data-label="最大回撤">11.6%</td><td data-label="最长连亏">7</td><td data-label="盈利因子">2.67</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">数据来源：运营者自行回测（用历史数据模拟，不是真实账户的交易记录）<br>每种方法只列出运营者挑选过、表现较好的测试品种；没有列出的品种，结果可能明显较差。收益率以初始资金 10,000 美元计算。</p>
     <div class="risk-box" role="note">
       <h3><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>风险声明</h3>
-      <p>这个策略没有公布回测数字。任何回测都只是用历史数据模拟，不是真实账户的交易记录。</p>
+      <p>以上数字是用历史数据做的回测模拟，不是真实账户的交易记录，而且是运营者从多个测试品种中挑出的较好结果，可能高估实际表现。</p>
       <p>过去的业绩不代表未来的结果。本网站和所有交易机器人都不保证盈利，也不保证不会亏损。外汇、差价合约（CFD）、加密货币等杠杆品种风险很高，你可能亏掉全部本金。</p>
       <p>实际交易会受到滑点、点差、手续费、隔夜利息、券商报价和成交速度影响，结果可能和回测差很多。</p>
       <p>本网站内容只用来说明交易方法，不是投资建议，也不是针对任何人的买卖建议。请只用你能承受损失的资金交易，需要时先咨询合格的专业人士。</p>
@@ -123,7 +134,7 @@
       <h3>怎么做</h3><div class="body"><ol><li>定方向：看 1 小时 EMA50、EMA200，以及最近一根已收盘的 1 小时 K 线。EMA50 在 EMA200 之上、而且收盘在 EMA50 之上，才做多；空单反过来。</li><li>回调：在 15 分钟 K 线最近 5 根内，最低价碰到 EMA20。从第一次碰到开始，每根都要收在 EMA50 之上。</li><li>前面有一段涨势：最近 10 根内，至少有一根创 20 根新高。</li><li>确认 K 线（三选一）：多头吞没、锤子线（下影线至少是实体的 2 倍、收在上 1/3）、收盘重新站回 EMA20。</li><li>进场：在确认 K 线高点上方 1 跳挂突破买单，并加上当前点差。3 根 K 线内没成交就取消；还没成交就先跌破止损位置，或先走到止盈，也会取消。</li><li>止损：回调低点再减 0.5 倍 ATR(14)，回调低点已包含确认 K 线的低点。空单的止损另外加上点差。以下情况不下单：止损超过 3 倍 ATR、止损不到点差 3 倍、ATR 没有高于最近 100 根的中位数。</li><li>止盈：2R；最近 10 根的前高比较远时，改用前高。</li><li>保本：赚到 1R 时，止损移到开仓价。</li><li>价格已越过挂单价时改用市价进场，但现价已经碰到止损或止盈、或止损会超过 3 倍 ATR 就不做。</li><li>一次只有一笔持仓或挂单；EA 重开也会查历史单，不会重复下单。</li></ol></div>
       <h3>适合</h3><div class="body"><p>趋势明显、波动正常或偏大的品种（黄金、指数、主要外汇）。点差相对止损很大时不适合。</p></div>
       <h3>交易频率</h3><div class="body"><p>中等：一天 0～几笔，要同时满足趋势、回调、波动和确认 K 线才会下单</p></div>
-      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><ul><li>只确认能编译，还没回测，也还没在模拟账户跑过。</li><li>买单进场价和空单止损用的是挂单当下的点差。之后点差变大，例如新闻时段，进场和止损还是可能多吃一点点差。</li><li>保本移到开仓价、没有加缓冲，所以保本出场通常小亏点差加手续费。按我们交易日志的规则，保本不算赢、也不算打到止盈。</li><li>改成用市价进场时，止损距离会比原本算的大、盈亏比会变差。手数如果用风险 % 换算，亏的钱不变；用固定手数就会多亏。</li><li>通用设置里的最大点差默认 0（不限），点差太大时要自己设上限。</li></ul></div>
+      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><ul><li>买单进场价和空单止损用的是挂单当下的点差。之后点差变大，例如新闻时段，进场和止损还是可能多吃一点点差。</li><li>保本移到开仓价、没有加缓冲，所以保本出场通常小亏点差加手续费。按我们交易日志的规则，保本不算赢、也不算打到止盈。</li><li>改成用市价进场时，止损距离会比原本算的大、盈亏比会变差。手数如果用风险 % 换算，亏的钱不变；用固定手数就会多亏。</li><li>通用设置里的最大点差默认 0（不限），点差太大时要自己设上限。</li></ul></div>
       <h3>文件</h3><div class="body"><p><code>TM_S_X2_TrendPullbackCandle.ex5</code></p></div>
     </div>
   </div>

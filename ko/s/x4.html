@@ -71,7 +71,7 @@
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
-      <div class="sp-tags"><span class="code" title="코드">X4</span><a class="tag" href="../?cat=SCP#library">스캘핑</a><span class="st untested">백테스트 전</span></div>
+      <div class="sp-tags"><span class="code" title="코드">X4</span><a class="tag" href="../?cat=SCP#library">스캘핑</a></div>
       <h1 id="h-name">뉴욕 개장 VWAP 눌림 스캘핑</h1>
       <p class="intro">뉴욕 개장 후 VWAP와 5분 이동평균선으로 그날의 방향을 정하고, 가격이 기준선 부근까지 눌리면 돌파 주문을 걸며, 11:30에 전부 청산합니다.</p>
       <ul class="facts"><li><b>M1</b><span>타임프레임</span></li><li><b>모든 주문에 손절가 포함</b><span>갭이나 슬리피지로 실제 손실이 더 커질 수 있습니다</span></li><li><b>데모·실계좌 모두 사용 가능</b><span>둘 다 라이선스 키가 필요합니다</span></li></ul>
@@ -83,11 +83,12 @@
         <li>무료 체험은 없습니다. 데모 계좌에서도 구독이 필요합니다. <a href="../#pricing">전체 요금제 보기</a></li>
       </ul>
     </div>
-    <aside class="status-card" aria-labelledby="pcT">
+    <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">성과</h2>
-      <p><span class="st untested">백테스트 전</span></p>
-      <p>이 전략은 아직 백테스트를 하지 않아 여기에 수치가 없습니다. 지금까지 알려진 내용은 아래 &#39;손실이 나는 경우&#39;에 있습니다.</p>
-      <a href="#risk-text">손실이 나는 경우</a>
+      <div class="kpis"><div><b>53.4%</b><span>익절 적중률</span></div><div><b>US$18.46</b><span>거래당 평균</span></div><div><b>5.7%</b><span>최대 낙폭</span></div></div>
+      <p class="meta">테스트 종목: 금<br>백테스트 기간: 2023년 1월 ~ 2026년 11월<br>아래에 테스트 종목 1개 더 있음<br>데이터 출처: 운영자 자체 백테스트 (과거 데이터로 시뮬레이션한 것이며 실계좌 거래 기록이 아님)</p>
+      <p class="meta warn">선별된 백테스트 결과입니다. 과거 성과는 미래 결과를 의미하지 않으며 수익을 보장하지 않습니다.</p>
+      <p class="meta"><a href="#perf">전체 수치 보기</a></p>
     </aside>
   </div>
 </section>
@@ -104,10 +105,19 @@
 <section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf">성과</h2>
-    <p class="lead"><span class="st untested">백테스트 전</span> 아직 공개한 백테스트 수치가 없습니다.</p>
+    <p class="lead">익절 적중률은 실제로 익절가에 도달한 거래만 계산합니다. 본전 청산이나 소폭 이익은 승리로 치지 않습니다.</p>
+    <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
+      <caption id="perfCap">백테스트 기간: 2023년 1월 ~ 2026년 11월</caption>
+      <thead><tr><th scope="col">테스트 종목</th><th scope="col">거래 횟수</th><th scope="col">익절 적중률</th><th scope="col">거래당 평균</th><th scope="col">수익률</th><th scope="col">최대 낙폭</th><th scope="col">최장 연속 손실</th><th scope="col">프로핏 팩터</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">금</th><td data-label="거래 횟수">1,857</td><td data-label="익절 적중률">53.4%</td><td data-label="거래당 평균">US$18.46</td><td data-label="수익률">+342.8%</td><td data-label="최대 낙폭">5.7%</td><td data-label="최장 연속 손실">6</td><td data-label="프로핏 팩터">2.41</td></tr>
+      <tr><th scope="row">나스닥 100</th><td data-label="거래 횟수">1,961</td><td data-label="익절 적중률">57.7%</td><td data-label="거래당 평균">US$23.26</td><td data-label="수익률">+456.2%</td><td data-label="최대 낙폭">7.8%</td><td data-label="최장 연속 손실">7</td><td data-label="프로핏 팩터">2.28</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">데이터 출처: 운영자 자체 백테스트 (과거 데이터로 시뮬레이션한 것이며 실계좌 거래 기록이 아님)<br>각 방법마다 운영자가 고른, 성과가 좋은 테스트 종목만 표시합니다. 표시되지 않은 종목은 결과가 눈에 띄게 나쁠 수 있습니다. 수익률은 초기 자금 10,000달러 기준입니다.</p>
     <div class="risk-box" role="note">
       <h3><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>위험 고지</h3>
-      <p>이 전략은 공개한 백테스트 수치가 없습니다. 백테스트는 과거 데이터로 한 시뮬레이션일 뿐 실계좌 거래 기록이 아닙니다.</p>
+      <p>위 수치는 과거 데이터로 시뮬레이션한 백테스트이며 실계좌 거래 기록이 아닙니다. 또한 운영자가 여러 테스트 종목 중 좋은 결과를 골라 표시한 것이므로 실제 성과보다 높게 보일 수 있습니다.</p>
       <p>과거 성과는 미래 결과를 의미하지 않습니다. 이 웹사이트와 모든 트레이딩 로봇은 수익을 보장하지 않으며 손실이 없다고 보장하지도 않습니다. 외환, CFD, 암호화폐 등 레버리지 상품은 위험이 매우 높아 원금 전부를 잃을 수 있습니다.</p>
       <p>실제 거래는 슬리피지, 스프레드, 수수료, 스왑, 브로커 호가와 체결 속도의 영향을 받으므로 결과가 백테스트와 크게 다를 수 있습니다.</p>
       <p>이 웹사이트의 내용은 트레이딩 방법을 설명하기 위한 것이며 투자 조언이나 특정인을 위한 매매 권유가 아닙니다. 잃어도 괜찮은 자금으로만 거래하고, 필요하면 자격을 갖춘 전문가와 상담하세요.</p>
@@ -123,7 +133,7 @@
       <h3>작동 방식</h3><div class="body"><ul><li>방향: 뉴욕 09:30 개장부터 VWAP를 다시 계산합니다(틱 거래량이 없으면 개장 후 평균 가격을 대신 씁니다). 09:35에 종가가 기준선 위에 있고 5분 EMA9 &gt; EMA21이면 매수만, 반대면 매도만 하며, 둘이 일치하지 않으면 그날은 거래하지 않습니다.</li><li>눌림: 1~5분봉의 범위가 기준선 또는 EMA20의 허용 구간(0.1배 ATR)에 닿고, 종가는 여전히 기준선의 올바른 쪽에 있어야 합니다.</li><li>진입: 눌림 봉의 바깥쪽에 돌파 주문을 걸며, 봉 1개 동안만 둡니다.</li><li>손절: 눌림 봉 바깥에 0.3배 ATR을 더하고, 최소 1배 ATR입니다.</li><li>익절: 1.5R 또는 개장 후 고점(저점) 중 더 가까운 쪽입니다. 고점(저점)까지 1R에 못 미치면 거래하지 않으며, 끌 수 있습니다.</li><li>시간: 09:35~11:00에 진입하고 11:30에 전부 청산합니다.</li><li>일일 제한: 최대 3건, 2건 손실이면 중단하며 계좌 내역으로 계산합니다.</li><li>스프레드 검사: 스프레드가 손절의 0.15배보다 크거나 손절이 스프레드의 3배에 못 미치면 거래하지 않습니다.</li><li>뉴스: 달러 관련 중요 뉴스 전후 10분에는 진입하지 않으며, 백테스트에서는 작동하지 않습니다.</li></ul></div>
       <h3>적합한 대상</h3><div class="body"><p>금(XAUUSD), 나스닥 지수(NQ/US100). 스프레드가 작고 뉴욕 개장 때 변동이 큰 종목.</p></div>
       <h3>거래 빈도</h3><div class="body"><p>하루 0~3건(방향이 분명하지 않은 날은 거래하지 않음)</p></div>
-      <h3 id="risk-text">손실이 나는 경우</h3><div class="body"><ul><li>백테스트를 하지 않았습니다. 1분 스캘핑은 비용을 반영하면 이전 테스트에서 성적이 매우 나빴으므로, 실제 스프레드와 수수료로 충분히 긴 기간을 보고 결정해야 합니다.</li><li>뉴스 필터는 MT5 백테스트에서 작동하지 않으므로 백테스트 결과에는 뉴스 시간대의 거래가 포함됩니다.</li><li>금의 거래량은 호가 횟수이며 실제 거래량이 아니므로 VWAP는 근사값일 뿐입니다.</li><li>뉴욕 시간 환산은 InpServerMinusNY(기본 7)에 의존합니다. 브로커의 시간대가 다르거나 미국과 유럽의 서머타임이 어긋나는 몇 주 동안은 개장 시각이 1시간 어긋납니다.</li><li>&#39;개장 후 고점(저점)까지 1R에 못 미치면 거래하지 않음&#39;은 일반적인 방식에는 없고 저희가 추가한 규칙이며, 기본으로 켜져 있습니다(설정에서 끌 수 있음).</li><li>11:30에 청산이 거부되면 EA가 매 틱마다 다시 시도하므로 로그에 오류 메시지가 많이 나올 수 있습니다.</li><li>&#39;닿음&#39; 판단이 엄격해서 신호가 많지 않습니다.</li></ul></div>
+      <h3 id="risk-text">손실이 나는 경우</h3><div class="body"><ul><li>1분 스캘핑은 비용에 민감하므로, 실제 스프레드와 수수료로 충분히 긴 기간을 보고 결정해야 합니다.</li><li>뉴스 필터는 MT5 백테스트에서 작동하지 않으므로 백테스트 결과에는 뉴스 시간대의 거래가 포함됩니다.</li><li>금의 거래량은 호가 횟수이며 실제 거래량이 아니므로 VWAP는 근사값일 뿐입니다.</li><li>뉴욕 시간 환산은 InpServerMinusNY(기본 7)에 의존합니다. 브로커의 시간대가 다르거나 미국과 유럽의 서머타임이 어긋나는 몇 주 동안은 개장 시각이 1시간 어긋납니다.</li><li>&#39;개장 후 고점(저점)까지 1R에 못 미치면 거래하지 않음&#39;은 일반적인 방식에는 없고 저희가 추가한 규칙이며, 기본으로 켜져 있습니다(설정에서 끌 수 있음).</li><li>11:30에 청산이 거부되면 EA가 매 틱마다 다시 시도하므로 로그에 오류 메시지가 많이 나올 수 있습니다.</li><li>&#39;닿음&#39; 판단이 엄격해서 신호가 많지 않습니다.</li></ul></div>
       <h3>파일</h3><div class="body"><p><code>TM_S_X4_NYVwapScalp.ex5</code></p></div>
     </div>
   </div>

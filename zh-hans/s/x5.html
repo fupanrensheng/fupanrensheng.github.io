@@ -71,7 +71,7 @@
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
-      <div class="sp-tags"><span class="code" title="代号">X5</span><a class="tag" href="../?cat=SCP#library">剥头皮</a><span class="st untested">尚未回测</span></div>
+      <div class="sp-tags"><span class="code" title="代号">X5</span><a class="tag" href="../?cat=SCP#library">剥头皮</a><span class="st checking">回测数字核对中</span></div>
       <h1 id="h-name">伦敦开盘区间突破动能剥头皮</h1>
       <p class="intro">伦敦开盘后第一根收盘突破亚洲区间的 K 线动能够强时，下一根开盘进场，12:00 平仓。</p>
       <ul class="facts"><li><b>M5</b><span>周期</span></li><li><b>每笔下单都附止损价</b><span>跳空或滑点时，实际亏损可能超过止损</span></li><li><b>模拟、真实账户都能用</b><span>都需要授权码</span></li></ul>
@@ -85,8 +85,8 @@
     </div>
     <aside class="status-card" aria-labelledby="pcT">
       <h2 id="pcT">绩效</h2>
-      <p><span class="st untested">尚未回测</span></p>
-      <p>这个策略还没有做过回测，所以这里没有数字。目前知道的情况写在下面“会吃亏的时候”。</p>
+      <p><span class="st checking">回测数字核对中</span></p>
+      <p>这个策略的回测数字和网站上其他说明对不上，正在核对，核对完才会公布。</p>
       <a href="#risk-text">会吃亏的时候</a>
     </aside>
   </div>
@@ -104,7 +104,7 @@
 <section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf">绩效</h2>
-    <p class="lead"><span class="st untested">尚未回测</span> 尚未公布回测数字。</p>
+    <p class="lead"><span class="st checking">回测数字核对中</span> 尚未公布回测数字。</p>
     <div class="risk-box" role="note">
       <h3><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>风险声明</h3>
       <p>这个策略没有公布回测数字。任何回测都只是用历史数据模拟，不是真实账户的交易记录。</p>
@@ -123,8 +123,8 @@
       <h3>怎么做</h3><div class="body"><p>结论：亚洲区间 → 伦敦开盘后第一根收盘突破 → 动能够强就下一根开盘进场，一天最多一笔。</p>
 <ol><li>亚洲区间：伦敦时间 00:00–07:00 的最高和最低点。区间高度要在日线 ATR(14) 的 0.5～1.5 倍之间才做。</li><li>找信号：伦敦 07:00–09:30，找当天第一根收盘超出区间 0.1 倍 ATR 的 K 线。这里的 ATR 用那根 K 线收盘当下的值。</li><li>动能条件：这根 K 线的实体至少占全长 60%、全长至少 1 倍 ATR、实体方向跟突破方向一致。第一根突破 K 线动能不够的话，当天就不做。</li><li>进场：信号 K 线的下一根一开盘就市价进场，错过了不追。</li><li>止损：1.5 倍 ATR 和区间中点，取离进场价比较近的。</li><li>出场：默认固定 1.5R 止盈；也可以选“到 1R 移保本，之后用 1 倍 ATR 追踪”。伦敦 12:00 全部平仓。</li><li>挡单条件：点差超过 0.25 倍 ATR 不做，止损小于 3 倍点差也不做。查成交历史，EA 重开后当天也不会再进场。</li></ol></div>
       <h3>适合</h3><div class="body"><p>XAUUSD、GBPUSD、EURUSD 等伦敦开盘时波动放大的品种；点差低的账户比较适合</p></div>
-      <h3>交易频率</h3><div class="body"><p>一天最多 1 笔，加上区间高度和动能的过滤，实际上大部分日子不会交易（还没回测，次数未知）</p></div>
-      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><ol><li>这个策略没有回测过。区间高度要 0.5～1.5 倍日线 ATR、再加上动能条件，实际上可能很少交易。</li><li>时间换算假设经纪商平台时间是纽约＋7 小时、而且跟着美国夏令时走。2019 年起跟欧洲夏令时的历史数据，拿来回测要另外换算。</li><li>止损很紧，点差、滑点、手续费影响大；回测没算手续费和隔夜利息。</li><li>追踪模式的保本是移到开仓价，没有扣点差，所以“保本出场”实际上会小亏。</li><li>历史 K 线少于 14 根时没办法算 ATR，只会等待、不会下单。</li></ol></div>
+      <h3>交易频率</h3><div class="body"><p>一天最多 1 笔，加上区间高度和动能的过滤，实际上大部分日子不会交易</p></div>
+      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><ol><li>区间高度要 0.5～1.5 倍日线 ATR、再加上动能条件，实际上可能很少交易。</li><li>时间换算假设经纪商平台时间是纽约＋7 小时、而且跟着美国夏令时走。2019 年起跟欧洲夏令时的历史数据，拿来回测要另外换算。</li><li>止损很紧，点差、滑点、手续费影响大；回测没算手续费和隔夜利息。</li><li>追踪模式的保本是移到开仓价，没有扣点差，所以“保本出场”实际上会小亏。</li><li>历史 K 线少于 14 根时没办法算 ATR，只会等待、不会下单。</li></ol></div>
       <h3>文件</h3><div class="body"><p><code>TM_S_X5_LondonMomentum.ex5</code></p></div>
     </div>
   </div>

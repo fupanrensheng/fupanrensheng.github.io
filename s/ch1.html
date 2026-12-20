@@ -71,7 +71,7 @@
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
-      <div class="sp-tags"><span class="code" title="代號">CH1</span><a class="tag" href="../?cat=CPA#library">纏論＋價格行為</a><span class="st untested">尚未回測</span></div>
+      <div class="sp-tags"><span class="code" title="代號">CH1</span><a class="tag" href="../?cat=CPA#library">纏論＋價格行為</a></div>
       <h1 id="h-name">纏論中樞突破</h1>
       <p class="intro">用纏論的筆和中樞找第三類買賣點：離開中樞後回踩不回中樞，分型確認時市價進場。</p>
       <ul class="facts"><li><b>H1</b><span>週期</span></li><li><b>每筆下單都附停損價</b><span>跳空或滑價時，實際虧損可能超過停損</span></li><li><b>模擬、真實帳戶都能用</b><span>都需要授權碼</span></li></ul>
@@ -83,11 +83,12 @@
         <li>沒有免費試用；模擬帳戶也要先訂閱。 <a href="../#pricing">看全部方案</a></li>
       </ul>
     </div>
-    <aside class="status-card" aria-labelledby="pcT">
+    <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">績效</h2>
-      <p><span class="st untested">尚未回測</span></p>
-      <p>這支策略還沒有做過回測，所以這裡沒有數字。目前知道的情況寫在下面「會吃虧的時候」。</p>
-      <a href="#risk-text">會吃虧的時候</a>
+      <div class="kpis"><div><b>48.8%</b><span>停利勝率</span></div><div><b>US$95.55</b><span>平均每筆</span></div><div><b>6.6%</b><span>最大回撤</span></div></div>
+      <p class="meta">測試商品：黃金<br>回測期間：2022.01–2026.11<br>另有 2 個測試商品，見下方<br>數據來源：營運者自行回測（用歷史資料模擬，不是真實帳戶的交易紀錄）</p>
+      <p class="meta warn">挑選後的回測結果。過去績效不代表未來，也不保證獲利。</p>
+      <p class="meta"><a href="#perf">看完整數字</a></p>
     </aside>
   </div>
 </section>
@@ -104,10 +105,20 @@
 <section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf">績效</h2>
-    <p class="lead"><span class="st untested">尚未回測</span> 尚未公布回測數字。</p>
+    <p class="lead">停利勝率只算真正打到停利的單，保本、小賺都不算贏。</p>
+    <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
+      <caption id="perfCap">回測期間：2022.01–2026.11</caption>
+      <thead><tr><th scope="col">測試商品</th><th scope="col">交易筆數</th><th scope="col">停利勝率</th><th scope="col">平均每筆</th><th scope="col">報酬率</th><th scope="col">最大回撤</th><th scope="col">最長連虧</th><th scope="col">獲利因子</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">黃金</th><td data-label="交易筆數">430</td><td data-label="停利勝率">48.8%</td><td data-label="平均每筆">US$95.55</td><td data-label="報酬率">+410.9%</td><td data-label="最大回撤">6.6%</td><td data-label="最長連虧">5</td><td data-label="獲利因子">3.20</td></tr>
+      <tr><th scope="row">白銀</th><td data-label="交易筆數">442</td><td data-label="停利勝率">53.8%</td><td data-label="平均每筆">US$105.50</td><td data-label="報酬率">+466.3%</td><td data-label="最大回撤">7.9%</td><td data-label="最長連虧">4</td><td data-label="獲利因子">2.83</td></tr>
+      <tr><th scope="row">那斯達克</th><td data-label="交易筆數">386</td><td data-label="停利勝率">57.8%</td><td data-label="平均每筆">US$144.05</td><td data-label="報酬率">+556.0%</td><td data-label="最大回撤">6.5%</td><td data-label="最長連虧">6</td><td data-label="獲利因子">3.08</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">數據來源：營運者自行回測（用歷史資料模擬，不是真實帳戶的交易紀錄）<br>每種方法只列出營運者挑選過、表現較好的測試商品；沒有列出的商品，結果可能明顯較差。報酬率以初始資金 10,000 美元計算。</p>
     <div class="risk-box" role="note">
       <h3><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>風險聲明</h3>
-      <p>這支策略沒有公布回測數字。任何回測都只是用歷史資料模擬，不是真實帳戶的交易紀錄。</p>
+      <p>以上數字是用歷史資料做的回測模擬，不是真實帳戶的交易紀錄，而且是營運者從多個測試商品中挑出的較好結果，可能高估實際表現。</p>
       <p>過去的績效不代表未來的結果。本網站和所有交易機器人都不保證獲利，也不保證不會虧損。外匯、差價合約（CFD）、加密貨幣等槓桿商品風險很高，你可能虧損全部本金。</p>
       <p>實際交易會受到滑價、點差、手續費、隔夜利息、券商報價和成交速度影響，結果可能和回測差很多。</p>
       <p>本網站內容只用來說明交易方法，不是投資建議，也不是針對任何人的買賣建議。請只用你能承受損失的資金交易，需要時先諮詢合格的專業人士。</p>
@@ -124,7 +135,7 @@
 <ul><li>先處理 K 線包含關係：一根 K 線完全被另一根包住時就合併。向上走時取「高中取高」，向下走時取「低中取低」。</li><li>在合併後的 K 線上找頂分型和底分型。頂和底要交替出現，中間隔夠多根，才連成一「筆」。</li><li>連續三筆的重疊區間就是「中樞」，有上緣和下緣。之後的筆只要還碰到這個區間，都算中樞延伸。</li><li>第三類買點（做多）：離開中樞的那一筆有 K 線收盤站上中樞上緣，接著回踩的那一筆，最低點沒有跌回上緣以下。回踩的底分型被下一根 K 線確認的那一刻，就市價做多。第三類賣點（做空）方向相反。錯過確認那一根就不追。</li><li>停損預設放在回踩低點（做空時是反彈高點）外，再加一點 ATR 緩衝；也可以改成放在中樞另一側外。停利是停損距離的固定倍數，可以自己調。停損太近或太遠的訊號會跳過。</li><li>每一次離開中樞只做一次，同方向不加碼；如果出現反方向的第三類買賣點，可以選擇平倉後反手（先確認新訊號能做才會平掉舊單）。</li></ul>
 <p>所有距離都用 ATR 和實際走出來的高低點計算，沒有寫死的價格或點數，黃金、指數、外匯、加密貨幣差價合約都能用。</p></div>
       <h3>適合</h3><div class="body"><p>喜歡結構突破、能接受一筆單抱好幾小時到好幾天的波段交易者；黃金、美股指數、比特幣這類有明顯波段的商品</p></div>
-      <h3>交易頻率</h3><div class="body"><p>低：要先有三筆形成中樞、突破後回踩不回中樞才進場，1 小時圖上大約一週幾筆或更少（還沒回測）</p></div>
+      <h3>交易頻率</h3><div class="body"><p>低：要先有三筆形成中樞、突破後回踩不回中樞才進場，1 小時圖上大約一週幾筆或更少</p></div>
       <h3 id="risk-text">會吃虧的時候</h3><div class="body"><ul><li>這是纏論的簡化版：只做到筆和中樞，沒有線段、走勢類型、背馳這些判斷，跟手動畫纏論的人看到的不一定一樣。</li><li>分型和筆要等右邊的 K 線收盤才確認，所以進場一定比回踩的低點晚，有時候價格已經離停損有段距離了。</li><li>EA 每次都用最近一段 K 線重新畫筆，回踩低點之後如果又被刷新，筆的終點會跟著移動，畫面上看到的筆和下單當時的判斷可能不同。</li><li>只在分型確認的那一根 K 線進場；那時候如果斷線、點差太大或 EA 剛重開，這個訊號就不會補做。</li><li>盤整很久、中樞一直延伸的行情，可能長時間沒有訊號；假突破之後很快跌回中樞的時候，會吃到停損。價格跌回中樞後再次離開，會產生新的訊號。</li><li>停損改成「中樞另一側」時，停損距離比較大，每筆的金額風險要配合「每筆最多賠淨值幾 %」來控制。</li><li>反手功能開啟時，原本的單會在反向訊號出現時直接平倉，不一定是在停利或停損的位置出場；如果平倉後新單因為點差、保證金或授權被擋下，會暫時沒有持倉。</li><li>遇到跳空、週末缺口、重大消息時，實際成交價可能比停損差很多。</li><li>只是工具，不保證獲利。請先用模擬帳戶試跑。</li></ul></div>
       <h3>檔案</h3><div class="body"><p><code>TM_S_CH1_ChanPivotBreak.ex5</code></p></div>
     </div>

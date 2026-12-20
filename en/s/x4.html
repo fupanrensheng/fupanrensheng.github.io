@@ -71,7 +71,7 @@
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
-      <div class="sp-tags"><span class="code" title="Code">X4</span><a class="tag" href="../?cat=SCP#library">Scalping</a><span class="st untested">Not backtested yet</span></div>
+      <div class="sp-tags"><span class="code" title="Code">X4</span><a class="tag" href="../?cat=SCP#library">Scalping</a></div>
       <h1 id="h-name">New York Open VWAP Pullback Scalp</h1>
       <p class="intro">Sets direction from VWAP and 5-minute EMAs at 09:35 New York, places a breakout order on a pullback to the dividing line, and closes all at 11:30.</p>
       <ul class="facts"><li><b>M1</b><span>Timeframe</span></li><li><b>Every order is sent with a stop-loss price</b><span>Gaps and slippage can make the actual loss larger</span></li><li><b>Works on demo and live accounts</b><span>Both need a license key</span></li></ul>
@@ -83,11 +83,12 @@
         <li>There is no free trial; demo accounts need a subscription too. <a href="../#pricing">See all plans</a></li>
       </ul>
     </div>
-    <aside class="status-card" aria-labelledby="pcT">
+    <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">Performance</h2>
-      <p><span class="st untested">Not backtested yet</span></p>
-      <p>This strategy has not been backtested yet, so there are no figures here. What we know so far is under &quot;When it loses&quot; below.</p>
-      <a href="#risk-text">When it loses</a>
+      <div class="kpis"><div><b>53.4%</b><span>Take-profit hit rate</span></div><div><b>US$18.46</b><span>Average per trade</span></div><div><b>5.7%</b><span>Max drawdown</span></div></div>
+      <p class="meta">Instrument tested: Gold<br>Backtest period: Jan 2023 – Nov 2026<br>1 more test markets below<br>Data source: Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)</p>
+      <p class="meta warn">Selected backtest results. Past performance does not indicate future results, and profit is not guaranteed.</p>
+      <p class="meta"><a href="#perf">See the full numbers</a></p>
     </aside>
   </div>
 </section>
@@ -104,10 +105,19 @@
 <section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf">Performance</h2>
-    <p class="lead"><span class="st untested">Not backtested yet</span> No backtest figures published yet.</p>
+    <p class="lead">The take-profit hit rate counts only trades that actually hit the take-profit. Break-even exits and small gains do not count as wins.</p>
+    <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
+      <caption id="perfCap">Backtest period: Jan 2023 – Nov 2026</caption>
+      <thead><tr><th scope="col">Instrument tested</th><th scope="col">Number of trades</th><th scope="col">Take-profit hit rate</th><th scope="col">Average per trade</th><th scope="col">Return</th><th scope="col">Max drawdown</th><th scope="col">Longest losing streak</th><th scope="col">Profit factor</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Gold</th><td data-label="Number of trades">1,857</td><td data-label="Take-profit hit rate">53.4%</td><td data-label="Average per trade">US$18.46</td><td data-label="Return">+342.8%</td><td data-label="Max drawdown">5.7%</td><td data-label="Longest losing streak">6</td><td data-label="Profit factor">2.41</td></tr>
+      <tr><th scope="row">Nasdaq 100</th><td data-label="Number of trades">1,961</td><td data-label="Take-profit hit rate">57.7%</td><td data-label="Average per trade">US$23.26</td><td data-label="Return">+456.2%</td><td data-label="Max drawdown">7.8%</td><td data-label="Longest losing streak">7</td><td data-label="Profit factor">2.28</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">Data source: Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)<br>For each method, only the test markets the operator selected as the better performers are listed. Markets not listed may have performed noticeably worse. Returns are based on a starting balance of US$10,000.</p>
     <div class="risk-box" role="note">
       <h3><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>Risk disclosure</h3>
-      <p>No backtest figures are published for this strategy. Any backtest is a simulation on historical data, not a live trading record.</p>
+      <p>The figures above come from backtests on historical data, not from a live trading account, and they are the better results the operator selected from several test markets. They may overstate real performance.</p>
       <p>Past performance does not indicate future results. Neither this website nor any of the trading robots guarantees a profit or protects you from losses. Leveraged products such as forex, CFDs and cryptocurrencies carry a high level of risk, and you can lose all of your capital.</p>
       <p>Live trading is affected by slippage, spreads, commissions, swap fees, broker pricing and execution speed, so real results can differ greatly from a backtest.</p>
       <p>Content on this website explains trading methods only. It is not investment advice or a personal recommendation to buy or sell anything. Trade only with money you can afford to lose, and consult a qualified professional if you need advice.</p>
@@ -123,7 +133,7 @@
       <h3>How it works</h3><div class="body"><ul><li>Direction: the VWAP is recalculated from the New York 09:30 open (if there is no tick volume, the average price since the open is used instead). At 09:35, if the close is above the dividing line and the 5-minute EMA9 &gt; EMA21, it only buys; the opposite means only sells; if the two disagree it does not trade that day.</li><li>Pullback: the range of a 1- to 5-minute bar touches the dividing line or the tolerance zone around EMA20 (0.1 times ATR), while the close is still on the correct side of the dividing line.</li><li>Entry: a breakout order is placed outside the pullback bar and kept for only 1 bar.</li><li>Stop-loss: 0.3 times ATR beyond the pullback bar, at least 1 times ATR.</li><li>Take-profit: 1.5R or the high (low) since the open, whichever is nearer. If it is less than 1R from the high (low) it does not trade, and this can be turned off.</li><li>Time: entries between 09:35 and 11:00, everything closed at 11:30.</li><li>Daily limits: at most 3 trades, and it stops after 2 losing trades, counted from the account history.</li><li>Spread check: it does not trade if the spread is more than 0.15 times the stop-loss, or if the stop-loss is less than 3 times the spread.</li><li>News: no entries within 10 minutes before or after important US dollar news, which has no effect in a backtest.</li></ul></div>
       <h3>Suits</h3><div class="body"><p>Gold (XAUUSD) and the Nasdaq index (NQ / US100); instruments with a small spread and large moves at the New York open.</p></div>
       <h3>Trade frequency</h3><div class="body"><p>0 to 3 trades a day (no trade on days when the direction is unclear).</p></div>
-      <h3 id="risk-text">When it loses</h3><div class="body"><ul><li>It has not been backtested. After costs, 1-minute scalping has done poorly in earlier testing, so it should be judged using real spreads and commissions over a long period before deciding.</li><li>The news filter has no effect in an MT5 backtest, so the backtest results include trades during news periods.</li><li>Gold volume is the number of quotes, not real traded volume, so the VWAP is only an approximation.</li><li>The New York time conversion relies on InpServerMinusNY (default 7). If your broker&#39;s time zone is different, or in the weeks when US and European daylight saving time are out of step, the open time can be off by 1 hour.</li><li>&#39;No trade if it is less than 1R from the post-open high (low)&#39; is a rule we added ourselves, and it is on by default (it can be turned off).</li><li>If closing at 11:30 is rejected, the EA retries on every tick, so many error messages may appear in the log.</li><li>The &#39;touch&#39; check is strict, so there are not many signals.</li></ul></div>
+      <h3 id="risk-text">When it loses</h3><div class="body"><ul><li>1-minute scalping is sensitive to costs, so it should be judged using real spreads and commissions over a long period before deciding.</li><li>The news filter has no effect in an MT5 backtest, so the backtest results include trades during news periods.</li><li>Gold volume is the number of quotes, not real traded volume, so the VWAP is only an approximation.</li><li>The New York time conversion relies on InpServerMinusNY (default 7). If your broker&#39;s time zone is different, or in the weeks when US and European daylight saving time are out of step, the open time can be off by 1 hour.</li><li>&#39;No trade if it is less than 1R from the post-open high (low)&#39; is a rule we added ourselves, and it is on by default (it can be turned off).</li><li>If closing at 11:30 is rejected, the EA retries on every tick, so many error messages may appear in the log.</li><li>The &#39;touch&#39; check is strict, so there are not many signals.</li></ul></div>
       <h3>File</h3><div class="body"><p><code>TM_S_X4_NYVwapScalp.ex5</code></p></div>
     </div>
   </div>

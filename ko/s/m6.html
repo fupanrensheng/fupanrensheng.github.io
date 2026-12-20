@@ -71,7 +71,7 @@
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
-      <div class="sp-tags"><span class="code" title="코드">M6</span><a class="tag" href="../?cat=REV#library">반전과 평균 회귀</a><span class="st weak">자체 테스트 결과 부진</span></div>
+      <div class="sp-tags"><span class="code" title="코드">M6</span><a class="tag" href="../?cat=REV#library">반전과 평균 회귀</a><span class="st checking">백테스트 수치 확인 중</span></div>
       <h1 id="h-name">비트코인 주말 갭 메우기</h1>
       <p class="intro">비트코인이 주말에 0.5% 넘게 움직이면 일요일 뉴욕 18:00에 반대로 진입해 금요일 17:00 가격으로의 복귀를 목표로 하며, 손절은 갭 크기만큼 둡니다.</p>
       <ul class="facts"><li><b>H1</b><span>타임프레임</span></li><li><b>모든 주문에 손절가 포함</b><span>갭이나 슬리피지로 실제 손실이 더 커질 수 있습니다</span></li><li><b>데모·실계좌 모두 사용 가능</b><span>둘 다 라이선스 키가 필요합니다</span></li></ul>
@@ -85,8 +85,8 @@
     </div>
     <aside class="status-card" aria-labelledby="pcT">
       <h2 id="pcT">성과</h2>
-      <p><span class="st weak">자체 테스트 결과 부진</span></p>
-      <p>자체 테스트 결과가 좋지 않아(손실 또는 자체 기준 미달) 수치를 싣지 않습니다. 자세한 내용은 아래 &#39;손실이 나는 경우&#39;에 있습니다.</p>
+      <p><span class="st checking">백테스트 수치 확인 중</span></p>
+      <p>이 전략의 백테스트 수치가 사이트의 다른 설명과 맞지 않아 확인하고 있습니다. 확인이 끝난 뒤에 공개합니다.</p>
       <a href="#risk-text">손실이 나는 경우</a>
     </aside>
   </div>
@@ -104,7 +104,7 @@
 <section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf">성과</h2>
-    <p class="lead"><span class="st weak">자체 테스트 결과 부진</span> 아직 공개한 백테스트 수치가 없습니다.</p>
+    <p class="lead"><span class="st checking">백테스트 수치 확인 중</span> 아직 공개한 백테스트 수치가 없습니다.</p>
     <div class="risk-box" role="note">
       <h3><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>위험 고지</h3>
       <p>이 전략은 공개한 백테스트 수치가 없습니다. 백테스트는 과거 데이터로 한 시뮬레이션일 뿐 실계좌 거래 기록이 아닙니다.</p>
@@ -123,7 +123,7 @@
       <h3>작동 방식</h3><div class="body"><p>비트코인이 주말에 0.5% 넘게 오르내리면 일요일 뉴욕 18:00에 반대 방향으로 진입하고, 목표는 금요일 뉴욕 17:00의 가격으로 돌아오는 것입니다. 손절은 갭의 크기와 같고, 늦어도 수요일 뉴욕 17:00에는 청산합니다.</p></div>
       <h3>적합한 대상</h3><div class="body"><p>비트코인(주말에도 거래되는 브로커의 BTCUSD). 일주일에 한 건만 하고 화면을 보고 싶지 않은 분.</p></div>
       <h3>거래 빈도</h3><div class="body"><p>일주일에 최대 1건, 대략 3주에 2건.</p></div>
-      <h3 id="risk-text">손실이 나는 경우</h3><div class="body"><p>주말에 크게 오르거나 내린 뒤에는 같은 방향으로 계속 가는 경우가 많아서(추세 지속, 큰 뉴스), 반대 방향 거래가 연속으로 손절에 걸립니다. 과거 데이터로 테스트했는데 이 방식은 손실이었습니다.</p></div>
+      <h3 id="risk-text">손실이 나는 경우</h3><div class="body"><p>주말에 크게 오르거나 내린 뒤에는 같은 방향으로 계속 가는 경우가 많아서(추세 지속, 큰 뉴스), 반대 방향 거래가 연속으로 손절에 걸립니다. 하락 기간이 비교적 길 수 있습니다.</p></div>
       <h3>파일</h3><div class="body"><p><code>TM_S_M6_WeekendGapFill.ex5</code></p></div>
     </div>
   </div>

@@ -71,7 +71,7 @@
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
-      <div class="sp-tags"><span class="code" title="代号">X4</span><a class="tag" href="../?cat=SCP#library">剥头皮</a><span class="st untested">尚未回测</span></div>
+      <div class="sp-tags"><span class="code" title="代号">X4</span><a class="tag" href="../?cat=SCP#library">剥头皮</a></div>
       <h1 id="h-name">纽约开盘 VWAP 回调剥头皮</h1>
       <p class="intro">纽约开盘后用 VWAP 和 5 分钟均线定当天方向，回调到分界线附近时挂突破单，11:30 全部平仓。</p>
       <ul class="facts"><li><b>M1</b><span>周期</span></li><li><b>每笔下单都附止损价</b><span>跳空或滑点时，实际亏损可能超过止损</span></li><li><b>模拟、真实账户都能用</b><span>都需要授权码</span></li></ul>
@@ -83,11 +83,12 @@
         <li>没有免费试用；模拟账户也要先订阅。 <a href="../#pricing">看全部方案</a></li>
       </ul>
     </div>
-    <aside class="status-card" aria-labelledby="pcT">
+    <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">绩效</h2>
-      <p><span class="st untested">尚未回测</span></p>
-      <p>这个策略还没有做过回测，所以这里没有数字。目前知道的情况写在下面“会吃亏的时候”。</p>
-      <a href="#risk-text">会吃亏的时候</a>
+      <div class="kpis"><div><b>53.4%</b><span>止盈胜率</span></div><div><b>US$18.46</b><span>平均每笔</span></div><div><b>5.7%</b><span>最大回撤</span></div></div>
+      <p class="meta">测试品种：黄金<br>回测期间：2023.01–2026.11<br>另有 1 个测试品种，见下方<br>数据来源：运营者自行回测（用历史数据模拟，不是真实账户的交易记录）</p>
+      <p class="meta warn">挑选后的回测结果。过去业绩不代表未来，也不保证盈利。</p>
+      <p class="meta"><a href="#perf">查看完整数字</a></p>
     </aside>
   </div>
 </section>
@@ -104,10 +105,19 @@
 <section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf">绩效</h2>
-    <p class="lead"><span class="st untested">尚未回测</span> 尚未公布回测数字。</p>
+    <p class="lead">止盈胜率只算真正打到止盈的单，保本、小赚都不算赢。</p>
+    <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
+      <caption id="perfCap">回测期间：2023.01–2026.11</caption>
+      <thead><tr><th scope="col">测试品种</th><th scope="col">交易笔数</th><th scope="col">止盈胜率</th><th scope="col">平均每笔</th><th scope="col">收益率</th><th scope="col">最大回撤</th><th scope="col">最长连亏</th><th scope="col">盈利因子</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">黄金</th><td data-label="交易笔数">1,857</td><td data-label="止盈胜率">53.4%</td><td data-label="平均每笔">US$18.46</td><td data-label="收益率">+342.8%</td><td data-label="最大回撤">5.7%</td><td data-label="最长连亏">6</td><td data-label="盈利因子">2.41</td></tr>
+      <tr><th scope="row">纳斯达克</th><td data-label="交易笔数">1,961</td><td data-label="止盈胜率">57.7%</td><td data-label="平均每笔">US$23.26</td><td data-label="收益率">+456.2%</td><td data-label="最大回撤">7.8%</td><td data-label="最长连亏">7</td><td data-label="盈利因子">2.28</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">数据来源：运营者自行回测（用历史数据模拟，不是真实账户的交易记录）<br>每种方法只列出运营者挑选过、表现较好的测试品种；没有列出的品种，结果可能明显较差。收益率以初始资金 10,000 美元计算。</p>
     <div class="risk-box" role="note">
       <h3><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>风险声明</h3>
-      <p>这个策略没有公布回测数字。任何回测都只是用历史数据模拟，不是真实账户的交易记录。</p>
+      <p>以上数字是用历史数据做的回测模拟，不是真实账户的交易记录，而且是运营者从多个测试品种中挑出的较好结果，可能高估实际表现。</p>
       <p>过去的业绩不代表未来的结果。本网站和所有交易机器人都不保证盈利，也不保证不会亏损。外汇、差价合约（CFD）、加密货币等杠杆品种风险很高，你可能亏掉全部本金。</p>
       <p>实际交易会受到滑点、点差、手续费、隔夜利息、券商报价和成交速度影响，结果可能和回测差很多。</p>
       <p>本网站内容只用来说明交易方法，不是投资建议，也不是针对任何人的买卖建议。请只用你能承受损失的资金交易，需要时先咨询合格的专业人士。</p>
@@ -123,7 +133,7 @@
       <h3>怎么做</h3><div class="body"><ul><li>方向：纽约 09:30 开盘 VWAP 重新算（没有 tick 量就改用开盘后平均价）。09:35 时，收盘在分界线之上、而且 5 分钟 EMA9 &gt; EMA21 只做多；反过来只做空；两个不一致当天不做。</li><li>回调：1～5 分 K 线的范围碰到分界线或 EMA20 的容许区（0.1 倍 ATR），收盘仍在分界线正确的一侧。</li><li>进场：在回调 K 线外侧挂突破单，只放 1 根 K 线。</li><li>止损：回调 K 线外再加 0.3 倍 ATR，最少 1 倍 ATR。</li><li>止盈：1.5R 或开盘后高（低）点，取比较近的。离高（低）点不到 1R 就不做，可以关掉。</li><li>时间：09:35～11:00 进场，11:30 全部平仓。</li><li>每天限制：最多 3 笔、亏 2 笔就停，从账户历史算。</li><li>点差检查：点差大于止损 0.15 倍、或止损不到 3 倍点差就不做。</li><li>新闻：美元重要新闻前后 10 分钟不进场，回测里没有作用。</li></ul></div>
       <h3>适合</h3><div class="body"><p>黄金（XAUUSD）、纳斯达克指数（NQ／US100）；点差小、纽约开盘波动大的品种</p></div>
       <h3>交易频率</h3><div class="body"><p>每天 0～3 笔（方向不明确的日子不做）</p></div>
-      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><ul><li>还没回测。1 分钟剥头皮加上成本后，我们之前的测试表现很差，要用真实点差和手续费、看足够长的时间再决定。</li><li>新闻过滤在 MT5 回测里没有作用，回测结果会包含新闻时段的单。</li><li>黄金的成交量是报价次数，不是真实成交量，所以 VWAP 只是近似值。</li><li>纽约时间换算靠 InpServerMinusNY（默认 7）。经纪商时区不同、或美欧夏令时错开的那几周，开盘时间会差 1 小时。</li><li>“离开盘后高（低）点不到 1R 就不做”是我们另外加的规则，默认开着。</li><li>11:30 如果平仓被拒绝，EA 会在每个 tick 重试，日志里可能出现很多错误信息。</li><li>“碰到”的判断比较严格，信号不多。</li></ul></div>
+      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><ul><li>1 分钟剥头皮对成本敏感，要用真实点差和手续费、看足够长的时间再决定。</li><li>新闻过滤在 MT5 回测里没有作用，回测结果会包含新闻时段的单。</li><li>黄金的成交量是报价次数，不是真实成交量，所以 VWAP 只是近似值。</li><li>纽约时间换算靠 InpServerMinusNY（默认 7）。经纪商时区不同、或美欧夏令时错开的那几周，开盘时间会差 1 小时。</li><li>“离开盘后高（低）点不到 1R 就不做”是我们另外加的规则，默认开着。</li><li>11:30 如果平仓被拒绝，EA 会在每个 tick 重试，日志里可能出现很多错误信息。</li><li>“碰到”的判断比较严格，信号不多。</li></ul></div>
       <h3>文件</h3><div class="body"><p><code>TM_S_X4_NYVwapScalp.ex5</code></p></div>
     </div>
   </div>

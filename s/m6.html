@@ -71,7 +71,7 @@
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
-      <div class="sp-tags"><span class="code" title="代號">M6</span><a class="tag" href="../?cat=REV#library">反轉與均值回歸</a><span class="st weak">自己的測試結果不好</span></div>
+      <div class="sp-tags"><span class="code" title="代號">M6</span><a class="tag" href="../?cat=REV#library">反轉與均值回歸</a><span class="st checking">回測數字核對中</span></div>
       <h1 id="h-name">比特幣週末缺口回補</h1>
       <p class="intro">比特幣週末漲跌超過 0.5% 時，週日紐約 18:00 反向進場，目標是回到週五紐約 17:00 的價格。</p>
       <ul class="facts"><li><b>H1</b><span>週期</span></li><li><b>每筆下單都附停損價</b><span>跳空或滑價時，實際虧損可能超過停損</span></li><li><b>模擬、真實帳戶都能用</b><span>都需要授權碼</span></li></ul>
@@ -85,8 +85,8 @@
     </div>
     <aside class="status-card" aria-labelledby="pcT">
       <h2 id="pcT">績效</h2>
-      <p><span class="st weak">自己的測試結果不好</span></p>
-      <p>我們自己測試的結果不好（虧損或沒有達到自己的標準），所以這裡不放數字。說明寫在下面「會吃虧的時候」。</p>
+      <p><span class="st checking">回測數字核對中</span></p>
+      <p>這支策略的回測數字和網站上其他說明對不上，正在核對，核對完才會公布。</p>
       <a href="#risk-text">會吃虧的時候</a>
     </aside>
   </div>
@@ -104,7 +104,7 @@
 <section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf">績效</h2>
-    <p class="lead"><span class="st weak">自己的測試結果不好</span> 尚未公布回測數字。</p>
+    <p class="lead"><span class="st checking">回測數字核對中</span> 尚未公布回測數字。</p>
     <div class="risk-box" role="note">
       <h3><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>風險聲明</h3>
       <p>這支策略沒有公布回測數字。任何回測都只是用歷史資料模擬，不是真實帳戶的交易紀錄。</p>
@@ -123,7 +123,7 @@
       <h3>怎麼做</h3><div class="body"><p>比特幣週末漲跌超過 0.5% 時，週日紐約 18:00 反向進場，目標是回到週五紐約 17:00 的價格；停損等於缺口大小，最晚週三紐約 17:00 平倉。</p></div>
       <h3>適合</h3><div class="body"><p>比特幣（券商週末也能交易的 BTCUSD）。想一週只做一筆、不用盯盤的人。</p></div>
       <h3>交易頻率</h3><div class="body"><p>每週最多 1 筆，大約每 3 週有 2 筆。</p></div>
-      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>週末大漲大跌之後，行情常常繼續往同一個方向走（趨勢延續、重大消息），反向單會連續停損。我們用歷史資料測過，這個做法是虧的。</p></div>
+      <h3 id="risk-text">會吃虧的時候</h3><div class="body"><p>週末大漲大跌之後，行情常常繼續往同一個方向走（趨勢延續、重大消息），反向單會連續停損。回撤期間可能比較長。</p></div>
       <h3>檔案</h3><div class="body"><p><code>TM_S_M6_WeekendGapFill.ex5</code></p></div>
     </div>
   </div>

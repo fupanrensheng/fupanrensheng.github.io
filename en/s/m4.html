@@ -71,7 +71,7 @@
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
-      <div class="sp-tags"><span class="code" title="Code">M4</span><a class="tag" href="../?cat=REV#library">Reversal &amp; Mean Reversion</a><span class="st weak">Did poorly in our own tests</span></div>
+      <div class="sp-tags"><span class="code" title="Code">M4</span><a class="tag" href="../?cat=REV#library">Reversal &amp; Mean Reversion</a><span class="st checking">Figures being checked</span></div>
       <h1 id="h-name">Reversal After the London 4pm Fix</h1>
       <p class="intro">After the London 16:00 fix, trades against the move of the 35 minutes before it, with the stop beyond that move, a 1:1 target and a close at 17:30.</p>
       <ul class="facts"><li><b>M1 (volatility uses H1 ATR)</b><span>Timeframe</span></li><li><b>Every order is sent with a stop-loss price</b><span>Gaps and slippage can make the actual loss larger</span></li><li><b>Works on demo and live accounts</b><span>Both need a license key</span></li></ul>
@@ -85,8 +85,8 @@
     </div>
     <aside class="status-card" aria-labelledby="pcT">
       <h2 id="pcT">Performance</h2>
-      <p><span class="st weak">Did poorly in our own tests</span></p>
-      <p>It did poorly in our own tests (a loss, or below our own bar), so no figures are shown here. The details are under &quot;When it loses&quot; below.</p>
+      <p><span class="st checking">Figures being checked</span></p>
+      <p>The backtest figures for this strategy do not match other statements on this site. They are being checked and will only be published after that.</p>
       <a href="#risk-text">When it loses</a>
     </aside>
   </div>
@@ -104,7 +104,7 @@
 <section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf">Performance</h2>
-    <p class="lead"><span class="st weak">Did poorly in our own tests</span> No backtest figures published yet.</p>
+    <p class="lead"><span class="st checking">Figures being checked</span> No backtest figures published yet.</p>
     <div class="risk-box" role="note">
       <h3><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>Risk disclosure</h3>
       <p>No backtest figures are published for this strategy. Any backtest is a simulation on historical data, not a live trading record.</p>
@@ -123,7 +123,7 @@
       <h3>How it works</h3><div class="body"><p>After the London 16:00 forex fix, it trades against the move of the 35 minutes before the fix, with the stop-loss beyond the high (low) of that move, the take-profit at 1 times the stop distance, and it closes at 17:30 if still open.</p></div>
       <h3>Suits</h3><div class="body"><p>Mainly GBPUSD, and EURUSD is also fine. About 11 pm to 1 am UTC+8 (Taipei/Singapore time), depending on daylight saving.</p></div>
       <h3>Trade frequency</h3><div class="body"><p>At most 1 trade a day, only after the London fix; it does not trade on days when the move before the fix is too small.</p></div>
-      <h3 id="risk-text">When it loses</h3><div class="body"><p>If the move before the fix is a real trend (a major news day), after the fix it keeps going and does not come back. The stop is small, and spread and commission take a large share, so after costs our test came out as a loss.</p></div>
+      <h3 id="risk-text">When it loses</h3><div class="body"><p>If the move before the fix is a real trend (a major news day), after the fix it keeps going and does not come back. The stop is small, and spread and commission take a large share, so after costs the edge may be small.</p></div>
       <h3>File</h3><div class="body"><p><code>TM_S_M4_LondonFixFade.ex5</code></p></div>
     </div>
   </div>

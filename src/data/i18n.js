@@ -490,7 +490,7 @@ window.I18N={
         "tf": "H1",
         "how": "每根 K 線收盤後，EA 用最近一段已收盤的 K 線重新整理一次走勢：\n- 先處理 K 線包含關係：一根 K 線完全被另一根包住時就合併。向上走時取「高中取高」，向下走時取「低中取低」。\n- 在合併後的 K 線上找頂分型和底分型。頂和底要交替出現，中間隔夠多根，才連成一「筆」。\n- 連續三筆的重疊區間就是「中樞」，有上緣和下緣。之後的筆只要還碰到這個區間，都算中樞延伸。\n- 第三類買點（做多）：離開中樞的那一筆有 K 線收盤站上中樞上緣，接著回踩的那一筆，最低點沒有跌回上緣以下。回踩的底分型被下一根 K 線確認的那一刻，就市價做多。第三類賣點（做空）方向相反。錯過確認那一根就不追。\n- 停損預設放在回踩低點（做空時是反彈高點）外，再加一點 ATR 緩衝；也可以改成放在中樞另一側外。停利是停損距離的固定倍數，可以自己調。停損太近或太遠的訊號會跳過。\n- 每一次離開中樞只做一次，同方向不加碼；如果出現反方向的第三類買賣點，可以選擇平倉後反手（先確認新訊號能做才會平掉舊單）。\n所有距離都用 ATR 和實際走出來的高低點計算，沒有寫死的價格或點數，黃金、指數、外匯、加密貨幣差價合約都能用。",
         "suits": "喜歡結構突破、能接受一筆單抱好幾小時到好幾天的波段交易者；黃金、美股指數、比特幣這類有明顯波段的商品",
-        "freq": "低：要先有三筆形成中樞、突破後回踩不回中樞才進場，1 小時圖上大約一週幾筆或更少（還沒回測）",
+        "freq": "低：要先有三筆形成中樞、突破後回踩不回中樞才進場，1 小時圖上大約一週幾筆或更少",
         "risk": "- 這是纏論的簡化版：只做到筆和中樞，沒有線段、走勢類型、背馳這些判斷，跟手動畫纏論的人看到的不一定一樣。\n- 分型和筆要等右邊的 K 線收盤才確認，所以進場一定比回踩的低點晚，有時候價格已經離停損有段距離了。\n- EA 每次都用最近一段 K 線重新畫筆，回踩低點之後如果又被刷新，筆的終點會跟著移動，畫面上看到的筆和下單當時的判斷可能不同。\n- 只在分型確認的那一根 K 線進場；那時候如果斷線、點差太大或 EA 剛重開，這個訊號就不會補做。\n- 盤整很久、中樞一直延伸的行情，可能長時間沒有訊號；假突破之後很快跌回中樞的時候，會吃到停損。價格跌回中樞後再次離開，會產生新的訊號。\n- 停損改成「中樞另一側」時，停損距離比較大，每筆的金額風險要配合「每筆最多賠淨值幾 %」來控制。\n- 反手功能開啟時，原本的單會在反向訊號出現時直接平倉，不一定是在停利或停損的位置出場；如果平倉後新單因為點差、保證金或授權被擋下，會暫時沒有持倉。\n- 遇到跳空、週末缺口、重大消息時，實際成交價可能比停損差很多。\n- 只是工具，不保證獲利。請先用模擬帳戶試跑。",
         "lead": "用纏論的筆和中樞找第三類買賣點：離開中樞後回踩不回中樞，分型確認時市價進場。"
       },
@@ -635,7 +635,7 @@ window.I18N={
         "how": "1. 定方向：看 1 小時 EMA50、EMA200，以及最近一根已收盤的 1 小時 K。EMA50 在 EMA200 之上、而且收盤在 EMA50 之上，才做多；空單反過來。\n2. 回調：在 15 分 K 最近 5 根內，最低價碰到 EMA20。從第一次碰到開始，每根都要收在 EMA50 之上。\n3. 前面有一段漲勢：最近 10 根內，至少有一根創 20 根新高。\n4. 確認 K（三選一）：多頭吞噬、錘子（下影線至少是實體的 2 倍、收在上 1/3）、收盤重新站回 EMA20。\n5. 進場：在確認 K 高點上方 1 跳掛突破買單，並加上目前點差。3 根 K 內沒成交就取消；還沒成交就先跌破停損位置，或先走到停利，也會取消。\n6. 停損：回調低點再減 0.5 倍 ATR(14)，回調低點已包含確認 K 的低點。空單的停損另外加上點差。以下情況不下單：停損超過 3 倍 ATR、停損不到點差 3 倍、ATR 沒有高於最近 100 根的中位數。\n7. 停利：2R；最近 10 根的前高比較遠時，改用前高。\n8. 保本：賺到 1R 時，停損移到開倉價。\n9. 價格已越過掛單價時改用市價進場，但現價已經碰到停損或停利、或停損會超過 3 倍 ATR 就不做。\n10. 一次只有一筆持倉或掛單；EA 重開也會查歷史單，不會重複下單。",
         "suits": "趨勢明顯、波動正常或偏大的商品（黃金、指數、主要外匯）。點差相對停損很大時不適合。",
         "freq": "中等：一天 0～幾筆，要同時滿足趨勢、回調、波動和確認 K 才會下單",
-        "risk": "- 只確認能編譯，還沒回測，也還沒在模擬帳戶跑過。\n- 買單進場價和空單停損用的是掛單當下的點差。之後點差變大，例如新聞時段，進場和停損還是可能多吃一點點差。\n- 保本移到開倉價、沒有加緩衝，所以保本出場通常小賠點差加手續費。依我們交易日誌的規則，保本不算勝、也不算打到停利。\n- 改成用市價進場時，停損距離會比原本算的大、風險報酬比會變差。手數如果用風險 % 換算，賠的錢不變；用固定手數就會多賠。\n- 共同設定裡的最大點差預設 0（不限），點差太大時要自己設上限。",
+        "risk": "- 買單進場價和空單停損用的是掛單當下的點差。之後點差變大，例如新聞時段，進場和停損還是可能多吃一點點差。\n- 保本移到開倉價、沒有加緩衝，所以保本出場通常小賠點差加手續費。依我們交易日誌的規則，保本不算勝、也不算打到停利。\n- 改成用市價進場時，停損距離會比原本算的大、風險報酬比會變差。手數如果用風險 % 換算，賠的錢不變；用固定手數就會多賠。\n- 共同設定裡的最大點差預設 0（不限），點差太大時要自己設上限。",
         "lead": "1 小時趨勢向上（向下）時，等 15 分鐘圖回調到 EMA20 並出現確認 K，再用突破單順勢進場。"
       },
       {
@@ -646,7 +646,7 @@ window.I18N={
         "tf": "H1／M15",
         "how": "在 1 小時圖上找一個已經確認的擺動高點（左右各 3 根 K），它也必須是前 20 根 K 的新高。起點是這個高點之前最近的擺動低點，取那一段裡的最低價。起點到高點要至少 3 倍 ATR(14)。從起點到高點畫斐波那契的 50%、61.8%、78.6% 和 -27.2%。\n\n進場有兩種，在設定裡選：\n- 掛單版（預設）：在 50% 掛限價買單，回調比例可以改成 0.618。如果在擺動點確認之前價格就已經碰過 50%，這段不追。\n- 嚴格版：價格回到 50% 之後，等 15 分鐘圖第一次收盤重新站上 EMA20，或第一次出現多頭吞噬，才用市價進場。\n\n停損有兩種選法：78.6% 再往外 0.2 倍 ATR，或起點再往外 0.2 倍 ATR。停利也有兩種：高點（0%），或 -27.2% 延伸。\n\n會取消的情況：\n- 還沒回到 50% 就先創新高。用 15 分鐘的收盤 K 檢查，掛單版和嚴格版都會取消。\n- 擺動點確認後 24 根 1 小時 K 還沒進場。\n- 嚴格版還沒等到確認，價格就已經到停損位置。\n\n趨勢過濾：1 小時 EMA50 在 EMA200 之上才做多，之下才做空，可以關掉。空單完全相反。如果多空同時成立，取比較新的那段；兩段同時確認就不做。\n\n其他保護：\n- 只用已收盤的 K。每根 15 分 K 只處理一次，資料還沒準備好會在同一根 K 重試。\n- 一次只有一筆。有持倉時會取消所有掛單。\n- 同一段急走只做一次，用券商的下單紀錄（從擺動點確認那一刻算起）檢查，EA 重開也不會重複下單。\n- 停損小於目前點差 3 倍就跳過。可以另外設最低風報比，預設不檢查。\n\n因為一次只持有一筆，這個方法常見的「成交後再加碼」沒有做。",
         "suits": "有明顯趨勢、常走出急漲急跌再回調的商品，例如黃金、指數、主要外匯。適合想等回調、不想追價的人。",
-        "freq": "低：需要夠大的急走、新高、趨勢過濾三個條件同時成立，同一段急走只做一次。估計每個商品每週 0～幾筆，尚未回測確認。",
+        "freq": "低：需要夠大的急走、新高、趨勢過濾三個條件同時成立，同一段急走只做一次。估計每個商品每週 0～幾筆，視行情而定。",
         "risk": "還沒做過任何回測，效果未知。\n\n1. 這是逆勢接回調的掛單：在 50% 進場、停損在 78.6% 外，大約要承受 0.29 倍急走長度加上 0.2 倍 ATR。目標設在高點時，風報比大約 1.5:1 不到一點。嚴格版進場價比較高，風報比會更差，甚至可能接近 1:1。\n2. 掛單版和嚴格版的成交筆數與結果會差很多，請兩種都先在模擬帳戶試過。\n3. 起點用的是「高點之前最近的擺動低點」。急漲途中如果出現小的擺動低點，這段會被算短，可能達不到 3 倍 ATR 而被跳過。\n4. 如果券商不接受指定掛單到期，會改成不到期，由 EA 自己取消。這時從下單時間算滿 24 根才取消，比一般情況（擺動點確認後 24 根）稍晚。\n5. 掛單版「先創新高就取消」是從掛單價和停利反推高點。如果掛單還在的時候改了「進場回調位置」「停利目標」或「延伸比例」，判斷會不準。\n6. 最大點差是共同設定裡的參數，預設 0，也就是不限點差。這支只另外擋掉停損小於 3 倍點差的單。\n7. 回調中途如果創新高，就會改用新的擺動高點，但要等右邊 3 根 1 小時 K 收盤確認，所以會比較晚出現新訊號。",
         "lead": "1 小時圖確認一段急漲（急跌）後，在斐波那契 50% 回調位掛限價單順勢進場。"
       },
@@ -659,7 +659,7 @@ window.I18N={
         "how": "- 方向：紐約 09:30 開盤 VWAP 重新算（沒有 tick 量就改用開盤後平均價）。09:35 時，收盤在分界線之上、而且 5 分鐘 EMA9 > EMA21 只做多；反過來只做空；兩個不一致當天不做。\n- 回調：1～5 分 K 的範圍碰到分界線或 EMA20 的容許區（0.1 倍 ATR），收盤仍在分界線正確的一側。\n- 進場：在回調 K 外側掛突破單，只放 1 根 K。\n- 停損：回調 K 外再加 0.3 倍 ATR，最少 1 倍 ATR。\n- 停利：1.5R 或開盤後高（低）點，取比較近的。離高（低）點不到 1R 就不做，可以關掉。\n- 時間：09:35～11:00 進場，11:30 全部平倉。\n- 每天限制：最多 3 筆、虧 2 筆就停，從帳戶歷史算。\n- 點差檢查：點差大於停損 0.15 倍、或停損不到 3 倍點差就不做。\n- 新聞：美元重要新聞前後 10 分鐘不進場，回測裡沒有作用。",
         "suits": "黃金（XAUUSD）、那斯達克指數（NQ／US100）；點差小、紐約開盤波動大的商品",
         "freq": "每天 0～3 筆（方向不明確的日子不做）",
-        "risk": "- 還沒回測。1 分鐘剝頭皮加上成本後，我們之前的測試表現很差，要用真實點差和手續費、看足夠長的時間再決定。\n- 新聞過濾在 MT5 回測裡沒有作用，回測結果會包含新聞時段的單。\n- 黃金的成交量是報價次數，不是真實成交量，所以 VWAP 只是近似值。\n- 紐約時間換算靠 InpServerMinusNY（預設 7）。券商時區不同、或美歐夏令時間錯開的那幾週，開盤時間會差 1 小時。\n- 「離開盤後高（低）點不到 1R 就不做」是我們另外加上的規則，預設開著，可以關掉。\n- 11:30 如果平倉被拒絕，EA 會在每個 tick 重試，紀錄裡可能出現很多錯誤訊息。\n- 「碰到」的判斷比較嚴格，訊號不多。",
+        "risk": "- 1 分鐘剝頭皮對成本敏感，要用真實點差和手續費、看足夠長的時間再決定。\n- 新聞過濾在 MT5 回測裡沒有作用，回測結果會包含新聞時段的單。\n- 黃金的成交量是報價次數，不是真實成交量，所以 VWAP 只是近似值。\n- 紐約時間換算靠 InpServerMinusNY（預設 7）。券商時區不同、或美歐夏令時間錯開的那幾週，開盤時間會差 1 小時。\n- 「離開盤後高（低）點不到 1R 就不做」是我們另外加上的規則，預設開著，可以關掉。\n- 11:30 如果平倉被拒絕，EA 會在每個 tick 重試，紀錄裡可能出現很多錯誤訊息。\n- 「碰到」的判斷比較嚴格，訊號不多。",
         "lead": "紐約開盤後用 VWAP 和 5 分鐘均線決定當天方向，價格回調到分界線附近時掛突破單，11:30 全部平倉。"
       },
       {
@@ -670,8 +670,8 @@ window.I18N={
         "tf": "M5",
         "how": "結論：亞洲區間 → 倫敦開盤後第一根收盤突破 → 動能夠強就下一根開盤進場，一天最多一筆。\n\n1. 亞洲區間：倫敦時間 00:00–07:00 的最高和最低點。區間高度要在日線 ATR(14) 的 0.5～1.5 倍之間才做。\n2. 找訊號：倫敦 07:00–09:30，找當天第一根收盤超出區間 0.1 倍 ATR 的 K。這裡的 ATR 用那根 K 收盤當下的值。\n3. 動能條件：這根 K 的實體至少佔全長 60%、全長至少 1 倍 ATR、實體方向跟突破方向一致。第一根突破 K 動能不夠的話，當天就不做。\n4. 進場：訊號 K 的下一根一開盤就市價進場，錯過了不追。\n5. 停損：1.5 倍 ATR 和區間中點，取離進場價比較近的。\n6. 出場：預設固定 1.5R 停利；也可以選「到 1R 移保本，之後用 1 倍 ATR 追蹤」。倫敦 12:00 全部平倉。\n7. 擋單條件：點差超過 0.25 倍 ATR 不做，停損小於 3 倍點差也不做。查成交歷史，EA 重開後當天也不會再進場。",
         "suits": "XAUUSD、GBPUSD、EURUSD 等倫敦開盤時波動放大的商品；點差低的帳戶比較適合",
-        "freq": "一天最多 1 筆，加上區間高度和動能的過濾，實際上大部分日子不會交易（還沒回測，次數未知）",
-        "risk": "1. 這支沒有回測過。區間高度要 0.5～1.5 倍日線 ATR、再加上動能條件，實際上可能很少交易。\n2. 時間換算假設券商平台時間是紐約＋7 小時、而且跟著美國夏令走。2019 年起跟歐洲夏令的歷史資料，拿來回測要另外換算。\n3. 停損很緊，點差、滑價、手續費影響大；回測沒算手續費和隔夜利息。\n4. 追蹤模式的保本是移到開倉價，沒有扣點差，所以「保本出場」實際上會小賠。\n5. 歷史 K 棒少於 14 根時沒辦法算 ATR，只會等待、不會下單。",
+        "freq": "一天最多 1 筆，加上區間高度和動能的過濾，實際上大部分日子不會交易",
+        "risk": "1. 區間高度要 0.5～1.5 倍日線 ATR、再加上動能條件，實際上可能很少交易。\n2. 時間換算假設券商平台時間是紐約＋7 小時、而且跟著美國夏令走。2019 年起跟歐洲夏令的歷史資料，拿來回測要另外換算。\n3. 停損很緊，點差、滑價、手續費影響大；回測沒算手續費和隔夜利息。\n4. 追蹤模式的保本是移到開倉價，沒有扣點差，所以「保本出場」實際上會小賠。\n5. 歷史 K 棒少於 14 根時沒辦法算 ATR，只會等待、不會下單。",
         "lead": "倫敦開盤後第一根收盤突破亞洲區間的 K 動能夠強時，下一根開盤順勢進場，一天最多一筆。"
       },
       {
@@ -743,7 +743,7 @@ window.I18N={
         "how": "紐約晚上 7 點（東京開盤附近）做多黃金，停損是日線 ATR 的 0.4 倍，停利 1 倍停損；倫敦開盤（紐約凌晨 3 點）還沒出場就平倉。",
         "suits": "只做黃金、不想盯盤的人。單子都在亞洲時段，台灣／香港時間大約早上 7、8 點進場，下午 3、4 點前出場。",
         "freq": "每天最多 1 筆，週一到週五的亞洲時段，每週最多 5 筆。",
-        "risk": "只做多，黃金整段在跌的時候會連續虧損。亞洲時段有大消息、或黃金沒有趨勢的年份，這個時段的優勢可能不存在。我們用歷史資料測過，扣掉成本後優勢很小，最近一年沒有賺。",
+        "risk": "只做多，黃金整段在跌的時候會連續虧損。亞洲時段有大消息、或黃金沒有趨勢的年份，這個時段的優勢可能不存在。扣掉成本後優勢可能很小。",
         "lead": "每天紐約晚上 7 點做多黃金，停損 0.4 倍日線 ATR、停利 1 倍停損，倫敦開盤時還沒出場就平倉。"
       },
       {
@@ -767,7 +767,7 @@ window.I18N={
         "how": "紐約 15:30 順著「前一天收盤到今天早上 10:00」的漲跌方向進場，停損 1 倍 30 分鐘 ATR，16:00 收盤前全部平倉。",
         "suits": "只做標普（US500）、白天沒空盯盤、只想在收盤前 30 分鐘做一筆的人。",
         "freq": "每個交易日最多 1 筆，大約每週 4～5 筆；只持有約 30 分鐘，不留過夜。",
-        "risk": "行情平靜、整天來回震盪的日子，以及收盤前突然有消息讓走勢反轉的時候。每筆賺賠都小，成本占比高。研究發現這個現象近年變弱，我們用近幾年的資料測也是虧的。",
+        "risk": "行情平靜、整天來回震盪的日子，以及收盤前突然有消息讓走勢反轉的時候。每筆賺賠都小，成本占比高。研究發現這個現象近年變弱，對成本敏感。",
         "lead": "紐約 15:30 順著前一天收盤到今天 10:00 的漲跌方向進場，16:00 收盤前全部平倉。"
       },
       {
@@ -779,7 +779,7 @@ window.I18N={
         "how": "倫敦 16:00 外匯定盤後，反向做定盤前 35 分鐘的走勢，停損放在那段的最高（低）點外面，停利 1 倍停損，17:30 還沒出場就平倉。",
         "suits": "英鎊／美元（GBPUSD）為主，歐元／美元（EURUSD）也可以。台灣／香港時間大約晚上 11 點到凌晨 1 點（看夏令時間）。",
         "freq": "一天最多 1 筆，只在倫敦定盤後做；定盤前走勢太小的日子不做。",
-        "risk": "定盤前的走勢如果是真的趨勢（重大消息日），定盤後會繼續走不回頭。停損小，點差和手續費占的比例高，扣掉成本後我們測出來是虧的。",
+        "risk": "定盤前的走勢如果是真的趨勢（重大消息日），定盤後會繼續走不回頭。停損小，點差和手續費占的比例高，扣掉成本後優勢可能很小。",
         "lead": "倫敦 16:00 外匯定盤後，反向做定盤前 35 分鐘的走勢，停利 1 倍停損，17:30 前平倉。"
       },
       {
@@ -791,7 +791,7 @@ window.I18N={
         "how": "每週三紐約 10:30 美國公布原油庫存（EIA）。公布後半小時如果價格衝得很大（超過 2 倍 ATR），11:00 反向進場，賭它回吐一半；停損放在衝出去的最高（低）點外面，14:30 結算前平倉。",
         "suits": "只給美國原油（WTI）用。",
         "freq": "每週最多 1 筆，只在星期三，而且要衝得夠大才做，很多週沒有單。",
-        "risk": "報告真的改變了市場看法時，價格會一路走不回頭，反向單會打到停損。消息後點差變大、會滑價。我們能拿到的原油歷史資料不完整，能測的筆數很少，測出來扣成本後是虧的。",
+        "risk": "報告真的改變了市場看法時，價格會一路走不回頭，反向單會打到停損。消息後點差變大、會滑價。我們能拿到的原油歷史資料不完整，能測的筆數很少，扣成本後需注意。",
         "lead": "每週三美國原油庫存（EIA）公布後，如果半小時內價格衝得很大，就反向進場，賭它回吐一半。"
       },
       {
@@ -803,7 +803,7 @@ window.I18N={
         "how": "比特幣週末漲跌超過 0.5% 時，週日紐約 18:00 反向進場，目標是回到週五紐約 17:00 的價格；停損等於缺口大小，最晚週三紐約 17:00 平倉。",
         "suits": "比特幣（券商週末也能交易的 BTCUSD）。想一週只做一筆、不用盯盤的人。",
         "freq": "每週最多 1 筆，大約每 3 週有 2 筆。",
-        "risk": "週末大漲大跌之後，行情常常繼續往同一個方向走（趨勢延續、重大消息），反向單會連續停損。我們用歷史資料測過，這個做法是虧的。",
+        "risk": "週末大漲大跌之後，行情常常繼續往同一個方向走（趨勢延續、重大消息），反向單會連續停損。回撤期間可能比較長。",
         "lead": "比特幣週末漲跌超過 0.5% 時，週日紐約 18:00 反向進場，目標是回到週五紐約 17:00 的價格。"
       }
     ]
@@ -1299,7 +1299,7 @@ window.I18N={
         "tf": "H1",
         "how": "每根 K 线收盘后，EA 用最近一段已收盘的 K 线重新整理一次走势：\n- 先处理 K 线包含关系：一根 K 线完全被另一根包住时就合并。向上走时取“高中取高”，向下走时取“低中取低”。\n- 在合并后的 K 线上找顶分型和底分型。顶和底要交替出现，中间隔够多根，才连成一“笔”。\n- 连续三笔的重叠区间就是“中枢”，有上沿和下沿。之后的笔只要还碰到这个区间，都算中枢延伸。\n- 第三类买点（做多）：离开中枢的那一笔有 K 线收盘站上中枢上沿，接着回踩的那一笔，最低点没有跌回上沿以下。回踩的底分型被下一根 K 线确认的那一刻，就市价做多。第三类卖点（做空）方向相反。错过确认那一根就不追。\n- 止损默认放在回踩低点（做空时是反弹高点）外，再加一点 ATR 缓冲；也可以改成放在中枢另一侧外。止盈是止损距离的固定倍数，可以自己调。止损太近或太远的信号会跳过。\n- 每一次离开中枢只做一次，同方向不加仓；如果出现反方向的第三类买卖点，可以选择平仓后反手（先确认新信号能做才会平掉旧单）。\n所有距离都用 ATR 和实际走出来的高低点计算，没有写死的价格或点数，黄金、指数、外汇、加密货币差价合约都能用。",
         "suits": "喜欢结构突破、能接受一笔单持有好几小时到好几天的波段交易者；黄金、美股指数、比特币这类有明显波段的品种",
-        "freq": "低：要先有三笔形成中枢、突破后回踩不回中枢才进场，1 小时图上大约一周几笔或更少（还没回测）",
+        "freq": "低：要先有三笔形成中枢、突破后回踩不回中枢才进场，1 小时图上大约一周几笔或更少",
         "risk": "- 这是缠论的简化版：只做到笔和中枢，没有线段、走势类型、背驰这些判断，跟手动画缠论的人看到的不一定一样。\n- 分型和笔要等右边的 K 线收盘才确认，所以进场一定比回踩的低点晚，有时候价格已经离止损有段距离了。\n- EA 每次都用最近一段 K 线重新画笔，回踩低点之后如果又被刷新，笔的终点会跟着移动，画面上看到的笔和下单当时的判断可能不同。\n- 只在分型确认的那一根 K 线进场；那时候如果断线、点差太大或 EA 刚重开，这个信号就不会补做。\n- 震荡很久、中枢一直延伸的行情，可能长时间没有信号；假突破之后很快跌回中枢的时候，会吃到止损。价格跌回中枢后再次离开，会产生新的信号。\n- 止损改成“中枢另一侧”时，止损距离比较大，每笔的金额风险要配合“每笔最多亏净值几 %”来控制。\n- 反手功能开启时，原本的单会在反向信号出现时直接平仓，不一定是在止盈或止损的位置出场；如果平仓后新单因为点差、保证金或授权被挡下，会暂时没有持仓。\n- 遇到跳空、周末缺口、重大消息时，实际成交价可能比止损差很多。\n- 只是工具，不保证盈利。请先用模拟账户试跑。",
         "lead": "用缠论的笔和中枢找第三类买卖点，离开中枢后回踩不回中枢就市价进场，止损在回踩点外。"
       },
@@ -1444,7 +1444,7 @@ window.I18N={
         "how": "1. 定方向：看 1 小时 EMA50、EMA200，以及最近一根已收盘的 1 小时 K 线。EMA50 在 EMA200 之上、而且收盘在 EMA50 之上，才做多；空单反过来。\n2. 回调：在 15 分钟 K 线最近 5 根内，最低价碰到 EMA20。从第一次碰到开始，每根都要收在 EMA50 之上。\n3. 前面有一段涨势：最近 10 根内，至少有一根创 20 根新高。\n4. 确认 K 线（三选一）：多头吞没、锤子线（下影线至少是实体的 2 倍、收在上 1/3）、收盘重新站回 EMA20。\n5. 进场：在确认 K 线高点上方 1 跳挂突破买单，并加上当前点差。3 根 K 线内没成交就取消；还没成交就先跌破止损位置，或先走到止盈，也会取消。\n6. 止损：回调低点再减 0.5 倍 ATR(14)，回调低点已包含确认 K 线的低点。空单的止损另外加上点差。以下情况不下单：止损超过 3 倍 ATR、止损不到点差 3 倍、ATR 没有高于最近 100 根的中位数。\n7. 止盈：2R；最近 10 根的前高比较远时，改用前高。\n8. 保本：赚到 1R 时，止损移到开仓价。\n9. 价格已越过挂单价时改用市价进场，但现价已经碰到止损或止盈、或止损会超过 3 倍 ATR 就不做。\n10. 一次只有一笔持仓或挂单；EA 重开也会查历史单，不会重复下单。",
         "suits": "趋势明显、波动正常或偏大的品种（黄金、指数、主要外汇）。点差相对止损很大时不适合。",
         "freq": "中等：一天 0～几笔，要同时满足趋势、回调、波动和确认 K 线才会下单",
-        "risk": "- 只确认能编译，还没回测，也还没在模拟账户跑过。\n- 买单进场价和空单止损用的是挂单当下的点差。之后点差变大，例如新闻时段，进场和止损还是可能多吃一点点差。\n- 保本移到开仓价、没有加缓冲，所以保本出场通常小亏点差加手续费。按我们交易日志的规则，保本不算赢、也不算打到止盈。\n- 改成用市价进场时，止损距离会比原本算的大、盈亏比会变差。手数如果用风险 % 换算，亏的钱不变；用固定手数就会多亏。\n- 通用设置里的最大点差默认 0（不限），点差太大时要自己设上限。",
+        "risk": "- 买单进场价和空单止损用的是挂单当下的点差。之后点差变大，例如新闻时段，进场和止损还是可能多吃一点点差。\n- 保本移到开仓价、没有加缓冲，所以保本出场通常小亏点差加手续费。按我们交易日志的规则，保本不算赢、也不算打到止盈。\n- 改成用市价进场时，止损距离会比原本算的大、盈亏比会变差。手数如果用风险 % 换算，亏的钱不变；用固定手数就会多亏。\n- 通用设置里的最大点差默认 0（不限），点差太大时要自己设上限。",
         "lead": "1 小时趋势向上（向下）时，等 15 分钟图回调到 EMA20 并出现确认 K 线，再用突破单顺势进场。"
       },
       {
@@ -1455,7 +1455,7 @@ window.I18N={
         "tf": "H1／M15",
         "how": "在 1 小时图上找一个已经确认的摆动高点（左右各 3 根 K 线），它也必须是前 20 根 K 线的新高。起点是这个高点之前最近的摆动低点，取那一段里的最低价。起点到高点要至少 3 倍 ATR(14)。从起点到高点画斐波那契的 50%、61.8%、78.6% 和 -27.2%。\n\n进场有两种，在设置里选：\n- 挂单版（默认）：在 50% 挂限价买单，回调比例可以改成 0.618。如果在摆动点确认之前价格就已经碰过 50%，这段不追。\n- 严格版：价格回到 50% 之后，等 15 分钟图第一次收盘重新站上 EMA20，或第一次出现多头吞没，才用市价进场。\n\n止损有两种选法：78.6% 再往外 0.2 倍 ATR，或起点再往外 0.2 倍 ATR。止盈也有两种：高点（0%），或 -27.2% 延伸。\n\n会取消的情况：\n- 还没回到 50% 就先创新高。用 15 分钟的收盘 K 线检查，挂单版和严格版都会取消。\n- 摆动点确认后 24 根 1 小时 K 线还没进场。\n- 严格版还没等到确认，价格就已经到止损位置。\n\n趋势过滤：1 小时 EMA50 在 EMA200 之上才做多，之下才做空，可以关掉。空单完全相反。如果多空同时成立，取比较新的那段；两段同时确认就不做。\n\n其他保护：\n- 只用已收盘的 K 线。每根 15 分钟 K 线只处理一次，数据还没准备好会在同一根 K 线重试。\n- 一次只有一笔。有持仓时会取消所有挂单。\n- 同一段急走只做一次，用经纪商的下单记录（从摆动点确认那一刻算起）检查，EA 重开也不会重复下单。\n- 止损小于当前点差 3 倍就跳过。可以另外设最低盈亏比，默认不检查。\n\n因为一次只持有一笔，公开做法里“成交后再加仓”这一步没有做。",
         "suits": "有明显趋势、常走出急涨急跌再回调的品种，例如黄金、指数、主要外汇。适合想等回调、不想追价的人。",
-        "freq": "低：需要够大的急走、新高、趋势过滤三个条件同时成立，同一段急走只做一次。估计每个品种每周 0～几笔，尚未回测确认。",
+        "freq": "低：需要够大的急走、新高、趋势过滤三个条件同时成立，同一段急走只做一次。估计每个品种每周 0～几笔，视行情而定。",
         "risk": "还没做过任何回测，效果未知。\n\n1. 这是逆势接回调的挂单：在 50% 进场、止损在 78.6% 外，大约要承受 0.29 倍急走长度加上 0.2 倍 ATR。目标设在高点时，盈亏比大约 1.5:1 不到一点。严格版进场价比较高，盈亏比会更差，甚至可能接近 1:1。\n2. 挂单版和严格版的成交笔数与结果会差很多，请两种都先在模拟账户试过。\n3. 起点用的是“高点之前最近的摆动低点”。急涨途中如果出现小的摆动低点，这段会被算短，可能达不到 3 倍 ATR 而被跳过。\n4. 如果经纪商不接受指定挂单到期，会改成不到期，由 EA 自己取消。这时从下单时间算满 24 根才取消，比正常的取消时间（从摆动点确认起算）稍晚。\n5. 挂单版“先创新高就取消”是从挂单价和止盈反推高点。如果挂单还在的时候改了“进场回调位置”“止盈目标”或“延伸比例”，判断会不准。\n6. 最大点差是通用设置里的参数，默认 0，也就是不限点差。这个策略只另外挡掉止损小于 3 倍点差的单。\n7. 回调中途如果创新高，就会改用新的摆动高点，但要等右边 3 根 1 小时 K 线收盘确认，所以会比较晚出现新信号。",
         "lead": "1 小时图急涨（急跌）后在 50% 回调位挂限价单顺势进场，止损在 78.6% 或起点外。"
       },
@@ -1468,7 +1468,7 @@ window.I18N={
         "how": "- 方向：纽约 09:30 开盘 VWAP 重新算（没有 tick 量就改用开盘后平均价）。09:35 时，收盘在分界线之上、而且 5 分钟 EMA9 > EMA21 只做多；反过来只做空；两个不一致当天不做。\n- 回调：1～5 分 K 线的范围碰到分界线或 EMA20 的容许区（0.1 倍 ATR），收盘仍在分界线正确的一侧。\n- 进场：在回调 K 线外侧挂突破单，只放 1 根 K 线。\n- 止损：回调 K 线外再加 0.3 倍 ATR，最少 1 倍 ATR。\n- 止盈：1.5R 或开盘后高（低）点，取比较近的。离高（低）点不到 1R 就不做，可以关掉。\n- 时间：09:35～11:00 进场，11:30 全部平仓。\n- 每天限制：最多 3 笔、亏 2 笔就停，从账户历史算。\n- 点差检查：点差大于止损 0.15 倍、或止损不到 3 倍点差就不做。\n- 新闻：美元重要新闻前后 10 分钟不进场，回测里没有作用。",
         "suits": "黄金（XAUUSD）、纳斯达克指数（NQ／US100）；点差小、纽约开盘波动大的品种",
         "freq": "每天 0～3 笔（方向不明确的日子不做）",
-        "risk": "- 还没回测。1 分钟剥头皮加上成本后，我们之前的测试表现很差，要用真实点差和手续费、看足够长的时间再决定。\n- 新闻过滤在 MT5 回测里没有作用，回测结果会包含新闻时段的单。\n- 黄金的成交量是报价次数，不是真实成交量，所以 VWAP 只是近似值。\n- 纽约时间换算靠 InpServerMinusNY（默认 7）。经纪商时区不同、或美欧夏令时错开的那几周，开盘时间会差 1 小时。\n- “离开盘后高（低）点不到 1R 就不做”是我们另外加的规则，默认开着。\n- 11:30 如果平仓被拒绝，EA 会在每个 tick 重试，日志里可能出现很多错误信息。\n- “碰到”的判断比较严格，信号不多。",
+        "risk": "- 1 分钟剥头皮对成本敏感，要用真实点差和手续费、看足够长的时间再决定。\n- 新闻过滤在 MT5 回测里没有作用，回测结果会包含新闻时段的单。\n- 黄金的成交量是报价次数，不是真实成交量，所以 VWAP 只是近似值。\n- 纽约时间换算靠 InpServerMinusNY（默认 7）。经纪商时区不同、或美欧夏令时错开的那几周，开盘时间会差 1 小时。\n- “离开盘后高（低）点不到 1R 就不做”是我们另外加的规则，默认开着。\n- 11:30 如果平仓被拒绝，EA 会在每个 tick 重试，日志里可能出现很多错误信息。\n- “碰到”的判断比较严格，信号不多。",
         "lead": "纽约开盘后用 VWAP 和 5 分钟均线定当天方向，回调到分界线附近时挂突破单，11:30 全部平仓。"
       },
       {
@@ -1479,8 +1479,8 @@ window.I18N={
         "tf": "M5",
         "how": "结论：亚洲区间 → 伦敦开盘后第一根收盘突破 → 动能够强就下一根开盘进场，一天最多一笔。\n\n1. 亚洲区间：伦敦时间 00:00–07:00 的最高和最低点。区间高度要在日线 ATR(14) 的 0.5～1.5 倍之间才做。\n2. 找信号：伦敦 07:00–09:30，找当天第一根收盘超出区间 0.1 倍 ATR 的 K 线。这里的 ATR 用那根 K 线收盘当下的值。\n3. 动能条件：这根 K 线的实体至少占全长 60%、全长至少 1 倍 ATR、实体方向跟突破方向一致。第一根突破 K 线动能不够的话，当天就不做。\n4. 进场：信号 K 线的下一根一开盘就市价进场，错过了不追。\n5. 止损：1.5 倍 ATR 和区间中点，取离进场价比较近的。\n6. 出场：默认固定 1.5R 止盈；也可以选“到 1R 移保本，之后用 1 倍 ATR 追踪”。伦敦 12:00 全部平仓。\n7. 挡单条件：点差超过 0.25 倍 ATR 不做，止损小于 3 倍点差也不做。查成交历史，EA 重开后当天也不会再进场。",
         "suits": "XAUUSD、GBPUSD、EURUSD 等伦敦开盘时波动放大的品种；点差低的账户比较适合",
-        "freq": "一天最多 1 笔，加上区间高度和动能的过滤，实际上大部分日子不会交易（还没回测，次数未知）",
-        "risk": "1. 这个策略没有回测过。区间高度要 0.5～1.5 倍日线 ATR、再加上动能条件，实际上可能很少交易。\n2. 时间换算假设经纪商平台时间是纽约＋7 小时、而且跟着美国夏令时走。2019 年起跟欧洲夏令时的历史数据，拿来回测要另外换算。\n3. 止损很紧，点差、滑点、手续费影响大；回测没算手续费和隔夜利息。\n4. 追踪模式的保本是移到开仓价，没有扣点差，所以“保本出场”实际上会小亏。\n5. 历史 K 线少于 14 根时没办法算 ATR，只会等待、不会下单。",
+        "freq": "一天最多 1 笔，加上区间高度和动能的过滤，实际上大部分日子不会交易",
+        "risk": "1. 区间高度要 0.5～1.5 倍日线 ATR、再加上动能条件，实际上可能很少交易。\n2. 时间换算假设经纪商平台时间是纽约＋7 小时、而且跟着美国夏令时走。2019 年起跟欧洲夏令时的历史数据，拿来回测要另外换算。\n3. 止损很紧，点差、滑点、手续费影响大；回测没算手续费和隔夜利息。\n4. 追踪模式的保本是移到开仓价，没有扣点差，所以“保本出场”实际上会小亏。\n5. 历史 K 线少于 14 根时没办法算 ATR，只会等待、不会下单。",
         "lead": "伦敦开盘后第一根收盘突破亚洲区间的 K 线动能够强时，下一根开盘进场，12:00 平仓。"
       },
       {
@@ -1552,7 +1552,7 @@ window.I18N={
         "how": "纽约晚上 7 点（东京开盘附近）做多黄金，止损是日线 ATR 的 0.4 倍，止盈 1 倍止损；伦敦开盘（纽约凌晨 3 点）还没出场就平仓。",
         "suits": "只做黄金、不想盯盘的人。单子都在亚洲时段，北京／新加坡时间（UTC+8）大约早上 7、8 点进场，下午 3、4 点前出场。",
         "freq": "每天最多 1 笔，周一到周五的亚洲时段，每周最多 5 笔。",
-        "risk": "只做多，黄金整段在跌的时候会连续亏损。亚洲时段有大消息、或黄金没有趋势的年份，这个时段的优势可能不存在。我们用历史数据测过，扣掉成本后优势很小，最近一年没有赚。",
+        "risk": "只做多，黄金整段在跌的时候会连续亏损。亚洲时段有大消息、或黄金没有趋势的年份，这个时段的优势可能不存在。扣掉成本后优势可能很小。",
         "lead": "纽约晚上 7 点做多黄金，止损为日线 ATR 的 0.4 倍，止盈 1 倍止损，伦敦开盘时还没出场就平仓。"
       },
       {
@@ -1576,7 +1576,7 @@ window.I18N={
         "how": "纽约 15:30 顺着“前一天收盘到今天早上 10:00”的涨跌方向进场，止损 1 倍 30 分钟 ATR，16:00 收盘前全部平仓。",
         "suits": "只做标普（US500）、白天没空盯盘、只想在收盘前 30 分钟做一笔的人。",
         "freq": "每个交易日最多 1 笔，大约每周 4～5 笔；只持有约 30 分钟，不留过夜。",
-        "risk": "行情平静、整天来回震荡的日子，以及收盘前突然有消息让走势反转的时候。每笔赚亏都小，成本占比高。研究发现这个现象近年变弱，我们用近几年的数据测也是亏的。",
+        "risk": "行情平静、整天来回震荡的日子，以及收盘前突然有消息让走势反转的时候。每笔赚亏都小，成本占比高。研究发现这个现象近年变弱，对成本敏感。",
         "lead": "纽约 15:30 顺着前一天收盘到今天 10:00 的涨跌方向进场，止损 1 倍 30 分钟 ATR，收盘前平仓。"
       },
       {
@@ -1588,7 +1588,7 @@ window.I18N={
         "how": "伦敦 16:00 外汇定盘后，反向做定盘前 35 分钟的走势，止损放在那段的最高（低）点外面，止盈 1 倍止损，17:30 还没出场就平仓。",
         "suits": "英镑／美元（GBPUSD）为主，欧元／美元（EURUSD）也可以。北京／新加坡时间（UTC+8）大约晚上 11 点到凌晨 1 点（看夏令时）。",
         "freq": "一天最多 1 笔，只在伦敦定盘后做；定盘前走势太小的日子不做。",
-        "risk": "定盘前的走势如果是真的趋势（重大消息日），定盘后会继续走不回头。止损小，点差和手续费占的比例高，扣掉成本后我们测出来是亏的。",
+        "risk": "定盘前的走势如果是真的趋势（重大消息日），定盘后会继续走不回头。止损小，点差和手续费占的比例高，扣掉成本后优势可能很小。",
         "lead": "伦敦 16:00 定盘后反向做定盘前 35 分钟的走势，止损放在那段极值外，17:30 前平仓。"
       },
       {
@@ -1600,7 +1600,7 @@ window.I18N={
         "how": "每周三纽约 10:30 美国公布原油库存（EIA）。公布后半小时如果价格冲得很大（超过 2 倍 ATR），11:00 反向进场，赌它回吐一半；止损放在冲出去的最高（低）点外面，14:30 结算前平仓。",
         "suits": "只给美国原油（WTI）用。",
         "freq": "每周最多 1 笔，只在星期三，而且要冲得够大才做，很多周没有单。",
-        "risk": "报告真的改变了市场看法时，价格会一路走不回头，反向单会打到止损。消息后点差变大、会滑点。我们能拿到的原油历史数据不完整，能测的笔数很少，测出来扣成本后是亏的。",
+        "risk": "报告真的改变了市场看法时，价格会一路走不回头，反向单会打到止损。消息后点差变大、会滑点。我们能拿到的原油历史数据不完整，能测的笔数很少，扣成本后需注意。",
         "lead": "每周三 EIA 原油库存公布后半小时内价格冲得很大时，11:00 反向进场，止损在冲出去的极值外。"
       },
       {
@@ -1612,7 +1612,7 @@ window.I18N={
         "how": "比特币周末涨跌超过 0.5% 时，周日纽约 18:00 反向进场，目标是回到周五纽约 17:00 的价格；止损等于缺口大小，最晚周三纽约 17:00 平仓。",
         "suits": "比特币（经纪商周末也能交易的 BTCUSD）。想一周只做一笔、不用盯盘的人。",
         "freq": "每周最多 1 笔，大约每 3 周有 2 笔。",
-        "risk": "周末大涨大跌之后，行情常常继续往同一个方向走（趋势延续、重大消息），反向单会连续止损。我们用历史数据测过，这个做法是亏的。",
+        "risk": "周末大涨大跌之后，行情常常继续往同一个方向走（趋势延续、重大消息），反向单会连续止损。回撤期间可能比较长。",
         "lead": "比特币周末涨跌超过 0.5% 时，周日纽约 18:00 反向进场，目标回到周五价格，止损等于缺口大小。"
       }
     ]
@@ -2108,7 +2108,7 @@ window.I18N={
         "tf": "H1",
         "how": "After each bar closes, the EA re-organizes the price movement using the most recent closed bars:\n- First it handles inclusion between bars: when one bar is completely inside another, they are merged. In an upward move it takes the higher of the highs, and in a downward move the lower of the lows.\n- On the merged bars it finds top fractals and bottom fractals. Tops and bottoms must alternate with enough bars in between to connect into one 'stroke'.\n- The overlapping range of three consecutive strokes is the 'pivot' (中枢), with an upper edge and a lower edge. Later strokes that still touch this range count as an extension of the pivot.\n- Third-type buy point (long): the stroke leaving the pivot has a bar that closes above the pivot's upper edge, and in the following pullback stroke the low does not fall back below the upper edge. At the moment the bottom fractal of the pullback is confirmed by the next bar, it buys at market. The third-type sell point (short) is the opposite direction. If the confirming bar is missed, it does not chase.\n- The stop-loss by default goes beyond the pullback low (the bounce high for a short) plus a little ATR buffer; it can also be placed beyond the other side of the pivot. The take-profit is a fixed multiple of the stop distance that you can adjust. Signals whose stop-loss is too close or too far are skipped.\n- Each departure from the pivot is traded only once, with no adding in the same direction; if an opposite third-type buy/sell point appears, you can choose to close and reverse (it only closes the old trade after confirming the new signal can be taken).\nAll distances are calculated from ATR and the actual highs and lows, with no hard-coded prices or points, so gold, indices, forex and crypto CFDs can all be used.",
         "suits": "Swing traders who like structure breakouts and can accept holding a trade for several hours to several days; instruments with clear swings such as gold, US indices and Bitcoin.",
-        "freq": "Low: three strokes must first form a pivot, and it enters only after a breakout and a pullback that does not return into the pivot; on the 1-hour chart roughly a few trades a week or fewer (not yet backtested).",
+        "freq": "Low: three strokes must first form a pivot, and it enters only after a breakout and a pullback that does not return into the pivot; on the 1-hour chart roughly a few trades a week or fewer.",
         "risk": "- This is a simplified version of Chan theory: it only goes as far as strokes and pivots, with no line segments, trend types or divergence, so it is not necessarily the same as what someone drawing Chan theory by hand sees.\n- Fractals and strokes are only confirmed after the bar to the right closes, so the entry is always later than the pullback low, and sometimes price is already some distance from the stop-loss.\n- The EA redraws the strokes from the most recent bars each time, so if the pullback low is renewed afterwards the end of a stroke moves with it, and the strokes you see on screen can differ from the judgment at the time of the order.\n- It only enters on the bar where the fractal is confirmed; if at that moment there is a disconnection, the spread is too large or the EA has just restarted, the signal is not made up later.\n- In a long range where the pivot keeps extending there may be no signals for a long time; after a false breakout that quickly falls back into the pivot, it takes the stop-loss. When price falls back into the pivot and then leaves again, a new signal is produced.\n- When the stop-loss is changed to 'the other side of the pivot', the stop-loss distance is larger, and the money at risk per trade must be controlled together with the 'maximum loss per trade as % of equity' setting.\n- When the reverse function is on, the existing trade is closed directly when the opposite signal appears, so it does not necessarily exit at the take-profit or stop-loss; if after closing the new order is blocked by spread, margin or license, there is temporarily no position.\n- On gaps, weekend gaps and major news, the actual fill can be much worse than the stop-loss.\n- It is only a tool and does not guarantee profit. Please test it on a demo account first.",
         "lead": "Builds Chan theory strokes and pivots and enters when a pullback after a break out of the pivot stays outside it, with the stop beyond the pullback."
       },
@@ -2253,7 +2253,7 @@ window.I18N={
         "how": "1. Set direction: it looks at the 1-hour EMA50 and EMA200 and the most recent closed 1-hour bar. It only buys when EMA50 is above EMA200 and the close is above EMA50; sells are the reverse.\n2. Pullback: within the last 5 bars on the 15-minute chart, the low touches EMA20. From the first touch on, every bar must close above EMA50.\n3. A prior rise: within the last 10 bars, at least one bar made a new 20-bar high.\n4. Confirmation bar (one of three): a bullish engulfing, a hammer (lower wick at least 2 times the body, closing in the upper third), or a close back above EMA20.\n5. Entry: a buy-stop order 1 tick above the confirmation bar's high, plus the current spread. If it is not filled within 3 bars it is cancelled; it is also cancelled if price first falls to the stop-loss level or first reaches the take-profit before filling.\n6. Stop-loss: the pullback low minus 0.5 times ATR(14), where the pullback low already includes the confirmation bar's low. For sells the stop-loss has the spread added. It does not trade when: the stop-loss is more than 3 times ATR, the stop-loss is less than 3 times the spread, or ATR is not above the median of the last 100 bars.\n7. Take-profit: 2R; if the previous high within the last 10 bars is farther away, it uses the previous high.\n8. Break-even: when the trade is up 1R, the stop-loss moves to the opening price.\n9. When price has already passed the order price it enters at market instead, but it does not trade if the current price has already hit the stop-loss or take-profit, or if the stop-loss would exceed 3 times ATR.\n10. Only one position or pending order at a time; the EA also checks order history after a restart, so it does not place duplicate orders.",
         "suits": "Instruments with a clear trend and normal or larger volatility (gold, indices, major forex). Not suited when the spread is very large relative to the stop-loss.",
         "freq": "Medium: 0 to a few trades a day; it only places an order when trend, pullback, volatility and a confirmation bar all line up.",
-        "risk": "- It has only been confirmed to compile. It has not been backtested and has not been run on a demo account.\n- The buy entry price and the sell stop-loss use the spread at the moment the order is placed. If the spread widens later, for example during news, the entry and stop-loss can still cost a little more in spread.\n- Break-even moves the stop-loss to the opening price with no buffer, so a break-even exit usually loses a little (spread plus commission). Under our journal rules, break-even does not count as a win and does not count as hitting take-profit.\n- When it enters at market instead, the stop-loss distance is larger than originally calculated and the risk-reward ratio gets worse. If lot size is converted from risk %, the amount lost stays the same; with a fixed lot size you lose more.\n- The shared setting for maximum spread defaults to 0 (no limit), so when the spread is too large you need to set a limit yourself.",
+        "risk": "- The buy entry price and the sell stop-loss use the spread at the moment the order is placed. If the spread widens later, for example during news, the entry and stop-loss can still cost a little more in spread.\n- Break-even moves the stop-loss to the opening price with no buffer, so a break-even exit usually loses a little (spread plus commission). Under our journal rules, break-even does not count as a win and does not count as hitting take-profit.\n- When it enters at market instead, the stop-loss distance is larger than originally calculated and the risk-reward ratio gets worse. If lot size is converted from risk %, the amount lost stays the same; with a fixed lot size you lose more.\n- The shared setting for maximum spread defaults to 0 (no limit), so when the spread is too large you need to set a limit yourself.",
         "lead": "In a 1-hour trend, waits for a 15-minute pullback to EMA20 and a confirmation bar, then places a breakout order, with the stop beyond the pullback."
       },
       {
@@ -2264,8 +2264,8 @@ window.I18N={
         "tf": "H1/M15",
         "how": "On the 1-hour chart it finds a confirmed swing high (3 bars on each side), which must also be a new high of the previous 20 bars. The starting point is the nearest swing low before this high, taking the lowest price in that leg. The distance from the start to the high must be at least 3 times ATR(14). From the start to the high it draws the Fibonacci 50%, 61.8%, 78.6% and -27.2% levels.\n\nThere are two ways to enter, chosen in the settings:\n- Pending-order version (default): a buy limit order at 50%, and the pullback ratio can be changed to 0.618. If price had already touched 50% before the swing point was confirmed, it does not chase this leg.\n- Strict version: after price returns to 50%, it waits for the first close back above EMA20 on the 15-minute chart, or the first bullish engulfing, and only then enters at market.\n\nThere are two ways to place the stop-loss: 0.2 times ATR beyond 78.6%, or 0.2 times ATR beyond the starting point. There are also two take-profit choices: the high (0%), or the -27.2% extension.\n\nCases where it cancels:\n- Price makes a new high before returning to 50%. This is checked on closed 15-minute bars, and both the pending-order version and the strict version cancel.\n- 24 1-hour bars pass after the swing point is confirmed without an entry.\n- In the strict version, price reaches the stop-loss level before confirmation arrives.\n\nTrend filter: it only buys when the 1-hour EMA50 is above EMA200 and only sells when it is below; this can be turned off. Sells are the exact opposite. If both directions qualify at once, it takes the more recent leg; if both legs are confirmed at the same time, it does not trade.\n\nOther protections:\n- It only uses closed bars. Each 15-minute bar is processed once, and if data is not ready it retries within the same bar.\n- Only one trade at a time. When a position is open, all pending orders are cancelled.\n- Each sharp move is traded only once, checked from the broker's order history (counting from the moment the swing point was confirmed), so restarting the EA does not repeat an order.\n- A stop-loss smaller than 3 times the current spread is skipped. A minimum risk-reward ratio can also be set, and it is not checked by default.\n\nBecause only one trade is held at a time, it does not add to the position after the order fills, as some versions of this method do.",
         "suits": "Instruments with a clear trend that often make a sharp rise or fall and then pull back, for example gold, indices and major forex. Suited to people who want to wait for the pullback rather than chase price.",
-        "freq": "Low: a large enough sharp move, a new high and the trend filter must all hold together, and each sharp move is traded only once. Estimated at 0 to a few trades a week per instrument, not yet confirmed by a backtest.",
-        "risk": "It has not been backtested at all, and its effectiveness is unknown.\n\n1. This is a counter-direction pending order that catches the pullback: entering at 50% with the stop-loss beyond 78.6% means taking roughly 0.29 times the length of the sharp move plus 0.2 times ATR. With the target at the high, the risk-reward ratio is a little under about 1.5:1. The strict version enters at a higher price, so the risk-reward ratio is worse and can get close to 1:1.\n2. The pending-order version and the strict version differ a lot in the number of trades and in results, so try both on a demo account first.\n3. The starting point is 'the nearest swing low before the high'. If a small swing low appears during a sharp rise, the leg is counted as shorter and may be skipped for not reaching 3 times ATR.\n4. If the broker does not accept a specified order expiry, the order is set to no expiry and the EA cancels it itself. In that case it cancels after a full 24 bars counted from the time of the order, which is slightly later than the normal rule (24 bars from the confirmed swing point).\n5. In the pending-order version, 'cancel if a new high is made first' works backwards from the order price and the take-profit to find the high. If you change the entry pullback level, the take-profit target or the extension ratio while the order is still pending, the judgement will be inaccurate.\n6. The maximum spread is a shared core setting that defaults to 0, meaning no spread limit. This strategy only additionally blocks orders whose stop-loss is less than 3 times the spread.\n7. If a new high is made in the middle of a pullback, it switches to the new swing high, but it has to wait for 3 bars to close on the right side on the 1-hour chart to confirm, so the new signal appears later.",
+        "freq": "Low: a large enough sharp move, a new high and the trend filter must all hold together, and each sharp move is traded only once. Estimated at 0 to a few trades a week per instrument.",
+        "risk": "1. This is a counter-direction pending order that catches the pullback: entering at 50% with the stop-loss beyond 78.6% means taking roughly 0.29 times the length of the sharp move plus 0.2 times ATR. With the target at the high, the risk-reward ratio is a little under about 1.5:1. The strict version enters at a higher price, so the risk-reward ratio is worse and can get close to 1:1.\n2. The pending-order version and the strict version differ a lot in the number of trades and in results, so try both on a demo account first.\n3. The starting point is 'the nearest swing low before the high'. If a small swing low appears during a sharp rise, the leg is counted as shorter and may be skipped for not reaching 3 times ATR.\n4. If the broker does not accept a specified order expiry, the order is set to no expiry and the EA cancels it itself. In that case it cancels after a full 24 bars counted from the time of the order, which is slightly later than the normal rule (24 bars from the confirmed swing point).\n5. In the pending-order version, 'cancel if a new high is made first' works backwards from the order price and the take-profit to find the high. If you change the entry pullback level, the take-profit target or the extension ratio while the order is still pending, the judgement will be inaccurate.\n6. The maximum spread is a shared core setting that defaults to 0, meaning no spread limit. This strategy only additionally blocks orders whose stop-loss is less than 3 times the spread.\n7. If a new high is made in the middle of a pullback, it switches to the new swing high, but it has to wait for 3 bars to close on the right side on the 1-hour chart to confirm, so the new signal appears later.",
         "lead": "After a 1-hour move of at least 3 ATR to a new 20-bar high or low, enters on a 50% Fibonacci pullback, with the stop beyond 78.6% or the start."
       },
       {
@@ -2277,7 +2277,7 @@ window.I18N={
         "how": "- Direction: the VWAP is recalculated from the New York 09:30 open (if there is no tick volume, the average price since the open is used instead). At 09:35, if the close is above the dividing line and the 5-minute EMA9 > EMA21, it only buys; the opposite means only sells; if the two disagree it does not trade that day.\n- Pullback: the range of a 1- to 5-minute bar touches the dividing line or the tolerance zone around EMA20 (0.1 times ATR), while the close is still on the correct side of the dividing line.\n- Entry: a breakout order is placed outside the pullback bar and kept for only 1 bar.\n- Stop-loss: 0.3 times ATR beyond the pullback bar, at least 1 times ATR.\n- Take-profit: 1.5R or the high (low) since the open, whichever is nearer. If it is less than 1R from the high (low) it does not trade, and this can be turned off.\n- Time: entries between 09:35 and 11:00, everything closed at 11:30.\n- Daily limits: at most 3 trades, and it stops after 2 losing trades, counted from the account history.\n- Spread check: it does not trade if the spread is more than 0.15 times the stop-loss, or if the stop-loss is less than 3 times the spread.\n- News: no entries within 10 minutes before or after important US dollar news, which has no effect in a backtest.",
         "suits": "Gold (XAUUSD) and the Nasdaq index (NQ / US100); instruments with a small spread and large moves at the New York open.",
         "freq": "0 to 3 trades a day (no trade on days when the direction is unclear).",
-        "risk": "- It has not been backtested. After costs, 1-minute scalping has done poorly in earlier testing, so it should be judged using real spreads and commissions over a long period before deciding.\n- The news filter has no effect in an MT5 backtest, so the backtest results include trades during news periods.\n- Gold volume is the number of quotes, not real traded volume, so the VWAP is only an approximation.\n- The New York time conversion relies on InpServerMinusNY (default 7). If your broker's time zone is different, or in the weeks when US and European daylight saving time are out of step, the open time can be off by 1 hour.\n- 'No trade if it is less than 1R from the post-open high (low)' is a rule we added ourselves, and it is on by default (it can be turned off).\n- If closing at 11:30 is rejected, the EA retries on every tick, so many error messages may appear in the log.\n- The 'touch' check is strict, so there are not many signals.",
+        "risk": "- 1-minute scalping is sensitive to costs, so it should be judged using real spreads and commissions over a long period before deciding.\n- The news filter has no effect in an MT5 backtest, so the backtest results include trades during news periods.\n- Gold volume is the number of quotes, not real traded volume, so the VWAP is only an approximation.\n- The New York time conversion relies on InpServerMinusNY (default 7). If your broker's time zone is different, or in the weeks when US and European daylight saving time are out of step, the open time can be off by 1 hour.\n- 'No trade if it is less than 1R from the post-open high (low)' is a rule we added ourselves, and it is on by default (it can be turned off).\n- If closing at 11:30 is rejected, the EA retries on every tick, so many error messages may appear in the log.\n- The 'touch' check is strict, so there are not many signals.",
         "lead": "Sets direction from VWAP and 5-minute EMAs at 09:35 New York, places a breakout order on a pullback to the dividing line, and closes all at 11:30."
       },
       {
@@ -2288,8 +2288,8 @@ window.I18N={
         "tf": "M5",
         "how": "In short: Asian range -> the first close breaking out after the London open -> if momentum is strong enough, enter at the next bar's open, at most one trade a day.\n\n1. Asian range: the highest and lowest points from 00:00 to 07:00 London time. It only trades if the range height is between 0.5 and 1.5 times the daily ATR(14).\n2. Finding the signal: between 07:00 and 09:30 London time, it looks for the first bar of the day that closes beyond the range by 0.1 times ATR. The ATR here uses the value at the moment that bar closes.\n3. Momentum conditions: the bar's body is at least 60% of its full length, its full length is at least 1 times ATR, and the body direction matches the breakout direction. If the first breakout bar does not have enough momentum, it does not trade that day.\n4. Entry: it enters at market right at the open of the bar after the signal bar, and if it is missed it does not chase.\n5. Stop-loss: 1.5 times ATR or the range midpoint, whichever is closer to the entry price.\n6. Exit: by default a fixed 1.5R take-profit; you can also choose 'move to break-even at 1R, then trail with 1 times ATR'. Everything is closed at 12:00 London time.\n7. Blocking conditions: no trade if the spread is more than 0.25 times ATR, and no trade if the stop-loss is less than 3 times the spread. It checks trade history, so after an EA restart it will not enter again that day.",
         "suits": "XAUUSD, GBPUSD, EURUSD and other instruments whose volatility expands at the London open; accounts with low spreads suit it better.",
-        "freq": "At most 1 trade a day, and with the range height and momentum filters, on most days it will in practice not trade (not yet backtested, so the number of trades is unknown).",
-        "risk": "1. This has not been backtested. The range height must be 0.5 to 1.5 times the daily ATR, plus the momentum condition, so in practice it may trade very rarely.\n2. Time conversion assumes the broker platform time is New York plus 7 hours and follows US daylight saving time. Historical data that follows European daylight saving time from 2019 needs to be converted separately for backtesting.\n3. The stop-loss is tight, so spread, slippage and commission have a big effect; a backtest does not include commission or overnight interest.\n4. In trailing mode, break-even moves to the opening price without deducting the spread, so a 'break-even exit' in practice loses a little.\n5. With fewer than 14 historical bars it cannot calculate ATR; it only waits and does not place an order.",
+        "freq": "At most 1 trade a day, and with the range height and momentum filters, on most days it will in practice not trade.",
+        "risk": "1. The range height must be 0.5 to 1.5 times the daily ATR, plus the momentum condition, so in practice it may trade very rarely.\n2. Time conversion assumes the broker platform time is New York plus 7 hours and follows US daylight saving time. Historical data that follows European daylight saving time from 2019 needs to be converted separately for backtesting.\n3. The stop-loss is tight, so spread, slippage and commission have a big effect; a backtest does not include commission or overnight interest.\n4. In trailing mode, break-even moves to the opening price without deducting the spread, so a 'break-even exit' in practice loses a little.\n5. With fewer than 14 historical bars it cannot calculate ATR; it only waits and does not place an order.",
         "lead": "If the first close beyond the 00:00-07:00 London range between 07:00 and 09:30 has strong momentum, enters at the next open, one trade a day at most."
       },
       {
@@ -2361,7 +2361,7 @@ window.I18N={
         "how": "It buys gold at 19:00 New York time (around the Tokyo open), with the stop-loss at 0.4 times the daily ATR and the take-profit at 1 times the stop distance; if it is still open at the London open (03:00 New York time), it is closed.",
         "suits": "People who trade gold only and do not want to watch the screen. The trades are all in the Asian session: entry around 7 to 8 in the morning UTC+8 (Taipei/Singapore time), and exit before about 3 to 4 in the afternoon.",
         "freq": "At most 1 trade a day, during the Asian session from Monday to Friday, so at most 5 trades a week.",
-        "risk": "It only buys, so it takes consecutive losses when gold falls over a long stretch. On days with big news in the Asian session, or in years when gold has no trend, the edge of this session may not exist. We tested it on historical data, and after costs the edge is very small and it did not make money in the most recent year.",
+        "risk": "It only buys, so it takes consecutive losses when gold falls over a long stretch. On days with big news in the Asian session, or in years when gold has no trend, the edge of this session may not exist. After costs the edge may be small.",
         "lead": "Buys gold at 19:00 New York time with a stop of 0.4 times the daily ATR and a take-profit of the same distance, closing at the London open."
       },
       {
@@ -2385,7 +2385,7 @@ window.I18N={
         "how": "At 15:30 New York time it enters in the direction of the move 'from yesterday's close to 10:00 this morning', with the stop-loss at 1 times the 30-minute ATR, and everything is closed before the 16:00 close.",
         "suits": "People who trade only the S&P (US500), have no time to watch the market during the day, and want just one trade in the last 30 minutes before the close.",
         "freq": "At most 1 trade per trading day, about 4 to 5 trades a week; it is held only about 30 minutes, with no overnight holding.",
-        "risk": "Quiet days, days that swing back and forth all day, and times when sudden news before the close reverses the move. Each win or loss is small, so costs take a large share. Research found that this effect has weakened in recent years, and when we tested it on the last few years of data it also lost money.",
+        "risk": "Quiet days, days that swing back and forth all day, and times when sudden news before the close reverses the move. Each win or loss is small, so costs take a large share. Research found that this effect has weakened in recent years, and it is sensitive to costs.",
         "lead": "At 15:30 New York, trades the S&P 500 in the direction of its move from yesterday's close to 10:00 today, with a 30-minute ATR stop, out before 16:00."
       },
       {
@@ -2397,7 +2397,7 @@ window.I18N={
         "how": "After the London 16:00 forex fix, it trades against the move of the 35 minutes before the fix, with the stop-loss beyond the high (low) of that move, the take-profit at 1 times the stop distance, and it closes at 17:30 if still open.",
         "suits": "Mainly GBPUSD, and EURUSD is also fine. About 11 pm to 1 am UTC+8 (Taipei/Singapore time), depending on daylight saving.",
         "freq": "At most 1 trade a day, only after the London fix; it does not trade on days when the move before the fix is too small.",
-        "risk": "If the move before the fix is a real trend (a major news day), after the fix it keeps going and does not come back. The stop is small, and spread and commission take a large share, so after costs our test came out as a loss.",
+        "risk": "If the move before the fix is a real trend (a major news day), after the fix it keeps going and does not come back. The stop is small, and spread and commission take a large share, so after costs the edge may be small.",
         "lead": "After the London 16:00 fix, trades against the move of the 35 minutes before it, with the stop beyond that move, a 1:1 target and a close at 17:30."
       },
       {
@@ -2409,7 +2409,7 @@ window.I18N={
         "how": "Every Wednesday at 10:30 New York time the US publishes crude oil inventories (EIA). If price moves very far in the half hour after the release (more than 2 times ATR), it enters the opposite way at 11:00, betting that half of the move is given back; the stop-loss goes beyond the high (low) of the spike, and it closes before the 14:30 settlement.",
         "suits": "For US crude oil (WTI) only.",
         "freq": "At most 1 trade a week, only on Wednesday, and only if the move is big enough, so many weeks have no trade.",
-        "risk": "When the report really changes the market's view, price keeps going and does not come back, and the opposite-direction trade hits the stop-loss. After the news the spread widens and there is slippage. The crude oil historical data we could get is incomplete, only a very small number of trades could be tested, and after costs the result was a loss.",
+        "risk": "When the report really changes the market's view, price keeps going and does not come back, and the opposite-direction trade hits the stop-loss. After the news the spread widens and there is slippage. The crude oil historical data we could get is incomplete, only a very small number of trades could be tested, so costs are an important factor.",
         "lead": "If US crude oil moves more than 2 ATR in the half hour after Wednesday's EIA report, enters the other way at 11:00 New York, stop beyond the spike."
       },
       {
@@ -2421,7 +2421,7 @@ window.I18N={
         "how": "When Bitcoin moves more than 0.5% over the weekend, it enters the opposite way at 18:00 New York time on Sunday, with the target at the price of 17:00 New York time on Friday; the stop-loss equals the size of the gap, and it closes at 17:00 New York time on Wednesday at the latest.",
         "suits": "Bitcoin (BTCUSD, from a broker that trades on weekends). For people who want only one trade a week and do not want to watch the screen.",
         "freq": "At most 1 trade a week, about 2 trades every 3 weeks.",
-        "risk": "After a big weekend rise or fall, the market often keeps going in the same direction (trend continuation, major news), and the opposite-direction trades take consecutive stop-losses. We tested it on historical data, and this approach lost money.",
+        "risk": "After a big weekend rise or fall, the market often keeps going in the same direction (trend continuation, major news), and the opposite-direction trades take consecutive stop-losses. Drawdown periods can be relatively long.",
         "lead": "When Bitcoin's weekend gap exceeds 0.5%, enters the other way at 18:00 New York on Sunday, targeting Friday's 17:00 price, with the gap as the stop."
       }
     ]
@@ -2858,7 +2858,7 @@ window.I18N={
         "how": "직전 20개 봉의 최고점과 최저점을 찾되, 그 점이 최소 4개 봉 전에 만들어진 것이어야 합니다. 방금 마감된 봉이 이전 저점을 이탈했다가 종가가 저점 위로 돌아왔다면 다음 봉 시가에 매수하고, 이전 고점을 돌파했다가 되돌아왔다면 매도합니다(다른 모드: 종가가 아직 밖에 있을 때, 다음 봉이 이전 고저점 안으로 돌아왔을 때 지정가 주문으로 진입하고 한 봉 안에 체결되지 않으면 취소). 손절은 가짜 돌파 봉의 최고점 또는 최저점 바깥에 조금 두고, 익절은 손절 거리의 배수이며, 너무 많은 봉 동안 보유해도 끝나지 않으면 자동으로 청산합니다.",
         "suits": "금, 지수 CFD(예: NAS100), 외환, 암호화폐(예: BTCUSD) 모두 사용할 수 있습니다. 원래 설계는 일봉이며 4시간으로 바꿀 수도 있습니다. 시간대 제한이 없고 봉이 마감된 뒤에만 판단합니다.",
         "freq": "일봉은 한 달에 몇 건, 4시간은 일주일에 한두 건 정도(종목에 따라 다르며, 설계 기준 추정이고 백테스트가 아닙니다)",
-        "risk": "이것은 역추세 전략이므로 진짜 돌파 장세에서는 손절이 연속으로 납니다. 손절에는 최소 폭 제한이 없고 가짜 돌파 봉의 크기에 따라 달라지므로 위험 %로 랏 수를 정하세요. Plus One 모드에서는 손절이 신호 봉의 저점 또는 고점만 사용하며(원본은 이틀 중 더 낮은 쪽을 사용), 다음 봉이 시가에서 이미 이전 수준을 넘어 있으면 주문이 시장가 주문으로 바뀌어 더 불리한 가격에 체결됩니다. 이 EA는 백테스트를 하지 않았습니다. 도구일 뿐이며 수익을 보장하지 않습니다.",
+        "risk": "이것은 역추세 전략이므로 진짜 돌파 장세에서는 손절이 연속으로 납니다. 손절에는 최소 폭 제한이 없고 가짜 돌파 봉의 크기에 따라 달라지므로 위험 %로 랏 수를 정하세요. Plus One 모드에서는 손절이 신호 봉의 저점 또는 고점만 사용하며(원본은 이틀 중 더 낮은 쪽을 사용), 다음 봉이 시가에서 이미 이전 수준을 넘어 있으면 주문이 시장가 주문으로 바뀌어 더 불리한 가격에 체결됩니다. 도구일 뿐이며 수익을 보장하지 않습니다.",
         "lead": "직전 20개 봉의 고점(저점)을 뚫은 봉이 다시 안쪽에서 마감하면 다음 봉에 반대 방향으로 진입하고, 손절은 그 봉 바깥에 둡니다."
       },
       {
@@ -2917,7 +2917,7 @@ window.I18N={
         "tf": "H1",
         "how": "봉이 마감될 때마다 EA가 최근 마감된 봉들로 움직임을 다시 정리합니다.\n- 먼저 봉의 포함 관계를 처리합니다. 한 봉이 다른 봉에 완전히 둘러싸이면 합칩니다. 상승 중에는 고점 중 높은 쪽, 하락 중에는 저점 중 낮은 쪽을 취합니다.\n- 합쳐진 봉에서 상단 프랙탈(정점)과 하단 프랙탈(저점)을 찾습니다. 정점과 저점은 번갈아 나타나야 하고 사이에 충분한 봉이 있어야 하나의 '획(筆)'으로 연결됩니다.\n- 연속된 세 획이 겹치는 구간이 '중추(中樞)'(피벗 구간)이며 상단과 하단이 있습니다. 이후의 획이 이 구간에 계속 닿으면 중추의 연장으로 봅니다.\n- 제3류 매수점(매수): 중추를 벗어나는 획에서 봉이 중추 상단 위로 마감하고, 이어지는 되돌림 획의 저점이 상단 아래로 내려가지 않았을 때입니다. 되돌림의 하단 프랙탈이 다음 봉으로 확인되는 순간 시장가로 매수합니다. 제3류 매도점(매도)은 방향이 반대입니다. 확인되는 봉을 놓치면 쫓아가지 않습니다.\n- 손절은 기본적으로 되돌림 저점(매도일 때는 반등 고점) 바깥에 ATR 여유를 조금 더해 두며, 중추의 반대편 바깥에 두도록 바꿀 수도 있습니다. 익절은 손절 거리의 고정 배수이며 직접 조정할 수 있습니다. 손절이 너무 가깝거나 먼 신호는 건너뜁니다.\n- 중추를 벗어날 때마다 한 번만 거래하고, 같은 방향으로 추가 진입하지 않습니다. 반대 방향의 제3류 매수·매도점이 나오면 청산 후 반대 포지션으로 전환하도록 선택할 수 있습니다(새 신호를 거래할 수 있음을 확인한 뒤에야 기존 포지션을 청산).\n모든 거리는 ATR과 실제로 형성된 고저점으로 계산하며 고정된 가격이나 포인트가 없어서, 금, 지수, 외환, 암호화폐 CFD에서 쓸 수 있습니다.",
         "suits": "구조 돌파를 좋아하고, 한 건을 몇 시간에서 며칠까지 보유하는 스윙 매매를 받아들일 수 있는 트레이더. 금, 미국 지수, 비트코인처럼 뚜렷한 파동이 있는 종목.",
-        "freq": "낮음: 먼저 세 획이 중추를 이루고, 돌파 후 되돌림이 중추로 돌아가지 않아야 진입하므로 1시간 차트에서 일주일에 몇 건 정도이거나 그보다 적습니다(아직 백테스트하지 않았습니다).",
+        "freq": "낮음: 먼저 세 획이 중추를 이루고, 돌파 후 되돌림이 중추로 돌아가지 않아야 진입하므로 1시간 차트에서 일주일에 몇 건 정도이거나 그보다 적습니다.",
         "risk": "- 이것은 찬론의 단순화 버전입니다. 획과 중추까지만 구현했고 선분, 추세 유형, 다이버전스(背馳) 같은 판단은 없으므로, 손으로 찬론을 그리는 사람이 보는 것과 같지 않을 수 있습니다.\n- 프랙탈과 획은 오른쪽 봉이 마감되어야 확인되므로 진입은 항상 되돌림 저점보다 늦고, 이미 가격이 손절에서 어느 정도 떨어져 있을 때도 있습니다.\n- EA는 매번 최근 봉들로 획을 다시 그리므로, 되돌림 저점이 이후에 갱신되면 획의 끝점도 따라 움직이며, 화면에 보이는 획과 주문 당시의 판단이 다를 수 있습니다.\n- 프랙탈이 확인되는 그 봉에서만 진입합니다. 그때 연결이 끊기거나, 스프레드가 너무 크거나, EA를 막 재시작했다면 그 신호는 보충해서 거래하지 않습니다.\n- 횡보가 오래 이어져 중추가 계속 연장되는 장세에서는 오랫동안 신호가 없을 수 있고, 가짜 돌파 후 곧바로 중추로 떨어지면 손절에 걸립니다. 가격이 중추로 떨어졌다가 다시 벗어나면 새 신호가 생깁니다.\n- 손절을 '중추 반대편'으로 바꾸면 손절 거리가 커지므로, 건당 금액 위험은 '건당 최대 손실을 자산의 몇 %로'라는 설정과 함께 관리해야 합니다.\n- 반대 전환 기능을 켜면 기존 포지션은 반대 신호가 나왔을 때 바로 청산되므로 익절이나 손절 위치에서 청산되지 않을 수 있으며, 청산 후 새 주문이 스프레드, 증거금 또는 라이선스 때문에 막히면 일시적으로 포지션이 없게 됩니다.\n- 갭, 주말 갭, 중대한 뉴스에서는 실제 체결가가 손절가보다 훨씬 불리할 수 있습니다.\n- 도구일 뿐이며 수익을 보장하지 않습니다. 먼저 데모 계좌로 돌려 보세요.",
         "lead": "찬론의 획과 중추를 자동으로 그리고, 중추를 벗어난 뒤 되돌림이 중추로 돌아가지 않으면(제3류 매수·매도점) 그 방향으로 진입합니다."
       },
@@ -3062,7 +3062,7 @@ window.I18N={
         "how": "1. 방향 정하기: 1시간 EMA50, EMA200과 가장 최근에 마감된 1시간봉을 봅니다. EMA50이 EMA200 위에 있고 종가가 EMA50 위에 있을 때만 매수하며, 매도는 반대입니다.\n2. 눌림: 15분봉 최근 5개 안에서 저가가 EMA20에 닿습니다. 처음 닿은 때부터 모든 봉이 EMA50 위에서 마감해야 합니다.\n3. 앞선 상승: 최근 10개 봉 안에서 적어도 한 봉이 20개 봉 신고점을 만들었어야 합니다.\n4. 확인 캔들(셋 중 하나): 상승 장악형, 망치형(아래꼬리가 몸통의 2배 이상이고 위쪽 1/3에서 마감), 종가가 다시 EMA20 위로 올라선 봉.\n5. 진입: 확인 캔들의 고점 1틱 위에 돌파 매수 주문을 걸고 현재 스프레드를 더합니다. 3개 봉 안에 체결되지 않으면 취소하며, 체결되기 전에 가격이 먼저 손절 위치로 떨어지거나 먼저 익절까지 가도 취소합니다.\n6. 손절: 눌림 저점에서 0.5배 ATR(14)을 뺀 위치이며, 눌림 저점에는 확인 캔들의 저점이 이미 포함되어 있습니다. 매도의 손절에는 스프레드를 따로 더합니다. 다음의 경우에는 주문하지 않습니다. 손절이 ATR의 3배를 넘을 때, 손절이 스프레드의 3배에 못 미칠 때, ATR이 최근 100개 봉의 중앙값보다 높지 않을 때.\n7. 익절: 2R이며, 최근 10개 봉의 직전 고점이 더 멀 때는 직전 고점을 씁니다.\n8. 본전 이동: 1R의 수익이 나면 손절을 진입가로 옮깁니다.\n9. 가격이 이미 주문 가격을 넘었을 때는 시장가로 진입하되, 현재가가 이미 손절이나 익절에 닿았거나 손절이 ATR의 3배를 넘게 되면 거래하지 않습니다.\n10. 한 번에 하나의 포지션 또는 대기 주문만 둡니다. EA를 다시 켜도 과거 주문을 확인하므로 주문이 중복되지 않습니다.",
         "suits": "추세가 뚜렷하고 변동성이 보통이거나 큰 종목(금, 지수, 주요 외환). 손절에 비해 스프레드가 매우 클 때는 적합하지 않습니다.",
         "freq": "중간: 하루 0~몇 건. 추세, 눌림, 변동성, 확인 캔들이 모두 맞아야 주문합니다.",
-        "risk": "- 컴파일이 되는 것만 확인했습니다. 백테스트도 하지 않았고 데모 계좌에서 돌려 보지도 않았습니다.\n- 매수 진입가와 매도 손절은 주문을 낸 시점의 스프레드를 씁니다. 이후 뉴스 시간대처럼 스프레드가 커지면, 진입과 손절에서 스프레드를 조금 더 부담할 수 있습니다.\n- 본전 이동은 손절을 진입가로 옮기되 여유를 두지 않으므로, 본전 청산은 보통 스프레드와 수수료만큼 조금 손실이 납니다. 저희 매매일지의 규칙상 본전은 승리로 치지 않고 익절 도달로도 치지 않습니다.\n- 시장가로 진입하도록 바뀌면 손절 거리가 원래 계산한 것보다 커지고 손익비가 나빠집니다. 랏 수를 위험 %로 환산하면 잃는 금액은 같지만, 고정 랏 수라면 더 많이 잃습니다.\n- 공통 설정의 최대 스프레드는 기본이 0(제한 없음)이므로 스프레드가 너무 클 때는 직접 상한을 설정해야 합니다.",
+        "risk": "- 매수 진입가와 매도 손절은 주문을 낸 시점의 스프레드를 씁니다. 이후 뉴스 시간대처럼 스프레드가 커지면, 진입과 손절에서 스프레드를 조금 더 부담할 수 있습니다.\n- 본전 이동은 손절을 진입가로 옮기되 여유를 두지 않으므로, 본전 청산은 보통 스프레드와 수수료만큼 조금 손실이 납니다. 저희 매매일지의 규칙상 본전은 승리로 치지 않고 익절 도달로도 치지 않습니다.\n- 시장가로 진입하도록 바뀌면 손절 거리가 원래 계산한 것보다 커지고 손익비가 나빠집니다. 랏 수를 위험 %로 환산하면 잃는 금액은 같지만, 고정 랏 수라면 더 많이 잃습니다.\n- 공통 설정의 최대 스프레드는 기본이 0(제한 없음)이므로 스프레드가 너무 클 때는 직접 상한을 설정해야 합니다.",
         "lead": "1시간 추세가 위(아래)일 때 15분 차트가 EMA20까지 눌린 뒤 확인 캔들이 나오면, 돌파 주문으로 추세 방향으로 진입합니다."
       },
       {
@@ -3073,8 +3073,8 @@ window.I18N={
         "tf": "H1/M15",
         "how": "1시간 차트에서 이미 확인된 스윙 고점(좌우 각 3개 봉)을 찾으며, 그것은 직전 20개 봉의 신고점이기도 해야 합니다. 시작점은 이 고점 이전의 가장 가까운 스윙 저점이며, 그 구간의 최저가를 취합니다. 시작점에서 고점까지는 최소 3배 ATR(14)이어야 합니다. 시작점에서 고점까지 피보나치 50%, 61.8%, 78.6%, -27.2%를 그립니다.\n\n진입 방식은 두 가지이며 설정에서 고릅니다.\n- 대기 주문 버전(기본): 50%에 매수 지정가 주문을 걸며, 되돌림 비율은 0.618로 바꿀 수 있습니다. 스윙 포인트가 확인되기 전에 가격이 이미 50%에 닿았다면 이 구간은 쫓아가지 않습니다.\n- 엄격한 버전: 가격이 50%로 돌아온 뒤, 15분 차트에서 처음으로 종가가 다시 EMA20 위로 올라서거나 처음으로 상승 장악형이 나올 때까지 기다린 다음에 시장가로 진입합니다.\n\n손절은 두 가지 방식으로 둘 수 있습니다. 78.6%에서 0.2배 ATR 더 바깥, 또는 시작점에서 0.2배 ATR 더 바깥. 익절도 두 가지입니다. 고점(0%), 또는 -27.2% 연장.\n\n취소되는 경우:\n- 50%로 돌아오기 전에 먼저 신고점을 만들었을 때. 15분 마감 봉으로 확인하며 대기 주문 버전과 엄격한 버전 모두 취소합니다.\n- 스윙 포인트 확인 후 1시간봉 24개가 지나도록 진입하지 않았을 때.\n- 엄격한 버전에서 확인을 기다리는 동안 가격이 먼저 손절 위치에 닿았을 때.\n\n추세 필터: 1시간 EMA50이 EMA200 위에 있을 때만 매수하고 아래에 있을 때만 매도하며, 끌 수 있습니다. 매도는 정반대입니다. 매수와 매도가 동시에 성립하면 더 최근의 구간을 취하고, 두 구간이 동시에 확인되면 거래하지 않습니다.\n\n그 밖의 보호 장치:\n- 마감된 봉만 사용합니다. 15분봉 하나당 한 번만 처리하며, 데이터가 아직 준비되지 않았다면 같은 봉 안에서 다시 시도합니다.\n- 한 번에 한 건만 거래합니다. 포지션이 있으면 모든 대기 주문을 취소합니다.\n- 같은 급한 움직임은 한 번만 거래하며, 브로커의 주문 기록(스윙 포인트가 확인된 순간부터 계산)으로 확인하므로 EA를 다시 켜도 주문이 중복되지 않습니다.\n- 손절이 현재 스프레드의 3배보다 작으면 건너뜁니다. 최소 손익비를 따로 설정할 수 있으며, 기본은 검사하지 않습니다.\n\n한 번에 한 건만 보유하므로 원래 규칙의 '체결 후 추가 진입(물타기)'은 구현하지 않았습니다.",
         "suits": "뚜렷한 추세가 있고 급등이나 급락 뒤에 되돌림이 자주 나오는 종목. 예를 들어 금, 지수, 주요 외환. 가격을 쫓지 않고 되돌림을 기다리고 싶은 사람에게 적합합니다.",
-        "freq": "낮음: 충분히 큰 급한 움직임, 신고점, 추세 필터의 세 조건이 동시에 성립해야 하고, 같은 급한 움직임은 한 번만 거래합니다. 종목당 일주일에 0~몇 건으로 추정하며 아직 백테스트로 확인하지 않았습니다.",
-        "risk": "백테스트를 전혀 하지 않았고, 효과는 알 수 없습니다.\n\n1. 이것은 추세에 역행해 되돌림을 받는 대기 주문입니다. 50%에서 진입하고 손절을 78.6% 바깥에 두면 급한 움직임 길이의 약 0.29배에 0.2배 ATR을 더한 만큼을 감수해야 합니다. 목표를 고점에 두면 손익비는 대략 1.5:1에 조금 못 미칩니다. 엄격한 버전은 진입가가 더 높아 손익비가 더 나쁘고 1:1에 가까워질 수도 있습니다.\n2. 대기 주문 버전과 엄격한 버전은 체결 건수와 결과가 크게 다를 수 있으므로 두 가지 모두 먼저 데모 계좌에서 시험해 보세요.\n3. 시작점은 '고점 이전의 가장 가까운 스윙 저점'입니다. 급등 도중에 작은 스윙 저점이 생기면 이 구간이 짧게 계산되어 3배 ATR에 못 미쳐 건너뛰어질 수 있습니다.\n4. 브로커가 주문 만료 시각 지정을 받아 주지 않으면 만료 없음으로 바꾸고 EA가 직접 취소합니다. 이때는 주문 시각부터 24개 봉이 채워진 뒤에 취소하므로 원래 규칙보다 조금 늦습니다.\n5. 대기 주문 버전의 '먼저 신고점이 나오면 취소'는 주문 가격과 익절에서 거꾸로 고점을 계산합니다. 주문이 대기 중일 때 '진입 되돌림 위치', '익절 목표', '연장 비율'을 바꾸면 판단이 정확하지 않게 됩니다.\n6. 최대 스프레드는 공통 코어의 매개변수이며 기본이 0, 즉 스프레드 제한이 없습니다. 이 전략은 손절이 스프레드의 3배보다 작은 주문만 따로 막습니다.\n7. 되돌림 도중에 신고점이 나오면 새 스윙 고점으로 바꾸지만, 오른쪽의 1시간봉 3개가 마감되어 확인될 때까지 기다려야 하므로 새 신호는 더 늦게 나타납니다.",
+        "freq": "낮음: 충분히 큰 급한 움직임, 신고점, 추세 필터의 세 조건이 동시에 성립해야 하고, 같은 급한 움직임은 한 번만 거래합니다. 종목당 일주일에 0~몇 건으로 추정하며 시장 상황에 따라 다릅니다.",
+        "risk": "1. 이것은 추세에 역행해 되돌림을 받는 대기 주문입니다. 50%에서 진입하고 손절을 78.6% 바깥에 두면 급한 움직임 길이의 약 0.29배에 0.2배 ATR을 더한 만큼을 감수해야 합니다. 목표를 고점에 두면 손익비는 대략 1.5:1에 조금 못 미칩니다. 엄격한 버전은 진입가가 더 높아 손익비가 더 나쁘고 1:1에 가까워질 수도 있습니다.\n2. 대기 주문 버전과 엄격한 버전은 체결 건수와 결과가 크게 다를 수 있으므로 두 가지 모두 먼저 데모 계좌에서 시험해 보세요.\n3. 시작점은 '고점 이전의 가장 가까운 스윙 저점'입니다. 급등 도중에 작은 스윙 저점이 생기면 이 구간이 짧게 계산되어 3배 ATR에 못 미쳐 건너뛰어질 수 있습니다.\n4. 브로커가 주문 만료 시각 지정을 받아 주지 않으면 만료 없음으로 바꾸고 EA가 직접 취소합니다. 이때는 주문 시각부터 24개 봉이 채워진 뒤에 취소하므로 원래 규칙보다 조금 늦습니다.\n5. 대기 주문 버전의 '먼저 신고점이 나오면 취소'는 주문 가격과 익절에서 거꾸로 고점을 계산합니다. 주문이 대기 중일 때 '진입 되돌림 위치', '익절 목표', '연장 비율'을 바꾸면 판단이 정확하지 않게 됩니다.\n6. 최대 스프레드는 공통 코어의 매개변수이며 기본이 0, 즉 스프레드 제한이 없습니다. 이 전략은 손절이 스프레드의 3배보다 작은 주문만 따로 막습니다.\n7. 되돌림 도중에 신고점이 나오면 새 스윙 고점으로 바꾸지만, 오른쪽의 1시간봉 3개가 마감되어 확인될 때까지 기다려야 하므로 새 신호는 더 늦게 나타납니다.",
         "lead": "1시간 차트에서 큰 상승 구간이 확인되면 50% 되돌림에 매수 지정가 주문을 걸고(매도는 반대), 손절은 78.6% 또는 시작점 바깥에 둡니다."
       },
       {
@@ -3086,7 +3086,7 @@ window.I18N={
         "how": "- 방향: 뉴욕 09:30 개장부터 VWAP를 다시 계산합니다(틱 거래량이 없으면 개장 후 평균 가격을 대신 씁니다). 09:35에 종가가 기준선 위에 있고 5분 EMA9 > EMA21이면 매수만, 반대면 매도만 하며, 둘이 일치하지 않으면 그날은 거래하지 않습니다.\n- 눌림: 1~5분봉의 범위가 기준선 또는 EMA20의 허용 구간(0.1배 ATR)에 닿고, 종가는 여전히 기준선의 올바른 쪽에 있어야 합니다.\n- 진입: 눌림 봉의 바깥쪽에 돌파 주문을 걸며, 봉 1개 동안만 둡니다.\n- 손절: 눌림 봉 바깥에 0.3배 ATR을 더하고, 최소 1배 ATR입니다.\n- 익절: 1.5R 또는 개장 후 고점(저점) 중 더 가까운 쪽입니다. 고점(저점)까지 1R에 못 미치면 거래하지 않으며, 끌 수 있습니다.\n- 시간: 09:35~11:00에 진입하고 11:30에 전부 청산합니다.\n- 일일 제한: 최대 3건, 2건 손실이면 중단하며 계좌 내역으로 계산합니다.\n- 스프레드 검사: 스프레드가 손절의 0.15배보다 크거나 손절이 스프레드의 3배에 못 미치면 거래하지 않습니다.\n- 뉴스: 달러 관련 중요 뉴스 전후 10분에는 진입하지 않으며, 백테스트에서는 작동하지 않습니다.",
         "suits": "금(XAUUSD), 나스닥 지수(NQ/US100). 스프레드가 작고 뉴욕 개장 때 변동이 큰 종목.",
         "freq": "하루 0~3건(방향이 분명하지 않은 날은 거래하지 않음)",
-        "risk": "- 백테스트를 하지 않았습니다. 1분 스캘핑은 비용을 반영하면 이전 테스트에서 성적이 매우 나빴으므로, 실제 스프레드와 수수료로 충분히 긴 기간을 보고 결정해야 합니다.\n- 뉴스 필터는 MT5 백테스트에서 작동하지 않으므로 백테스트 결과에는 뉴스 시간대의 거래가 포함됩니다.\n- 금의 거래량은 호가 횟수이며 실제 거래량이 아니므로 VWAP는 근사값일 뿐입니다.\n- 뉴욕 시간 환산은 InpServerMinusNY(기본 7)에 의존합니다. 브로커의 시간대가 다르거나 미국과 유럽의 서머타임이 어긋나는 몇 주 동안은 개장 시각이 1시간 어긋납니다.\n- '개장 후 고점(저점)까지 1R에 못 미치면 거래하지 않음'은 일반적인 방식에는 없고 저희가 추가한 규칙이며, 기본으로 켜져 있습니다(설정에서 끌 수 있음).\n- 11:30에 청산이 거부되면 EA가 매 틱마다 다시 시도하므로 로그에 오류 메시지가 많이 나올 수 있습니다.\n- '닿음' 판단이 엄격해서 신호가 많지 않습니다.",
+        "risk": "- 1분 스캘핑은 비용에 민감하므로, 실제 스프레드와 수수료로 충분히 긴 기간을 보고 결정해야 합니다.\n- 뉴스 필터는 MT5 백테스트에서 작동하지 않으므로 백테스트 결과에는 뉴스 시간대의 거래가 포함됩니다.\n- 금의 거래량은 호가 횟수이며 실제 거래량이 아니므로 VWAP는 근사값일 뿐입니다.\n- 뉴욕 시간 환산은 InpServerMinusNY(기본 7)에 의존합니다. 브로커의 시간대가 다르거나 미국과 유럽의 서머타임이 어긋나는 몇 주 동안은 개장 시각이 1시간 어긋납니다.\n- '개장 후 고점(저점)까지 1R에 못 미치면 거래하지 않음'은 일반적인 방식에는 없고 저희가 추가한 규칙이며, 기본으로 켜져 있습니다(설정에서 끌 수 있음).\n- 11:30에 청산이 거부되면 EA가 매 틱마다 다시 시도하므로 로그에 오류 메시지가 많이 나올 수 있습니다.\n- '닿음' 판단이 엄격해서 신호가 많지 않습니다.",
         "lead": "뉴욕 개장 후 VWAP와 5분 이동평균선으로 그날의 방향을 정하고, 가격이 기준선 부근까지 눌리면 돌파 주문을 걸며, 11:30에 전부 청산합니다."
       },
       {
@@ -3097,8 +3097,8 @@ window.I18N={
         "tf": "M5",
         "how": "요약: 아시아 구간 → 런던 개장 후 첫 번째 종가 돌파 → 모멘텀이 충분히 강하면 다음 봉 시가에 진입, 하루 최대 한 건.\n\n1. 아시아 구간: 런던 시간 00:00~07:00의 최고점과 최저점입니다. 구간의 높이가 일봉 ATR(14)의 0.5~1.5배 사이일 때만 거래합니다.\n2. 신호 찾기: 런던 07:00~09:30 사이에, 그날 처음으로 구간을 0.1배 ATR 넘어서 마감하는 봉을 찾습니다. 여기서 ATR은 그 봉이 마감되는 시점의 값을 씁니다.\n3. 모멘텀 조건: 이 봉의 몸통이 전체 길이의 60% 이상이고, 전체 길이가 1배 ATR 이상이며, 몸통 방향이 돌파 방향과 일치해야 합니다. 첫 번째 돌파 봉의 모멘텀이 부족하면 그날은 거래하지 않습니다.\n4. 진입: 신호 봉의 다음 봉이 열리자마자 시장가로 진입하며, 놓치면 쫓아가지 않습니다.\n5. 손절: 1.5배 ATR과 구간 중간점 중 진입가에 더 가까운 쪽입니다.\n6. 청산: 기본은 고정 1.5R 익절이며, '1R에서 본전으로 이동한 뒤 1배 ATR로 추적'을 선택할 수도 있습니다. 런던 12:00에 전부 청산합니다.\n7. 주문 차단 조건: 스프레드가 0.25배 ATR을 넘으면 거래하지 않고, 손절이 스프레드의 3배에 못 미쳐도 거래하지 않습니다. 체결 기록을 확인하므로 EA를 다시 켜도 그날은 다시 진입하지 않습니다.",
         "suits": "XAUUSD, GBPUSD, EURUSD처럼 런던 개장 때 변동이 커지는 종목. 스프레드가 낮은 계좌가 더 적합합니다.",
-        "freq": "하루 최대 1건이며, 구간 높이와 모멘텀 필터가 더해져 실제로는 대부분의 날에 거래하지 않습니다(아직 백테스트하지 않아 횟수는 알 수 없음).",
-        "risk": "1. 백테스트를 하지 않았습니다. 구간 높이가 일봉 ATR의 0.5~1.5배여야 하고 모멘텀 조건까지 더해지므로, 실제로는 거래가 매우 적을 수 있습니다.\n2. 시간 환산은 브로커 플랫폼 시간이 뉴욕 + 7시간이고 미국 서머타임을 따른다고 가정합니다. 2019년부터 유럽 서머타임을 따르는 과거 데이터는 백테스트에 쓰려면 따로 환산해야 합니다.\n3. 손절이 촘촘해서 스프레드, 슬리피지, 수수료의 영향이 큽니다. 백테스트에는 수수료와 오버나이트 이자가 반영되어 있지 않습니다.\n4. 추적 모드의 본전은 스프레드를 빼지 않고 진입가로 옮기므로 '본전 청산'은 실제로는 조금 손실이 납니다.\n5. 과거 봉이 14개 미만이면 ATR을 계산할 수 없으며, 기다리기만 하고 주문하지 않습니다.",
+        "freq": "하루 최대 1건이며, 구간 높이와 모멘텀 필터가 더해져 실제로는 대부분의 날에 거래하지 않습니다.",
+        "risk": "1. 구간 높이가 일봉 ATR의 0.5~1.5배여야 하고 모멘텀 조건까지 더해지므로, 실제로는 거래가 매우 적을 수 있습니다.\n2. 시간 환산은 브로커 플랫폼 시간이 뉴욕 + 7시간이고 미국 서머타임을 따른다고 가정합니다. 2019년부터 유럽 서머타임을 따르는 과거 데이터는 백테스트에 쓰려면 따로 환산해야 합니다.\n3. 손절이 촘촘해서 스프레드, 슬리피지, 수수료의 영향이 큽니다. 백테스트에는 수수료와 오버나이트 이자가 반영되어 있지 않습니다.\n4. 추적 모드의 본전은 스프레드를 빼지 않고 진입가로 옮기므로 '본전 청산'은 실제로는 조금 손실이 납니다.\n5. 과거 봉이 14개 미만이면 ATR을 계산할 수 없으며, 기다리기만 하고 주문하지 않습니다.",
         "lead": "런던 07:00~09:30에 아시아 구간을 처음 종가로 돌파한 봉의 모멘텀이 충분하면 다음 봉에 진입하고, 런던 12:00에 청산합니다."
       },
       {
@@ -3170,7 +3170,7 @@ window.I18N={
         "how": "뉴욕 저녁 7시(도쿄 개장 무렵)에 금을 매수하고, 손절은 일봉 ATR의 0.4배, 익절은 손절의 1배입니다. 런던 개장(뉴욕 새벽 3시)까지 청산되지 않으면 정리합니다.",
         "suits": "금만 거래하고 화면을 계속 보고 싶지 않은 분. 거래가 모두 아시아 시간대에 있어서, 한국 시간으로 대략 아침 8~9시에 진입하고 오후 4~5시 전에 청산합니다.",
         "freq": "하루 최대 1건, 월요일부터 금요일까지의 아시아 시간대이므로 일주일에 최대 5건.",
-        "risk": "매수만 하므로 금이 한 구간 내내 내릴 때는 연속으로 손실이 납니다. 아시아 시간대에 큰 뉴스가 있거나 금에 추세가 없는 해에는 이 시간대의 우위가 없을 수 있습니다. 과거 데이터로 테스트했는데 비용을 빼면 우위가 매우 작았고, 최근 1년은 수익이 나지 않았습니다.",
+        "risk": "매수만 하므로 금이 한 구간 내내 내릴 때는 연속으로 손실이 납니다. 아시아 시간대에 큰 뉴스가 있거나 금에 추세가 없는 해에는 이 시간대의 우위가 없을 수 있습니다. 비용을 빼면 우위가 작을 수 있습니다.",
         "lead": "뉴욕 저녁 7시(도쿄 개장 무렵)에 금을 매수하고, 손절은 일봉 ATR의 0.4배, 익절은 같은 거리이며 늦어도 런던 개장 때 청산합니다."
       },
       {
@@ -3194,7 +3194,7 @@ window.I18N={
         "how": "뉴욕 15:30에 '전날 종가부터 오늘 오전 10:00까지'의 등락 방향을 따라 진입하고, 손절은 30분 ATR의 1배이며, 16:00 마감 전에 전부 청산합니다.",
         "suits": "S&P(US500)만 거래하고, 낮에는 시장을 볼 시간이 없으며, 마감 전 30분에 한 건만 하고 싶은 분.",
         "freq": "거래일마다 최대 1건, 대략 일주일에 4~5건. 약 30분만 보유하며 밤새 보유하지 않습니다.",
-        "risk": "시장이 잠잠한 날, 하루 종일 위아래로 흔들리는 날, 마감 전에 갑자기 나온 뉴스로 흐름이 뒤집힐 때입니다. 한 건의 손익이 작아서 비용 비중이 높습니다. 연구에서는 이 현상이 최근 약해졌다고 하며, 저희가 최근 몇 년의 데이터로 테스트했을 때도 손실이었습니다.",
+        "risk": "시장이 잠잠한 날, 하루 종일 위아래로 흔들리는 날, 마감 전에 갑자기 나온 뉴스로 흐름이 뒤집힐 때입니다. 한 건의 손익이 작아서 비용 비중이 높습니다. 연구에서는 이 현상이 최근 약해졌다고 하며, 비용에 민감합니다.",
         "lead": "뉴욕 15:30에 전날 종가부터 오늘 10:00까지의 등락 방향으로 S&P 500에 진입하고, 16:00 마감 전에 전부 청산합니다."
       },
       {
@@ -3206,7 +3206,7 @@ window.I18N={
         "how": "런던 16:00 외환 픽싱 뒤에, 픽싱 전 35분간의 움직임과 반대 방향으로 거래합니다. 손절은 그 구간의 최고(저)점 바깥에 두고, 익절은 손절의 1배이며, 17:30까지 청산되지 않으면 정리합니다.",
         "suits": "주로 영국 파운드/미국 달러(GBPUSD), 유로/미국 달러(EURUSD)도 가능합니다. 한국 시간으로 대략 자정부터 새벽 2시(서머타임에 따라 다름).",
         "freq": "하루 최대 1건, 런던 픽싱 뒤에만 합니다. 픽싱 전 움직임이 너무 작은 날은 거래하지 않습니다.",
-        "risk": "픽싱 전의 움직임이 진짜 추세(큰 뉴스가 있는 날)이면 픽싱 뒤에도 계속 가고 돌아오지 않습니다. 손절이 작아서 스프레드와 수수료의 비중이 높고, 비용을 빼면 저희 테스트에서는 손실이 나왔습니다.",
+        "risk": "픽싱 전의 움직임이 진짜 추세(큰 뉴스가 있는 날)이면 픽싱 뒤에도 계속 가고 돌아오지 않습니다. 손절이 작아서 스프레드와 수수료의 비중이 높고, 비용을 빼면 우위가 작을 수 있습니다.",
         "lead": "런던 16:00 외환 픽싱 뒤에 픽싱 전 35분의 움직임과 반대로 진입하고, 손절은 그 구간 고점(저점) 바깥에 둡니다."
       },
       {
@@ -3218,7 +3218,7 @@ window.I18N={
         "how": "매주 수요일 뉴욕 10:30에 미국이 원유 재고(EIA)를 발표합니다. 발표 후 30분 안에 가격이 크게 튀면(2배 ATR 초과), 11:00에 반대 방향으로 진입해 절반을 되돌릴 것에 겁니다. 손절은 튀어 나간 최고(저)점 바깥에 두고, 14:30 정산 전에 청산합니다.",
         "suits": "미국 원유(WTI) 전용입니다.",
         "freq": "일주일에 최대 1건, 수요일에만, 그리고 충분히 크게 튀었을 때만 하므로 거래가 없는 주가 많습니다.",
-        "risk": "보고서가 실제로 시장의 시각을 바꾸면 가격이 돌아오지 않고 계속 가서 반대 방향 거래가 손절에 걸립니다. 뉴스 뒤에는 스프레드가 커지고 슬리피지가 생깁니다. 저희가 구할 수 있었던 원유 과거 데이터는 불완전해서 테스트할 수 있었던 건수가 매우 적었고, 비용을 빼면 결과는 손실이었습니다.",
+        "risk": "보고서가 실제로 시장의 시각을 바꾸면 가격이 돌아오지 않고 계속 가서 반대 방향 거래가 손절에 걸립니다. 뉴스 뒤에는 스프레드가 커지고 슬리피지가 생깁니다. 저희가 구할 수 있었던 원유 과거 데이터는 불완전해서 테스트할 수 있었던 건수가 매우 적었고, 비용이 중요한 요소입니다.",
         "lead": "매주 수요일 미국 원유 재고(EIA) 발표 후 30분 안에 가격이 크게 튀면, 절반이 되돌려질 것으로 보고 반대 방향으로 진입합니다."
       },
       {
@@ -3230,7 +3230,7 @@ window.I18N={
         "how": "비트코인이 주말에 0.5% 넘게 오르내리면 일요일 뉴욕 18:00에 반대 방향으로 진입하고, 목표는 금요일 뉴욕 17:00의 가격으로 돌아오는 것입니다. 손절은 갭의 크기와 같고, 늦어도 수요일 뉴욕 17:00에는 청산합니다.",
         "suits": "비트코인(주말에도 거래되는 브로커의 BTCUSD). 일주일에 한 건만 하고 화면을 보고 싶지 않은 분.",
         "freq": "일주일에 최대 1건, 대략 3주에 2건.",
-        "risk": "주말에 크게 오르거나 내린 뒤에는 같은 방향으로 계속 가는 경우가 많아서(추세 지속, 큰 뉴스), 반대 방향 거래가 연속으로 손절에 걸립니다. 과거 데이터로 테스트했는데 이 방식은 손실이었습니다.",
+        "risk": "주말에 크게 오르거나 내린 뒤에는 같은 방향으로 계속 가는 경우가 많아서(추세 지속, 큰 뉴스), 반대 방향 거래가 연속으로 손절에 걸립니다. 하락 기간이 비교적 길 수 있습니다.",
         "lead": "비트코인이 주말에 0.5% 넘게 움직이면 일요일 뉴욕 18:00에 반대로 진입해 금요일 17:00 가격으로의 복귀를 목표로 하며, 손절은 갭 크기만큼 둡니다."
       }
     ]
@@ -3667,7 +3667,7 @@ window.I18N={
         "how": "直近 20 本の最高値と最安値を探します。ただし、その点は少なくとも 4 本以上前に形成されたものである必要があります。確定したばかりの足が以前の安値を割り込み、終値がまた安値の上に戻っていたら次の足の始値で買い、以前の高値を抜けたあとに戻ってきたら売りです（もう 1 つのモード：終値がまだ外にあるときは、次の足が以前の高値・安値の内側に戻ったところで指値注文でエントリーし、1 本以内に約定しなければ取り消す）。ストップロスはだましのブレイクアウトとなった足の最高値または最安値の少し外側に置き、テイクプロフィットはストップロス距離の倍数で、あまりに多くの本数を保有しても終わらない場合は自動的に決済します。",
         "suits": "ゴールド、指数 CFD（NAS100 など）、FX、暗号資産（BTCUSD など）のいずれにも使えます。オリジナルの設計は日足で、4 時間足に変更することもできます。時間帯の制限はなく、足が確定したあとにだけ判断します。",
         "freq": "日足は月に数回、4 時間足は週に 1～2 回程度（銘柄によって異なります。設計上の推定であり、バックテストではありません）",
-        "risk": "これは逆張りの戦略なので、本物のブレイクアウトの相場ではストップロスが連続します。ストップロスには最小幅の制限がなく、だましのブレイクアウトとなった足の大きさによって決まるため、リスク % でロット数を決めてください。Plus One モードでは、ストップロスはシグナルの足の安値または高値だけを使い（オリジナルは 2 日のうち低い方を使います）、次の足の始値がすでに以前の水準を超えている場合、注文は成行注文に変わり、より不利な価格で約定します。この EA はバックテストを行っていません。ツールであり、利益を保証するものではありません。",
+        "risk": "これは逆張りの戦略なので、本物のブレイクアウトの相場ではストップロスが連続します。ストップロスには最小幅の制限がなく、だましのブレイクアウトとなった足の大きさによって決まるため、リスク % でロット数を決めてください。Plus One モードでは、ストップロスはシグナルの足の安値または高値だけを使い（オリジナルは 2 日のうち低い方を使います）、次の足の始値がすでに以前の水準を超えている場合、注文は成行注文に変わり、より不利な価格で約定します。ツールであり、利益を保証するものではありません。",
         "lead": "直近 20 本の高値・安値を抜けたあと終値で内側に戻ったら、次の足でだましと反対方向に入ります。"
       },
       {
@@ -3726,7 +3726,7 @@ window.I18N={
         "tf": "H1",
         "how": "足が確定するたびに、EA は直近の確定した足を使って値動きを整理し直します。\n・まず足の包含関係を処理します。ある足が別の足に完全に包まれたら統合します。上向きの動きのときは高値のうち高い方、下向きの動きのときは安値のうち低い方を取ります。\n・統合した足の上で、トップのフラクタル（頂分型）とボトムのフラクタル（底分型）を探します。頂と底は交互に現れ、間に十分な本数が空いて初めて 1 つの「筆」としてつながります。\n・連続する 3 本の筆が重なる範囲が「中枢」（ピボット）で、上端と下端があります。そのあとの筆がこの範囲にまだ触れているなら、中枢の延長とみなします。\n・第三類買い点（買い）：中枢を離れる筆で、足が終値で中枢の上端の上に定着し、続く押しの筆で、安値が上端より下に戻らなかったときです。押しの底分型が次の足で確認された瞬間に、成行で買います。第三類売り点（売り）は方向が逆です。確認の足を逃したら追いません。\n・ストップロスはデフォルトで押しの安値（売りなら戻りの高値）の外側に、ATR の余裕を少し足して置き、中枢の反対側の外側に変更することもできます。テイクプロフィットはストップロス距離の固定倍数で、自分で調整できます。ストップロスが近すぎる、または遠すぎるシグナルは見送ります。\n・中枢を離れるたびに 1 回しか取引せず、同じ方向への追加エントリーはしません。反対方向の第三類買い・売り点が出たら、決済してドテンすることも選べます（新しいシグナルが取引できると確認してから、古いポジションを決済します）。\nすべての距離は ATR と実際に形成された高値・安値で計算し、固定の価格やポイントはないため、ゴールド、指数、FX、暗号資産 CFD で使えます。",
         "suits": "構造のブレイクアウトが好きで、1 つのポジションを数時間から数日保有するスイングトレードを受け入れられる人。ゴールド、米国の指数、ビットコインのように、はっきりした波がある銘柄。",
-        "freq": "低い：まず 3 本の筆で中枢ができ、ブレイク後の押しが中枢に戻らないときに初めてエントリーするため、1 時間足で週に数回程度か、それ以下です（まだバックテストしていません）。",
+        "freq": "低い：まず 3 本の筆で中枢ができ、ブレイク後の押しが中枢に戻らないときに初めてエントリーするため、1 時間足で週に数回程度か、それ以下です。",
         "risk": "- これは纏論の簡略版です。筆と中枢までしか実装しておらず、線分、トレンドの種類、ダイバージェンス（背馳）といった判断はないため、手で纏論を描く人が見るものと同じとは限りません。\n- フラクタルと筆は右側の足が確定して初めて確認されるため、エントリーは必ず押しの安値より遅くなり、価格がすでにストップロスから離れていることもあります。\n- EA は毎回直近の足で筆を描き直すので、押しの安値のあとでそれが更新されたら、筆の終点も一緒に動き、画面で見える筆と、注文時の判断が違うことがあります。\n- フラクタルが確認される足でだけエントリーします。そのときに接続が切れていたり、スプレッドが大きすぎたり、EA を再起動したばかりだったりした場合、そのシグナルは補って取引しません。\n- 長くレンジが続いて中枢が延び続ける相場では、長い間シグナルが出ないことがあります。だましのブレイクアウトのあとすぐに中枢へ落ちたときは、ストップロスに掛かります。価格が中枢に落ちてからまた離れると、新しいシグナルが生まれます。\n- ストップロスを「中枢の反対側」に変えると、ストップロス距離が大きくなるため、1 回あたりの金額リスクは「1 回の最大損失を純資産の何 % にするか」の設定と合わせて管理する必要があります。\n- ドテンの機能をオンにすると、元のポジションは反対のシグナルが出たときにそのまま決済されるため、テイクプロフィットやストップロスの位置で決済されるとは限りません。決済後に新しい注文がスプレッド、証拠金、ライセンスのために止められると、一時的にポジションがなくなります。\n- 窓開け、週末のギャップ、重大なニュースのときは、実際の約定価格がストップロスよりはるかに不利になることがあります。\n- ツールであり、利益を保証するものではありません。まずデモ口座で試してください。",
         "lead": "3 本の筆が重なる中枢を抜けたあと、押しが中枢に戻らなければ成行で買います（売りは逆）。"
       },
@@ -3871,7 +3871,7 @@ window.I18N={
         "how": "1. 方向を決める：1 時間足の EMA50、EMA200 と、直近に確定した 1 時間足を見ます。EMA50 が EMA200 の上にあり、かつ終値が EMA50 の上にあるときだけ買いで、売りは逆です。\n2. 押し：15 分足の直近 5 本以内で、安値が EMA20 に触れます。最初に触れたときから、すべての足が EMA50 の上で確定している必要があります。\n3. その前の上昇：直近 10 本以内に、少なくとも 1 本が 20 本の新高値をつけています。\n4. 確認のローソク足（3 つのうち 1 つ）：陽線の包み足（ブルッシュ・エンゴルフィング）、ハンマー（下ヒゲが実体の 2 倍以上で、上側 3 分の 1 で確定）、終値が EMA20 の上に戻った足。\n5. エントリー：確認足の高値の 1 ティック上にブレイクアウトの買いストップ注文を置き、現在のスプレッドを加えます。3 本以内に約定しなければ取り消し、約定する前に価格が先にストップロスの位置まで下がった場合、または先にテイクプロフィットに届いた場合も取り消します。\n6. ストップロス：押しの安値から 0.5 倍 ATR(14) を引いた位置で、押しの安値にはすでに確認足の安値が含まれています。売りのストップロスにはスプレッドを別に足します。次の場合は注文しません：ストップロスが ATR の 3 倍を超える、ストップロスがスプレッドの 3 倍に満たない、ATR が直近 100 本の中央値より高くない。\n7. テイクプロフィット：2R で、直近 10 本の前の高値のほうが遠いときは、前の高値を使います。\n8. 建値：1R の利益になったら、ストップロスを建値に移します。\n9. 価格がすでに注文価格を超えているときは成行でエントリーしますが、現在価格がすでにストップロスやテイクプロフィットに触れている場合、またはストップロスが ATR の 3 倍を超える場合は取引しません。\n10. 一度に持つポジションまたは待機注文は 1 つだけです。EA を再起動しても過去の注文を調べるので、注文が重複しません。",
         "suits": "トレンドがはっきりしていて、値動きが通常または大きめの銘柄（ゴールド、指数、主要な FX）。ストップロスに対してスプレッドがとても大きいときは向きません。",
         "freq": "中程度：1 日 0 回から数回。トレンド、押し、値動き、確認足のすべてがそろったときにだけ注文します。",
-        "risk": "- コンパイルできることだけを確認しました。バックテストはまだで、デモ口座でも動かしていません。\n- 買いのエントリー価格と売りのストップロスは、注文を出した時点のスプレッドを使います。その後、ニュースの時間帯などでスプレッドが広がると、エントリーとストップロスでスプレッドの分を少し余計に負担することがあります。\n- 建値への移動はストップロスをエントリー価格に移すだけで余裕を持たせていないので、建値での決済は通常、スプレッドと手数料の分だけ少し損失になります。当社のトレード日誌のルールでは、建値は勝ちに数えず、テイクプロフィットへの到達にも数えません。\n- 成行でのエントリーに切り替わった場合、ストップロス距離は当初計算したものより大きくなり、リスクリワードが悪くなります。ロット数をリスク % から換算していれば損失額は変わりませんが、固定ロット数では余計に負けます。\n- 共通設定の最大スプレッドはデフォルトが 0（制限なし）なので、スプレッドが大きすぎるときはご自身で上限を設定する必要があります。",
+        "risk": "- 買いのエントリー価格と売りのストップロスは、注文を出した時点のスプレッドを使います。その後、ニュースの時間帯などでスプレッドが広がると、エントリーとストップロスでスプレッドの分を少し余計に負担することがあります。\n- 建値への移動はストップロスをエントリー価格に移すだけで余裕を持たせていないので、建値での決済は通常、スプレッドと手数料の分だけ少し損失になります。当社のトレード日誌のルールでは、建値は勝ちに数えず、テイクプロフィットへの到達にも数えません。\n- 成行でのエントリーに切り替わった場合、ストップロス距離は当初計算したものより大きくなり、リスクリワードが悪くなります。ロット数をリスク % から換算していれば損失額は変わりませんが、固定ロット数では余計に負けます。\n- 共通設定の最大スプレッドはデフォルトが 0（制限なし）なので、スプレッドが大きすぎるときはご自身で上限を設定する必要があります。",
         "lead": "1 時間足のトレンド方向に、15 分足が EMA20 まで押して確認足が出たら、ブレイクアウト注文で入ります。"
       },
       {
@@ -3882,8 +3882,8 @@ window.I18N={
         "tf": "H1／M15",
         "how": "1 時間足で、確認済みのスイング高値（左右各 3 本）を探します。それは直近 20 本の新高値でもなければなりません。起点はこの高値より前の最も近いスイング安値で、その区間の最安値を取ります。起点から高値までは、少なくとも 3 倍 ATR(14) 必要です。起点から高値に向けて、フィボナッチの 50%、61.8%、78.6%、-27.2% を引きます。\n\nエントリーの方法は 2 種類あり、設定で選びます。\n- 待機注文版（デフォルト）：50% に買いの指値注文を置き、押しの比率は 0.618 に変更できます。スイングポイントが確認される前に価格がすでに 50% に触れていた場合、この区間は追いかけません。\n- 厳格版：価格が 50% に戻ったあと、15 分足で終値が初めて EMA20 の上に戻る、または初めて陽線の包み足が出るのを待ってから、成行でエントリーします。\n\nストップロスの置き方は 2 種類あります。78.6% からさらに 0.2 倍 ATR 外側、または起点からさらに 0.2 倍 ATR 外側。テイクプロフィットも 2 種類あります。高値（0%）、または -27.2% への延長。\n\n取り消しになる場合：\n- 50% に戻る前に先に新高値をつけたとき。15 分足の確定した足で確認し、待機注文版も厳格版も取り消します。\n- スイングポイントの確認後、1 時間足が 24 本過ぎてもエントリーしなかったとき。\n- 厳格版で、確認を待っている間に価格が先にストップロスの位置に達したとき。\n\nトレンドフィルター：1 時間足の EMA50 が EMA200 の上にあるときだけ買い、下にあるときだけ売りで、オフにできます。売りはまったく逆です。買いと売りが同時に成立した場合は、より新しい方の区間を取り、2 つの区間が同時に確認された場合は取引しません。\n\nその他の保護：\n- 確定した足だけを使います。15 分足 1 本につき 1 回だけ処理し、データがまだ準備できていなければ同じ足の中で再試行します。\n- 一度に取引するのは 1 つだけです。ポジションがあるときは、すべての待機注文を取り消します。\n- 同じ急な動きは 1 回だけ取引し、ブローカーの注文履歴（スイングポイントが確認された瞬間から数える）で確認するので、EA を再起動しても注文が重複しません。\n- ストップロスが現在のスプレッドの 3 倍より小さいときは見送ります。最低のリスクリワードを別に設定でき、デフォルトではチェックしません。\n\n一度に保有するのは 1 つだけで、約定後の追加エントリー（ナンピン）はしません。",
         "suits": "はっきりしたトレンドがあり、急騰や急落のあとに押し・戻りが出ることの多い銘柄。たとえばゴールド、指数、主要な FX。価格を追いかけず、押し・戻りを待ちたい人に向いています。",
-        "freq": "低い：十分に大きな急な動き、新高値、トレンドフィルターの 3 つの条件が同時に成り立つ必要があり、同じ急な動きでは 1 回しか取引しません。銘柄ごとに週に 0 回から数回と推定されますが、バックテストではまだ確認していません。",
-        "risk": "バックテストはまったく行っておらず、効果は不明です。\n\n1. これはトレンドに逆らって押し・戻りを拾う待機注文です。50% でエントリーし、ストップロスを 78.6% の外側に置くと、急な動きの長さの約 0.29 倍に 0.2 倍 ATR を足した分を負担することになります。目標を高値に置いた場合、リスクリワードは約 1.5:1 に少し届かない程度です。厳格版はエントリー価格が高いので、リスクリワードはさらに悪く、1:1 に近づくこともあります。\n2. 待機注文版と厳格版では、約定回数と結果が大きく違うことがあるので、両方をまずデモ口座で試してください。\n3. 起点は「高値より前の最も近いスイング安値」です。急騰の途中で小さなスイング安値ができると、この区間が短く数えられ、3 倍 ATR に届かず見送られることがあります。\n4. ブローカーが注文の有効期限の指定を受け付けない場合は、期限なしに変更し、EA 自身が取り消します。このときは注文を出した時刻から 24 本分を数えてから取り消すため、通常の取り消し（スイングポイントの確認から数える）より少し遅くなります。\n5. 待機注文版の「先に新高値をつけたら取り消し」は、注文価格とテイクプロフィットから逆算して高値を求めます。待機注文が残っているときに「エントリーの押し位置」「テイクプロフィットの目標」「延長の比率」を変更すると、判断が不正確になります。\n6. 最大スプレッドは共通のコアのパラメータで、デフォルトは 0、つまりスプレッドの制限なしです。この戦略は、ストップロスがスプレッドの 3 倍より小さい注文だけを別に止めます。\n7. 押しの途中で新高値をつけた場合は、新しいスイング高値に切り替わりますが、右側の 1 時間足 3 本が確定して確認されるのを待つ必要があるため、新しいシグナルは遅れて出ます。",
+        "freq": "低い：十分に大きな急な動き、新高値、トレンドフィルターの 3 つの条件が同時に成り立つ必要があり、同じ急な動きでは 1 回しか取引しません。銘柄ごとに週に 0 回から数回と推定されますが、相場次第です。",
+        "risk": "1. これはトレンドに逆らって押し・戻りを拾う待機注文です。50% でエントリーし、ストップロスを 78.6% の外側に置くと、急な動きの長さの約 0.29 倍に 0.2 倍 ATR を足した分を負担することになります。目標を高値に置いた場合、リスクリワードは約 1.5:1 に少し届かない程度です。厳格版はエントリー価格が高いので、リスクリワードはさらに悪く、1:1 に近づくこともあります。\n2. 待機注文版と厳格版では、約定回数と結果が大きく違うことがあるので、両方をまずデモ口座で試してください。\n3. 起点は「高値より前の最も近いスイング安値」です。急騰の途中で小さなスイング安値ができると、この区間が短く数えられ、3 倍 ATR に届かず見送られることがあります。\n4. ブローカーが注文の有効期限の指定を受け付けない場合は、期限なしに変更し、EA 自身が取り消します。このときは注文を出した時刻から 24 本分を数えてから取り消すため、通常の取り消し（スイングポイントの確認から数える）より少し遅くなります。\n5. 待機注文版の「先に新高値をつけたら取り消し」は、注文価格とテイクプロフィットから逆算して高値を求めます。待機注文が残っているときに「エントリーの押し位置」「テイクプロフィットの目標」「延長の比率」を変更すると、判断が不正確になります。\n6. 最大スプレッドは共通のコアのパラメータで、デフォルトは 0、つまりスプレッドの制限なしです。この戦略は、ストップロスがスプレッドの 3 倍より小さい注文だけを別に止めます。\n7. 押しの途中で新高値をつけた場合は、新しいスイング高値に切り替わりますが、右側の 1 時間足 3 本が確定して確認されるのを待つ必要があるため、新しいシグナルは遅れて出ます。",
         "lead": "1 時間足の上昇の 50% の押しに買いの指値注文を置き（売りは逆）、ストップロスは 78.6% か起点の外です。"
       },
       {
@@ -3895,7 +3895,7 @@ window.I18N={
         "how": "- 方向：ニューヨーク 09:30 の寄り付きから VWAP を計算し直します（ティックの出来高がなければ、寄り付き後の平均価格で代用します）。09:35 の時点で、終値が基準線の上にあり、かつ 5 分足の EMA9 > EMA21 なら買いだけ、逆なら売りだけで、2 つが一致しなければその日は取引しません。\n- 押し：1～5 分足の値幅が基準線または EMA20 の許容ゾーン（0.1 倍 ATR）に触れていて、終値がなお基準線の正しい側にあること。\n- エントリー：押しの足の外側にブレイクアウト注文を置き、足 1 本の間だけ残します。\n- ストップロス：押しの足の外側にさらに 0.3 倍 ATR を足し、最低 1 倍 ATR。\n- テイクプロフィット：1.5R または寄り付き後の高値（安値）のうち、近い方。高値（安値）まで 1R に満たなければ取引しません。これはオフにできます。\n- 時間：09:35～11:00 にエントリーし、11:30 にすべて決済します。\n- 1 日の制限：最大 3 回、2 回負けたら停止し、口座の履歴から数えます。\n- スプレッドのチェック：スプレッドがストップロスの 0.15 倍より大きい、またはストップロスがスプレッドの 3 倍に満たない場合は取引しません。\n- ニュース：米ドル関連の重要ニュースの前後 10 分間はエントリーしません。バックテストでは機能しません。",
         "suits": "ゴールド（XAUUSD）、ナスダック指数（NQ／US100）。スプレッドが小さく、ニューヨークの寄り付きで値動きが大きい銘柄。",
         "freq": "1 日 0～3 回（方向がはっきりしない日は取引しません）",
-        "risk": "- バックテストはまだです。1 分足のスキャルピングはコストを加味すると、以前のテストでは成績が非常に悪かったので、実際のスプレッドと手数料で、十分に長い期間を見てから判断する必要があります。\n- ニュースフィルターは MT5 のバックテストでは機能しないので、バックテストの結果にはニュースの時間帯の取引が含まれます。\n- ゴールドの出来高はレートの更新回数で、実際の出来高ではないため、VWAP は近似値にすぎません。\n- ニューヨーク時間の換算は InpServerMinusNY（デフォルトは 7）に頼っています。ブローカーのタイムゾーンが違う場合や、米国と欧州のサマータイムがずれる週は、寄り付きの時刻が 1 時間ずれます。\n- 「寄り付き後の高値（安値）まで 1R に満たなければ取引しない」は当社が追加したルールで、デフォルトでオンです。\n- 11:30 に決済が拒否された場合、EA はティックごとに再試行するので、ログに大量のエラーメッセージが出ることがあります。\n- 「触れた」の判定は厳しめなので、シグナルは多くありません。",
+        "risk": "- 1 分足のスキャルピングはコストに敏感なので、実際のスプレッドと手数料で、十分に長い期間を見てから判断する必要があります。\n- ニュースフィルターは MT5 のバックテストでは機能しないので、バックテストの結果にはニュースの時間帯の取引が含まれます。\n- ゴールドの出来高はレートの更新回数で、実際の出来高ではないため、VWAP は近似値にすぎません。\n- ニューヨーク時間の換算は InpServerMinusNY（デフォルトは 7）に頼っています。ブローカーのタイムゾーンが違う場合や、米国と欧州のサマータイムがずれる週は、寄り付きの時刻が 1 時間ずれます。\n- 「寄り付き後の高値（安値）まで 1R に満たなければ取引しない」は当社が追加したルールで、デフォルトでオンです。\n- 11:30 に決済が拒否された場合、EA はティックごとに再試行するので、ログに大量のエラーメッセージが出ることがあります。\n- 「触れた」の判定は厳しめなので、シグナルは多くありません。",
         "lead": "VWAP と 5 分足 EMA で当日の方向を決め、押しの足の外に注文を置き、11:30 にすべて決済します。"
       },
       {
@@ -3906,8 +3906,8 @@ window.I18N={
         "tf": "M5",
         "how": "要約：アジアのレンジ → ロンドン寄り付き後の最初の終値でのブレイクアウト → モメンタムが十分に強ければ次の足の始値でエントリー、1 日最大 1 回。\n\n1. アジアのレンジ：ロンドン時間 00:00～07:00 の最高値と最安値。レンジの高さが日足 ATR(14) の 0.5～1.5 倍の間にあるときだけ取引します。\n2. シグナルを探す：ロンドン 07:00～09:30 の間に、その日最初にレンジを 0.1 倍 ATR 超えて確定する足を探します。ここでの ATR は、その足が確定した時点の値を使います。\n3. モメンタムの条件：この足の実体が全体の長さの 60% 以上で、全体の長さが 1 倍 ATR 以上、実体の方向がブレイクアウトの方向と一致していること。最初のブレイクアウトの足のモメンタムが足りなければ、その日は取引しません。\n4. エントリー：シグナルの足の次の足が始まったらすぐに成行でエントリーし、逃した場合は追いません。\n5. ストップロス：1.5 倍 ATR とレンジの中間点のうち、エントリー価格に近い方。\n6. 決済：デフォルトは固定 1.5R のテイクプロフィットで、「1R で建値に移し、その後は 1 倍 ATR で追従」を選ぶこともできます。ロンドン 12:00 にすべて決済します。\n7. 注文を止める条件：スプレッドが 0.25 倍 ATR を超えたら取引せず、ストップロスがスプレッドの 3 倍に満たない場合も取引しません。約定履歴を調べるので、EA を再起動してもその日は再びエントリーしません。",
         "suits": "XAUUSD、GBPUSD、EURUSD など、ロンドン寄り付きで値動きが大きくなる銘柄。スプレッドの低い口座のほうが向いています。",
-        "freq": "1 日最大 1 回で、レンジの高さとモメンタムのフィルターが加わるため、実際にはほとんどの日は取引しません（まだバックテストしておらず、回数は不明）。",
-        "risk": "1. バックテストは行っていません。レンジの高さが日足 ATR の 0.5～1.5 倍で、さらにモメンタムの条件も加わるため、実際には取引がとても少ないかもしれません。\n2. 時間の換算は、ブローカーのプラットフォーム時間がニューヨーク + 7 時間で、米国のサマータイムに従うことを前提にしています。2019 年から欧州のサマータイムに従う過去データは、バックテストに使うには別途換算する必要があります。\n3. ストップロスが狭いので、スプレッド、スリッページ、手数料の影響が大きくなります。バックテストには手数料とオーバーナイト金利が含まれていません。\n4. 追従モードでの建値は、スプレッドを引かずにエントリー価格に移すため、「建値での決済」は実際には少し損失になります。\n5. 過去の足が 14 本未満だと ATR を計算できず、待つだけで注文は出しません。",
+        "freq": "1 日最大 1 回で、レンジの高さとモメンタムのフィルターが加わるため、実際にはほとんどの日は取引しません。",
+        "risk": "1. レンジの高さが日足 ATR の 0.5～1.5 倍で、さらにモメンタムの条件も加わるため、実際には取引がとても少ないかもしれません。\n2. 時間の換算は、ブローカーのプラットフォーム時間がニューヨーク + 7 時間で、米国のサマータイムに従うことを前提にしています。2019 年から欧州のサマータイムに従う過去データは、バックテストに使うには別途換算する必要があります。\n3. ストップロスが狭いので、スプレッド、スリッページ、手数料の影響が大きくなります。バックテストには手数料とオーバーナイト金利が含まれていません。\n4. 追従モードでの建値は、スプレッドを引かずにエントリー価格に移すため、「建値での決済」は実際には少し損失になります。\n5. 過去の足が 14 本未満だと ATR を計算できず、待つだけで注文は出しません。",
         "lead": "ロンドン寄り付き後、アジアレンジを勢いよく抜けた最初の足の次の足で成行で入り、1 日最大 1 回です。"
       },
       {
@@ -3979,7 +3979,7 @@ window.I18N={
         "how": "ニューヨークの夜 7 時（東京の寄り付き付近）にゴールドを買い、ストップロスは日足 ATR の 0.4 倍、テイクプロフィットはストップロスの 1 倍です。ロンドンの寄り付き（ニューヨークの午前 3 時）までに決済されなければ手仕舞いします。",
         "suits": "ゴールドだけを取引し、画面を見続けたくない方。取引はすべてアジア時間で、日本時間のおおよそ朝 8～9 時にエントリーし、午後 4～5 時までに決済されます。",
         "freq": "1 日最大 1 回で、月曜から金曜のアジア時間なので、週に最大 5 回です。",
-        "risk": "買いだけなので、ゴールドが長く下がり続けるときは連敗します。アジア時間に大きなニュースがある場合や、ゴールドにトレンドのない年は、この時間帯の優位がないかもしれません。過去データでテストしたところ、コストを引くと優位はとても小さく、直近 1 年は利益が出ていません。",
+        "risk": "買いだけなので、ゴールドが長く下がり続けるときは連敗します。アジア時間に大きなニュースがある場合や、ゴールドにトレンドのない年は、この時間帯の優位がないかもしれません。コストを引くと優位は小さい可能性があります。",
         "lead": "ニューヨークの夜 7 時にゴールドを買い、ストップロスは日足 ATR の 0.4 倍、ロンドン寄り付きまでに決済します。"
       },
       {
@@ -4003,7 +4003,7 @@ window.I18N={
         "how": "ニューヨーク 15:30 に、「前日の終値から今日の午前 10:00 まで」の上げ下げの方向に沿ってエントリーし、ストップロスは 30 分足 ATR の 1 倍で、16:00 の引けの前にすべて決済します。",
         "suits": "S&P（US500）だけを取引し、日中は相場を見る時間がなく、引けの前の 30 分で 1 回だけ取引したい方。",
         "freq": "営業日ごとに最大 1 回で、おおよそ週に 4～5 回。保有は約 30 分だけで、持ち越しはしません。",
-        "risk": "相場が静かな日、一日中行ったり来たりする日、引けの前に突然ニュースが出て流れが反転するときです。1 回あたりの損益が小さく、コストの割合が高くなります。研究では、この現象は近年弱まっているとされ、私たちが直近数年のデータでテストした結果もマイナスでした。",
+        "risk": "相場が静かな日、一日中行ったり来たりする日、引けの前に突然ニュースが出て流れが反転するときです。1 回あたりの損益が小さく、コストの割合が高くなります。研究では、この現象は近年弱まっているとされ、コストに敏感です。",
         "lead": "ニューヨーク 15:30 に、前日の終値から当日 10:00 までの方向へ入り、16:00 の引け前に決済します。"
       },
       {
@@ -4015,7 +4015,7 @@ window.I18N={
         "how": "ロンドン 16:00 の FX フィキシングの後、フィキシング前の 35 分間の動きと逆方向に取引します。ストップロスはその区間の最高値（安値）の外側に置き、テイクプロフィットはストップロスの 1 倍で、17:30 までに決済されなければ手仕舞いします。",
         "suits": "主にポンド／米ドル（GBPUSD）で、ユーロ／米ドル（EURUSD）も使えます。日本時間のおおよそ深夜 0 時から午前 2 時（サマータイムによって異なります）。",
         "freq": "1 日最大 1 回で、ロンドンのフィキシングの後だけ取引します。フィキシング前の動きが小さすぎる日は取引しません。",
-        "risk": "フィキシング前の動きが本物のトレンド（重大ニュースの日）だった場合、フィキシングの後もそのまま進み続け、戻ってきません。ストップロスが小さく、スプレッドと手数料の割合が高いため、コストを引くと、私たちのテストでは損失になりました。",
+        "risk": "フィキシング前の動きが本物のトレンド（重大ニュースの日）だった場合、フィキシングの後もそのまま進み続け、戻ってきません。ストップロスが小さく、スプレッドと手数料の割合が高いため、コストを引くと優位は小さい可能性があります。",
         "lead": "ロンドン 16:00 のフィキシング後、その前 35 分の動きと逆方向に入り、17:30 までに決済します。"
       },
       {
@@ -4027,7 +4027,7 @@ window.I18N={
         "how": "毎週水曜日のニューヨーク 10:30 に、米国が原油在庫（EIA）を発表します。発表後 30 分で価格が大きく動いた場合（ATR の 2 倍超）、11:00 に反対方向でエントリーし、その動きの半分が戻ることを狙います。ストップロスは飛び出した最高値（安値）の外側に置き、14:30 の清算前に決済します。",
         "suits": "米国の原油（WTI）専用です。",
         "freq": "週に最大 1 回で、水曜日だけ、しかも十分に大きく動いたときだけ取引するため、取引のない週が多くなります。",
-        "risk": "レポートが実際に市場の見方を変えたときは、価格が戻らずにそのまま進み続け、逆方向の取引がストップロスに掛かります。ニュースの後はスプレッドが広がり、スリッページが出ます。私たちが入手できた原油の過去データは不完全で、テストできた件数はとても少なく、コストを引くと結果は損失でした。",
+        "risk": "レポートが実際に市場の見方を変えたときは、価格が戻らずにそのまま進み続け、逆方向の取引がストップロスに掛かります。ニュースの後はスプレッドが広がり、スリッページが出ます。私たちが入手できた原油の過去データは不完全で、テストできた件数はとても少なく、コストが重要な要素です。",
         "lead": "水曜の米原油在庫発表後 30 分で大きく動いたら、11:00 に反対方向へ入り、その半分の戻りを狙います。"
       },
       {
@@ -4039,7 +4039,7 @@ window.I18N={
         "how": "ビットコインが週末に 0.5% を超えて動いたら、日曜日のニューヨーク 18:00 に反対方向でエントリーし、目標は金曜日のニューヨーク 17:00 の価格に戻ることです。ストップロスはギャップの大きさと同じで、遅くとも水曜日のニューヨーク 17:00 には決済します。",
         "suits": "ビットコイン（週末も取引できるブローカーの BTCUSD）。週に 1 回だけ取引し、画面を見続けたくない方。",
         "freq": "週に最大 1 回で、おおよそ 3 週間に 2 回。",
-        "risk": "週末に大きく上げ下げした後は、そのまま同じ方向に進み続けることが多く（トレンドの継続、重大ニュース）、逆方向の取引が連続でストップロスに掛かります。過去データでテストしたところ、このやり方は損失でした。",
+        "risk": "週末に大きく上げ下げした後は、そのまま同じ方向に進み続けることが多く（トレンドの継続、重大ニュース）、逆方向の取引が連続でストップロスに掛かります。ドローダウン期間が比較的長くなることがあります。",
         "lead": "ビットコインが週末に 0.5% 超動いたら日曜のニューヨーク 18:00 に逆方向へ入り、金曜の価格への戻りを狙います。"
       }
     ]

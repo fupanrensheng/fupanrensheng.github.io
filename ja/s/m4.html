@@ -71,7 +71,7 @@
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
-      <div class="sp-tags"><span class="code" title="コード">M4</span><a class="tag" href="../?cat=REV#library">反転と平均回帰</a><span class="st weak">当社テストでは成績不良</span></div>
+      <div class="sp-tags"><span class="code" title="コード">M4</span><a class="tag" href="../?cat=REV#library">反転と平均回帰</a><span class="st checking">バックテストの数字を確認中</span></div>
       <h1 id="h-name">ロンドン 4 時のフィキシング後の反転</h1>
       <p class="intro">ロンドン 16:00 のフィキシング後、その前 35 分の動きと逆方向に入り、17:30 までに決済します。</p>
       <ul class="facts"><li><b>M1（ボラティリティは H1 の ATR を使用）</b><span>時間足</span></li><li><b>すべての注文に損切り価格を付けます</b><span>窓開けやスリッページで、実際の損失が大きくなることがあります</span></li><li><b>デモ・リアル口座どちらでも使える</b><span>どちらもライセンスキーが必要</span></li></ul>
@@ -85,8 +85,8 @@
     </div>
     <aside class="status-card" aria-labelledby="pcT">
       <h2 id="pcT">成績</h2>
-      <p><span class="st weak">当社テストでは成績不良</span></p>
-      <p>当社のテスト結果が良くなかった（損失、または自社基準に届かなかった）ため、数字は掲載していません。詳しくは下の「負けやすい場面」をご覧ください。</p>
+      <p><span class="st checking">バックテストの数字を確認中</span></p>
+      <p>この戦略のバックテストの数字が、サイト内のほかの説明と合っていないため確認中です。確認が終わってから公開します。</p>
       <a href="#risk-text">負けやすい場面</a>
     </aside>
   </div>
@@ -104,7 +104,7 @@
 <section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf">成績</h2>
-    <p class="lead"><span class="st weak">当社テストでは成績不良</span> 公開しているバックテストの数字はまだありません。</p>
+    <p class="lead"><span class="st checking">バックテストの数字を確認中</span> 公開しているバックテストの数字はまだありません。</p>
     <div class="risk-box" role="note">
       <h3><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>リスクに関する注意事項</h3>
       <p>この戦略はバックテストの数字を公開していません。バックテストは過去データによるシミュレーションであり、実口座の取引記録ではありません。</p>
@@ -123,7 +123,7 @@
       <h3>仕組み</h3><div class="body"><p>ロンドン 16:00 の FX フィキシングの後、フィキシング前の 35 分間の動きと逆方向に取引します。ストップロスはその区間の最高値（安値）の外側に置き、テイクプロフィットはストップロスの 1 倍で、17:30 までに決済されなければ手仕舞いします。</p></div>
       <h3>向いている対象</h3><div class="body"><p>主にポンド／米ドル（GBPUSD）で、ユーロ／米ドル（EURUSD）も使えます。日本時間のおおよそ深夜 0 時から午前 2 時（サマータイムによって異なります）。</p></div>
       <h3>取引頻度</h3><div class="body"><p>1 日最大 1 回で、ロンドンのフィキシングの後だけ取引します。フィキシング前の動きが小さすぎる日は取引しません。</p></div>
-      <h3 id="risk-text">負けやすい場面</h3><div class="body"><p>フィキシング前の動きが本物のトレンド（重大ニュースの日）だった場合、フィキシングの後もそのまま進み続け、戻ってきません。ストップロスが小さく、スプレッドと手数料の割合が高いため、コストを引くと、私たちのテストでは損失になりました。</p></div>
+      <h3 id="risk-text">負けやすい場面</h3><div class="body"><p>フィキシング前の動きが本物のトレンド（重大ニュースの日）だった場合、フィキシングの後もそのまま進み続け、戻ってきません。ストップロスが小さく、スプレッドと手数料の割合が高いため、コストを引くと優位は小さい可能性があります。</p></div>
       <h3>ファイル</h3><div class="body"><p><code>TM_S_M4_LondonFixFade.ex5</code></p></div>
     </div>
   </div>

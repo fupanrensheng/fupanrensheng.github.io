@@ -71,7 +71,7 @@
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
-      <div class="sp-tags"><span class="code" title="代号">M4</span><a class="tag" href="../?cat=REV#library">反转与均值回归</a><span class="st weak">自己的测试结果不好</span></div>
+      <div class="sp-tags"><span class="code" title="代号">M4</span><a class="tag" href="../?cat=REV#library">反转与均值回归</a><span class="st checking">回测数字核对中</span></div>
       <h1 id="h-name">伦敦 4 点定盘后反转</h1>
       <p class="intro">伦敦 16:00 定盘后反向做定盘前 35 分钟的走势，止损放在那段极值外，17:30 前平仓。</p>
       <ul class="facts"><li><b>M1（波动用 H1 ATR）</b><span>周期</span></li><li><b>每笔下单都附止损价</b><span>跳空或滑点时，实际亏损可能超过止损</span></li><li><b>模拟、真实账户都能用</b><span>都需要授权码</span></li></ul>
@@ -85,8 +85,8 @@
     </div>
     <aside class="status-card" aria-labelledby="pcT">
       <h2 id="pcT">绩效</h2>
-      <p><span class="st weak">自己的测试结果不好</span></p>
-      <p>我们自己测试的结果不好（亏损或没有达到自己的标准），所以这里不放数字。说明写在下面“会吃亏的时候”。</p>
+      <p><span class="st checking">回测数字核对中</span></p>
+      <p>这个策略的回测数字和网站上其他说明对不上，正在核对，核对完才会公布。</p>
       <a href="#risk-text">会吃亏的时候</a>
     </aside>
   </div>
@@ -104,7 +104,7 @@
 <section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf">绩效</h2>
-    <p class="lead"><span class="st weak">自己的测试结果不好</span> 尚未公布回测数字。</p>
+    <p class="lead"><span class="st checking">回测数字核对中</span> 尚未公布回测数字。</p>
     <div class="risk-box" role="note">
       <h3><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>风险声明</h3>
       <p>这个策略没有公布回测数字。任何回测都只是用历史数据模拟，不是真实账户的交易记录。</p>
@@ -123,7 +123,7 @@
       <h3>怎么做</h3><div class="body"><p>伦敦 16:00 外汇定盘后，反向做定盘前 35 分钟的走势，止损放在那段的最高（低）点外面，止盈 1 倍止损，17:30 还没出场就平仓。</p></div>
       <h3>适合</h3><div class="body"><p>英镑／美元（GBPUSD）为主，欧元／美元（EURUSD）也可以。北京／新加坡时间（UTC+8）大约晚上 11 点到凌晨 1 点（看夏令时）。</p></div>
       <h3>交易频率</h3><div class="body"><p>一天最多 1 笔，只在伦敦定盘后做；定盘前走势太小的日子不做。</p></div>
-      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><p>定盘前的走势如果是真的趋势（重大消息日），定盘后会继续走不回头。止损小，点差和手续费占的比例高，扣掉成本后我们测出来是亏的。</p></div>
+      <h3 id="risk-text">会吃亏的时候</h3><div class="body"><p>定盘前的走势如果是真的趋势（重大消息日），定盘后会继续走不回头。止损小，点差和手续费占的比例高，扣掉成本后优势可能很小。</p></div>
       <h3>文件</h3><div class="body"><p><code>TM_S_M4_LondonFixFade.ex5</code></p></div>
     </div>
   </div>
