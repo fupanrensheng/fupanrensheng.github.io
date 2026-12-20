@@ -120,7 +120,7 @@ window.UI_SITE = {
     "crumb_label": "目前位置",
     "terms_desc": "復盤人生 MT5 交易機器人的使用條款與風險聲明：方案、取消與退款、授權碼規則、隱私。軟體工具，不是投資建議，不保證獲利。",
     "sp_title_suffix_short": "｜復盤人生",
-    "risk_nofig": "這支策略沒有公布回測數字。任何回測都只是用歷史資料模擬，不是真實帳戶的交易紀錄。",
+    "risk_nofig": "這支策略沒有公布回測數字。",
     "strategies_moved": "策略說明頁搬家了。請從下面選一支策略。",
     "chart_legend": "圖例"
   },
@@ -240,7 +240,7 @@ window.UI_SITE = {
     "crumb_label": "当前位置",
     "terms_desc": "复盘人生 MT5 交易机器人的使用条款与风险声明：方案、取消与退款、授权码规则、隐私。软件工具，不是投资建议，不保证盈利。",
     "sp_title_suffix_short": "｜复盘人生",
-    "risk_nofig": "这个策略没有公布回测数字。任何回测都只是用历史数据模拟，不是真实账户的交易记录。",
+    "risk_nofig": "这个策略没有公布回测数字。",
     "strategies_moved": "策略说明页搬家了。请从下面选一个策略。",
     "chart_legend": "图例"
   },
@@ -360,7 +360,7 @@ window.UI_SITE = {
     "crumb_label": "Breadcrumb",
     "terms_desc": "Terms of use and risk disclosure for FuPan Life MT5 trading robots: plans, cancellation and refunds, license keys, privacy. Software, not investment advice; no profit guarantee.",
     "sp_title_suffix_short": " | FuPan Life",
-    "risk_nofig": "No backtest figures are published for this strategy. Any backtest is a simulation on historical data, not a live trading record.",
+    "risk_nofig": "No backtest figures are published for this strategy.",
     "strategies_moved": "The strategy pages have moved. Pick a strategy below.",
     "chart_legend": "Legend"
   },
@@ -480,7 +480,7 @@ window.UI_SITE = {
     "crumb_label": "현재 위치",
     "terms_desc": "FuPan Life MT5 트레이딩 로봇 이용약관 및 위험 고지: 요금제, 해지와 환불, 라이선스 키, 개인정보. 소프트웨어 도구이며 투자 자문이 아니고 수익을 보장하지 않습니다.",
     "sp_title_suffix_short": " | FuPan Life",
-    "risk_nofig": "이 전략은 공개한 백테스트 수치가 없습니다. 백테스트는 과거 데이터로 한 시뮬레이션일 뿐 실계좌 거래 기록이 아닙니다.",
+    "risk_nofig": "이 전략은 공개한 백테스트 수치가 없습니다.",
     "strategies_moved": "전략 설명 페이지가 이동했습니다. 아래에서 전략을 고르세요.",
     "chart_legend": "범례"
   },
@@ -600,7 +600,7 @@ window.UI_SITE = {
     "crumb_label": "現在地",
     "terms_desc": "FuPan Life の MT5 自動売買ロボットの利用規約とリスク開示：プラン、解約と返金、ライセンスキー、プライバシー。ソフトウェアであり投資助言ではなく、利益は保証されません。",
     "sp_title_suffix_short": "｜FuPan Life",
-    "risk_nofig": "この戦略はバックテストの数字を公開していません。バックテストは過去データによるシミュレーションであり、実口座の取引記録ではありません。",
+    "risk_nofig": "この戦略はバックテストの数字を公開していません。",
     "strategies_moved": "戦略の解説ページは移動しました。下から戦略を選んでください。",
     "chart_legend": "凡例"
   }
