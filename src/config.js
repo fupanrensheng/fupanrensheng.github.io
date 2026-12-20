@@ -41,7 +41,7 @@ module.exports = {
   PRICES: { single: 49, pack: 99, all: 199 },
   PRICES_YEARLY: { single: 490, pack: 990, all: 1990 },
 
-  // 開幕優惠碼。從本站「月繳」按鈕前往 Gumroad 時自動套用（網址 /l/<商品>/<優惠碼>）。改成 '' 就是關掉優惠。
+  // 開幕優惠碼。從本站任何「訂閱」按鈕（月繳、年繳都一樣）前往 Gumroad 時自動套用（網址 /l/<商品>/<優惠碼>），折第一期。改成 '' 就是關掉優惠。
   LAUNCH_CODE: 'LAUNCH50',
 
   // Gumroad 結帳連結，和每個選項在 Gumroad 上的編號（網址加 ?option=編號 就會幫客人選好那一個）。

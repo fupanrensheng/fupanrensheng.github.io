@@ -106,11 +106,11 @@ function createPage(site, { path, lang, route, sitePath }) {
     },
     price: plan => money(config.PRICES[plan]),
     priceYearly: plan => money(config.PRICES_YEARLY[plan]),
-    // Gumroad checkout link. Monthly links carry the launch code (Gumroad applies it automatically); yearly links do not.
+    // Gumroad checkout link. Every link carries the launch code: checkout has no code field, and Gumroad discounts the first payment, monthly or yearly.
     buy: (plan, option, opts = {}) => {
       const ids = (config.GUMROAD_OPTIONS || {})[plan] || {};
       const id = option ? ids[option] : null;
-      const code = !opts.yearly && config.LAUNCH_CODE ? '/' + encodeURIComponent(config.LAUNCH_CODE) : '';
+      const code = config.LAUNCH_CODE ? '/' + encodeURIComponent(config.LAUNCH_CODE) : '';
       const query = [];
       if (id) query.push('option=' + encodeURIComponent(id));
       if (opts.yearly) query.push('recurrence=yearly');
