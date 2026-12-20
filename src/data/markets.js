@@ -95,6 +95,22 @@ window.MARKETS={
       "en": "Ethereum",
       "ko": "이더리움",
       "ja": "イーサリアム"
+    },
+    {
+      "id": "QQQ",
+      "zh-Hant": "QQQ",
+      "zh-Hans": "QQQ",
+      "en": "QQQ (Nasdaq ETF)",
+      "ko": "QQQ",
+      "ja": "QQQ"
+    },
+    {
+      "id": "AAPL",
+      "zh-Hant": "蘋果",
+      "zh-Hans": "苹果",
+      "en": "Apple (AAPL)",
+      "ko": "애플",
+      "ja": "アップル"
     }
   ],
   "fit": {
@@ -558,7 +574,10 @@ window.MARKETS={
     "X5": [
       "XAUUSD",
       "EURUSD",
-      "GBPUSD"
+      "GBPUSD",
+      "BTC",
+      "XAGUSD",
+      "QQQ"
     ],
     "M1": [
       "XAUUSD"
@@ -572,10 +591,18 @@ window.MARKETS={
     ],
     "M4": [
       "EURUSD",
-      "GBPUSD"
+      "GBPUSD",
+      "AAPL",
+      "QQQ",
+      "XAGUSD",
+      "US500",
+      "XAUUSD"
     ],
     "M5": [
-      "WTI"
+      "WTI",
+      "XAUUSD",
+      "NAS100",
+      "QQQ"
     ],
     "M6": [
       "BTC"
@@ -603,7 +630,10 @@ window.MARKETS={
     ],
     "Y3": [
       "NAS100",
-      "US500"
+      "US500",
+      "XAGUSD",
+      "AAPL",
+      "BTC"
     ],
     "Y1": [
       "NAS100",

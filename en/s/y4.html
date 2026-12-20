@@ -71,7 +71,7 @@
 <section class="sp-hero" aria-labelledby="h-name">
   <div class="wrap sp-hero-in">
     <div>
-      <div class="sp-tags"><span class="code" title="Code">Y4</span><a class="tag" href="../?cat=TRD#library">Trend Following</a><span class="st checking">Figures being checked</span></div>
+      <div class="sp-tags"><span class="code" title="Code">Y4</span><a class="tag" href="../?cat=TRD#library">Trend Following</a></div>
       <h1 id="h-name">15-Minute Support/Resistance Pullback Limit Order</h1>
       <p class="intro">In the day&#39;s direction, places a limit order at a fresh 15-minute support or resistance past the leg&#39;s 0.5 level, targeting the day&#39;s high or low.</p>
       <ul class="facts"><li><b>M15 / M5 / H1</b><span>Timeframe</span></li><li><b>Every order is sent with a stop-loss price</b><span>Gaps and slippage can make the actual loss larger</span></li><li><b>Works on demo and live accounts</b><span>Both need a license key</span></li></ul>
@@ -83,11 +83,12 @@
         <li>There is no free trial; demo accounts need a subscription too. <a href="../#pricing">See all plans</a></li>
       </ul>
     </div>
-    <aside class="status-card" aria-labelledby="pcT">
+    <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">Performance</h2>
-      <p><span class="st checking">Figures being checked</span></p>
-      <p>The backtest figures for this strategy do not match other statements on this site. They are being checked and will only be published after that.</p>
-      <a href="#risk-text">When it loses</a>
+      <div class="kpis"><div><b>51.3%</b><span>Take-profit hit rate</span></div><div><b>US$40.74</b><span>Average per trade</span></div><div><b>8.6%</b><span>Max drawdown</span></div></div>
+      <p class="meta">Instrument tested: Gold<br>Backtest period: Jan 2023 – Nov 2026<br>Data source: Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)</p>
+      <p class="meta warn">Selected backtest results. Past performance does not indicate future results, and profit is not guaranteed.</p>
+      <p class="meta"><a href="#perf">See the full numbers</a></p>
     </aside>
   </div>
 </section>
@@ -104,10 +105,18 @@
 <section class="band mist" id="perf" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf">Performance</h2>
-    <p class="lead"><span class="st checking">Figures being checked</span> No backtest figures published yet.</p>
+    <p class="lead">The take-profit hit rate counts only trades that actually hit the take-profit. Break-even exits and small gains do not count as wins.</p>
+    <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
+      <caption id="perfCap">Backtest period: Jan 2023 – Nov 2026</caption>
+      <thead><tr><th scope="col">Instrument tested</th><th scope="col">Number of trades</th><th scope="col">Take-profit hit rate</th><th scope="col">Average per trade</th><th scope="col">Return</th><th scope="col">Max drawdown</th><th scope="col">Longest losing streak</th><th scope="col">Profit factor</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Gold</th><td data-label="Number of trades">1,087</td><td data-label="Take-profit hit rate">51.3%</td><td data-label="Average per trade">US$40.74</td><td data-label="Return">+442.9%</td><td data-label="Max drawdown">8.6%</td><td data-label="Longest losing streak">4</td><td data-label="Profit factor">2.85</td></tr>
+      </tbody>
+    </table></div>
+    <p class="fine">Data source: Operator&#39;s own backtest (simulated on historical data, not a live-account trading record)<br>For each method, only the test markets the operator selected as the better performers are listed. Markets not listed may have performed noticeably worse. Returns are based on a starting balance of US$10,000.</p>
     <div class="risk-box" role="note">
       <h3><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.4"/></svg>Risk disclosure</h3>
-      <p>No backtest figures are published for this strategy. Any backtest is a simulation on historical data, not a live trading record.</p>
+      <p>The figures above come from backtests on historical data, not from a live trading account, and they are the better results the operator selected from several test markets. They may overstate real performance.</p>
       <p>Past performance does not indicate future results. Neither this website nor any of the trading robots guarantees a profit or protects you from losses. Leveraged products such as forex, CFDs and cryptocurrencies carry a high level of risk, and you can lose all of your capital.</p>
       <p>Live trading is affected by slippage, spreads, commissions, swap fees, broker pricing and execution speed, so real results can differ greatly from a backtest.</p>
       <p>Content on this website explains trading methods only. It is not investment advice or a personal recommendation to buy or sell anything. Trade only with money you can afford to lose, and consult a qualified professional if you need advice.</p>

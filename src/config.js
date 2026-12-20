@@ -92,7 +92,7 @@ module.exports = {
     UNTESTED: [],
     WEAK: [],
     CHECKING: [],
-    TRADE_CAPS: { E1: ['day', 1], A1: ['day', 1], A3: ['day', 1], A4: ['day', 1], C1: ['day', 1], E12: ['day', 1], X5: ['day', 1], Y2: ['day', 1], Y3: ['day', 1], Y4: ['day', 1], M6: ['week', 1] },
+    TRADE_CAPS: {},
   },
 
   // Google 字型：拉丁字母和數字用 Inter，中日韓文字用各語言自己的 Noto Sans（每頁只載入那一頁的語言）。
