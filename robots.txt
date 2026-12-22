@@ -3,3 +3,4 @@ Allow: /
 Disallow: /src/
 
 Sitemap: https://fupanrensheng.github.io/sitemap.xml
+Sitemap: https://fupanrensheng.github.io/realtor-exam/sitemap.xml

@@ -216,7 +216,7 @@ function renderSite(data, problems) {
   }
   if (termsLangs.size !== config.LANGS.length) urls.push(`  <url>\n    <loc>${config.SITE_URL}/${routes.terms(def)}</loc>\n  </url>`);
   add('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
-  add('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: ${config.SITE_URL}/sitemap.xml\n`);
+  add('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: ${config.SITE_URL}/sitemap.xml\nSitemap: ${config.SITE_URL}/realtor-exam/sitemap.xml\n`);
   void sitemap;
   return pages;
 }
