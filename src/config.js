@@ -96,5 +96,5 @@ module.exports = {
   },
 
   // Google 字型：拉丁字母和數字用 Inter，中日韓文字用各語言自己的 Noto Sans（每頁只載入那一頁的語言）。
-  FONT_BASE: 'https://fonts.googleapis.com/css2?family=Inter:wght@400..600',
+  FONT_BASE: 'https://fonts.googleapis.com/css2?family=Inter:wght@400..700',
 };

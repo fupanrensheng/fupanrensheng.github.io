@@ -31,10 +31,10 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap"></noscript>
-<link rel="stylesheet" href="../../assets/site.css?v=cee1f3d6">
-<script src="../../assets/site.js?v=dbe903ea" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap"></noscript>
+<link rel="stylesheet" href="../../assets/site.css?v=94fd03f1">
+<script src="../../assets/site.js?v=7a9e3040" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"戦略ライブラリ","item":"https://fupanrensheng.github.io/ja/"},{"@type":"ListItem","position":2,"name":"ロンドン 4 時のフィキシング後の反転","item":"https://fupanrensheng.github.io/ja/s/m4.html"}]}</script>
 </head>
 <body class="has-buybar">
@@ -74,6 +74,7 @@
       <div class="sp-tags"><span class="code" title="コード">M4</span><a class="tag" href="../?cat=REV#library">反転と平均回帰</a></div>
       <h1 id="h-name">ロンドン 4 時のフィキシング後の反転</h1>
       <p class="intro">ロンドン 16:00 のフィキシング後、その前 35 分の動きと逆方向に入り、17:30 までに決済します。</p>
+      <div class="pc-note" role="note"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12.5" rx="1.5"/><path d="M8.5 20.5h7M12 16.5v4"/></svg><div><p>ロボットは Windows パソコンの MT5 でのみ動作し、スマートフォンでは動きません。このページのリンクをコピーして、あとでパソコンで開いてください。</p><button type="button" class="cta ghost sm pc-copy" hidden data-ok="コピーしました" data-fail="自動でコピーできませんでした。下のアドレスを選択してコピーしてください。">リンクをコピー</button><span class="pc-status" aria-live="polite"></span></div></div>
       <ul class="facts"><li><b>M1（ボラティリティは H1 の ATR を使用）</b><span>時間足</span></li><li><b>すべての注文に損切り価格を付けます</b><span>窓開けやスリッページで、実際の損失が大きくなることがあります</span></li><li><b>デモ・リアル口座どちらでも使える</b><span>どちらもライセンスキーが必要</span></li></ul>
       <p class="fits"><b>向いている銘柄</b><span>ユーロ/ドル</span><span>ポンド/ドル</span><span>アップル</span><span>QQQ</span><span>シルバー</span><span>S&amp;P500</span><span>ゴールド</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=Kj_hkluIKXVzX6-0oDW9yA%3D%3D">この戦略に申し込む</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=4hZKqMxSakG9Erb2riSL6w%3D%3D">「反転と平均回帰」カテゴリをまるごとサブスクリプション</a></div>
@@ -85,8 +86,10 @@
     </div>
     <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">成績</h2>
-      <div class="kpis"><div><b>74.7%</b><span>利確到達率</span></div><div><b>US$70.53</b><span>1 回あたりの平均</span></div><div><b>7.3%</b><span>最大ドローダウン</span></div></div>
-      <p class="meta">テスト銘柄：アップル<br>バックテスト期間：2021.01–2026.11<br>ほかに 4 銘柄のテスト結果あり（下記）<br>データの出典：運営者による独自バックテスト</p>
+      <p class="pc-mkt">テスト銘柄：<b>ゴールド</b></p>
+      <div class="kpis"><div><b class="pos">+26.3%</b><span>年率リターン</span></div><div><b class="neg">−4.6%</b><span>最大ドローダウン</span></div><div><b>5.9年</b><span>バックテスト年数</span></div></div>
+      <dl class="kpis-2"><div><dt>利確到達率</dt><dd>65.9%</dd></div><div><dt>1 回あたりの平均</dt><dd>US$77.40</dd></div></dl>
+      <p class="meta">バックテスト期間：2021.01–2026.11<br>ほかに 4 銘柄のテスト結果あり（下記）<br>データの出典：運営者による独自バックテスト</p>
       <p class="meta warn">選別したバックテスト結果です。過去の成績は将来を示すものではなく、利益を保証するものでもありません。</p>
       <p class="meta"><a href="#perf">すべての数字を見る</a></p>
     </aside>
@@ -108,13 +111,13 @@
     <p class="lead">利確到達率は、実際に利確に到達した取引だけを数えます。建値決済や小さな利益は勝ちに含めません。</p>
     <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
       <caption id="perfCap">バックテスト期間：2021.01–2026.11</caption>
-      <thead><tr><th scope="col">テスト銘柄</th><th scope="col">取引回数</th><th scope="col">利確到達率</th><th scope="col">1 回あたりの平均</th><th scope="col">リターン</th><th scope="col">最大ドローダウン</th><th scope="col">最長連敗</th><th scope="col">プロフィットファクター</th></tr></thead>
+      <thead><tr><th scope="col">テスト銘柄</th><th scope="col">取引回数</th><th scope="col">利確到達率</th><th scope="col">1 回あたりの平均</th><th scope="col">リターン</th><th scope="col" class="hl">年率リターン</th><th scope="col">最大ドローダウン</th><th scope="col">最長連敗</th><th scope="col">プロフィットファクター</th></tr></thead>
       <tbody>
-      <tr><th scope="row">アップル</th><td data-label="取引回数">288</td><td data-label="利確到達率">74.7%</td><td data-label="1 回あたりの平均">US$70.53</td><td data-label="リターン">+203.1%</td><td data-label="最大ドローダウン">7.3%</td><td data-label="最長連敗">3</td><td data-label="プロフィットファクター">2.61</td></tr>
-      <tr><th scope="row">QQQ</th><td data-label="取引回数">270</td><td data-label="利確到達率">75.4%</td><td data-label="1 回あたりの平均">US$102.33</td><td data-label="リターン">+276.3%</td><td data-label="最大ドローダウン">6.0%</td><td data-label="最長連敗">5</td><td data-label="プロフィットファクター">2.68</td></tr>
-      <tr><th scope="row">シルバー</th><td data-label="取引回数">306</td><td data-label="利確到達率">65.0%</td><td data-label="1 回あたりの平均">US$77.26</td><td data-label="リターン">+236.4%</td><td data-label="最大ドローダウン">7.5%</td><td data-label="最長連敗">4</td><td data-label="プロフィットファクター">2.45</td></tr>
-      <tr><th scope="row">S&amp;P500</th><td data-label="取引回数">333</td><td data-label="利確到達率">71.9%</td><td data-label="1 回あたりの平均">US$87.17</td><td data-label="リターン">+290.3%</td><td data-label="最大ドローダウン">4.7%</td><td data-label="最長連敗">3</td><td data-label="プロフィットファクター">2.35</td></tr>
-      <tr><th scope="row">ゴールド</th><td data-label="取引回数">384</td><td data-label="利確到達率">65.9%</td><td data-label="1 回あたりの平均">US$77.40</td><td data-label="リターン">+297.2%</td><td data-label="最大ドローダウン">4.6%</td><td data-label="最長連敗">3</td><td data-label="プロフィットファクター">2.53</td></tr>
+      <tr><th scope="row">アップル</th><td data-label="取引回数">288</td><td data-label="利確到達率">74.7%</td><td data-label="1 回あたりの平均">US$70.53</td><td data-label="リターン">+203.1%</td><td data-label="年率リターン" class="hl">+20.6%</td><td data-label="最大ドローダウン" class="neg">−7.3%</td><td data-label="最長連敗">3</td><td data-label="プロフィットファクター">2.61</td></tr>
+      <tr><th scope="row">QQQ</th><td data-label="取引回数">270</td><td data-label="利確到達率">75.4%</td><td data-label="1 回あたりの平均">US$102.33</td><td data-label="リターン">+276.3%</td><td data-label="年率リターン" class="hl">+25.1%</td><td data-label="最大ドローダウン" class="neg">−6.0%</td><td data-label="最長連敗">5</td><td data-label="プロフィットファクター">2.68</td></tr>
+      <tr><th scope="row">シルバー</th><td data-label="取引回数">306</td><td data-label="利確到達率">65.0%</td><td data-label="1 回あたりの平均">US$77.26</td><td data-label="リターン">+236.4%</td><td data-label="年率リターン" class="hl">+22.8%</td><td data-label="最大ドローダウン" class="neg">−7.5%</td><td data-label="最長連敗">4</td><td data-label="プロフィットファクター">2.45</td></tr>
+      <tr><th scope="row">S&amp;P500</th><td data-label="取引回数">333</td><td data-label="利確到達率">71.9%</td><td data-label="1 回あたりの平均">US$87.17</td><td data-label="リターン">+290.3%</td><td data-label="年率リターン" class="hl">+25.9%</td><td data-label="最大ドローダウン" class="neg">−4.7%</td><td data-label="最長連敗">3</td><td data-label="プロフィットファクター">2.35</td></tr>
+      <tr><th scope="row">ゴールド</th><td data-label="取引回数">384</td><td data-label="利確到達率">65.9%</td><td data-label="1 回あたりの平均">US$77.40</td><td data-label="リターン">+297.2%</td><td data-label="年率リターン" class="hl">+26.3%</td><td data-label="最大ドローダウン" class="neg">−4.6%</td><td data-label="最長連敗">3</td><td data-label="プロフィットファクター">2.53</td></tr>
       </tbody>
     </table></div>
     <p class="fine">データの出典：運営者による独自バックテスト<br>各手法とも、運営者が選んだ成績の良いテスト銘柄だけを掲載しています。掲載していない銘柄は、結果が大きく劣る場合があります。リターンは初期資金 10,000 米ドルで計算しています。</p>

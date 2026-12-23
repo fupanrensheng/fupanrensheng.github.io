@@ -3,10 +3,11 @@ const { esc } = require('./html');
 
 /*
  * The illustration in the home page hero: candles in a range, then a breakout with entry, stop and target lines.
- * Candles are drawn in neutral navy (hollow = up, filled = down), so red and green only mean stop-loss and take-profit.
+ * Candles are drawn in neutral blue-grey (hollow = up, filled = down), so red and green only mean stop-loss and take-profit.
  * The candles stay left of a margin on the right, where the three line labels sit.
  * Returns the content of <svg viewBox="0 0 520 330">. `labels` = { entry, stop, target, range } in the page's language.
- * Colours and the one-time fade-in (.cdl, .lvl) are in assets/site.css; reduced motion shows the final state at once.
+ * It sits in a dark panel (.chart in assets/site.css): colours for the dark background, the one-time fade-in (.cdl, .lvl)
+ * and the reduced-motion rule (final state at once) are all in the stylesheet.
  */
 function chartSvg(labels) {
   const W = 520, H = 330, n = 34, LEFT = 10, PLOT = 398, cw = (PLOT - LEFT) / n;

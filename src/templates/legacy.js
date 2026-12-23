@@ -58,7 +58,7 @@ function strategyRedirect(p, pEn) {
 <section class="band"><div class="wrap">
   <h1>${esc(p.t('nav_library'))}</h1>
   <p class="lead">${esc(p.t('strategies_moved'))} <span lang="${esc(pEn.lang)}">${esc(pEn.t('strategies_moved'))}</span></p>
-  <ul class="rows">${list.join('')}</ul>
+  <div class="tbl"><ul class="rows simple">${list.join('')}</ul></div>
 </div></section>`,
   });
 }

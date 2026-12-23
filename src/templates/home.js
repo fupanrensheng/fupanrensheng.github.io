@@ -2,10 +2,12 @@
 const { esc, lines, icon } = require('./html');
 const { sitePage } = require('./layout');
 const { chartSvg } = require('./chart');
+const { pcNote } = require('./pc-note');
 
 /*
  * The home page, one function per section, in page order:
- * hero · library · pricing (+ "before you subscribe") · how to start (+ what happens after payment) · journal · FAQ.
+ * hero (+ entry cards) · library · pricing (+ "before you subscribe") · how to start (+ what happens after payment) ·
+ * journal · FAQ · closing band.
  */
 
 function hero(p) {
@@ -17,16 +19,53 @@ function hero(p) {
       <h1 id="h-hero"><span>${esc(p.tf('hero_title_1', { n: p.strategies.length }))}</span><span>${esc(p.t('hero_title_2'))}</span></h1>
       <p class="intro">${esc(p.t('hero_desc'))}</p>
       <div class="btns"><a class="cta" href="#library">${esc(p.t('hero_cta_library'))}</a><a class="cta ghost" href="#pricing">${esc(p.t('hero_cta_trial'))}</a></div>
+      ${pcNote(p)}
       <ul class="facts-list">${facts.map(x => `<li>${icon('check')}${esc(x)}</li>`).join('')}</ul>
       <p class="risk-line">${icon('alert')}<span>${esc(p.t('hero_risk'))} <a href="${esc(p.url.terms())}">${esc(p.t('footer_terms'))}</a></span></p>
     </div>
     <figure class="chart">
+      <p class="chart-tag" aria-hidden="true">${esc(p.t('chart_tag'))}</p>
       <svg viewBox="0 0 520 330" role="img" aria-labelledby="chartCap">${chart}</svg>
       <ul class="legend" aria-label="${esc(p.t('chart_legend'))}"><li class="l-tgt">${esc(p.t('chart_target'))}</li><li class="l-ent">${esc(p.t('chart_entry'))}</li><li class="l-stp">${esc(p.t('chart_stop'))}</li><li class="l-rng">${esc(p.t('chart_range'))}</li></ul>
       <figcaption id="chartCap">${esc(p.t('chart_caption'))}</figcaption>
     </figure>
   </div>
+  ${entryCards(p)}
 </section>`;
+}
+
+// ---- Entry cards under the hero: four links to the main areas. Every number comes from the data, never typed in. ----
+
+// What kind of instrument each market is (for the "markets" card). Markets not listed here are counted but not named.
+const MARKET_KIND = {
+  XAUUSD: 'gold', XAGUSD: 'silver', NAS100: 'index', US500: 'index', DAX: 'index', NIKKEI: 'index',
+  EURUSD: 'fx', GBPUSD: 'fx', USDJPY: 'fx', WTI: 'oil', BTC: 'crypto', ETH: 'crypto', QQQ: 'stock', AAPL: 'stock',
+};
+const KIND_ORDER = ['gold', 'silver', 'index', 'fx', 'oil', 'crypto', 'stock'];
+
+// A list in this language: "A、B、C" (Chinese, Japanese) or "A, B, C" (English, Korean).
+const listOf = (p, items) => items.join(p.lang === 'en' || p.lang === 'ko' ? ', ' : '、');
+
+function entryCards(p) {
+  // The markets that at least one strategy is designed for (src/data/markets.js "fit").
+  const offered = new Set();
+  for (const s of p.strategies) for (const id of (p.fit(s.code) || [])) offered.add(id);
+  const kinds = KIND_ORDER.filter(kind => [...offered].some(id => MARKET_KIND[id] === kind));
+  let kindText = listOf(p, kinds.map(kind => p.t('mk_kind_' + kind)));
+  if (p.lang === 'en') kindText = kindText.charAt(0).toUpperCase() + kindText.slice(1);
+  const plans = listOf(p, ['single', 'pack', 'all'].map(id => p.t('plan_' + id)));
+  const cards = [
+    ['#library', 'chart', p.tf('entry_lib_t', { n: p.strategies.length }), p.tf('entry_lib_d', { g: p.groups.length }), ''],
+    ['#pricing', 'card', p.tf('entry_price_t', { price: p.price('single') }), plans, ''],
+    [p.url.guide() + '#s1', 'monitor', p.t('entry_need_t'), p.t('entry_need_d'), ''],
+    ['#library', 'globe', p.tf('entry_mkt_t', { n: offered.size }), kindText, ' data-focus="mkt"'],
+  ].map(([href, ic, title, sub, extra]) =>
+    `<li><a href="${esc(href)}"${extra}><span class="ic">${icon(ic)}</span><span class="tx"><b>${esc(title)}</b><span>${esc(sub)}</span></span><span class="go" aria-hidden="true"></span></a></li>`);
+  return `<nav class="wrap entry" aria-label="${esc(p.t('entry_label'))}">
+    <ul>
+${lines(cards, 6)}
+    </ul>
+  </nav>`;
 }
 
 // ---- Library: filters + the strategies grouped by category. assets/site.js shows / hides rows and categories. ----
@@ -43,9 +82,12 @@ function filters(p) {
 ${lines(buttons, 8)}
       </div>
       <div class="tools-row">
-        <label for="mkt">${esc(p.t('filter_market'))}</label>
-        <select class="lang" id="mkt">${options.join('')}</select>
+        <span class="tool"><label for="mkt">${esc(p.t('filter_market'))}</label>
+        <select class="lang" id="mkt">${options.join('')}</select></span>
+        <span class="tool"><label for="sort">${esc(p.t('sort_label'))}</label>
+        <select class="lang" id="sort"><option value="group">${esc(p.t('sort_group'))}</option><option value="cagr">${esc(p.t('sort_cagr'))}</option><option value="dd">${esc(p.t('sort_dd'))}</option></select></span>
         <span class="count" id="libCount" aria-live="polite" data-tpl="${esc(p.t('lib_count'))}">${esc(p.tf('lib_count', { n: p.strategies.length }))}</span>
+        <span class="sr" id="libSortLive" aria-live="polite"></span>
       </div>
     </div>
     <p class="tools-note">${esc(p.t('filter_market_note'))}</p>`;
@@ -53,11 +95,39 @@ ${lines(buttons, 8)}
 
 const STATUS_CLASS = { untested: 'untested', weak: 'weak', checking: 'checking' };
 
-// One strategy row. data-m (the markets it fits) is what the market filter looks at.
+// A market's name in this language (markets.js, else PERF_TEXT.mk for test instruments such as QQQ, else its id).
+function marketName(p, id) {
+  const market = p.markets.find(x => x.id === id);
+  return market ? p.marketLabel(market) : ((p.pt('mk') || {})[id] || id);
+}
+
+// The column header of the library table. Screen readers get the same labels inside every row instead.
+function tableHead(p) {
+  return `<div class="tbl-head" aria-hidden="true"><span class="h-name">${esc(p.t('lib_c_name'))}</span><span class="h-cagr">${esc(p.t('lib_c_cagr'))}</span><span class="h-dd">${esc(p.t('sp_perf_dd'))}</span><span class="h-yrs">${esc(p.t('lib_c_years'))}</span><span class="h-tf">${esc(p.t('sp_tf'))}</span></div>`;
+}
+
+/*
+ * One strategy row: name and summary, then the headline numbers of its best shown market (perf-rules.js summaryOf).
+ * data-m (the markets it fits) and data-g (its category) are what the filters look at; data-cagr / data-dd are what sorting uses.
+ * data-pm holds the numbers of every shown market ({"XAUUSD":["+56.3%","−7.3%",56.3,7.3]}): with an instrument picked,
+ * site.js shows and sorts by that instrument's numbers, or the hidden "not published" cell (.c-none.alt) when it has none.
+ * The small labels (.lbl) are visible on phones and read by screen readers; on wide screens the header row shows them.
+ */
+const ddNumber = dd => String(dd).replace(/[^\d.]/g, '');
+
 function row(p, s) {
   const state = p.perfOf(s.code).state;
   const status = STATUS_CLASS[state] ? `<span class="st ${STATUS_CLASS[state]}">${esc(p.t('st_' + state))}</span>` : '';
-  return `<li data-m="${esc((p.fit(s.code) || []).join(' '))}"><a href="${esc(p.url.strategy(s.code))}"><span class="code">${esc(s.code)}</span><span class="txt"><span class="nm">${esc(s.name)}${status}</span><span class="ld">${esc(p.lead(s))}</span></span><span class="tf">${esc(s.tf)}</span><span class="go" aria-hidden="true"></span></a></li>`;
+  const { years, rows, best } = p.summary(s.code);
+  const lbl = key => `<span class="lbl">${esc(p.t(key))}</span>`;
+  const none = cls => `<span class="c-none${cls}"><span class="dash" aria-hidden="true">—</span><span><span class="alt-mk"></span>${esc(p.t('sp_perf_none'))}</span></span>`;
+  const numbers = best
+    ? `<span class="c-cagr">${lbl('lib_c_cagr')}<b class="pos">${esc(p.fmtCagr(best.cagr))}</b><span class="mk"><span class="sr">${esc(p.t('sp_perf_market'))} </span><span class="mkn">${esc(marketName(p, best.m))}</span></span></span><span class="c-dd">${lbl('sp_perf_dd')}<b class="neg">${esc(p.fmtDd(best.dd))}</b></span><span class="c-yrs">${lbl('lib_c_years')}<b>${esc(p.tf('yrs', { n: p.fmtYears(years) }))}</b></span>${none(' alt')}`
+    : none('');
+  const perMarket = {};
+  for (const r of rows) if (r.cagr != null) perMarket[r.m] = [p.fmtCagr(r.cagr), p.fmtDd(r.dd), +(r.cagr * 100).toFixed(2), +ddNumber(r.dd)];
+  const data = best ? ` data-cagr="${(best.cagr * 100).toFixed(2)}" data-dd="${esc(ddNumber(best.dd))}" data-pm="${esc(JSON.stringify(perMarket))}"` : '';
+  return `<li data-m="${esc((p.fit(s.code) || []).join(' '))}" data-g="${esc(s.group)}"${data}><a href="${esc(p.url.strategy(s.code))}"><span class="code">${esc(s.code)}</span><span class="txt"><span class="nm">${esc(s.name)}${status}</span><span class="ld">${esc(p.lead(s))}</span></span>${numbers}<span class="tf"><span class="sr">${esc(p.t('sp_tf'))} </span>${esc(s.tf)}</span><span class="go" aria-hidden="true"></span></a></li>`;
 }
 
 function category(p, group) {
@@ -68,11 +138,21 @@ function category(p, group) {
         <p>${esc(p.t('group_' + group.id + '_d'))}</p>
         <a class="pack-link" href="${esc(p.buy('pack', group.id))}">${esc(p.tf('lib_pack', { price: p.price('pack') }))}</a>
       </div>
-      <ul class="rows">
-${lines(list.map(s => row(p, s)), 8)}
-      </ul>
+      <div class="tbl">
+        ${tableHead(p)}
+        <ul class="rows">
+${lines(list.map(s => row(p, s)), 10)}
+        </ul>
+      </div>
       <button type="button" class="more" hidden>${esc(p.tf('lib_more', { n: list.length }))}</button>
     </section>`;
+}
+
+// The note under the table: how the numbers were chosen, then the existing backtest wording and its source (src/data/perf.js).
+function tableNote(p) {
+  const spaced = p.lang === 'en' || p.lang === 'ko';
+  const source = p.t('sp_perf_source') + p.colon + p.pt('source') + (spaced ? '.' : '。');
+  return esc([p.t('lib_tbl_note'), p.pt('card'), source].join(spaced ? ' ' : ''));
 }
 
 function library(p) {
@@ -81,10 +161,17 @@ function library(p) {
     <h2 id="h-lib">${esc(p.t('lib_title'))}</h2>
     <p class="lead">${esc(p.t('lib_lead'))}</p>
     ${filters(p)}
-    <div id="lib">
+    <div id="lib" data-colon="${esc(p.colon)}">
 ${p.groups.map(group => '    ' + category(p, group)).join('\n')}
+      <section class="cat flat" id="libFlat" hidden aria-label="${esc(p.t('lib_title'))}">
+        <div class="tbl">
+          ${tableHead(p)}
+          <ul class="rows" id="flatRows"></ul>
+        </div>
+      </section>
     </div>
     <div class="empty" id="libEmpty" hidden><span>${esc(p.t('lib_empty'))}</span><button type="button" class="cta ghost sm" id="libReset">${esc(p.t('lib_reset'))}</button></div>
+    <p class="tbl-note">${tableNote(p)}</p>
     <p class="lib-note">${esc(p.t('lib_note'))}</p>
   </div>
 </section>`;
@@ -211,6 +298,22 @@ ${lines(items, 6)}
 </section>`;
 }
 
+// ---- Closing band: subscribe, watch it on a demo account, then go live. The two main actions again. ----
+
+function closingBand(p) {
+  return `<section class="end-band" aria-labelledby="h-end">
+  <div class="wrap">
+    <div class="end-in on-dark">
+      <div>
+        <h2 id="h-end">${esc(p.t('home_cta_title'))}</h2>
+        <p>${esc(p.t('home_cta_desc'))}</p>
+      </div>
+      <div class="btns"><a class="cta gold" href="#library">${esc(p.t('hero_cta_library'))}</a><a class="cta ghost" href="#pricing">${esc(p.t('hero_cta_trial'))}</a></div>
+    </div>
+  </div>
+</section>`;
+}
+
 // The number of FAQ questions that exist in this language pack.
 const faqCount = pack => { let n = 0; while (pack.ui['faq_' + (n + 1) + '_q'] != null) n++; return n; };
 
@@ -238,7 +341,9 @@ ${howToStart(p)}
 
 ${journal(p)}
 
-${faq(p, n)}`,
+${faq(p, n)}
+
+${closingBand(p)}`,
   });
 }
 

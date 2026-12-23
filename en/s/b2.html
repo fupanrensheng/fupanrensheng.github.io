@@ -31,10 +31,10 @@
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&amp;display=swap"></noscript>
-<link rel="stylesheet" href="../../assets/site.css?v=cee1f3d6">
-<script src="../../assets/site.js?v=dbe903ea" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;display=swap"></noscript>
+<link rel="stylesheet" href="../../assets/site.css?v=94fd03f1">
+<script src="../../assets/site.js?v=7a9e3040" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strategy library","item":"https://fupanrensheng.github.io/en/"},{"@type":"ListItem","position":2,"name":"Three-Bar Gap Retest","item":"https://fupanrensheng.github.io/en/s/b2.html"}]}</script>
 </head>
 <body class="has-buybar">
@@ -74,6 +74,7 @@
       <div class="sp-tags"><span class="code" title="Code">B2</span><a class="tag" href="../?cat=SMC#library">SMC Liquidity</a></div>
       <h1 id="h-name">Three-Bar Gap Retest</h1>
       <p class="intro">Finds three-bar gaps where the wicks of bars 1 and 3 do not overlap and places a limit order at the gap for a retest, with the stop beyond bar 1.</p>
+      <div class="pc-note" role="note"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12.5" rx="1.5"/><path d="M8.5 20.5h7M12 16.5v4"/></svg><div><p>The robots run only in MT5 on a Windows computer, not on a phone. Copy this page&#39;s link and open it on your computer later.</p><button type="button" class="cta ghost sm pc-copy" hidden data-ok="Copied" data-fail="Couldn&#39;t copy automatically. Select the address below and copy it.">Copy link</button><span class="pc-status" aria-live="polite"></span></div></div>
       <ul class="facts"><li><b>M15</b><span>Timeframe</span></li><li><b>Every order is sent with a stop-loss price</b><span>Gaps and slippage can make the actual loss larger</span></li><li><b>Works on demo and live accounts</b><span>Both need a license key</span></li></ul>
       <p class="fits"><b>Suitable instruments</b><span>Gold</span><span>Silver</span><span>Nasdaq 100</span><span>S&amp;P 500</span><span>Germany 40 (DAX)</span><span>Nikkei 225</span><span>EUR/USD</span><span>GBP/USD</span><span>USD/JPY</span><span>WTI Crude Oil</span><span>Bitcoin</span><span>Ethereum</span></p>
       <div class="btns" id="heroBuy"><a class="cta" href="https://fupanren.gumroad.com/l/single/LAUNCH50?option=7gvs5ajWs9HZISdEOpagMw%3D%3D">Subscribe to this one</a><a class="cta ghost" href="https://fupanren.gumroad.com/l/pack/LAUNCH50?option=QLugKouyMwKkBY60v6LgQw%3D%3D">Subscribe to the whole SMC Liquidity category</a></div>
@@ -85,8 +86,10 @@
     </div>
     <aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">Performance</h2>
-      <div class="kpis"><div><b>53.3%</b><span>Take-profit hit rate</span></div><div><b>US$24.95</b><span>Average per trade</span></div><div><b>5.8%</b><span>Max drawdown</span></div></div>
-      <p class="meta">Instrument tested: Gold<br>Backtest period: Jan 2022 – Nov 2026<br>1 more test markets below<br>Data source: Operator&#39;s own backtest</p>
+      <p class="pc-mkt">Instrument tested: <b>Gold</b></p>
+      <div class="kpis"><div><b class="pos">+42.3%</b><span>Annual return</span></div><div><b class="neg">−5.8%</b><span>Max drawdown</span></div><div><b>4.9 yrs</b><span>Years tested</span></div></div>
+      <dl class="kpis-2"><div><dt>Take-profit hit rate</dt><dd>53.3%</dd></div><div><dt>Average per trade</dt><dd>US$24.95</dd></div></dl>
+      <p class="meta">Backtest period: Jan 2022 – Nov 2026<br>1 more test market below<br>Data source: Operator&#39;s own backtest</p>
       <p class="meta warn">Selected backtest results. Past performance does not indicate future results, and profit is not guaranteed.</p>
       <p class="meta"><a href="#perf">See the full numbers</a></p>
     </aside>
@@ -108,10 +111,10 @@
     <p class="lead">The take-profit hit rate counts only trades that actually hit the take-profit. Break-even exits and small gains do not count as wins.</p>
     <div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
       <caption id="perfCap">Backtest period: Jan 2022 – Nov 2026</caption>
-      <thead><tr><th scope="col">Instrument tested</th><th scope="col">Number of trades</th><th scope="col">Take-profit hit rate</th><th scope="col">Average per trade</th><th scope="col">Return</th><th scope="col">Max drawdown</th><th scope="col">Longest losing streak</th><th scope="col">Profit factor</th></tr></thead>
+      <thead><tr><th scope="col">Instrument tested</th><th scope="col">Number of trades</th><th scope="col">Take-profit hit rate</th><th scope="col">Average per trade</th><th scope="col">Return</th><th scope="col" class="hl">Annual return</th><th scope="col">Max drawdown</th><th scope="col">Longest losing streak</th><th scope="col">Profit factor</th></tr></thead>
       <tbody>
-      <tr><th scope="row">Gold</th><td data-label="Number of trades">1,873</td><td data-label="Take-profit hit rate">53.3%</td><td data-label="Average per trade">US$24.95</td><td data-label="Return">+467.4%</td><td data-label="Max drawdown">5.8%</td><td data-label="Longest losing streak">5</td><td data-label="Profit factor">3.10</td></tr>
-      <tr><th scope="row">Bitcoin</th><td data-label="Number of trades">2,029</td><td data-label="Take-profit hit rate">48.6%</td><td data-label="Average per trade">US$18.59</td><td data-label="Return">+377.3%</td><td data-label="Max drawdown">8.8%</td><td data-label="Longest losing streak">5</td><td data-label="Profit factor">2.74</td></tr>
+      <tr><th scope="row">Gold</th><td data-label="Number of trades">1,873</td><td data-label="Take-profit hit rate">53.3%</td><td data-label="Average per trade">US$24.95</td><td data-label="Return">+467.4%</td><td data-label="Annual return" class="hl">+42.3%</td><td data-label="Max drawdown" class="neg">−5.8%</td><td data-label="Longest losing streak">5</td><td data-label="Profit factor">3.10</td></tr>
+      <tr><th scope="row">Bitcoin</th><td data-label="Number of trades">2,029</td><td data-label="Take-profit hit rate">48.6%</td><td data-label="Average per trade">US$18.59</td><td data-label="Return">+377.3%</td><td data-label="Annual return" class="hl">+37.4%</td><td data-label="Max drawdown" class="neg">−8.8%</td><td data-label="Longest losing streak">5</td><td data-label="Profit factor">2.74</td></tr>
       </tbody>
     </table></div>
     <p class="fine">Data source: Operator&#39;s own backtest<br>For each method, only the test markets the operator selected as the better performers are listed. Markets not listed may have performed noticeably worse. Returns are based on a starting balance of US$10,000.</p>

@@ -1,6 +1,7 @@
 'use strict';
 const { esc, lines, icon, richText, fmt, shortText } = require('./html');
 const { sitePage } = require('./layout');
+const { pcNote } = require('./pc-note');
 
 /*
  * One strategy page, one function per section, in page order:
@@ -11,7 +12,8 @@ const { sitePage } = require('./layout');
  * Backtest rows come from src/data/perf.js and only appear when they pass the rules in src/templates/perf-rules.js.
  */
 
-const PERF_COLUMNS = ['trades', 'tpwin', 'avg', 'ret', 'dd', 'streak', 'pf'];
+// The columns of the per-market table. 'cagr' (annualized return) is computed from 'ret' and the period (perf-rules.js summaryOf).
+const PERF_COLUMNS = ['trades', 'tpwin', 'avg', 'ret', 'cagr', 'dd', 'streak', 'pf'];
 
 // A market's name: from src/data/markets.js, else from PERF_TEXT.mk (test instruments such as QQQ), else its id.
 function marketName(p, id) {
@@ -67,16 +69,27 @@ function marketChips(p, s) {
   return `<p class="fits"><b>${esc(p.t('sp_markets'))}</b>${chips.join('')}</p>`;
 }
 
-const kpi = (value, label) => `<div><b>${esc(value)}</b><span>${esc(label)}</span></div>`;
+// "1 more test market below" / "{n} more test markets below" (PERF_TEXT more_1 / more).
+const moreText = (p, n) => (n === 1 ? p.pt('more_1') : p.pt('more').replace('{n}', n));
 
-// The navy card with three numbers (first published row), or the status card when nothing is published.
+const kpi = (value, label, cls) => `<div><b${cls ? ` class="${cls}"` : ''}>${esc(value)}</b><span>${esc(label)}</span></div>`;
+
+/*
+ * The navy card: annualized return, max drawdown and backtest length of the best shown market (the same numbers as the
+ * home library table, from perf-rules.js summaryOf), with that market named; take-profit hit rate and average per trade
+ * below them. The status card when nothing is published.
+ */
 function perfCard(p, s, P, perf) {
+  const { years, best } = p.summary(s.code);
   if (perf.state === 'published') {
-    const R0 = byFit(p, s, perf.rows)[0], c = p.colon;
+    // best is null only when no shown row has a readable return; then the main market's row is used with dashes.
+    const R0 = best || byFit(p, s, perf.rows)[0], c = p.colon;
     return `<aside class="perf-card on-dark" aria-labelledby="pcT">
       <h2 id="pcT">${esc(p.t('sp_perf'))}</h2>
-      <div class="kpis">${kpi(R0.tpwin, p.t('sp_perf_tpwin'))}${kpi(R0.avg, p.t('sp_perf_avg'))}${kpi(R0.dd, p.t('sp_perf_dd'))}</div>
-      <p class="meta">${esc(p.t('sp_perf_market'))}${c}${esc(marketName(p, R0.m))}<br>${esc(p.t('sp_perf_period'))}${c}${esc(periodText(p, P.period))}${perf.rows.length > 1 ? '<br>' + esc(p.pt('more').replace('{n}', perf.rows.length - 1)) : ''}<br>${esc(p.t('sp_perf_source'))}${c}${esc(p.pt('source'))}</p>
+      <p class="pc-mkt">${esc(p.t('sp_perf_market'))}${c}<b>${esc(marketName(p, R0.m))}</b></p>
+      <div class="kpis">${kpi(best ? p.fmtCagr(best.cagr) : '—', p.t('lib_c_cagr'), 'pos')}${kpi(p.fmtDd(R0.dd) || '—', p.t('sp_perf_dd'), 'neg')}${kpi(years ? p.tf('yrs', { n: p.fmtYears(years) }) : '—', p.t('lib_c_years'))}</div>
+      <dl class="kpis-2"><div><dt>${esc(p.t('sp_perf_tpwin'))}</dt><dd>${esc(R0.tpwin)}</dd></div><div><dt>${esc(p.t('sp_perf_avg'))}</dt><dd>${esc(R0.avg)}</dd></div></dl>
+      <p class="meta">${esc(p.t('sp_perf_period'))}${c}${esc(periodText(p, P.period))}${perf.rows.length > 1 ? '<br>' + esc(moreText(p, perf.rows.length - 1)) : ''}<br>${esc(p.t('sp_perf_source'))}${c}${esc(p.pt('source'))}</p>
       <p class="meta warn">${esc(p.pt('card'))}</p>
       <p class="meta"><a href="#perf">${esc(p.t('sp_perf_more'))}</a></p>
     </aside>`;
@@ -104,6 +117,7 @@ function hero(p, s, P, perf) {
       <div class="sp-tags"><span class="code" title="${esc(p.t('sp_code'))}">${esc(s.code)}</span><a class="tag" href="${esc(categoryUrl(p, s))}">${esc(group)}</a>${perf.state !== 'published' ? `<span class="st ${esc(perf.state)}">${esc(p.t('st_' + perf.state))}</span>` : ''}</div>
       <h1 id="h-name">${esc(s.name)}</h1>
       <p class="intro">${esc(p.lead(s))}</p>
+      ${pcNote(p)}
       <ul class="facts">${facts.join('')}</ul>
       ${marketChips(p, s)}
       <div class="btns" id="heroBuy"><a class="cta" href="${esc(buyUrl)}">${esc(p.t('lib_subscribe'))}</a><a class="cta ghost" href="${esc(p.buy('pack', s.group))}">${esc(p.tf('sp_pack_btn', { group }))}</a></div>
@@ -133,9 +147,15 @@ function subnav(p, s) {
 
 // ---- Performance section ----
 
+const columnLabel = (p, k) => p.t(k === 'cagr' ? 'lib_c_cagr' : 'sp_perf_' + k);
+
+// rows: the shown rows with `cagr` added (p.summary(code).rows), in the order of the strategy's suitable markets.
+// Annual return and drawdown use the same format and colours as the performance card and the home table (+56.3% green, −7.3% red).
+const CELL_CLASS = { cagr: 'hl', dd: 'neg' };
 function perfTable(p, P, rows) {
-  const head = `<th scope="col">${esc(p.t('sp_perf_market'))}</th>${PERF_COLUMNS.map(k => `<th scope="col">${esc(p.t('sp_perf_' + k))}</th>`).join('')}`;
-  const body = rows.map(r => `<tr><th scope="row">${esc(marketName(p, r.m))}</th>${PERF_COLUMNS.map(k => `<td data-label="${esc(p.t('sp_perf_' + k))}">${esc(r[k])}</td>`).join('')}</tr>`);
+  const value = (r, k) => (k === 'cagr' ? p.fmtCagr(r.cagr) || '—' : k === 'dd' ? p.fmtDd(r.dd) || r.dd : r[k]);
+  const head = `<th scope="col">${esc(p.t('sp_perf_market'))}</th>${PERF_COLUMNS.map(k => `<th scope="col"${k === 'cagr' ? ' class="hl"' : ''}>${esc(columnLabel(p, k))}</th>`).join('')}`;
+  const body = rows.map(r => `<tr><th scope="row">${esc(marketName(p, r.m))}</th>${PERF_COLUMNS.map(k => `<td data-label="${esc(columnLabel(p, k))}"${CELL_CLASS[k] ? ` class="${CELL_CLASS[k]}"` : ''}>${esc(value(r, k))}</td>`).join('')}</tr>`);
   return `<div class="table-scroll cards" role="region" aria-labelledby="perfCap" tabindex="0"><table class="data perf">
       <caption id="perfCap">${esc(p.t('sp_perf_period'))}${esc(p.colon)}${esc(periodText(p, P.period))}</caption>
       <thead><tr>${head}</tr></thead>
@@ -161,7 +181,7 @@ ${lines(paragraphs, 6)}
 function perfSection(p, s, P, perf) {
   const body = perf.state === 'published'
     ? `<p class="lead">${esc(p.t('sp_tpwin_note'))}</p>
-    ${perfTable(p, P, byFit(p, s, perf.rows))}
+    ${perfTable(p, P, byFit(p, s, p.summary(s.code).rows))}
     <p class="fine">${esc(p.t('sp_perf_source'))}${esc(p.colon)}${esc(p.pt('source'))}<br>${esc(p.pt('picked'))}</p>`
     : `<p class="lead"><span class="st ${esc(perf.state)}">${esc(p.t('st_' + perf.state))}</span> ${esc(p.t('sp_perf_pending'))}</p>`;
   return `<section class="band mist" id="perf" aria-labelledby="h-perf">

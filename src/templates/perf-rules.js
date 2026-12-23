@@ -44,4 +44,44 @@ function performanceOf(config, code, P, fit) {
   return ok.length ? { state: 'published', rows: ok } : { state: 'checking', rows: [] };
 }
 
-module.exports = { performanceOf, spanOf };
+/*
+ * The headline numbers of a strategy, shared by the home library table and the strategy page.
+ *
+ * summaryOf(perf, period) -> { years, rows, best }
+ *   perf    the result of performanceOf() (only rows that are shown on the site)
+ *   years   backtest length in years: inclusive months of the period ("2023.01–2026.11" = 47 months) / 12
+ *   rows    the shown rows, each with `cagr` added (annualized return as a fraction, or null when it cannot be computed)
+ *   best    the shown row with the highest annualized return, or null when there is none
+ * Annualized return (CAGR) = (1 + total return) ^ (1 / years) - 1, with the total return read from "+1,190.7%".
+ */
+function yearsOf(period) {
+  const m = String(period || '').match(/(\d{4})\.(\d{2})\s*[–-]\s*(\d{4})\.(\d{2})/);
+  if (!m) return null;
+  const months = (+m[3] - +m[1]) * 12 + (+m[4] - +m[2]) + 1;
+  return months > 0 ? months / 12 : null;
+}
+
+const fraction = value => {
+  const n = Number(String(value == null ? '' : value).replace(/[+,%\s]/g, '').replace('−', '-'));
+  return Number.isFinite(n) && String(value).trim() !== '' ? n / 100 : null;
+};
+
+function summaryOf(perf, period) {
+  const years = yearsOf(period);
+  const rows = (perf && perf.state === 'published' ? perf.rows : []).map(row => {
+    const ret = fraction(row.ret);
+    const cagr = years && ret != null && ret > -1 ? Math.pow(1 + ret, 1 / years) - 1 : null;
+    return Object.assign({}, row, { cagr });
+  });
+  let best = null;
+  for (const row of rows) if (row.cagr != null && (!best || row.cagr > best.cagr)) best = row;
+  return { years, rows, best };
+}
+
+// Display formats: annualized return "+56.3%", drawdown "−7.3%" (true minus sign), years "3.9".
+const MINUS = '−';
+const fmtCagr = cagr => (cagr == null ? '' : (cagr < 0 ? MINUS : '+') + Math.abs(cagr * 100).toFixed(1) + '%');
+const fmtDd = dd => { const f = fraction(dd); return f == null ? '' : MINUS + Math.abs(f * 100).toFixed(1) + '%'; };
+const fmtYears = years => (years == null ? '' : years.toFixed(1));
+
+module.exports = { performanceOf, spanOf, yearsOf, summaryOf, fmtCagr, fmtDd, fmtYears };
