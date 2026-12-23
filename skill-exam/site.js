@@ -16,4 +16,7 @@
     opts.forEach(function (b) { b.addEventListener('click', function () { b.classList.toggle('picked'); if (multi) b.setAttribute('aria-pressed', b.classList.contains('picked')); else reveal(); }); });
     if (show) show.addEventListener('click', reveal);
   });
+  if (window.Unlock && Unlock.has()) Unlock.open().then(function (d) {
+    document.querySelectorAll('[data-id]').forEach(function (e) { var l = e.querySelector('.lock'), q = d[e.dataset.id]; if (l && q) { var n = document.createElement('div'); n.className = 'opened'; n.innerHTML = Unlock.html(q); l.replaceWith(n); } });
+  }).catch(function () {});
 })();
