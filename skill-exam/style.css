@@ -172,3 +172,4 @@ h1 .ln { display:block; text-wrap:balance; }
 .cmp td, .cmp th { text-align:left; padding-right:16px; } .cmp td:last-child { font-weight:700; color:var(--ink); }
 .warn { font-size:16px; } .stage .review a, .review .stem a { font-family:'Noto Sans TC',sans-serif; font-size:15px; }
 @media (max-width:560px) { .doc .seal.in { width:64px; height:64px; margin-left:12px; } .seal.in b { font-size:26px; } .seal.in.w2 b { font-size:19px; } .seal.in.w3 b { font-size:13.5px; } .seal.in.w4 b { font-size:10.5px; } .cmp td { font-size:15px; } }
+.exam .promo h2 { font-size:22px; }
