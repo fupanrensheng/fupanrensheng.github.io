@@ -133,3 +133,4 @@ h1 .ln { display:block; text-wrap:balance; }
 @media (max-width:560px) { .top .wrap { gap:4px 12px; } .top { font-size:14px; } .top .subnav { gap:4px 16px; } }
 .promo .paynote { margin:12px 0 0; font-size:14px; color:var(--muted); }
 @media (max-width:560px) { .promo .alt { display:block; margin:12px 0 0; } }
+@media (max-width:560px) { .doc .qh { max-width:240px; } }
