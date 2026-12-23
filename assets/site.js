@@ -59,16 +59,16 @@
   /* every strategy row, in page order, with the list it belongs to (rows move into the flat list while sorted by a number) */
   var allRows = [], homes = [], cells = [];
   function pressedGroup() { var b = filters.querySelector('button[aria-pressed="true"]'); return b ? b.getAttribute("data-g") : "all"; }
-  function sortMode() { return sorter && (sorter.value === "cagr" || sorter.value === "dd") ? sorter.value : "group"; }
+  function sortMode() { return sorter && (sorter.value === "ret" || sorter.value === "dd") ? sorter.value : "group"; }
   function pickedMarket() { return market ? market.value : "all"; }
   /* The number a row is sorted by: its best market's, or the picked instrument's (null = none published for it). */
   function sortKey(i, mode, mkt) {
     var c = cells[i], v;
-    if (mkt !== "all") { v = c.pm && c.pm[mkt]; return v ? (mode === "cagr" ? v[2] : v[3]) : null; }
-    v = parseFloat(allRows[i].getAttribute(mode === "cagr" ? "data-cagr" : "data-dd"));
+    if (mkt !== "all") { v = c.pm && c.pm[mkt]; return v ? (mode === "ret" ? v[2] : v[3]) : null; }
+    v = parseFloat(allRows[i].getAttribute(mode === "ret" ? "data-ret" : "data-dd"));
     return isNaN(v) ? null : v;
   }
-  /* group: rows back in their categories. cagr: annual return high to low. dd: max drawdown low to high. Rows without numbers go last. */
+  /* group: rows back in their categories. ret: return high to low. dd: max drawdown low to high. Rows without numbers go last. */
   function arrange() {
     var mode = sortMode(), mkt = pickedMarket(), i, order;
     if (!flat || !flatRows) return;
@@ -80,7 +80,7 @@
       order.sort(function (x, y) {
         var kx = sortKey(x, mode, mkt), ky = sortKey(y, mode, mkt);
         if (kx === null || ky === null) return kx === ky ? x - y : (kx === null ? 1 : -1);
-        return (mode === "cagr" ? ky - kx : kx - ky) || x - y;
+        return (mode === "ret" ? ky - kx : kx - ky) || x - y;
       });
       for (i = 0; i < order.length; i++) flatRows.appendChild(allRows[order[i]]);
     }
@@ -94,7 +94,7 @@
       if (!c.pm) continue;
       v = mkt === "all" ? c.best : c.pm[mkt];
       allRows[i].classList.toggle("nodata", !v);
-      if (v) { c.cagr.textContent = v[0]; c.dd.textContent = v[1]; c.mk.textContent = mkt === "all" ? c.bestName : label; }
+      if (v) { c.ret.textContent = v[0]; c.dd.textContent = v[1]; c.mk.textContent = mkt === "all" ? c.bestName : label; }
       else c.alt.textContent = label + colon;
     }
   }
@@ -151,12 +151,12 @@
   if (lib && filters) {
     var rowList = lib.querySelectorAll(".cat:not(.flat) .rows>li[data-m]"), r;
     for (r = 0; r < rowList.length; r++) {
-      var li = rowList[r], pm = null, cagrCell = li.querySelector(".c-cagr b"), ddCell = li.querySelector(".c-dd b"), mkCell = li.querySelector(".c-cagr .mkn");
+      var li = rowList[r], pm = null, retCell = li.querySelector(".c-ret b"), ddCell = li.querySelector(".c-dd b"), mkCell = li.querySelector(".c-ret .mkn");
       try { pm = JSON.parse(li.getAttribute("data-pm") || "null"); } catch (e) { pm = null; }
-      if (!cagrCell || !ddCell || !mkCell) pm = null;
+      if (!retCell || !ddCell || !mkCell) pm = null;
       allRows.push(li); homes.push(li.parentNode);
-      cells.push({ pm: pm, cagr: cagrCell, dd: ddCell, mk: mkCell, alt: li.querySelector(".c-none.alt .alt-mk"),
-        best: pm ? [cagrCell.textContent, ddCell.textContent] : null, bestName: mkCell ? mkCell.textContent : "" });
+      cells.push({ pm: pm, ret: retCell, dd: ddCell, mk: mkCell, alt: li.querySelector(".c-none.alt .alt-mk"),
+        best: pm ? [retCell.textContent, ddCell.textContent] : null, bestName: mkCell ? mkCell.textContent : "" });
     }
     if (tools) tools.hidden = false;                  /* the filters only work with JavaScript, so they appear only then */
     var start = new URLSearchParams(location.search);

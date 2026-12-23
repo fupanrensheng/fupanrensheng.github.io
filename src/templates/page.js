@@ -1,6 +1,6 @@
 'use strict';
 const { fmt, shortText } = require('./html');
-const { performanceOf, summaryOf, fmtCagr, fmtDd, fmtYears } = require('./perf-rules');
+const { performanceOf, summaryOf } = require('./perf-rules');
 
 /*
  * The "page" object that every template receives as `p`:
@@ -18,8 +18,7 @@ const { performanceOf, summaryOf, fmtCagr, fmtDd, fmtYears } = require('./perf-r
  *   p.alternates              { language: URL of this same page in that language }, or null when the page has one language only
  *   p.buy(plan, option, opts) Gumroad checkout link; option = strategy code / category id; opts.yearly
  *   p.perfOf(code)            { state, rows } after the publishing rules (src/templates/perf-rules.js)
- *   p.summary(code)           { years, rows (+ cagr), best } of the shown rows: the headline numbers (perf-rules.js summaryOf)
- *   p.fmtCagr(x) p.fmtDd(x) p.fmtYears(x)   display formats of those numbers ("+56.3%", "−7.3%", "3.9")
+ *   p.summary(code)           { rows, main } the shown rows in strategy-page order, original numbers (perf-rules.js summaryOf)
  *   p.lead(s)                 the one-sentence summary of a strategy
  *   p.paramText(kind, text)   a settings group title (kind 'g') or description ('c') in this page's language
  */
@@ -122,8 +121,7 @@ function createPage(site, { path, lang, route, sitePath }) {
     strategies, groups, markets,
     perf: code => data.PERF[code] || {},
     perfOf: code => performanceOf(config, code, data.PERF[code] || {}, data.MARKETS.fit[code]),
-    summary: code => summaryOf(performanceOf(config, code, data.PERF[code] || {}, data.MARKETS.fit[code]), (data.PERF[code] || {}).period),
-    fmtCagr, fmtDd, fmtYears,
+    summary: code => summaryOf(performanceOf(config, code, data.PERF[code] || {}, data.MARKETS.fit[code]), data.MARKETS.fit[code]),
     params: code => data.PARAMS[code] || [],
     coreParams: data.PARAMS._core || [],
     paramText: (kind, text) => (paramsText && paramsText[kind] && paramsText[kind][text]) || null,

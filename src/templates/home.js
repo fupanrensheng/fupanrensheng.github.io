@@ -85,7 +85,7 @@ ${lines(buttons, 8)}
         <span class="tool"><label for="mkt">${esc(p.t('filter_market'))}</label>
         <select class="lang" id="mkt">${options.join('')}</select></span>
         <span class="tool"><label for="sort">${esc(p.t('sort_label'))}</label>
-        <select class="lang" id="sort"><option value="group">${esc(p.t('sort_group'))}</option><option value="cagr">${esc(p.t('sort_cagr'))}</option><option value="dd">${esc(p.t('sort_dd'))}</option></select></span>
+        <select class="lang" id="sort"><option value="group">${esc(p.t('sort_group'))}</option><option value="ret">${esc(p.t('sort_ret'))}</option><option value="dd">${esc(p.t('sort_dd'))}</option></select></span>
         <span class="count" id="libCount" aria-live="polite" data-tpl="${esc(p.t('lib_count'))}">${esc(p.tf('lib_count', { n: p.strategies.length }))}</span>
         <span class="sr" id="libSortLive" aria-live="polite"></span>
       </div>
@@ -103,30 +103,30 @@ function marketName(p, id) {
 
 // The column header of the library table. Screen readers get the same labels inside every row instead.
 function tableHead(p) {
-  return `<div class="tbl-head" aria-hidden="true"><span class="h-name">${esc(p.t('lib_c_name'))}</span><span class="h-cagr">${esc(p.t('lib_c_cagr'))}</span><span class="h-dd">${esc(p.t('sp_perf_dd'))}</span><span class="h-yrs">${esc(p.t('lib_c_years'))}</span><span class="h-tf">${esc(p.t('sp_tf'))}</span></div>`;
+  return `<div class="tbl-head" aria-hidden="true"><span class="h-name">${esc(p.t('lib_c_name'))}</span><span class="h-ret">${esc(p.t('sp_perf_ret'))}</span><span class="h-dd">${esc(p.t('sp_perf_dd'))}</span><span class="h-per">${esc(p.t('sp_perf_period'))}</span><span class="h-tf">${esc(p.t('sp_tf'))}</span></div>`;
 }
 
 /*
- * One strategy row: name and summary, then the headline numbers of its best shown market (perf-rules.js summaryOf).
- * data-m (the markets it fits) and data-g (its category) are what the filters look at; data-cagr / data-dd are what sorting uses.
- * data-pm holds the numbers of every shown market ({"XAUUSD":["+56.3%","−7.3%",56.3,7.3]}): with an instrument picked,
+ * One strategy row: name and summary, then the original perf.js numbers of its main shown market (the row that heads
+ * the strategy page's performance table): return, max drawdown and backtest period, printed exactly as written in perf.js.
+ * data-m (the markets it fits) and data-g (its category) are what the filters look at; data-ret / data-dd are what sorting uses.
+ * data-pm holds the original texts of every shown market ({"XAUUSD":["+474.4%","7.3%",474.4,7.3]}): with an instrument picked,
  * site.js shows and sorts by that instrument's numbers, or the hidden "not published" cell (.c-none.alt) when it has none.
  * The small labels (.lbl) are visible on phones and read by screen readers; on wide screens the header row shows them.
  */
-const ddNumber = dd => String(dd).replace(/[^\d.]/g, '');
-
 function row(p, s) {
   const state = p.perfOf(s.code).state;
   const status = STATUS_CLASS[state] ? `<span class="st ${STATUS_CLASS[state]}">${esc(p.t('st_' + state))}</span>` : '';
-  const { years, rows, best } = p.summary(s.code);
+  const { rows, main } = p.summary(s.code);
+  const period = (p.perf(s.code) || {}).period || '';
   const lbl = key => `<span class="lbl">${esc(p.t(key))}</span>`;
   const none = cls => `<span class="c-none${cls}"><span class="dash" aria-hidden="true">—</span><span><span class="alt-mk"></span>${esc(p.t('sp_perf_none'))}</span></span>`;
-  const numbers = best
-    ? `<span class="c-cagr">${lbl('lib_c_cagr')}<b class="pos">${esc(p.fmtCagr(best.cagr))}</b><span class="mk"><span class="sr">${esc(p.t('sp_perf_market'))} </span><span class="mkn">${esc(marketName(p, best.m))}</span></span></span><span class="c-dd">${lbl('sp_perf_dd')}<b class="neg">${esc(p.fmtDd(best.dd))}</b></span><span class="c-yrs">${lbl('lib_c_years')}<b>${esc(p.tf('yrs', { n: p.fmtYears(years) }))}</b></span>${none(' alt')}`
+  const numbers = main
+    ? `<span class="c-ret">${lbl('sp_perf_ret')}<b class="${main.retNum < 0 ? 'neg' : 'pos'}">${esc(main.ret)}</b><span class="mk"><span class="sr">${esc(p.t('sp_perf_market'))} </span><span class="mkn">${esc(marketName(p, main.m))}</span></span></span><span class="c-dd">${lbl('sp_perf_dd')}<b class="neg">${esc(main.dd)}</b></span><span class="c-per">${lbl('sp_perf_period')}<b>${esc(period)}</b></span>${none(' alt')}`
     : none('');
   const perMarket = {};
-  for (const r of rows) if (r.cagr != null) perMarket[r.m] = [p.fmtCagr(r.cagr), p.fmtDd(r.dd), +(r.cagr * 100).toFixed(2), +ddNumber(r.dd)];
-  const data = best ? ` data-cagr="${(best.cagr * 100).toFixed(2)}" data-dd="${esc(ddNumber(best.dd))}" data-pm="${esc(JSON.stringify(perMarket))}"` : '';
+  for (const r of rows) perMarket[r.m] = [r.ret, r.dd, r.retNum, r.ddNum];
+  const data = main ? ` data-ret="${esc(main.retNum)}" data-dd="${esc(main.ddNum)}" data-pm="${esc(JSON.stringify(perMarket))}"` : '';
   return `<li data-m="${esc((p.fit(s.code) || []).join(' '))}" data-g="${esc(s.group)}"${data}><a href="${esc(p.url.strategy(s.code))}"><span class="code">${esc(s.code)}</span><span class="txt"><span class="nm">${esc(s.name)}${status}</span><span class="ld">${esc(p.lead(s))}</span></span>${numbers}<span class="tf"><span class="sr">${esc(p.t('sp_tf'))} </span>${esc(s.tf)}</span><span class="go" aria-hidden="true"></span></a></li>`;
 }
 
