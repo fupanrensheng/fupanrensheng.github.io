@@ -8,8 +8,8 @@
   // 依各工作項目的題數比例分配，加起來剛好是 n
   function split(groups, n) { var tot = groups.reduce(function (a, g) { return a + g.length; }, 0), q = groups.map(function (g) { return g.length / tot * n; }), r = q.map(Math.floor), left = n - r.reduce(function (a, b) { return a + b; }, 0); q.map(function (x, i) { return [x - r[i], i]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, left).forEach(function (x) { r[x[1]]++; }); return [].concat.apply([], groups.map(function (g, i) { return draw(g, r[i]); })); }
   function pick(mode, topic) {
-    var pro = D.qs.filter(function (q) { return q.e === 'jiufu'; }), com = D.qs.filter(function (q) { return q.e === 'common'; }), codes = ['90006', '90007', '90008', '90009'], sub = function (c) { return com.filter(function (q) { return q.i.indexOf(c) === 0; }); };
-    var g = function (m) { return ['1', '2', '3'].map(function (n) { return pro.filter(function (q) { return q.i[0] === n && q.i[1] === '-' && !!q.m === m; }); }); };
+    var pro = D.qs.filter(function (q) { return q.e !== 'common'; }), com = D.qs.filter(function (q) { return q.e === 'common'; }), codes = ['90006', '90007', '90008', '90009'], sub = function (c) { return com.filter(function (q) { return q.i.indexOf(c) === 0; }); };
+    var g = function (m) { return ['1', '2', '3'].map(function (n) { return pro.filter(function (q) { return q.i.replace(/^s/, '').indexOf(n + '-') === 0 && !!q.m === m; }); }); };
     if (mode === 'full') return draw([].concat.apply([], codes.map(function (c) { return draw(sub(c), 4); })).concat(split(g(false), 44)), 60).concat(split(g(true), 20));
     if (mode === 'short') return draw(codes.map(function (c) { return draw(sub(c), 1)[0]; }).concat(split(g(false), 11)), 15).concat(split(g(true), 5));
     if (mode === 'com') return draw([].concat.apply([], codes.map(function (c) { return draw(sub(c), 5); })), 20);
@@ -17,9 +17,9 @@
     return draw(D.qs.filter(function (q) { return q.t === topic; }), 20);
   }
   function home() {
-    clearInterval(tick); var w = A ? load(WK, []).filter(function (i) { return by[i]; }) : [], run = load(RK, null), last = load(DK, null), ts = Object.keys(D.topics).filter(function (k) { return only === 'jiufu' || D.topics[k].e === 'common'; });
+    clearInterval(tick); var w = A ? load(WK, []).filter(function (i) { return by[i]; }) : [], run = load(RK, null), last = load(DK, null), ts = Object.keys(D.topics).filter(function (k) { return only !== 'common' || D.topics[k].e === 'common'; });
     q$('.stage').innerHTML = '<p class="rule">' + (A ? '<b>已解鎖。</b>交卷後直接看分數、答案和詳解。' : '<b>開始前先知道：</b>考題免費寫。交卷後要看分數、每題答案和詳解，需要解鎖碼，' + root.dataset.price + '，買一次可以考不限次數。') + '</p><div class="setup">' + (last && last.ids.every(function (i) { return by[i]; }) ? '<button data-m="last"><b>' + (A ? '看上次的成績' : '打開上次的考卷') + '</b>' + new Date(last.at).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' 交卷，' + last.ids.length + ' 題</button>' : '') + (run ? '<button data-m="resume"><b>繼續上次的測驗</b>還沒交卷，做到第 ' + (run.at + 1) + ' 題</button>' : '') +
-      (only === 'jiufu' ? '<button data-m="full"><b>全真模擬考</b>單選 60 題加複選 20 題，100 分鐘，滿分 100 分，60 分及格</button><button data-m="short"><b>20 題小考</b>單選 15 題加複選 5 題，25 分鐘</button>' : '<button data-m="com"><b>共同科目 20 題小考</b>四科各抽 5 題，25 分鐘</button>') +
+      (only !== 'common' ? '<button data-m="full"><b>全真模擬考</b>單選 60 題加複選 20 題，100 分鐘，滿分 100 分，60 分及格</button><button data-m="short"><b>20 題小考</b>單選 15 題加複選 5 題，25 分鐘</button>' : '<button data-m="com"><b>共同科目 20 題小考</b>四科各抽 5 題，25 分鐘</button>') +
       (w.length ? '<button data-m="wrong"><b>重練錯題</b>你在這個瀏覽器答錯過 ' + w.length + ' 題，答對就會從清單移除</button>' : '') +
       '<label>只練一個主題（抽 20 題）<select><option value="">選一個主題</option>' + ts.map(function (k) { return '<option value="' + k + '">' + esc(D.topics[k].n) + '</option>'; }).join('') + '</select></label></div>';
     q$('.setup').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.m === 'last') show(last); else if (b.dataset.m === 'resume') { st = run; st.end = st.left ? Date.now() + st.left : 0; start(); } else begin(b.dataset.m); };
@@ -54,7 +54,7 @@
   function show(d) { st = d; A ? result() : gate(); root.scrollIntoView(); }
   function gate(msg) {
     var n = st.ids.filter(function (i) { return st.ans[i]; }).length;
-    q$('.stage').innerHTML = '<div class="gate"><h2>考卷交了</h2><p>' + st.ids.length + ' 題寫了 ' + n + ' 題。分數、每題的答案和詳解，要用解鎖碼打開。</p><p><a class="cta" href="' + root.dataset.buy + '" target="_blank" rel="noopener">買解鎖碼（' + root.dataset.price + '）</a></p><p class="note">付款後馬上看到解鎖碼，也會寄到你的 Email。考卷存在這個瀏覽器，付完款回來還在。買一次可以考不限次數，網站上 1,650 題的詳解也一起打開。買 PDF 完整版也附解鎖碼，不用再買一次。</p><form><label>已經有解鎖碼<input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="btn main">解鎖</button></form><p class="msg" role="status">' + (msg || '') + '</p><p><button class="btn again" type="button">回到模擬考首頁</button></p></div>';
+    q$('.stage').innerHTML = '<div class="gate"><h2>考卷交了</h2><p>' + st.ids.length + ' 題寫了 ' + n + ' 題。分數、每題的答案和詳解，要用解鎖碼打開。</p><p><a class="cta" href="' + root.dataset.buy + '" target="_blank" rel="noopener">買解鎖碼（' + root.dataset.price + '）</a></p><p class="note">付款後馬上看到解鎖碼，也會寄到你的 Email。考卷存在這個瀏覽器，付完款回來還在。買一次可以考不限次數，網站上 ' + root.dataset.n + ' 題的詳解也一起打開。買 PDF 完整版也附解鎖碼，不用再買一次。</p><form><label>已經有解鎖碼<input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="btn main">解鎖</button></form><p class="msg" role="status">' + (msg || '') + '</p><p><button class="btn again" type="button">回到模擬考首頁</button></p></div>';
     q$('.again').onclick = home; q$('form').onsubmit = function (e) { e.preventDefault(); var v = q$('[name=code]').value, g = q$('.msg'); if (!v.trim()) { g.textContent = '請輸入解鎖碼。'; return; } g.textContent = '解鎖中……'; Unlock.open(v).then(function (x) { A = x; result(); root.scrollIntoView(); }, function (x) { g.textContent = x === 'net' ? '題庫沒有載入成功。請檢查網路後再試一次。' : '解鎖碼不對。請整串複製貼上，或從購買信裡的連結打開。'; }); };
   }
   function result() {
@@ -66,5 +66,5 @@
       (bad.length ? '<h2>答錯和沒寫的 ' + bad.length + ' 題</h2>' + bad.map(function (i) { var q = by[i], a = st.ans[i] || '', z = K(i); return '<div class="review"><p class="stem">' + (q.m ? '（複選）' : '') + esc(q.s) + '</p><ul>' + q.o.map(function (o, k) { return '<li class="' + (z.indexOf(k + 1) >= 0 ? 'ok' : '') + (a.indexOf(k + 1) >= 0 ? ' me' : '') + '">' + C[k] + ' ' + esc(o || '（圖片）') + '</li>'; }).join('') + '</ul><p><b>答案是 ' + circ(z) + '。</b></p>' + Unlock.html(A[i]) + '</div>'; }).join('') : '');
     q$('.again').onclick = home;
   }
-  fetch(root.dataset.up + 'bank.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { D = d; d.qs.forEach(function (q) { by[q.i] = q; }); return Unlock.has() ? Unlock.open().then(function (x) { A = x; }, function () {}) : 0; }).then(function () { var l = load(DK, null); if (A && l && !load(RK, null) && !l.seen && l.ids.every(function (i) { return by[i]; })) { l.seen = 1; save(DK, l); show(l); } else home(); }).catch(function () { q$('.stage').innerHTML = '<p>題庫沒有載入成功。請檢查網路後重新整理這一頁。</p>'; });
+  fetch(root.dataset.up + root.dataset.bank).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { D = d; d.qs.forEach(function (q) { by[q.i] = q; }); return Unlock.has() ? Unlock.open().then(function (x) { A = x; }, function () {}) : 0; }).then(function () { var l = load(DK, null); if (A && l && !load(RK, null) && !l.seen && l.ids.every(function (i) { return by[i]; })) { l.seen = 1; save(DK, l); show(l); } else home(); }).catch(function () { q$('.stage').innerHTML = '<p>題庫沒有載入成功。請檢查網路後重新整理這一頁。</p>'; });
 })();
